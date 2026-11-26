@@ -65,6 +65,9 @@
     {"id": "CD-PIR-17", "type": "pir", "parent": "CD-SQ-1",
      "question": "What space weather notices has an authority issued: which ICAO centre advisories for aviation are in force or just ended, and which watches, warnings and alerts of NOAA, Space Weather Canada and SIDC stand?",
      "series": ["ICAO space weather advisories, NOAA SWPC messages, Space Weather Canada watches and warnings and SIDC fast warning messages, as issued (read from Noisefloor's nf-swx/1 file)"]},
+    {"id": "CD-PIR-18", "type": "pir", "parent": "CD-SQ-1",
+     "question": "Which international NOTAMs close or restrict airspace for a hazard to people, a disaster response or something rare for that FIR, where, and when are they in force?",
+     "series": ["FAA NMS-API international NOTAMs (Q line, items A-G, the issuing state's text), ranked by tic-significance (cordon/significance.py)", "nms_significance.json (Cordon's own count of new NOTAMs per FIR, subject and cause group)"]},
     {"id": "CD-EEI-1", "type": "eei", "parent": "CD-PIR-2",
      "question": "Is each source answering (data/health.json)?",
      "series": ["source health"]}
