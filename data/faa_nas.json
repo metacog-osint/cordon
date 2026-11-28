@@ -1,6 +1,17 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [],
+ "programs": [
+  {
+   "kind": "closure",
+   "airport": "CPR",
+   "airport_name": "Natrona County International",
+   "start": "2026-11-28T15:45:00Z",
+   "end": "2026-11-28T16:43:00Z",
+   "updated": "2026-11-28T15:49:14Z",
+   "notam": "!CPR 11/088 CPR AD AP CLSD 2611281545-2611281643",
+   "issued": "2026-11-28T15:45:00Z"
+  }
+ ],
  "airports": {
   "ABQ": [
    -106.6129,
@@ -51,6 +62,11 @@
    -81.4364,
    40.9149,
    "Akron-Canton Regional"
+  ],
+  "CPR": [
+   -106.4648,
+   42.897,
+   "Natrona County International"
   ],
   "DAL": [
    -96.8512,
