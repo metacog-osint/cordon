@@ -1,17 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "closure",
-   "airport": "LGA",
-   "airport_name": "La Guardia",
-   "start": "2026-11-29T06:04:00Z",
-   "end": "2026-11-29T11:00:00Z",
-   "updated": "2026-11-29T06:09:43Z",
-   "notam": "!LGA 11/452 LGA AD AP CLSD EXC HEL 30MIN PPR 718-533-3700 2611290604-2611291100",
-   "issued": "2026-11-29T06:04:00Z"
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,
