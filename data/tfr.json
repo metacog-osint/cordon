@@ -4761,184 +4761,6 @@
     }
    }
   },
-  "6/7165": {
-   "notam_id": "6/7165",
-   "type": "HAZARDS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "BROWNSVILLE, TX, Thursday, November 19, 2026 through Sunday, November 29, 2026 UTC",
-   "created": "11/12/2026",
-   "first_seen": "2026-11-12T12:06:14Z",
-   "subject": "6/7165",
-   "detail": {
-    "name": "6/7165",
-    "issued": "2026-11-12T12:06:14Z",
-    "effective": "2026-11-19T05:00:00Z",
-    "expires": "2026-11-29T05:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "BROWNSVILLE",
-    "floor": "surface",
-    "ceiling": "5000 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/7165 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) HIGH ENERGY TESTING GROUND HAZARD WI AN AREA DEFINED AS 1.5NM RADIUS OF 255701N0971459W (BRO068007.0) SFC-5000FT AGL ONLY RELIEF ACFT OPS UNDER DIRECTION OF SPACE X SECURITY, STARBASE ARE AUTH IN THE AIRSPACE. SPACE X SECURITY, STARBASE, KYLE HURN TEL 956-346-8311 OR EMAIL KYLE.HURN@SPACEX.COM IS IN CHARGE OF ON SCENE EMERG RESPONSE ACT. HOUSTON/ZHU/ARTCC TEL 281-230-5560 IS THE FAA CDN FAC. 2611190500-2611290500",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.24972,
-        25.97535
-       ],
-       [
-        -97.2449,
-        25.97497
-       ],
-       [
-        -97.24023,
-        25.97384
-       ],
-       [
-        -97.23585,
-        25.97199
-       ],
-       [
-        -97.23189,
-        25.96949
-       ],
-       [
-        -97.22847,
-        25.96639
-       ],
-       [
-        -97.2257,
-        25.96281
-       ],
-       [
-        -97.22366,
-        25.95885
-       ],
-       [
-        -97.22241,
-        25.95463
-       ],
-       [
-        -97.22199,
-        25.95028
-       ],
-       [
-        -97.22241,
-        25.94592
-       ],
-       [
-        -97.22366,
-        25.9417
-       ],
-       [
-        -97.2257,
-        25.93774
-       ],
-       [
-        -97.22848,
-        25.93416
-       ],
-       [
-        -97.2319,
-        25.93107
-       ],
-       [
-        -97.23586,
-        25.92856
-       ],
-       [
-        -97.24024,
-        25.92671
-       ],
-       [
-        -97.24491,
-        25.92558
-       ],
-       [
-        -97.24972,
-        25.9252
-       ],
-       [
-        -97.25454,
-        25.92558
-       ],
-       [
-        -97.25921,
-        25.92671
-       ],
-       [
-        -97.26359,
-        25.92856
-       ],
-       [
-        -97.26755,
-        25.93107
-       ],
-       [
-        -97.27097,
-        25.93416
-       ],
-       [
-        -97.27374,
-        25.93774
-       ],
-       [
-        -97.27578,
-        25.9417
-       ],
-       [
-        -97.27704,
-        25.94592
-       ],
-       [
-        -97.27746,
-        25.95028
-       ],
-       [
-        -97.27704,
-        25.95463
-       ],
-       [
-        -97.27579,
-        25.95885
-       ],
-       [
-        -97.27374,
-        25.96281
-       ],
-       [
-        -97.27097,
-        25.96639
-       ],
-       [
-        -97.26755,
-        25.96949
-       ],
-       [
-        -97.26359,
-        25.97199
-       ],
-       [
-        -97.25921,
-        25.97384
-       ],
-       [
-        -97.25454,
-        25.97497
-       ],
-       [
-        -97.24972,
-        25.97535
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/8818": {
    "notam_id": "6/8818",
    "type": "SECURITY",
@@ -8682,6 +8504,21 @@
    "first_seen": "2026-11-12T00:49:34Z",
    "subject": "6/7150",
    "left_at": "2026-11-19T06:40:32Z"
+  },
+  "6/7165": {
+   "type": "HAZARDS",
+   "state": "TX",
+   "bbox": [
+    -97.2775,
+    25.9252,
+    -97.222,
+    25.9753
+   ],
+   "area_km2": 24.1,
+   "ceiling_ft": 5000,
+   "first_seen": "2026-11-12T12:06:14Z",
+   "subject": "6/7165",
+   "left_at": "2026-11-29T05:10:33Z"
   },
   "6/7271": {
    "type": "HAZARDS",
