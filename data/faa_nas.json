@@ -18,6 +18,20 @@
   },
   {
    "kind": "ground_stop",
+   "airport": "HPN",
+   "airport_name": "Westchester Co",
+   "start": "2026-11-29T20:15:00Z",
+   "end": "2026-11-29T21:30:00Z",
+   "updated": "2026-11-29T20:27:10Z",
+   "reason": "airport volume",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=100&adv_date=11292026&facId=HPN&title=ATCSCC ADVZY 100 HPN/ZNY 11/29/2026 CDM GROUND STOP&titleDate=11/29/2026",
+   "included_facilities": 16,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
    "airport": "SFO",
    "airport_name": "San Francisco International",
    "start": "2026-11-29T19:29:00Z",
