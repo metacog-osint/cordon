@@ -1647,6 +1647,7 @@
    "description": "San Diego, CA, Friday, December 4, 2026 through Saturday, December 5, 2026 Local",
    "created": "11/30/2026",
    "first_seen": "2026-11-30T21:40:31Z",
+   "subject": "6/0073",
    "detail": {
     "name": "261204-05 SD Night Holiday Festival UAS Only",
     "issued": "2026-11-30T21:09:43Z",
@@ -1968,8 +1969,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/0073"
+   }
   },
   "6/0100": {
    "notam_id": "6/0100",
@@ -7979,20 +7979,6 @@
    "ceiling_ft": 5000,
    "first_seen": "2026-11-16T14:49:44Z",
    "left_at": "2026-11-18T16:40:31Z"
-  },
-  "6/7756": {
-   "type": "HAZARDS",
-   "state": "IL",
-   "bbox": [
-    -90.1466,
-    38.6658,
-    -90.104,
-    38.6992
-   ],
-   "area_km2": 10.7,
-   "ceiling_ft": 2000,
-   "first_seen": "2026-11-16T16:10:33Z",
-   "left_at": "2026-11-16T22:10:30Z"
   },
   "6/7760": {
    "type": "VIP",
