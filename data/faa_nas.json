@@ -15,6 +15,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 56.0,
    "max_delay_min": 121.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "IAD",
+   "airport_name": "Washington Dulles International",
+   "start": "2026-11-30T15:48:00Z",
+   "end": "2026-11-30T17:00:00Z",
+   "updated": "2026-11-30T15:59:38Z",
+   "reason": "wind",
+   "center": "ZDC",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=43&adv_date=11302026&facId=IAD&title=ATCSCC ADVZY 043 IAD/ZDC 11/30/2026 CDM GROUND STOP&titleDate=11/30/2026",
+   "included_facilities": 7,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
@@ -142,6 +156,11 @@
    -82.5558,
    38.3691,
    "Tri-State/Milton J Ferguson Field"
+  ],
+  "IAD": [
+   -77.4565,
+   38.9531,
+   "Washington Dulles International"
   ],
   "IAH": [
    -95.3368,
