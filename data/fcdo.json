@@ -152,16 +152,6 @@
    ],
    "status_for": "2026-10-23T12:44:51Z"
   },
-  "bahamas": {
-   "slug": "bahamas",
-   "name": "Bahamas",
-   "updated": "2026-05-28T16:01:45Z",
-   "change": "New information about Ebola screening when arriving in country ('Entry requirements' page).",
-   "link": "https://www.gov.uk/foreign-travel-advice/bahamas",
-   "iso": "BS",
-   "alert_status": [],
-   "status_for": "2026-05-28T16:01:45Z"
-  },
   "bahrain": {
    "slug": "bahrain",
    "name": "Bahrain",
@@ -271,13 +261,13 @@
    ],
    "status_for": "2026-09-22T15:45:15Z"
   },
-  "bonaire-st-eustatius-saba": {
-   "slug": "bonaire-st-eustatius-saba",
-   "name": "Bonaire/St Eustatius/Saba",
+  "bonaire-sint-eustatius-saba": {
+   "slug": "bonaire-sint-eustatius-saba",
+   "name": "Bonaire/Sint Eustatius/Saba",
    "updated": "2025-12-10T13:10:48Z",
    "change": "New information about dual nationals returning to the UK (‘Entry requirements’ page).",
-   "link": "https://www.gov.uk/foreign-travel-advice/bonaire-st-eustatius-saba",
-   "iso": "BQ",
+   "link": "https://www.gov.uk/foreign-travel-advice/bonaire-sint-eustatius-saba",
+   "iso": null,
    "alert_status": [],
    "status_for": "2025-12-10T13:10:48Z"
   },
@@ -1497,13 +1487,13 @@
    "alert_status": [],
    "status_for": "2025-12-10T13:15:46Z"
   },
-  "nauru": {
-   "slug": "nauru",
-   "name": "Nauru",
+  "naoero": {
+   "slug": "naoero",
+   "name": "Naoero",
    "updated": "2026-03-19T14:03:07Z",
    "change": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page).",
-   "link": "https://www.gov.uk/foreign-travel-advice/nauru",
-   "iso": "NR",
+   "link": "https://www.gov.uk/foreign-travel-advice/naoero",
+   "iso": null,
    "alert_status": [],
    "status_for": "2026-03-19T14:03:07Z"
   },
@@ -1893,6 +1883,16 @@
    "alert_status": [],
    "status_for": "2026-03-19T14:08:04Z"
   },
+  "sint-maarten": {
+   "slug": "sint-maarten",
+   "name": "Sint Maarten",
+   "updated": "2025-12-10T12:38:22Z",
+   "change": "New information about dual nationals returning to the UK (‘ Entry requirements’ page).",
+   "link": "https://www.gov.uk/foreign-travel-advice/sint-maarten",
+   "iso": null,
+   "alert_status": [],
+   "status_for": "2025-12-10T12:38:22Z"
+  },
   "slovakia": {
    "slug": "slovakia",
    "name": "Slovakia",
@@ -2027,16 +2027,6 @@
    "alert_status": [],
    "status_for": "2025-12-10T12:34:04Z"
   },
-  "st-maarten": {
-   "slug": "st-maarten",
-   "name": "St Maarten",
-   "updated": "2025-12-10T12:38:22Z",
-   "change": "New information about dual nationals returning to the UK (‘ Entry requirements’ page).",
-   "link": "https://www.gov.uk/foreign-travel-advice/st-maarten",
-   "iso": "SX",
-   "alert_status": [],
-   "status_for": "2025-12-10T12:38:22Z"
-  },
   "st-martin-and-st-barthelemy": {
    "slug": "st-martin-and-st-barthelemy",
    "name": "St Martin and St Barthélemy",
@@ -2164,6 +2154,16 @@
     "avoid_all_but_essential_travel_to_parts"
    ],
    "status_for": "2026-10-12T09:20:34Z"
+  },
+  "the-bahamas": {
+   "slug": "the-bahamas",
+   "name": "The Bahamas",
+   "updated": "2026-05-28T16:01:45Z",
+   "change": "New information about Ebola screening when arriving in country ('Entry requirements' page).",
+   "link": "https://www.gov.uk/foreign-travel-advice/the-bahamas",
+   "iso": null,
+   "alert_status": [],
+   "status_for": "2026-05-28T16:01:45Z"
   },
   "the-gambia": {
    "slug": "the-gambia",
