@@ -1,6 +1,23 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "JP": {
+   "key": "JP",
+   "iso": "JP",
+   "fips": "JA",
+   "name": "Japan",
+   "title": "Japan - Level 1: Exercise Normal Precautions",
+   "level": 1,
+   "level_text": "Exercise Normal Precautions",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jpn.html",
+   "updated": "2026-11-29T19:00:00-05:00",
+   "text_hash": "sha256:4da6597d9cf03a475d15c1ae2d63db3fe794181b3c04c7d570bba64d75d5d74a",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 44
+  },
   "AF": {
    "key": "AF",
    "iso": "AF",
@@ -3349,23 +3366,6 @@
     "sentence": null
    },
    "words": 35
-  },
-  "JP": {
-   "key": "JP",
-   "iso": "JP",
-   "fips": "JA",
-   "name": "Japan",
-   "title": "Japan - Level 1: Exercise Normal Precautions",
-   "level": 1,
-   "level_text": "Exercise Normal Precautions",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jpn.html",
-   "updated": "2025-05-14T20:00:00-04:00",
-   "text_hash": "sha256:a8729f8a79e76017c09ba91fa7638889841cbd7ece9fbd2dec387214da0d1ff8",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 21
   },
   "DE": {
    "key": "DE",
