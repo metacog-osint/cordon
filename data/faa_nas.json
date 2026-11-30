@@ -30,6 +30,34 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 56.0,
    "max_delay_min": 121.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "IAD",
+   "airport_name": "Washington Dulles International",
+   "start": "2026-11-30T18:44:00Z",
+   "end": "2026-11-30T20:15:00Z",
+   "updated": "2026-11-30T18:57:04Z",
+   "reason": "wind",
+   "center": "ZDC",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=58&adv_date=11302026&facId=IAD&title=ATCSCC ADVZY 058 IAD/ZDC 11/30/2026 CDM GROUND STOP&titleDate=11/30/2026",
+   "included_facilities": 13,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "TEB",
+   "airport_name": "Teterboro",
+   "start": "2026-11-30T18:51:00Z",
+   "end": "2026-11-30T20:00:00Z",
+   "updated": "2026-11-30T19:05:37Z",
+   "reason": "wind",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=59&adv_date=11302026&facId=TEB&title=ATCSCC ADVZY 059 TEB/ZNY 11/30/2026 CDM GROUND STOP&titleDate=11/30/2026",
+   "included_facilities": 10,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
