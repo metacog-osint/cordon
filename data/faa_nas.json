@@ -15,35 +15,6 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 71.0,
    "max_delay_min": 153.0
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "HPN",
-   "airport_name": "Westchester Co",
-   "start": "2026-11-29T21:00:00Z",
-   "end": "2026-11-30T03:59:00Z",
-   "updated": "2026-11-29T21:10:54Z",
-   "reason": "airport volume",
-   "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=107&adv_date=11292026&facId=HPN&title=ATCSCC ADVZY 107 HPN/ZNY 11/29/2026 CDM GROUND DELAY PROGRAM&titleDate=11/29/2026",
-   "included_facilities": 26,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 152.0,
-   "max_delay_min": 279.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "YYZ",
-   "airport_name": "Toronto Pearson International Airport",
-   "start": "2026-11-30T00:15:00Z",
-   "end": "2026-11-30T01:30:00Z",
-   "updated": "2026-11-30T00:19:58Z",
-   "reason": "airport volume",
-   "center": "CZY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6001&adv_date=11302026&facId=YYZ&title=ATCSCC ADVZY 001 CYYZ/CZY 11/30/2026 CDM GROUND STOP&titleDate=11/30/2026",
-   "included_facilities": 10,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
