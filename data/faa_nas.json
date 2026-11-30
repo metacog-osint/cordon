@@ -3,6 +3,21 @@
  "programs": [
   {
    "kind": "ground_delay",
+   "airport": "SAN",
+   "airport_name": "San Diego-Lindbergh Field",
+   "start": "2026-11-30T19:00:00Z",
+   "end": "2026-11-30T21:59:00Z",
+   "updated": "2026-11-30T17:32:49Z",
+   "reason": "airport volume",
+   "center": "ZLA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=52&adv_date=11302026&facId=SAN&title=ATCSCC ADVZY 052 SAN/ZLA 11/30/2026 CDM GROUND DELAY PROGRAM&titleDate=11/30/2026",
+   "included_facilities": 0,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 34.0,
+   "max_delay_min": 62.0
+  },
+  {
+   "kind": "ground_delay",
    "airport": "SFO",
    "airport_name": "San Francisco International",
    "start": "2026-11-30T16:30:00Z",
