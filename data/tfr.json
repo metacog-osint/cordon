@@ -1291,6 +1291,7 @@
    "description": "62 ZLC AIRSPACE PROVO, UT, Wednesday, December 2, 2026 UTC",
    "created": "11/30/2026",
    "first_seen": "2026-11-30T19:40:32Z",
+   "subject": "6/0062",
    "detail": {
     "name": "6/0062",
     "issued": "2026-11-30T19:27:01Z",
@@ -1458,8 +1459,185 @@
       ]
      ]
     }
+   }
+  },
+  "6/0067": {
+   "notam_id": "6/0067",
+   "type": "HAZARDS",
+   "facility": "ZMA",
+   "state": "FL",
+   "description": "7NM SE PARRISH, FL, Thursday, December 3, 2026 UTC",
+   "created": "11/30/2026",
+   "first_seen": "2026-11-30T20:10:38Z",
+   "detail": {
+    "name": "6/0067",
+    "issued": "2026-11-30T20:02:38Z",
+    "effective": "2026-12-03T08:00:00Z",
+    "expires": "2026-12-03T11:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "7NM SE PARRISH",
+    "floor": "surface",
+    "ceiling": "2000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/0067 ZMA FL..AIRSPACE 7NM SE PARRISH, FL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) GAS VENTING WI AN AREA DEFINED AS 1NM RADIUS OF 273112N0821938W (SRQ067014.3) SFC-2000FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF FLORIDA GAS TRANSMISSION COMPANY ARE AUTH IN THE AIRSPACE. FLORIDA GAS TRANSMISSION COMPANY, COLE HARRELL TEL 863-608-5633 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACT. TAMPA/TPA/APCH TEL 813-371-7810 IS THE FAA CDN FAC. 2612030800-2612031100",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -82.32722,
+        27.53671
+       ],
+       [
+        -82.32397,
+        27.53646
+       ],
+       [
+        -82.32081,
+        27.5357
+       ],
+       [
+        -82.31785,
+        27.53447
+       ],
+       [
+        -82.31517,
+        27.5328
+       ],
+       [
+        -82.31286,
+        27.53074
+       ],
+       [
+        -82.31099,
+        27.52836
+       ],
+       [
+        -82.30961,
+        27.52572
+       ],
+       [
+        -82.30876,
+        27.5229
+       ],
+       [
+        -82.30848,
+        27.52
+       ],
+       [
+        -82.30876,
+        27.5171
+       ],
+       [
+        -82.30961,
+        27.51428
+       ],
+       [
+        -82.31099,
+        27.51164
+       ],
+       [
+        -82.31286,
+        27.50926
+       ],
+       [
+        -82.31517,
+        27.5072
+       ],
+       [
+        -82.31785,
+        27.50553
+       ],
+       [
+        -82.32081,
+        27.50429
+       ],
+       [
+        -82.32397,
+        27.50354
+       ],
+       [
+        -82.32722,
+        27.50329
+       ],
+       [
+        -82.33048,
+        27.50354
+       ],
+       [
+        -82.33363,
+        27.50429
+       ],
+       [
+        -82.33659,
+        27.50553
+       ],
+       [
+        -82.33927,
+        27.5072
+       ],
+       [
+        -82.34158,
+        27.50926
+       ],
+       [
+        -82.34346,
+        27.51164
+       ],
+       [
+        -82.34484,
+        27.51428
+       ],
+       [
+        -82.34568,
+        27.5171
+       ],
+       [
+        -82.34597,
+        27.52
+       ],
+       [
+        -82.34568,
+        27.5229
+       ],
+       [
+        -82.34484,
+        27.52572
+       ],
+       [
+        -82.34346,
+        27.52836
+       ],
+       [
+        -82.34158,
+        27.53074
+       ],
+       [
+        -82.33927,
+        27.5328
+       ],
+       [
+        -82.3366,
+        27.53447
+       ],
+       [
+        -82.33363,
+        27.5357
+       ],
+       [
+        -82.33048,
+        27.53646
+       ],
+       [
+        -82.32722,
+        27.53671
+       ]
+      ]
+     ]
+    }
    },
-   "subject": "6/0062"
+   "subject": "6/0067"
   },
   "6/0100": {
    "notam_id": "6/0100",
@@ -7502,20 +7680,6 @@
    "subject": "6/7165",
    "left_at": "2026-11-29T05:10:33Z"
   },
-  "6/7462": {
-   "type": "HAZARDS",
-   "state": "MN",
-   "bbox": [
-    -93.1021,
-    47.39,
-    -93.004,
-    47.4567
-   ],
-   "area_km2": 42.6,
-   "ceiling_ft": 4500,
-   "first_seen": "2026-11-13T17:30:05Z",
-   "left_at": "2026-11-16T19:40:32Z"
-  },
   "6/7507": {
    "type": "SECURITY",
    "state": "FL",
@@ -7703,20 +7867,6 @@
    "ceiling_ft": 2000,
    "first_seen": "2026-11-16T16:10:33Z",
    "left_at": "2026-11-16T22:10:30Z"
-  },
-  "6/7758": {
-   "type": "VIP",
-   "state": "AK",
-   "bbox": [
-    -150.8283,
-    60.7542,
-    -148.7583,
-    61.7514
-   ],
-   "area_km2": 10645.5,
-   "ceiling_ft": 17999,
-   "first_seen": "2026-11-16T16:10:33Z",
-   "left_at": "2026-11-16T20:10:33Z"
   },
   "6/7760": {
    "type": "VIP",
