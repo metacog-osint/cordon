@@ -5071,6 +5071,184 @@
     }
    }
   },
+  "6/0196": {
+   "notam_id": "6/0196",
+   "type": "HAZARDS",
+   "facility": "ZID",
+   "state": "WV",
+   "description": "CHAPMANVILLE, WV, Tuesday, December 1, 2026 through Wednesday, December 2, 2026 UTC",
+   "created": "12/01/2026",
+   "first_seen": "2026-12-01T20:10:47Z",
+   "detail": {
+    "name": "6/0196",
+    "issued": "2026-12-01T19:40:20Z",
+    "effective": "2026-12-01T20:00:00Z",
+    "expires": "2026-12-02T00:01:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": "DUE TO EMERGENCY FIRE FIGHTING",
+    "city": "CHAPMANVILLE",
+    "floor": "surface",
+    "ceiling": "400 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/0196 ZID WV..AIRSPACE CHAPMANVILLE, WV..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 1NM RADIUS OF 375736N0820528W (HVQ216027.9) SFC-400FT AGL EFFECTIVE 2612012000 (1500 LOCAL 12/01/26) UNTIL 2612020001 UTC (1901 LOCAL 12/01/26). DUE TO EMERGENCY FIRE FIGHTING. ONLY RELIEF ACFT OPS UNDER THE DIRECTION OF WEST VIRGINIA DIVISION OF FORESTRY ARE AUTH IN THE AIRSPACE. INCIDENT COMMAND MITCHELL GRUVER TEL 304-618-9463 IS IN CHARGE OF THE OPS. INDIANAPOLIS /ZID/ ARTCC TEL 317-247-2242 IS THE FAA CDN FAC. 2612012000-2612020001",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -82.09111,
+        37.97669
+       ],
+       [
+        -82.08745,
+        37.97643
+       ],
+       [
+        -82.0839,
+        37.97568
+       ],
+       [
+        -82.08057,
+        37.97445
+       ],
+       [
+        -82.07756,
+        37.97278
+       ],
+       [
+        -82.07497,
+        37.97072
+       ],
+       [
+        -82.07286,
+        37.96834
+       ],
+       [
+        -82.07131,
+        37.96571
+       ],
+       [
+        -82.07036,
+        37.9629
+       ],
+       [
+        -82.07004,
+        37.96
+       ],
+       [
+        -82.07036,
+        37.9571
+       ],
+       [
+        -82.07131,
+        37.95429
+       ],
+       [
+        -82.07286,
+        37.95166
+       ],
+       [
+        -82.07497,
+        37.94927
+       ],
+       [
+        -82.07757,
+        37.94722
+       ],
+       [
+        -82.08058,
+        37.94555
+       ],
+       [
+        -82.0839,
+        37.94432
+       ],
+       [
+        -82.08745,
+        37.94357
+       ],
+       [
+        -82.09111,
+        37.94331
+       ],
+       [
+        -82.09477,
+        37.94357
+       ],
+       [
+        -82.09832,
+        37.94432
+       ],
+       [
+        -82.10165,
+        37.94555
+       ],
+       [
+        -82.10465,
+        37.94722
+       ],
+       [
+        -82.10725,
+        37.94927
+       ],
+       [
+        -82.10936,
+        37.95166
+       ],
+       [
+        -82.11091,
+        37.95429
+       ],
+       [
+        -82.11186,
+        37.9571
+       ],
+       [
+        -82.11219,
+        37.96
+       ],
+       [
+        -82.11187,
+        37.9629
+       ],
+       [
+        -82.11092,
+        37.96571
+       ],
+       [
+        -82.10936,
+        37.96834
+       ],
+       [
+        -82.10726,
+        37.97072
+       ],
+       [
+        -82.10466,
+        37.97278
+       ],
+       [
+        -82.10165,
+        37.97445
+       ],
+       [
+        -82.09832,
+        37.97568
+       ],
+       [
+        -82.09477,
+        37.97643
+       ],
+       [
+        -82.09111,
+        37.97669
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/0196"
+  },
   "6/0543": {
    "notam_id": "6/0543",
    "type": "SECURITY",
@@ -10166,20 +10344,6 @@
    "ceiling_ft": 2000,
    "first_seen": "2026-11-16T21:10:32Z",
    "left_at": "2026-11-18T00:40:31Z"
-  },
-  "6/7978": {
-   "type": "VIP",
-   "state": "OH",
-   "bbox": [
-    -84.5076,
-    39.3674,
-    -83.938,
-    39.9094
-   ],
-   "area_km2": 799.6,
-   "ceiling_ft": 4999,
-   "first_seen": "2026-11-16T22:40:35Z",
-   "left_at": "2026-11-17T20:10:34Z"
   },
   "6/8019": {
    "type": "SECURITY",
