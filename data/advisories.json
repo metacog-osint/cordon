@@ -35,6 +35,23 @@
    },
    "words": 427
   },
+  "HT": {
+   "key": "HT",
+   "iso": "HT",
+   "fips": "HA",
+   "name": "Haiti",
+   "title": "Haiti - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hti.html",
+   "updated": "2026-11-30T19:00:00-05:00",
+   "text_hash": "sha256:78c79769fd5beb2d53b6bfb1ba440fc750a0449d2e73c10bf988ea6057bf57a8",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 452
+  },
   "JP": {
    "key": "JP",
    "iso": "JP",
@@ -1462,23 +1479,6 @@
     "sentence": null
    },
    "words": 61
-  },
-  "HT": {
-   "key": "HT",
-   "iso": "HT",
-   "fips": "HA",
-   "name": "Haiti",
-   "title": "Haiti - Level 4: Do Not Travel",
-   "level": 4,
-   "level_text": "Do Not Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.hti.html",
-   "updated": "2026-07-09T20:00:00-04:00",
-   "text_hash": "sha256:d8c9d1bb5c4273923d9f9a70676ec3226fde4597fffa59d11b43f69a89f59ee9",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 459
   },
   "MT": {
    "key": "MT",
