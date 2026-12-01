@@ -3,6 +3,21 @@
  "programs": [
   {
    "kind": "ground_delay",
+   "airport": "SAN",
+   "airport_name": "San Diego-Lindbergh Field",
+   "start": "2026-12-01T03:00:00Z",
+   "end": "2026-12-01T07:59:00Z",
+   "updated": "2026-12-01T04:10:59Z",
+   "reason": "wind",
+   "center": "ZLA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=12&adv_date=12012026&facId=SAN&title=ATCSCC ADVZY 012 SAN/ZLA 12/01/2026 CDM GROUND DELAY PROGRAM&titleDate=12/01/2026",
+   "included_facilities": 0,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 94.0,
+   "max_delay_min": 197.0
+  },
+  {
+   "kind": "ground_delay",
    "airport": "SEA",
    "airport_name": "Seattle-Tacoma International",
    "start": "2026-12-01T04:00:00Z",
@@ -30,20 +45,6 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 54.0,
    "max_delay_min": 228.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2026-12-01T03:03:00Z",
-   "end": "2026-12-01T04:30:00Z",
-   "updated": "2026-12-01T03:20:07Z",
-   "reason": "low ceilings",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=10&adv_date=12012026&facId=SAN&title=ATCSCC ADVZY 010 SAN/ZLA 12/01/2026 CDM GROUND STOP&titleDate=12/01/2026",
-   "included_facilities": 5,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
