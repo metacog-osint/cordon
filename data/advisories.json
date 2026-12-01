@@ -18,6 +18,23 @@
    },
    "words": 214
   },
+  "GT": {
+   "key": "GT",
+   "iso": "GT",
+   "fips": "GT",
+   "name": "Guatemala",
+   "title": "Guatemala - Level 3: Reconsider Travel",
+   "level": 3,
+   "level_text": "Reconsider Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gtm.html",
+   "updated": "2026-11-30T19:00:00-05:00",
+   "text_hash": "sha256:1e5c752bd886200412f1ae73661c33b29525570c9932259eb936ba025cdf5cd0",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 427
+  },
   "JP": {
    "key": "JP",
    "iso": "JP",
@@ -2635,23 +2652,6 @@
     "sentence": null
    },
    "words": 9
-  },
-  "GT": {
-   "key": "GT",
-   "iso": "GT",
-   "fips": "GT",
-   "name": "Guatemala",
-   "title": "Guatemala - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.gtm.html",
-   "updated": "2026-03-11T20:00:00-04:00",
-   "text_hash": "sha256:0f0dae7f99b427010fdf96b2e35dbd38d212eb98d3322fef9995ed5d3e07615c",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 414
   },
   "BZ": {
    "key": "BZ",
