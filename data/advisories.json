@@ -1,6 +1,23 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "ZW": {
+   "key": "ZW",
+   "iso": "ZW",
+   "fips": "ZI",
+   "name": "Zimbabwe",
+   "title": "Zimbabwe - Level 2: Exercise Increased Caution",
+   "level": 2,
+   "level_text": "Exercise Increased Caution",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html",
+   "updated": "2026-11-30T19:00:00-05:00",
+   "text_hash": "sha256:fbf0cdd2050ca3ee4f325d202788785048c0845d584a8fdae579819bc66995a0",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 214
+  },
   "JP": {
    "key": "JP",
    "iso": "JP",
@@ -3672,23 +3689,6 @@
     "sentence": null
    },
    "words": 182
-  },
-  "ZW": {
-   "key": "ZW",
-   "iso": "ZW",
-   "fips": "ZI",
-   "name": "Zimbabwe",
-   "title": "Zimbabwe - Level 2: Exercise Increased Caution",
-   "level": 2,
-   "level_text": "Exercise Increased Caution",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html",
-   "updated": "2023-06-26T20:00:00-04:00",
-   "text_hash": "sha256:189316d1dfb177248205641ac48d0f8645c639521990d7f0bb04629796a182f5",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 107
   }
  }
 }
