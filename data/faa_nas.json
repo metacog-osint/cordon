@@ -10,36 +10,6 @@
    "updated": "2026-11-24T20:50:54Z",
    "notam": "!PNS 11/086 PNS AD AP CLSD EXC HEL OPS 2612010600-2612011100",
    "issued": "2026-11-24T20:44:00Z"
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2026-12-01T03:00:00Z",
-   "end": "2026-12-01T07:59:00Z",
-   "updated": "2026-12-01T04:10:59Z",
-   "reason": "wind",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=12&adv_date=12012026&facId=SAN&title=ATCSCC ADVZY 012 SAN/ZLA 12/01/2026 CDM GROUND DELAY PROGRAM&titleDate=12/01/2026",
-   "included_facilities": 0,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 94.0,
-   "max_delay_min": 197.0
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "SFO",
-   "airport_name": "San Francisco International",
-   "start": "2026-11-30T19:12:00Z",
-   "end": "2026-12-01T07:59:00Z",
-   "updated": "2026-11-30T19:13:52Z",
-   "reason": "low ceilings",
-   "center": "ZOA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=60&adv_date=11302026&facId=SFO&title=ATCSCC ADVZY 060 SFO/ZOA 11/30/2026 CDM GROUND DELAY PROGRAM&titleDate=11/30/2026",
-   "included_facilities": 23,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 54.0,
-   "max_delay_min": 228.0
   }
  ],
  "airports": {
