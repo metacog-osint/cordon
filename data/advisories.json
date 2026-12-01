@@ -52,6 +52,40 @@
    },
    "words": 452
   },
+  "BM": {
+   "key": "BM",
+   "iso": "BM",
+   "fips": "BD",
+   "name": "Bermuda",
+   "title": "Bermuda - Level 1: Exercise Normal Precautions",
+   "level": 1,
+   "level_text": "Exercise Normal Precautions",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bmu.html",
+   "updated": "2026-11-30T19:00:00-05:00",
+   "text_hash": "sha256:d41a083821cae5f9521fe4abacf6b7f223c43a20fd2010a84ff0dbe158096432",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 43
+  },
+  "ER": {
+   "key": "ER",
+   "iso": "ER",
+   "fips": "ER",
+   "name": "Eritrea",
+   "title": "Eritrea - Level 2: Exercise Increased Caution",
+   "level": 2,
+   "level_text": "Exercise Increased Caution",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
+   "updated": "2026-11-30T19:00:00-05:00",
+   "text_hash": "sha256:e184d54bd2e764289cd7d3ce0651d4dde3ee01b4ed30dff23383325024874b03",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 369
+  },
   "JP": {
    "key": "JP",
    "iso": "JP",
@@ -2500,23 +2534,6 @@
    },
    "words": 56
   },
-  "BM": {
-   "key": "BM",
-   "iso": "BM",
-   "fips": "BD",
-   "name": "Bermuda",
-   "title": "Bermuda - Level 1: Exercise Normal Precautions",
-   "level": 1,
-   "level_text": "Exercise Normal Precautions",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bmu.html",
-   "updated": "2026-04-09T20:00:00-04:00",
-   "text_hash": "sha256:a265baea8a0b45807d266bc3101b45fa09ad0a185d0b4743c83dd61739b486aa",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 29
-  },
   "LU": {
    "key": "LU",
    "iso": "LU",
@@ -3672,23 +3689,6 @@
     "sentence": null
    },
    "words": 23
-  },
-  "ER": {
-   "key": "ER",
-   "iso": "ER",
-   "fips": "ER",
-   "name": "Eritrea",
-   "title": "Eritrea - Level 2: Exercise Increased Caution",
-   "level": 2,
-   "level_text": "Exercise Increased Caution",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.eri.html",
-   "updated": "2023-07-30T20:00:00-04:00",
-   "text_hash": "sha256:f36215f02effad3facaf5d135d91f8c6b2db5ae4da80d81ad0ad7f5f561a1c34",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 182
   }
  }
 }
