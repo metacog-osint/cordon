@@ -3,6 +3,21 @@
  "programs": [
   {
    "kind": "ground_delay",
+   "airport": "SEA",
+   "airport_name": "Seattle-Tacoma International",
+   "start": "2026-12-01T04:00:00Z",
+   "end": "2026-12-01T06:59:00Z",
+   "updated": "2026-12-01T01:28:43Z",
+   "reason": "wind",
+   "center": "ZSE",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=7&adv_date=12012026&facId=SEA&title=ATCSCC ADVZY 007 SEA/ZSE 12/01/2026 CDM GROUND DELAY PROGRAM&titleDate=12/01/2026",
+   "included_facilities": 5,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 61.0,
+   "max_delay_min": 131.0
+  },
+  {
+   "kind": "ground_delay",
    "airport": "SFO",
    "airport_name": "San Francisco International",
    "start": "2026-11-30T19:12:00Z",
