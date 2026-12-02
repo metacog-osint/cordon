@@ -5071,6 +5071,362 @@
     }
    }
   },
+  "6/0484": {
+   "notam_id": "6/0484",
+   "type": "SECURITY",
+   "facility": "ZMA",
+   "state": "FL",
+   "description": "MIAMI, FL, Saturday, December 5, 2026 Local",
+   "created": "12/02/2026",
+   "first_seen": "2026-12-02T13:10:34Z",
+   "detail": {
+    "name": "261205 G20 Test UAS Only",
+    "issued": "2026-12-02T13:04:36Z",
+    "effective": "2026-12-05T13:00:00Z",
+    "expires": "2026-12-05T22:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "MIAMI",
+    "floor": "surface",
+    "ceiling": "2000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/0484 ZMA FL..AIRSPACE MIAMI, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 5, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.5NM RADIUS OF 254915N0802039W (DHP016001.3) SFC-2000FT AGL EFFECTIVE 2612051300 UTC (0800 LOCAL 12/05/26) UNTIL 2612052200 UTC (1700 LOCAL 12/05/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612051300-2612052200",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -80.34417,
+        25.82919
+       ],
+       [
+        -80.34256,
+        25.82906
+       ],
+       [
+        -80.34101,
+        25.82869
+       ],
+       [
+        -80.33955,
+        25.82807
+       ],
+       [
+        -80.33823,
+        25.82724
+       ],
+       [
+        -80.33709,
+        25.82621
+       ],
+       [
+        -80.33617,
+        25.82501
+       ],
+       [
+        -80.33549,
+        25.82369
+       ],
+       [
+        -80.33507,
+        25.82228
+       ],
+       [
+        -80.33493,
+        25.82083
+       ],
+       [
+        -80.33507,
+        25.81938
+       ],
+       [
+        -80.33549,
+        25.81797
+       ],
+       [
+        -80.33617,
+        25.81665
+       ],
+       [
+        -80.33709,
+        25.81546
+       ],
+       [
+        -80.33823,
+        25.81443
+       ],
+       [
+        -80.33955,
+        25.81359
+       ],
+       [
+        -80.34101,
+        25.81298
+       ],
+       [
+        -80.34256,
+        25.8126
+       ],
+       [
+        -80.34417,
+        25.81247
+       ],
+       [
+        -80.34577,
+        25.8126
+       ],
+       [
+        -80.34733,
+        25.81298
+       ],
+       [
+        -80.34878,
+        25.81359
+       ],
+       [
+        -80.3501,
+        25.81443
+       ],
+       [
+        -80.35124,
+        25.81546
+       ],
+       [
+        -80.35216,
+        25.81665
+       ],
+       [
+        -80.35284,
+        25.81797
+       ],
+       [
+        -80.35326,
+        25.81938
+       ],
+       [
+        -80.3534,
+        25.82083
+       ],
+       [
+        -80.35326,
+        25.82228
+       ],
+       [
+        -80.35285,
+        25.82369
+       ],
+       [
+        -80.35216,
+        25.82501
+       ],
+       [
+        -80.35124,
+        25.82621
+       ],
+       [
+        -80.3501,
+        25.82724
+       ],
+       [
+        -80.34878,
+        25.82807
+       ],
+       [
+        -80.34733,
+        25.82869
+       ],
+       [
+        -80.34577,
+        25.82906
+       ],
+       [
+        -80.34417,
+        25.82919
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/0484"
+  },
+  "6/0485": {
+   "notam_id": "6/0485",
+   "type": "SECURITY",
+   "facility": "ZMA",
+   "state": "FL",
+   "description": "MIAMI, FL, Sunday, December 6, 2026 through Wednesday, December 9, 2026 Local",
+   "created": "12/02/2026",
+   "first_seen": "2026-12-02T13:10:34Z",
+   "detail": {
+    "name": "261206-09 G20 Test UAS Only",
+    "issued": "2026-12-02T13:05:50Z",
+    "effective": "2026-12-06T13:00:00Z",
+    "expires": "2026-12-09T22:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "MIAMI",
+    "floor": "surface",
+    "ceiling": "2000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/0485 ZMA FL..AIRSPACE MIAMI, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 6-9, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 9NM RADIUS OF 264946N0801318W (PBI324011.5) SFC-2000FT AGL EFFECTIVE 2612061300 UTC (0800 LOCAL 12/06/26) UNTIL 2612092200 UTC (1700 LOCAL 12/09/26) DLY 1300-2200 (0800-1700 LOCAL). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612061300-2612092200",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -80.22167,
+        26.97987
+       ],
+       [
+        -80.19251,
+        26.97759
+       ],
+       [
+        -80.16425,
+        26.97079
+       ],
+       [
+        -80.13773,
+        26.9597
+       ],
+       [
+        -80.11378,
+        26.94464
+       ],
+       [
+        -80.09311,
+        26.92608
+       ],
+       [
+        -80.07636,
+        26.90459
+       ],
+       [
+        -80.06403,
+        26.88081
+       ],
+       [
+        -80.0565,
+        26.85547
+       ],
+       [
+        -80.05399,
+        26.82935
+       ],
+       [
+        -80.05657,
+        26.80323
+       ],
+       [
+        -80.06417,
+        26.77791
+       ],
+       [
+        -80.07655,
+        26.75415
+       ],
+       [
+        -80.09333,
+        26.73269
+       ],
+       [
+        -80.11399,
+        26.71416
+       ],
+       [
+        -80.13792,
+        26.69914
+       ],
+       [
+        -80.16439,
+        26.68807
+       ],
+       [
+        -80.19259,
+        26.68129
+       ],
+       [
+        -80.22167,
+        26.67901
+       ],
+       [
+        -80.25075,
+        26.68129
+       ],
+       [
+        -80.27895,
+        26.68807
+       ],
+       [
+        -80.30541,
+        26.69914
+       ],
+       [
+        -80.32934,
+        26.71416
+       ],
+       [
+        -80.35001,
+        26.73269
+       ],
+       [
+        -80.36679,
+        26.75415
+       ],
+       [
+        -80.37916,
+        26.77791
+       ],
+       [
+        -80.38676,
+        26.80323
+       ],
+       [
+        -80.38935,
+        26.82935
+       ],
+       [
+        -80.38684,
+        26.85547
+       ],
+       [
+        -80.3793,
+        26.88081
+       ],
+       [
+        -80.36698,
+        26.90459
+       ],
+       [
+        -80.35023,
+        26.92608
+       ],
+       [
+        -80.32956,
+        26.94464
+       ],
+       [
+        -80.3056,
+        26.9597
+       ],
+       [
+        -80.27909,
+        26.97079
+       ],
+       [
+        -80.25082,
+        26.97759
+       ],
+       [
+        -80.22167,
+        26.97987
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/0485"
+  },
   "6/0543": {
    "notam_id": "6/0543",
    "type": "SECURITY",
