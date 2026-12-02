@@ -1,40 +1,6 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
-  "ZW": {
-   "key": "ZW",
-   "iso": "ZW",
-   "fips": "ZI",
-   "name": "Zimbabwe",
-   "title": "Zimbabwe - Level 2: Exercise Increased Caution",
-   "level": 2,
-   "level_text": "Exercise Increased Caution",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html",
-   "updated": "2026-11-30T19:00:00-05:00",
-   "text_hash": "sha256:fbf0cdd2050ca3ee4f325d202788785048c0845d584a8fdae579819bc66995a0",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 214
-  },
-  "DJ": {
-   "key": "DJ",
-   "iso": "DJ",
-   "fips": "DJ",
-   "name": "Djibouti",
-   "title": "Djibouti - Level 2: Exercise Increased Caution",
-   "level": 2,
-   "level_text": "Exercise Increased Caution",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dji.html",
-   "updated": "2026-11-30T19:00:00-05:00",
-   "text_hash": "sha256:2923df5fffd33f6246df0d388dcd29c37458ef92cabb6ceb9aad9750f8fdbb99",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 114
-  },
   "GT": {
    "key": "GT",
    "iso": "GT",
@@ -85,6 +51,40 @@
     "sentence": null
    },
    "words": 43
+  },
+  "ZW": {
+   "key": "ZW",
+   "iso": "ZW",
+   "fips": "ZI",
+   "name": "Zimbabwe",
+   "title": "Zimbabwe - Level 2: Exercise Increased Caution",
+   "level": 2,
+   "level_text": "Exercise Increased Caution",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.zwe.html",
+   "updated": "2026-11-30T19:00:00-05:00",
+   "text_hash": "sha256:fbf0cdd2050ca3ee4f325d202788785048c0845d584a8fdae579819bc66995a0",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 214
+  },
+  "DJ": {
+   "key": "DJ",
+   "iso": "DJ",
+   "fips": "DJ",
+   "name": "Djibouti",
+   "title": "Djibouti - Level 2: Exercise Increased Caution",
+   "level": 2,
+   "level_text": "Exercise Increased Caution",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.dji.html",
+   "updated": "2026-11-30T19:00:00-05:00",
+   "text_hash": "sha256:2923df5fffd33f6246df0d388dcd29c37458ef92cabb6ceb9aad9750f8fdbb99",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 114
   },
   "ER": {
    "key": "ER",
