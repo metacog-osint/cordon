@@ -45,6 +45,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 51.0,
    "max_delay_min": 101.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "SNA",
+   "airport_name": "John Wayne Airport-Orange County",
+   "start": "2026-12-02T01:12:00Z",
+   "end": "2026-12-02T02:30:00Z",
+   "updated": "2026-12-02T01:24:32Z",
+   "reason": "wind",
+   "center": "ZLA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=3&adv_date=12022026&facId=SNA&title=ATCSCC ADVZY 003 SNA/ZLA 12/02/2026 CDM GROUND STOP&titleDate=12/02/2026",
+   "included_facilities": 1,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
