@@ -6147,6 +6147,7 @@
    "description": "Cape Canaveral, FL, Friday, December 4, 2026 Local",
    "created": "12/02/2026",
    "first_seen": "2026-12-02T16:10:35Z",
+   "subject": "6/0518",
    "detail": {
     "name": "261204 FCS SpaceX F9 MDA Chorus C (X4127)",
     "issued": "2026-12-02T15:35:26Z",
@@ -6314,8 +6315,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/0518"
+   }
   },
   "6/0520": {
    "notam_id": "6/0520",
@@ -6325,6 +6325,7 @@
    "description": "7NM SE PARRISH, FL, Friday, December 4, 2026 UTC",
    "created": "12/02/2026",
    "first_seen": "2026-12-02T16:10:35Z",
+   "subject": "6/0067",
    "detail": {
     "name": "6/0520",
     "issued": "2026-12-02T15:55:58Z",
@@ -6492,8 +6493,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/0067"
+   }
   },
   "6/0543": {
    "notam_id": "6/0543",
@@ -11453,20 +11453,6 @@
    "first_seen": "2026-11-16T12:10:33Z",
    "subject": "6/7665",
    "left_at": "2026-11-21T20:40:33Z"
-  },
-  "6/7689": {
-   "type": "HAZARDS",
-   "state": "NH",
-   "bbox": [
-    -71.1494,
-    44.25,
-    -70.9172,
-    44.4167
-   ],
-   "area_km2": 266.3,
-   "ceiling_ft": 5000,
-   "first_seen": "2026-11-16T14:49:44Z",
-   "left_at": "2026-11-18T16:40:31Z"
   },
   "6/7761": {
    "type": "UAS PUBLIC GATHERING",
