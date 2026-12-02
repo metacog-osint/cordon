@@ -1461,184 +1461,6 @@
     }
    }
   },
-  "6/0067": {
-   "notam_id": "6/0067",
-   "type": "HAZARDS",
-   "facility": "ZMA",
-   "state": "FL",
-   "description": "7NM SE PARRISH, FL, Thursday, December 3, 2026 UTC",
-   "created": "11/30/2026",
-   "first_seen": "2026-11-30T20:10:38Z",
-   "subject": "6/0067",
-   "detail": {
-    "name": "6/0067",
-    "issued": "2026-11-30T20:02:38Z",
-    "effective": "2026-12-03T08:00:00Z",
-    "expires": "2026-12-03T11:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "7NM SE PARRISH",
-    "floor": "surface",
-    "ceiling": "2000 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/0067 ZMA FL..AIRSPACE 7NM SE PARRISH, FL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) GAS VENTING WI AN AREA DEFINED AS 1NM RADIUS OF 273112N0821938W (SRQ067014.3) SFC-2000FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF FLORIDA GAS TRANSMISSION COMPANY ARE AUTH IN THE AIRSPACE. FLORIDA GAS TRANSMISSION COMPANY, COLE HARRELL TEL 863-608-5633 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACT. TAMPA/TPA/APCH TEL 813-371-7810 IS THE FAA CDN FAC. 2612030800-2612031100",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -82.32722,
-        27.53671
-       ],
-       [
-        -82.32397,
-        27.53646
-       ],
-       [
-        -82.32081,
-        27.5357
-       ],
-       [
-        -82.31785,
-        27.53447
-       ],
-       [
-        -82.31517,
-        27.5328
-       ],
-       [
-        -82.31286,
-        27.53074
-       ],
-       [
-        -82.31099,
-        27.52836
-       ],
-       [
-        -82.30961,
-        27.52572
-       ],
-       [
-        -82.30876,
-        27.5229
-       ],
-       [
-        -82.30848,
-        27.52
-       ],
-       [
-        -82.30876,
-        27.5171
-       ],
-       [
-        -82.30961,
-        27.51428
-       ],
-       [
-        -82.31099,
-        27.51164
-       ],
-       [
-        -82.31286,
-        27.50926
-       ],
-       [
-        -82.31517,
-        27.5072
-       ],
-       [
-        -82.31785,
-        27.50553
-       ],
-       [
-        -82.32081,
-        27.50429
-       ],
-       [
-        -82.32397,
-        27.50354
-       ],
-       [
-        -82.32722,
-        27.50329
-       ],
-       [
-        -82.33048,
-        27.50354
-       ],
-       [
-        -82.33363,
-        27.50429
-       ],
-       [
-        -82.33659,
-        27.50553
-       ],
-       [
-        -82.33927,
-        27.5072
-       ],
-       [
-        -82.34158,
-        27.50926
-       ],
-       [
-        -82.34346,
-        27.51164
-       ],
-       [
-        -82.34484,
-        27.51428
-       ],
-       [
-        -82.34568,
-        27.5171
-       ],
-       [
-        -82.34597,
-        27.52
-       ],
-       [
-        -82.34568,
-        27.5229
-       ],
-       [
-        -82.34484,
-        27.52572
-       ],
-       [
-        -82.34346,
-        27.52836
-       ],
-       [
-        -82.34158,
-        27.53074
-       ],
-       [
-        -82.33927,
-        27.5328
-       ],
-       [
-        -82.3366,
-        27.53447
-       ],
-       [
-        -82.33363,
-        27.5357
-       ],
-       [
-        -82.33048,
-        27.53646
-       ],
-       [
-        -82.32722,
-        27.53671
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/0073": {
    "notam_id": "6/0073",
    "type": "SECURITY",
@@ -5435,6 +5257,7 @@
    "description": "Cape Canaveral, FL, Friday, December 4, 2026 Local",
    "created": "12/02/2026",
    "first_seen": "2026-12-02T15:40:34Z",
+   "subject": "6/9856",
    "detail": {
     "name": "261204 FCS SpaceX F9 MDA Chorus C (X4127)",
     "issued": "2026-12-02T15:22:28Z",
@@ -5602,8 +5425,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/9856"
+   }
   },
   "6/0514": {
    "notam_id": "6/0514",
@@ -5613,6 +5435,7 @@
    "description": "Cape Canaveral, FL, Saturday, December 5, 2026 Local",
    "created": "12/02/2026",
    "first_seen": "2026-12-02T15:40:34Z",
+   "subject": "6/0514",
    "detail": {
     "name": "261205 FCS SpaceX F9 MDA Chorus C (X4127)",
     "issued": "2026-12-02T15:23:20Z",
@@ -5780,8 +5603,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/0514"
+   }
   },
   "6/0515": {
    "notam_id": "6/0515",
@@ -5791,6 +5613,7 @@
    "description": "Cape Canaveral, FL, Saturday, December 5, 2026 Local",
    "created": "12/02/2026",
    "first_seen": "2026-12-02T15:40:34Z",
+   "subject": "6/0515",
    "detail": {
     "name": "261205 FCS SpaceX F9 MDA Chorus C (X4127)",
     "issued": "2026-12-02T15:24:44Z",
@@ -5958,8 +5781,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/0515"
+   }
   },
   "6/0516": {
    "notam_id": "6/0516",
@@ -5969,6 +5791,7 @@
    "description": "Cape Canaveral, FL, Sunday, December 6, 2026 Local",
    "created": "12/02/2026",
    "first_seen": "2026-12-02T15:40:34Z",
+   "subject": "6/0516",
    "detail": {
     "name": "261206 FCS SpaceX F9 MDA Chorus C (X4127)",
     "issued": "2026-12-02T15:32:15Z",
@@ -6136,8 +5959,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/0516"
+   }
   },
   "6/0517": {
    "notam_id": "6/0517",
@@ -6147,6 +5969,7 @@
    "description": "Cape Canaveral, FL, Sunday, December 6, 2026 Local",
    "created": "12/02/2026",
    "first_seen": "2026-12-02T15:40:34Z",
+   "subject": "6/0517",
    "detail": {
     "name": "261206 FCS SpaceX F9 MDA Chorus C (X4127)",
     "issued": "2026-12-02T15:34:02Z",
@@ -6314,8 +6137,363 @@
       ]
      ]
     }
+   }
+  },
+  "6/0518": {
+   "notam_id": "6/0518",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZJX",
+   "state": "FL",
+   "description": "Cape Canaveral, FL, Friday, December 4, 2026 Local",
+   "created": "12/02/2026",
+   "first_seen": "2026-12-02T16:10:35Z",
+   "detail": {
+    "name": "261204 FCS SpaceX F9 MDA Chorus C (X4127)",
+    "issued": "2026-12-02T15:35:26Z",
+    "effective": "2026-12-04T12:35:00Z",
+    "expires": "2026-12-04T14:17:00Z",
+    "regulation": "91.143",
+    "purpose": null,
+    "city": "Cape Canaveral",
+    "floor": "surface",
+    "ceiling": "FL180",
+    "statutory": false,
+    "text": "!FDC 6/0518 ZJX FL..AIRSPACE CAPE CANAVERAL, FL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 285116N0804219W TO 290730N0803000W TO 290557N0802718W TO 290506N0802429W TO 290403N0802144W TO 290248N0801907W TO 290120N0801638W TO 285942N0801419W TO 285753N0801209W TO 285554N0801011W TO 285347N0800826W TO 285133N0800653W TO 284912N0800534W TO 284645N0800429W TO 284414N0800340W TO 284139N0800305W TO 283903N0800246W TO 283625N0800242W TO 283348N0800254W TO 283112N0800322W TO 282840N0800404W TO 282611N0800502W TO 282347N0800614W TO 282129N0800739W TO 281918N0800918W TO 281715N0801110W TO 281521N0801313W TO 281337N0801526W TO 281330N0801600W TO 282501N0803029W TO 282501N0803759W TO 282501N0804144W TO 283121N0804349W TO 283801N0804701W TO 284910N0805044W TO 285116N0804714W TO POINT OF ORIGIN SFC-FL180 EFFECTIVE 2612041235 UTC (0735 LOCAL 12/04/26) UNTIL 2612041417 UTC (0917 LOCAL 12/04/26). EXCLUDING INTERNATIONAL WATERS. THIS AREA ENCOMPASSES R2932, R2933 AND PORTIONS OF R2934 AND W497A. ADDITIONAL WARNING AND RESTRICTED AREAS WILL BE ACT. PILOTS MUST CONSULT ALL NOTAMS REGARDING THESE OPS AND MAY CTC ZMA FOR CURRENT AIRSPACE STATUS. THE MIAMI /ZMA/ ARTCC, TEL 305-716-1588, IS THE CDN FAC. 2612041235-2612041417",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -80.70528,
+        28.85444
+       ],
+       [
+        -80.5,
+        29.125
+       ],
+       [
+        -80.4551,
+        29.09912
+       ],
+       [
+        -80.40792,
+        29.08513
+       ],
+       [
+        -80.36233,
+        29.06757
+       ],
+       [
+        -80.31868,
+        29.04657
+       ],
+       [
+        -80.27729,
+        29.0223
+       ],
+       [
+        -80.23849,
+        28.99493
+       ],
+       [
+        -80.20256,
+        28.96469
+       ],
+       [
+        -80.1698,
+        28.9318
+       ],
+       [
+        -80.14043,
+        28.89651
+       ],
+       [
+        -80.1147,
+        28.85911
+       ],
+       [
+        -80.09278,
+        28.81986
+       ],
+       [
+        -80.07484,
+        28.77909
+       ],
+       [
+        -80.06102,
+        28.73708
+       ],
+       [
+        -80.05141,
+        28.69418
+       ],
+       [
+        -80.04609,
+        28.6507
+       ],
+       [
+        -80.04508,
+        28.60697
+       ],
+       [
+        -80.0484,
+        28.56334
+       ],
+       [
+        -80.05601,
+        28.52012
+       ],
+       [
+        -80.06784,
+        28.47766
+       ],
+       [
+        -80.08381,
+        28.43626
+       ],
+       [
+        -80.10378,
+        28.39625
+       ],
+       [
+        -80.12761,
+        28.35793
+       ],
+       [
+        -80.1551,
+        28.32158
+       ],
+       [
+        -80.18605,
+        28.28749
+       ],
+       [
+        -80.22022,
+        28.2559
+       ],
+       [
+        -80.25735,
+        28.22706
+       ],
+       [
+        -80.26667,
+        28.225
+       ],
+       [
+        -80.50806,
+        28.41694
+       ],
+       [
+        -80.63306,
+        28.41694
+       ],
+       [
+        -80.69556,
+        28.41694
+       ],
+       [
+        -80.73028,
+        28.5225
+       ],
+       [
+        -80.78361,
+        28.63361
+       ],
+       [
+        -80.84556,
+        28.81944
+       ],
+       [
+        -80.78722,
+        28.85444
+       ],
+       [
+        -80.70528,
+        28.85444
+       ]
+      ]
+     ]
+    }
    },
-   "subject": "6/0517"
+   "subject": "6/0518"
+  },
+  "6/0520": {
+   "notam_id": "6/0520",
+   "type": "HAZARDS",
+   "facility": "ZMA",
+   "state": "FL",
+   "description": "7NM SE PARRISH, FL, Friday, December 4, 2026 UTC",
+   "created": "12/02/2026",
+   "first_seen": "2026-12-02T16:10:35Z",
+   "detail": {
+    "name": "6/0520",
+    "issued": "2026-12-02T15:55:58Z",
+    "effective": "2026-12-04T08:00:00Z",
+    "expires": "2026-12-04T11:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "7NM SE PARRISH",
+    "floor": "surface",
+    "ceiling": "2000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/0520 ZMA FL..AIRSPACE 7NM SE PARRISH, FL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) GAS VENTING WI AN AREA DEFINED AS 1NM RADIUS OF 273112N0821938W (SRQ067014.3) SFC-2000FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF FLORIDA GAS TRANSMISSION COMPANY ARE AUTH IN THE AIRSPACE. FLORIDA GAS TRANSMISSION COMPANY, COLE HARRELL TEL 863-608-5633 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACT. TAMPA/TPA/APCH TEL 813-371-7810 IS THE FAA CDN FAC. 2612040800-2612041100",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -82.32722,
+        27.53671
+       ],
+       [
+        -82.32397,
+        27.53646
+       ],
+       [
+        -82.32081,
+        27.5357
+       ],
+       [
+        -82.31785,
+        27.53447
+       ],
+       [
+        -82.31517,
+        27.5328
+       ],
+       [
+        -82.31286,
+        27.53074
+       ],
+       [
+        -82.31099,
+        27.52836
+       ],
+       [
+        -82.30961,
+        27.52572
+       ],
+       [
+        -82.30876,
+        27.5229
+       ],
+       [
+        -82.30848,
+        27.52
+       ],
+       [
+        -82.30876,
+        27.5171
+       ],
+       [
+        -82.30961,
+        27.51428
+       ],
+       [
+        -82.31099,
+        27.51164
+       ],
+       [
+        -82.31286,
+        27.50926
+       ],
+       [
+        -82.31517,
+        27.5072
+       ],
+       [
+        -82.31785,
+        27.50553
+       ],
+       [
+        -82.32081,
+        27.50429
+       ],
+       [
+        -82.32397,
+        27.50354
+       ],
+       [
+        -82.32722,
+        27.50329
+       ],
+       [
+        -82.33048,
+        27.50354
+       ],
+       [
+        -82.33363,
+        27.50429
+       ],
+       [
+        -82.33659,
+        27.50553
+       ],
+       [
+        -82.33927,
+        27.5072
+       ],
+       [
+        -82.34158,
+        27.50926
+       ],
+       [
+        -82.34346,
+        27.51164
+       ],
+       [
+        -82.34484,
+        27.51428
+       ],
+       [
+        -82.34568,
+        27.5171
+       ],
+       [
+        -82.34597,
+        27.52
+       ],
+       [
+        -82.34568,
+        27.5229
+       ],
+       [
+        -82.34484,
+        27.52572
+       ],
+       [
+        -82.34346,
+        27.52836
+       ],
+       [
+        -82.34158,
+        27.53074
+       ],
+       [
+        -82.33927,
+        27.5328
+       ],
+       [
+        -82.3366,
+        27.53447
+       ],
+       [
+        -82.33363,
+        27.5357
+       ],
+       [
+        -82.33048,
+        27.53646
+       ],
+       [
+        -82.32722,
+        27.53671
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/0067"
   },
   "6/0543": {
    "notam_id": "6/0543",
@@ -11067,6 +11245,21 @@
   }
  },
  "gone": {
+  "6/0067": {
+   "type": "HAZARDS",
+   "state": "FL",
+   "bbox": [
+    -82.346,
+    27.5033,
+    -82.3085,
+    27.5367
+   ],
+   "area_km2": 10.7,
+   "ceiling_ft": 2000,
+   "first_seen": "2026-11-30T20:10:38Z",
+   "subject": "6/0067",
+   "left_at": "2026-12-02T16:10:35Z"
+  },
   "6/0196": {
    "type": "HAZARDS",
    "state": "WV",
