@@ -5071,184 +5071,6 @@
     }
    }
   },
-  "6/0380": {
-   "notam_id": "6/0380",
-   "type": "SECURITY",
-   "facility": "ZLC",
-   "state": "ID",
-   "description": "Boise, ID",
-   "created": "12/02/2026",
-   "first_seen": "2026-12-02T00:40:36Z",
-   "subject": "6/0380",
-   "detail": {
-    "name": "261201 Boise Captial building FBI",
-    "issued": "2026-12-02T00:11:06Z",
-    "effective": null,
-    "expires": "2026-12-02T05:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Boise",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/0380 ZLC ID..AIRSPACE BOISE, ID..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 433703N1161159W (BOI338003.9) SFC-400FT AGL EFFECTIVE IMMEDIATELY UNTIL 2612020500 UTC (2200 LOCAL 12/01/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA EMAIL AT HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612020010-2612020500",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -116.19972,
-        43.63417
-       ],
-       [
-        -116.19574,
-        43.63392
-       ],
-       [
-        -116.19187,
-        43.63316
-       ],
-       [
-        -116.18825,
-        43.63194
-       ],
-       [
-        -116.18497,
-        43.63027
-       ],
-       [
-        -116.18214,
-        43.62821
-       ],
-       [
-        -116.17985,
-        43.62583
-       ],
-       [
-        -116.17816,
-        43.6232
-       ],
-       [
-        -116.17713,
-        43.62039
-       ],
-       [
-        -116.17678,
-        43.6175
-       ],
-       [
-        -116.17713,
-        43.6146
-       ],
-       [
-        -116.17816,
-        43.6118
-       ],
-       [
-        -116.17986,
-        43.60916
-       ],
-       [
-        -116.18215,
-        43.60678
-       ],
-       [
-        -116.18498,
-        43.60473
-       ],
-       [
-        -116.18825,
-        43.60306
-       ],
-       [
-        -116.19188,
-        43.60184
-       ],
-       [
-        -116.19574,
-        43.60108
-       ],
-       [
-        -116.19972,
-        43.60083
-       ],
-       [
-        -116.20371,
-        43.60108
-       ],
-       [
-        -116.20757,
-        43.60184
-       ],
-       [
-        -116.21119,
-        43.60306
-       ],
-       [
-        -116.21447,
-        43.60473
-       ],
-       [
-        -116.21729,
-        43.60678
-       ],
-       [
-        -116.21959,
-        43.60916
-       ],
-       [
-        -116.22128,
-        43.6118
-       ],
-       [
-        -116.22232,
-        43.6146
-       ],
-       [
-        -116.22267,
-        43.6175
-       ],
-       [
-        -116.22232,
-        43.62039
-       ],
-       [
-        -116.22128,
-        43.6232
-       ],
-       [
-        -116.21959,
-        43.62583
-       ],
-       [
-        -116.2173,
-        43.62821
-       ],
-       [
-        -116.21447,
-        43.63027
-       ],
-       [
-        -116.2112,
-        43.63194
-       ],
-       [
-        -116.20757,
-        43.63316
-       ],
-       [
-        -116.20371,
-        43.63392
-       ],
-       [
-        -116.19972,
-        43.63417
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/0543": {
    "notam_id": "6/0543",
    "type": "SECURITY",
@@ -10013,6 +9835,21 @@
    "first_seen": "2026-12-01T20:10:47Z",
    "subject": "6/0196",
    "left_at": "2026-12-02T00:10:36Z"
+  },
+  "6/0380": {
+   "type": "SECURITY",
+   "state": "ID",
+   "bbox": [
+    -116.2227,
+    43.6008,
+    -116.1768,
+    43.6342
+   ],
+   "area_km2": 10.7,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-02T00:40:36Z",
+   "subject": "6/0380",
+   "left_at": "2026-12-02T05:10:44Z"
   },
   "6/7083": {
    "type": "SECURITY",
