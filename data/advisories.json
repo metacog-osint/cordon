@@ -1,6 +1,23 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "AG": {
+   "key": "AG",
+   "iso": "AG",
+   "fips": "AC",
+   "name": "Antigua and Barbuda",
+   "title": "Antigua and Barbuda - Level 1: Exercise Normal Precautions",
+   "level": 1,
+   "level_text": "Exercise Normal Precautions",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.atg.html",
+   "updated": "2026-12-01T19:00:00-05:00",
+   "text_hash": "sha256:7630beeeb1e2bfab7a55b9ce68060e8fbadf42694b2f141af7e83a16c0347a5c",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 53
+  },
   "GT": {
    "key": "GT",
    "iso": "GT",
@@ -2193,23 +2210,6 @@
     "sentence": null
    },
    "words": 43
-  },
-  "AG": {
-   "key": "AG",
-   "iso": "AG",
-   "fips": "AC",
-   "name": "Antigua and Barbuda",
-   "title": "Antigua and Barbuda - Level 1: Exercise Normal Precautions",
-   "level": 1,
-   "level_text": "Exercise Normal Precautions",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.atg.html",
-   "updated": "2026-05-19T20:00:00-04:00",
-   "text_hash": "sha256:fe3781969ba8a8c45cd34415bc0e2c667ebcde14cabc1567f60c3b809c7056ab",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 53
   },
   "HR": {
    "key": "HR",
