@@ -1,17 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "closure",
-   "airport": "PNS",
-   "airport_name": "Pensacola Regional",
-   "start": "2026-12-02T06:00:00Z",
-   "end": "2026-12-02T11:00:00Z",
-   "updated": "2026-11-25T15:43:51Z",
-   "notam": "!PNS 11/094 PNS AD AP CLSD EXC HEL OPS 2612020600-2612021100",
-   "issued": "2026-11-25T15:39:00Z"
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,
