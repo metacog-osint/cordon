@@ -1,22 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "ground_delay",
-   "airport": "PHX",
-   "airport_name": "Phoenix Sky Harbor International",
-   "start": "2026-12-02T19:00:00Z",
-   "end": "2026-12-03T04:59:00Z",
-   "updated": "2026-12-02T22:08:58Z",
-   "reason": "LOW",
-   "center": "ZAB",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=74&adv_date=12022026&facId=PHX&title=ATCSCC ADVZY 074 PHX/ZAB 12/02/2026 CDM COMPRESSION&titleDate=12/02/2026",
-   "included_facilities": 20,
-   "included_flights": null,
-   "avg_delay_min": 43.0,
-   "max_delay_min": 587.0
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,
