@@ -40,20 +40,6 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 51.0,
    "max_delay_min": 176.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "DEN",
-   "airport_name": "Denver International",
-   "start": "2026-12-03T15:34:00Z",
-   "end": "2026-12-03T16:45:00Z",
-   "updated": "2026-12-03T15:45:57Z",
-   "reason": "snow or ice",
-   "center": "ZDV",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=48&adv_date=12032026&facId=DEN&title=ATCSCC ADVZY 048 DEN/ZDV 12/03/2026 CDM GROUND STOP&titleDate=12/03/2026",
-   "included_facilities": 1,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
