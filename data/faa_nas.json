@@ -3,6 +3,16 @@
  "programs": [
   {
    "kind": "closure",
+   "airport": "LGA",
+   "airport_name": "La Guardia",
+   "start": "2026-12-03T07:05:00Z",
+   "end": "2026-12-03T11:00:00Z",
+   "updated": "2026-12-03T07:23:27Z",
+   "notam": "!LGA 12/026 LGA AD AP CLSD EXC HEL 30MIN PPR 718-533-3700 2612030705-2612031100",
+   "issued": "2026-12-03T07:05:00Z"
+  },
+  {
+   "kind": "closure",
    "airport": "PNS",
    "airport_name": "Pensacola Regional",
    "start": "2026-12-03T06:00:00Z",
@@ -10,6 +20,16 @@
    "updated": "2026-11-26T20:15:19Z",
    "notam": "!PNS 11/096 PNS AD AP CLSD EXC HEL OPS 2612030600-2612031100",
    "issued": "2026-11-26T20:12:00Z"
+  },
+  {
+   "kind": "closure",
+   "airport": "SNA",
+   "airport_name": "John Wayne Airport-Orange County",
+   "start": "2026-12-03T07:30:00Z",
+   "end": "2026-12-05T14:15:00Z",
+   "updated": "2026-12-01T17:13:57Z",
+   "notam": "!SNA 12/004 SNA AD AP CLSD DLY 0730-1415 2612030730-2612051415",
+   "issued": "2026-12-01T17:11:00Z"
   }
  ],
  "airports": {
