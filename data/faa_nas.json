@@ -10,6 +10,20 @@
    "updated": "2026-12-01T17:13:57Z",
    "notam": "!SNA 12/004 SNA AD AP CLSD DLY 0730-1415 2612030730-2612051415",
    "issued": "2026-12-01T17:11:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "DFW",
+   "airport_name": "Dallas/Ft Worth International",
+   "start": "2026-12-03T12:41:00Z",
+   "end": "2026-12-03T14:00:00Z",
+   "updated": "2026-12-03T12:55:37Z",
+   "reason": "thunderstorms",
+   "center": "ZFW",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=22&adv_date=12032026&facId=DFW&title=ATCSCC ADVZY 022 DFW/ZFW 12/03/2026 CDM GROUND STOP&titleDate=12/03/2026",
+   "included_facilities": 5,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
