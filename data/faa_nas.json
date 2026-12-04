@@ -13,6 +13,21 @@
   },
   {
    "kind": "ground_delay",
+   "airport": "MEM",
+   "airport_name": "Memphis International",
+   "start": "2026-12-04T04:30:00Z",
+   "end": "2026-12-04T06:29:00Z",
+   "updated": "2026-12-04T01:04:18Z",
+   "reason": "other",
+   "center": "ZME",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=8&adv_date=12042026&facId=MEM&title=ATCSCC ADVZY 008 MEM/ZME 12/04/2026 CDM GROUND DELAY PROGRAM&titleDate=12/04/2026",
+   "included_facilities": 0,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 57.0,
+   "max_delay_min": 108.0
+  },
+  {
+   "kind": "ground_delay",
    "airport": "SAN",
    "airport_name": "San Diego-Lindbergh Field",
    "start": "2026-12-04T00:00:00Z",
@@ -25,21 +40,6 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 45.0,
    "max_delay_min": 87.0
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "SFO",
-   "airport_name": "San Francisco International",
-   "start": "2026-12-03T16:15:00Z",
-   "end": "2026-12-04T01:59:00Z",
-   "updated": "2026-12-03T13:33:17Z",
-   "reason": "low ceilings",
-   "center": "ZOA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=27&adv_date=12032026&facId=SFO&title=ATCSCC ADVZY 027 SFO/ZOA 12/03/2026 CDM GROUND DELAY PROGRAM&titleDate=12/03/2026",
-   "included_facilities": 23,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 51.0,
-   "max_delay_min": 176.0
   }
  ],
  "airports": {
@@ -212,6 +212,11 @@
    -87.7522,
    41.7868,
    "Chicago Midway"
+  ],
+  "MEM": [
+   -89.9792,
+   35.0421,
+   "Memphis International"
   ],
   "MIA": [
    -80.2871,
