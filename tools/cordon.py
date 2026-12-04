@@ -42,6 +42,21 @@ def data() -> dict:
     return out
 
 
+def lane_basis(fc: dict) -> dict:
+    """Per lane (the second part of an item's id), what the feed says its items rest on: source type, source grade,
+    status class and publisher. The page labels each row from this. A lane whose items differ gets no entry, so the
+    page shows no label rather than a wrong one."""
+    out, mixed = {}, set()
+    for f in fc["features"]:
+        p = f["properties"]
+        lane, src = p["id"].split(":")[1], (p.get("sources") or [{}])[0]
+        b = {"source_type": src.get("source_type"), "grade": src.get("grade"), "status_class": p.get("status_class"),
+             "publisher": src.get("publisher")}
+        if out.setdefault(lane, b) != b:
+            mixed.add(lane)
+    return {k: v for k, v in sorted(out.items()) if k not in mixed}
+
+
 def map_data(d: dict, fc: dict) -> dict:
     """The compact picture the map page draws."""
     adv = d["advisories.json"].get("advisories") or {}
@@ -53,6 +68,7 @@ def map_data(d: dict, fc: dict) -> dict:
     leads, merged = navarea.rebroadcasts(shown)  # a warning NGA also broadcast in another series is drawn once
     return {
         "generated_at": fc["generated_at"],
+        "basis": lane_basis(fc),
         "advisories": [{"key": k, "iso": r["iso"], "name": r["name"], "level": r["level"], "level_text": r["level_text"],
                         "link": r["link"], "updated": r.get("updated"), "posture": r["posture"]["state"],
                         "sentence": r["posture"]["sentence"]} for k, r in sorted(adv.items())],
