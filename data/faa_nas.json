@@ -10,6 +10,20 @@
    "updated": "2026-12-01T17:13:57Z",
    "notam": "!SNA 12/004 SNA AD AP CLSD DLY 0730-1415 2612030730-2612051415",
    "issued": "2026-12-01T17:11:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "ATL",
+   "airport_name": "Hartsfield-Jackson Atlanta International",
+   "start": "2026-12-04T15:59:00Z",
+   "end": "2026-12-04T17:30:00Z",
+   "updated": "2026-12-04T16:14:06Z",
+   "reason": "thunderstorms",
+   "center": "ZTL",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=56&adv_date=12042026&facId=ATL&title=ATCSCC ADVZY 056 ATL/ZTL 12/04/2026 CDM GROUND STOP&titleDate=12/04/2026",
+   "included_facilities": 6,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
