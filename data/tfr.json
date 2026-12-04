@@ -6931,6 +6931,7 @@
    "description": "NAUBINWAY, MI, Tuesday, December 8, 2026 UTC",
    "created": "12/04/2026",
    "first_seen": "2026-12-04T19:40:47Z",
+   "subject": "6/1227",
    "detail": {
     "name": "6/1227",
     "issued": "2026-12-04T19:19:56Z",
@@ -7098,8 +7099,185 @@
       ]
      ]
     }
+   }
+  },
+  "6/1230": {
+   "notam_id": "6/1230",
+   "type": "HAZARDS",
+   "facility": "ZMA",
+   "state": "FL",
+   "description": "11NM NW BOWLING GREEN, FL, Tuesday, December 8, 2026 UTC",
+   "created": "12/04/2026",
+   "first_seen": "2026-12-04T20:10:31Z",
+   "detail": {
+    "name": "6/1230",
+    "issued": "2026-12-04T19:46:53Z",
+    "effective": "2026-12-08T09:00:00Z",
+    "expires": "2026-12-08T12:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "11NM NW BOWLING GREEN",
+    "floor": "surface",
+    "ceiling": "3000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/1230 ZMA FL..AIRSPACE 11NM NW BOWLING GREEN, FL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) GAS VENTING WI AN AREA DEFINED AS 1NM RADIUS OF 274434N0815949W (LAL175014.6) SFC-3000FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF FLORIDA GAS TRANSMISSION COMPANY ARE AUTH IN THE AIRSPACE. FLORIDA GAS TRANSMISSION COMPANY, RON ALGERIO TEL 813-614-0583 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. TAMPA/TPA/APP TEL 813-371-7810 IS THE FAA CDN FAC. 2612080900-2612081200",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -81.99694,
+        27.75949
+       ],
+       [
+        -81.99368,
+        27.75924
+       ],
+       [
+        -81.99052,
+        27.75848
+       ],
+       [
+        -81.98755,
+        27.75725
+       ],
+       [
+        -81.98487,
+        27.75558
+       ],
+       [
+        -81.98255,
+        27.75352
+       ],
+       [
+        -81.98068,
+        27.75113
+       ],
+       [
+        -81.97929,
+        27.74849
+       ],
+       [
+        -81.97845,
+        27.74568
+       ],
+       [
+        -81.97816,
+        27.74278
+       ],
+       [
+        -81.97845,
+        27.73987
+       ],
+       [
+        -81.97929,
+        27.73706
+       ],
+       [
+        -81.98068,
+        27.73442
+       ],
+       [
+        -81.98256,
+        27.73203
+       ],
+       [
+        -81.98487,
+        27.72997
+       ],
+       [
+        -81.98755,
+        27.7283
+       ],
+       [
+        -81.99052,
+        27.72707
+       ],
+       [
+        -81.99368,
+        27.72632
+       ],
+       [
+        -81.99694,
+        27.72607
+       ],
+       [
+        -82.00021,
+        27.72632
+       ],
+       [
+        -82.00337,
+        27.72707
+       ],
+       [
+        -82.00634,
+        27.7283
+       ],
+       [
+        -82.00902,
+        27.72997
+       ],
+       [
+        -82.01133,
+        27.73203
+       ],
+       [
+        -82.01321,
+        27.73442
+       ],
+       [
+        -82.01459,
+        27.73706
+       ],
+       [
+        -82.01544,
+        27.73987
+       ],
+       [
+        -82.01573,
+        27.74278
+       ],
+       [
+        -82.01544,
+        27.74568
+       ],
+       [
+        -82.0146,
+        27.74849
+       ],
+       [
+        -82.01321,
+        27.75113
+       ],
+       [
+        -82.01134,
+        27.75352
+       ],
+       [
+        -82.00902,
+        27.75558
+       ],
+       [
+        -82.00634,
+        27.75725
+       ],
+       [
+        -82.00337,
+        27.75848
+       ],
+       [
+        -82.00021,
+        27.75924
+       ],
+       [
+        -81.99694,
+        27.75949
+       ]
+      ]
+     ]
+    }
    },
-   "subject": "6/1227"
+   "subject": "6/1230"
   },
   "6/2478": {
    "notam_id": "6/2478",
