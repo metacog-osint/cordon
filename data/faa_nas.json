@@ -3,6 +3,16 @@
  "programs": [
   {
    "kind": "closure",
+   "airport": "LGA",
+   "airport_name": "La Guardia",
+   "start": "2026-12-04T06:14:00Z",
+   "end": "2026-12-04T11:00:00Z",
+   "updated": "2026-12-04T06:19:14Z",
+   "notam": "!LGA 12/054 LGA AD AP CLSD EXC HEL 30MIN PPR 718-533-3700 2612040614-2612041100",
+   "issued": "2026-12-04T06:14:00Z"
+  },
+  {
+   "kind": "closure",
    "airport": "PNS",
    "airport_name": "Pensacola Regional",
    "start": "2026-12-04T06:00:00Z",
@@ -20,21 +30,6 @@
    "updated": "2026-12-01T17:13:57Z",
    "notam": "!SNA 12/004 SNA AD AP CLSD DLY 0730-1415 2612030730-2612051415",
    "issued": "2026-12-01T17:11:00Z"
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "MEM",
-   "airport_name": "Memphis International",
-   "start": "2026-12-04T04:30:00Z",
-   "end": "2026-12-04T06:29:00Z",
-   "updated": "2026-12-04T01:04:18Z",
-   "reason": "other",
-   "center": "ZME",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=8&adv_date=12042026&facId=MEM&title=ATCSCC ADVZY 008 MEM/ZME 12/04/2026 CDM GROUND DELAY PROGRAM&titleDate=12/04/2026",
-   "included_facilities": 0,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 57.0,
-   "max_delay_min": 108.0
   }
  ],
  "airports": {
