@@ -6569,184 +6569,6 @@
     }
    }
   },
-  "6/0862": {
-   "notam_id": "6/0862",
-   "type": "SECURITY",
-   "facility": "ZLA",
-   "state": "CA",
-   "description": "LOS ANGELES, CA, Friday, December 4, 2026 through Friday, December 4, 2026 Local",
-   "created": "12/03/2026",
-   "first_seen": "2026-12-03T03:40:35Z",
-   "subject": "6/0862",
-   "detail": {
-    "name": "261204 Los Angeles UAS Only ZLA",
-    "issued": "2026-12-03T03:25:29Z",
-    "effective": "2026-12-04T20:00:00Z",
-    "expires": "2026-12-05T04:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "LOS ANGELES",
-    "floor": "surface",
-    "ceiling": "2000 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/0862 ZLA CA..AIRSPACE LOS ANGELES, CA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 4, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 2NM RADIUS OF 335619N1182549W (LAX360000.3) SFC-2000FT AGL EFFECTIVE 2612042000 UTC (1200 LOCAL 12/04/26) UNTIL 2612050400 UTC (2000 LOCAL 12/04/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612042000-2612050400",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -118.43028,
-        33.972
-       ],
-       [
-        -118.42332,
-        33.9715
-       ],
-       [
-        -118.41657,
-        33.96999
-       ],
-       [
-        -118.41024,
-        33.96753
-       ],
-       [
-        -118.40452,
-        33.96419
-       ],
-       [
-        -118.39958,
-        33.96007
-       ],
-       [
-        -118.39557,
-        33.9553
-       ],
-       [
-        -118.39262,
-        33.95003
-       ],
-       [
-        -118.39082,
-        33.9444
-       ],
-       [
-        -118.39021,
-        33.9386
-       ],
-       [
-        -118.39082,
-        33.93281
-       ],
-       [
-        -118.39263,
-        33.92718
-       ],
-       [
-        -118.39559,
-        33.92191
-       ],
-       [
-        -118.39959,
-        33.91714
-       ],
-       [
-        -118.40453,
-        33.91303
-       ],
-       [
-        -118.41025,
-        33.90969
-       ],
-       [
-        -118.41658,
-        33.90723
-       ],
-       [
-        -118.42332,
-        33.90573
-       ],
-       [
-        -118.43028,
-        33.90522
-       ],
-       [
-        -118.43723,
-        33.90573
-       ],
-       [
-        -118.44398,
-        33.90723
-       ],
-       [
-        -118.4503,
-        33.90969
-       ],
-       [
-        -118.45602,
-        33.91303
-       ],
-       [
-        -118.46096,
-        33.91714
-       ],
-       [
-        -118.46497,
-        33.92191
-       ],
-       [
-        -118.46792,
-        33.92718
-       ],
-       [
-        -118.46973,
-        33.93281
-       ],
-       [
-        -118.47034,
-        33.9386
-       ],
-       [
-        -118.46974,
-        33.9444
-       ],
-       [
-        -118.46793,
-        33.95003
-       ],
-       [
-        -118.46498,
-        33.9553
-       ],
-       [
-        -118.46098,
-        33.96007
-       ],
-       [
-        -118.45604,
-        33.96419
-       ],
-       [
-        -118.45032,
-        33.96753
-       ],
-       [
-        -118.44399,
-        33.96999
-       ],
-       [
-        -118.43724,
-        33.9715
-       ],
-       [
-        -118.43028,
-        33.972
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/0879": {
    "notam_id": "6/0879",
    "type": "SECURITY",
@@ -7206,6 +7028,540 @@
      ]
     }
    }
+  },
+  "6/1123": {
+   "notam_id": "6/1123",
+   "type": "HAZARDS",
+   "facility": "ZHU",
+   "state": "TX",
+   "description": "BROWNSVILLE, TX, Friday, December 4, 2026 through Friday, January 1, 2027 UTC",
+   "created": "12/04/2026",
+   "first_seen": "2026-12-04T03:10:32Z",
+   "detail": {
+    "name": "6/1123",
+    "issued": "2026-12-04T02:39:59Z",
+    "effective": "2026-12-04T13:00:00Z",
+    "expires": "2027-01-01T05:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "BROWNSVILLE",
+    "floor": "surface",
+    "ceiling": "11000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/1123 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) HIGH ENERGY TESTING GROUND HAZARD WI AN AREA DEFINED AS 3.5NM RADIUS OF 255950N970921W (HRL112030.2) SFC-11000FT AGL ONLY RELIEF ACFT OPS UNDER DIRECTION OF SPACEX ARE AUTH IN THE AIRSPACE. SPACEX, KYLE HURN TEL 956-346-8311 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. HOUSTON/ZHU/ARTCC TEL 281-230-5560 IS THE FAA CDN FAC. 2612041300-2701010500",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -97.15583,
+        26.05573
+       ],
+       [
+        -97.14459,
+        26.05484
+       ],
+       [
+        -97.13368,
+        26.0522
+       ],
+       [
+        -97.12345,
+        26.04789
+       ],
+       [
+        -97.1142,
+        26.04204
+       ],
+       [
+        -97.10622,
+        26.03482
+       ],
+       [
+        -97.09975,
+        26.02647
+       ],
+       [
+        -97.09499,
+        26.01722
+       ],
+       [
+        -97.09207,
+        26.00737
+       ],
+       [
+        -97.09109,
+        25.99721
+       ],
+       [
+        -97.09208,
+        25.98705
+       ],
+       [
+        -97.09501,
+        25.9772
+       ],
+       [
+        -97.09978,
+        25.96796
+       ],
+       [
+        -97.10625,
+        25.95961
+       ],
+       [
+        -97.11423,
+        25.9524
+       ],
+       [
+        -97.12348,
+        25.94655
+       ],
+       [
+        -97.1337,
+        25.94224
+       ],
+       [
+        -97.1446,
+        25.9396
+       ],
+       [
+        -97.15583,
+        25.93871
+       ],
+       [
+        -97.16707,
+        25.9396
+       ],
+       [
+        -97.17797,
+        25.94224
+       ],
+       [
+        -97.18819,
+        25.94655
+       ],
+       [
+        -97.19743,
+        25.9524
+       ],
+       [
+        -97.20541,
+        25.95961
+       ],
+       [
+        -97.21189,
+        25.96796
+       ],
+       [
+        -97.21666,
+        25.9772
+       ],
+       [
+        -97.21959,
+        25.98705
+       ],
+       [
+        -97.22058,
+        25.99721
+       ],
+       [
+        -97.2196,
+        26.00737
+       ],
+       [
+        -97.21668,
+        26.01722
+       ],
+       [
+        -97.21192,
+        26.02647
+       ],
+       [
+        -97.20544,
+        26.03482
+       ],
+       [
+        -97.19746,
+        26.04204
+       ],
+       [
+        -97.18822,
+        26.04789
+       ],
+       [
+        -97.17799,
+        26.0522
+       ],
+       [
+        -97.16708,
+        26.05484
+       ],
+       [
+        -97.15583,
+        26.05573
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/1123"
+  },
+  "6/1124": {
+   "notam_id": "6/1124",
+   "type": "HAZARDS",
+   "facility": "ZHU",
+   "state": "TX",
+   "description": "BROWNSVILLE, TX, Friday, December 4, 2026 through Friday, January 1, 2027 UTC",
+   "created": "12/04/2026",
+   "first_seen": "2026-12-04T03:10:32Z",
+   "detail": {
+    "name": "6/1124",
+    "issued": "2026-12-04T02:41:57Z",
+    "effective": "2026-12-04T13:00:00Z",
+    "expires": "2027-01-01T05:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "BROWNSVILLE",
+    "floor": "surface",
+    "ceiling": "5000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/1124 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) HIGH ENERGY TESTING GROUND HAZARD WI AN AREA DEFINED AS 1.5NM RADIUS OF 255716N971459W (BRO066007.0) SFC-5000FT AGL ONLY RELIEF ACFT OPS UNDER DIRECTION OF SPACEX ARE AUTH IN THE AIRSPACE. SPACEX, KYLE HURN TEL 956-346-8311 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. HOUSTON/ZHU/ARTCC TEL 281-230-5560 IS THE FAA CDN FAC. 2612041300-2701010500",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -97.24972,
+        25.97952
+       ],
+       [
+        -97.2449,
+        25.97914
+       ],
+       [
+        -97.24023,
+        25.97801
+       ],
+       [
+        -97.23585,
+        25.97616
+       ],
+       [
+        -97.23189,
+        25.97365
+       ],
+       [
+        -97.22847,
+        25.97056
+       ],
+       [
+        -97.2257,
+        25.96698
+       ],
+       [
+        -97.22366,
+        25.96302
+       ],
+       [
+        -97.22241,
+        25.9588
+       ],
+       [
+        -97.22199,
+        25.95444
+       ],
+       [
+        -97.22241,
+        25.95009
+       ],
+       [
+        -97.22366,
+        25.94587
+       ],
+       [
+        -97.2257,
+        25.9419
+       ],
+       [
+        -97.22848,
+        25.93832
+       ],
+       [
+        -97.2319,
+        25.93523
+       ],
+       [
+        -97.23586,
+        25.93273
+       ],
+       [
+        -97.24024,
+        25.93088
+       ],
+       [
+        -97.24491,
+        25.92975
+       ],
+       [
+        -97.24972,
+        25.92937
+       ],
+       [
+        -97.25454,
+        25.92975
+       ],
+       [
+        -97.25921,
+        25.93088
+       ],
+       [
+        -97.26359,
+        25.93273
+       ],
+       [
+        -97.26755,
+        25.93523
+       ],
+       [
+        -97.27097,
+        25.93832
+       ],
+       [
+        -97.27374,
+        25.9419
+       ],
+       [
+        -97.27578,
+        25.94587
+       ],
+       [
+        -97.27704,
+        25.95009
+       ],
+       [
+        -97.27746,
+        25.95444
+       ],
+       [
+        -97.27704,
+        25.9588
+       ],
+       [
+        -97.27579,
+        25.96302
+       ],
+       [
+        -97.27375,
+        25.96698
+       ],
+       [
+        -97.27097,
+        25.97056
+       ],
+       [
+        -97.26755,
+        25.97365
+       ],
+       [
+        -97.26359,
+        25.97616
+       ],
+       [
+        -97.25921,
+        25.97801
+       ],
+       [
+        -97.25454,
+        25.97914
+       ],
+       [
+        -97.24972,
+        25.97952
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/7165"
+  },
+  "6/1125": {
+   "notam_id": "6/1125",
+   "type": "SECURITY",
+   "facility": "ZLA",
+   "state": "CA",
+   "description": "Los Angeles, CA, Friday, December 4, 2026 through Friday, December 4, 2026 Local",
+   "created": "12/04/2026",
+   "first_seen": "2026-12-04T03:10:32Z",
+   "detail": {
+    "name": "261204 DOD Los Angeles",
+    "issued": "2026-12-04T02:56:14Z",
+    "effective": "2026-12-04T20:00:00Z",
+    "expires": "2026-12-05T04:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "Los Angeles",
+    "floor": "surface",
+    "ceiling": "2000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/1125 ZLA CA..AIRSPACE LOS ANGELES, CA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 4, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/0862 TO UPDATE TFR LANGUAGE AND RESTRICTIONS. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 2NM RADIUS OF 335619N1182549W (LAX360000.3) SFC-2000FT AGL EFFECTIVE 2612042000 UTC (1200 LOCAL 12/04/26) UNTIL 2612050400 UTC (2000 LOCAL 12/04/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612042000-2612050400",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -118.43028,
+        33.972
+       ],
+       [
+        -118.42332,
+        33.9715
+       ],
+       [
+        -118.41657,
+        33.96999
+       ],
+       [
+        -118.41024,
+        33.96753
+       ],
+       [
+        -118.40452,
+        33.96419
+       ],
+       [
+        -118.39958,
+        33.96007
+       ],
+       [
+        -118.39557,
+        33.9553
+       ],
+       [
+        -118.39262,
+        33.95003
+       ],
+       [
+        -118.39082,
+        33.9444
+       ],
+       [
+        -118.39021,
+        33.9386
+       ],
+       [
+        -118.39082,
+        33.93281
+       ],
+       [
+        -118.39263,
+        33.92718
+       ],
+       [
+        -118.39559,
+        33.92191
+       ],
+       [
+        -118.39959,
+        33.91714
+       ],
+       [
+        -118.40453,
+        33.91303
+       ],
+       [
+        -118.41025,
+        33.90969
+       ],
+       [
+        -118.41658,
+        33.90723
+       ],
+       [
+        -118.42332,
+        33.90573
+       ],
+       [
+        -118.43028,
+        33.90522
+       ],
+       [
+        -118.43723,
+        33.90573
+       ],
+       [
+        -118.44398,
+        33.90723
+       ],
+       [
+        -118.4503,
+        33.90969
+       ],
+       [
+        -118.45602,
+        33.91303
+       ],
+       [
+        -118.46096,
+        33.91714
+       ],
+       [
+        -118.46497,
+        33.92191
+       ],
+       [
+        -118.46792,
+        33.92718
+       ],
+       [
+        -118.46973,
+        33.93281
+       ],
+       [
+        -118.47034,
+        33.9386
+       ],
+       [
+        -118.46974,
+        33.9444
+       ],
+       [
+        -118.46793,
+        33.95003
+       ],
+       [
+        -118.46498,
+        33.9553
+       ],
+       [
+        -118.46098,
+        33.96007
+       ],
+       [
+        -118.45604,
+        33.96419
+       ],
+       [
+        -118.45032,
+        33.96753
+       ],
+       [
+        -118.44399,
+        33.96999
+       ],
+       [
+        -118.43724,
+        33.9715
+       ],
+       [
+        -118.43028,
+        33.972
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/0862"
   },
   "6/2478": {
    "notam_id": "6/2478",
@@ -11809,6 +12165,21 @@
    "first_seen": "2026-12-02T21:40:37Z",
    "subject": "6/0766",
    "left_at": "2026-12-03T12:40:50Z"
+  },
+  "6/0862": {
+   "type": "SECURITY",
+   "state": "CA",
+   "bbox": [
+    -118.4703,
+    33.9052,
+    -118.3902,
+    33.972
+   ],
+   "area_km2": 42.7,
+   "ceiling_ft": 2000,
+   "first_seen": "2026-12-03T03:40:35Z",
+   "subject": "6/0862",
+   "left_at": "2026-12-04T03:10:32Z"
   },
   "6/0869": {
    "type": "HAZARDS",
