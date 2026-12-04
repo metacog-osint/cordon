@@ -3,6 +3,16 @@
  "programs": [
   {
    "kind": "closure",
+   "airport": "PNS",
+   "airport_name": "Pensacola Regional",
+   "start": "2026-12-04T06:00:00Z",
+   "end": "2026-12-04T11:00:00Z",
+   "updated": "2026-11-28T13:01:18Z",
+   "notam": "!PNS 11/097 PNS AD AP CLSD EXC HEL OPS 2612040600-2612041100",
+   "issued": "2026-11-28T12:52:00Z"
+  },
+  {
+   "kind": "closure",
    "airport": "SNA",
    "airport_name": "John Wayne Airport-Orange County",
    "start": "2026-12-03T07:30:00Z",
