@@ -4435,6 +4435,184 @@
     }
    }
   },
+  "6/1310": {
+   "notam_id": "6/1310",
+   "type": "SECURITY",
+   "facility": "ZDC",
+   "state": "MD",
+   "description": "Laurel, MD, Sunday, December 6, 2026 through Monday, December 7, 2026 Local",
+   "created": "12/05/2026",
+   "first_seen": "2026-12-05T23:10:30Z",
+   "detail": {
+    "name": "261206-07 USSS Laurel, MD",
+    "issued": "2026-12-05T22:35:24Z",
+    "effective": "2026-12-06T13:00:00Z",
+    "expires": "2026-12-07T23:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "Laurel",
+    "floor": "surface",
+    "ceiling": "1000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/1310 ZDC MD..AIRSPACE LAUREL, MD..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 6-7, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 390131N0764931W (BAL232011.6) SFC-1000FT AGL EFFECTIVE 2612061300 UTC (0800 LOCAL 12/06/26) UNTIL 2612072300 UTC (1800 LOCAL 12/07/26) DLY 1300-2300 (0800-1800 LOCAL). 2612061300-2612072300",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -76.82528,
+        39.04196
+       ],
+       [
+        -76.82156,
+        39.04171
+       ],
+       [
+        -76.81796,
+        39.04095
+       ],
+       [
+        -76.81458,
+        39.03972
+       ],
+       [
+        -76.81153,
+        39.03806
+       ],
+       [
+        -76.80889,
+        39.036
+       ],
+       [
+        -76.80675,
+        39.03362
+       ],
+       [
+        -76.80518,
+        39.03098
+       ],
+       [
+        -76.80422,
+        39.02817
+       ],
+       [
+        -76.80389,
+        39.02528
+       ],
+       [
+        -76.80422,
+        39.02238
+       ],
+       [
+        -76.80518,
+        39.01957
+       ],
+       [
+        -76.80676,
+        39.01694
+       ],
+       [
+        -76.8089,
+        39.01455
+       ],
+       [
+        -76.81153,
+        39.0125
+       ],
+       [
+        -76.81459,
+        39.01083
+       ],
+       [
+        -76.81796,
+        39.0096
+       ],
+       [
+        -76.82156,
+        39.00885
+       ],
+       [
+        -76.82528,
+        39.0086
+       ],
+       [
+        -76.82899,
+        39.00885
+       ],
+       [
+        -76.83259,
+        39.0096
+       ],
+       [
+        -76.83597,
+        39.01083
+       ],
+       [
+        -76.83902,
+        39.0125
+       ],
+       [
+        -76.84166,
+        39.01455
+       ],
+       [
+        -76.8438,
+        39.01694
+       ],
+       [
+        -76.84537,
+        39.01957
+       ],
+       [
+        -76.84634,
+        39.02238
+       ],
+       [
+        -76.84666,
+        39.02528
+       ],
+       [
+        -76.84634,
+        39.02817
+       ],
+       [
+        -76.84538,
+        39.03098
+       ],
+       [
+        -76.8438,
+        39.03362
+       ],
+       [
+        -76.84166,
+        39.036
+       ],
+       [
+        -76.83903,
+        39.03806
+       ],
+       [
+        -76.83597,
+        39.03972
+       ],
+       [
+        -76.83259,
+        39.04095
+       ],
+       [
+        -76.82899,
+        39.04171
+       ],
+       [
+        -76.82528,
+        39.04196
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/9591"
+  },
   "6/2478": {
    "notam_id": "6/2478",
    "type": "SECURITY",
@@ -9116,21 +9294,6 @@
    "first_seen": "2026-11-18T18:40:32Z",
    "subject": "6/8349",
    "left_at": "2026-11-22T00:10:41Z"
-  },
-  "6/8675": {
-   "type": "SPECIAL",
-   "state": "USA",
-   "bbox": [
-    -119.3,
-    33.55,
-    -119.0333,
-    33.7833
-   ],
-   "area_km2": 574.7,
-   "ceiling_ft": 91000,
-   "first_seen": "2026-11-18T19:40:31Z",
-   "subject": "6/8654",
-   "left_at": "2026-11-21T22:40:31Z"
   },
   "6/8702": {
    "type": "SPACE OPERATIONS",
