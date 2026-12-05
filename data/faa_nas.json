@@ -10,6 +10,20 @@
    "updated": "2026-12-01T17:13:57Z",
    "notam": "!SNA 12/004 SNA AD AP CLSD DLY 0730-1415 2612030730-2612051415",
    "issued": "2026-12-01T17:11:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "DEN",
+   "airport_name": "Denver International",
+   "start": "2026-12-05T13:05:00Z",
+   "end": "2026-12-05T14:30:00Z",
+   "updated": "2026-12-05T13:19:58Z",
+   "reason": "other",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=36&adv_date=12052026&facId=DEN&title=ATCSCC ADVZY 036 DEN/ZDV 12/05/2026 CDM GROUND STOP&titleDate=12/05/2026",
+   "included_facilities": 6,
+   "included_flights": "CARRIER UAL ONLY",
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
