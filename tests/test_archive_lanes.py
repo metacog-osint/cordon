@@ -638,5 +638,116 @@ class TestArchiveStepShell(unittest.TestCase):
             self.assertEqual((rc, self.lanes(calls)), (0, ["data", "history", "site"]))
 
 
+
+FETCH_NAME = "Fetch closed NMS days the cache lost (from the public release)"
+
+
+class TestFetchLostDays(unittest.TestCase):
+    """The step before the archive: a closed NMS day the Actions cache lost comes back from the public release, so
+    lane nms still gets it."""
+
+    def test_after_the_cache_save_right_before_the_archive_with_the_workflows_own_token(self):
+        names = list(STEPS)
+        self.assertLess(names.index("Save the NMS store"), names.index(FETCH_NAME))
+        self.assertEqual(names.index(FETCH_NAME) + 1, names.index(STEP_NAME))
+        text = STEPS[FETCH_NAME]
+        self.assertIn("GH_TOKEN: ${{ github.token }}", text)
+        self.assertIn("if: ${{ !cancelled() }}", text)
+        self.assertNotIn("secrets.", text)
+        self.assertEqual(na.tag("2026-11-25"), "nms-archive-2026-11")
+        self.assertEqual(na.asset("2026-11-25"), "nms-2026-11-25.jsonl.gz")
+        self.assertIn('"nms-archive-${day:0:7}"', text)
+        self.assertIn('--pattern "nms-$day.jsonl.gz"', text)
+        self.assertIn("for n in 1 2 3; do", text)     # the cache keeps a closed day 3 days
+        self.assertEqual(na.KEEP_LOCAL_DAYS, 3)
+
+
+@unittest.skipUnless(BASH, "needs bash, as the runner has")
+class TestFetchStepShell(unittest.TestCase):
+    """The fetch step's own script under bash (-eo pipefail), gh and today's date replaced."""
+
+    def setUp(self):
+        self.work = Path(tempfile.mkdtemp(prefix="cordon-fetch-"))
+        self.root = self.work / "run"
+        self.release = self.work / "release"
+        self.release.mkdir()
+        self.days = self.root / "cache/nms/archive/days"
+        self.days.mkdir(parents=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.work, ignore_errors=True)
+
+    def run_step(self, today: str, text: str | None = None, env: dict | None = None):
+        calls = self.work / "calls"
+        calls.unlink(missing_ok=True)
+        stubs = ('date() { if [ "$*" = "-u +%Y-%m-%d" ]; then echo "$TODAY"; else command date "$@"; fi; }\n'
+                 'gh() { echo "$*" >> "$CALLS"; local pat="" dir="" a; while [ $# -gt 0 ]; do a=$1; shift; '
+                 'case "$a" in --pattern) pat=$1; shift;; --dir) dir=$1; shift;; esac; done; '
+                 '[ -f "$RELEASE/$pat" ] || { echo "release asset not found" >&2; return 1; }; '
+                 'cp "$RELEASE/$pat" "$dir/"; }\n'
+                 'python() { echo "$*" >> "$CALLS"; return 0; }\n')
+        full = {k: v for k, v in os.environ.items() if k in ("PATH", "SYSTEMROOT", "TEMP", "TMP", "HOME")}
+        full.update(env or {}, CALLS=calls.as_posix(), TODAY=today, RELEASE=self.release.as_posix(),
+                    GITHUB_REPOSITORY="metacog-osint/cordon")
+        r = subprocess.run([BASH, "--noprofile", "--norc", "-eo", "pipefail", "-c",
+                            stubs + run_script(text or STEPS[FETCH_NAME])],
+                           cwd=self.root, env=full, capture_output=True, text=True, timeout=60)
+        got = [shlex.split(x) for x in calls.read_text().splitlines()] if calls.exists() else []
+        return r.returncode, got, r.stdout + r.stderr
+
+    def test_a_lost_day_comes_back_byte_for_byte_and_a_kept_day_is_not_fetched(self):
+        today = (self.days / "2026-11-27.jsonl.gz")
+        today.write_bytes(b"today")
+        (self.days / "2026-11-26.jsonl.gz").write_bytes(b"cache copy of the 26th")
+        lost = gzip.compress(b'{"id": "A5/26"}\n', mtime=0)
+        (self.release / "nms-2026-11-25.jsonl.gz").write_bytes(lost)
+        (self.release / "nms-2026-11-26.jsonl.gz").write_bytes(b"release copy of the 26th")
+        rc, calls, out = self.run_step("2026-11-27")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual((self.days / "2026-11-25.jsonl.gz").read_bytes(), lost)
+        self.assertEqual((self.days / "2026-11-26.jsonl.gz").read_bytes(), b"cache copy of the 26th")
+        self.assertEqual(today.read_bytes(), b"today")
+        self.assertFalse((self.days / "2026-11-24.jsonl.gz").exists())
+        self.assertEqual([arg(c, "--pattern") for c in calls], [["nms-2026-11-25.jsonl.gz"], ["nms-2026-11-24.jsonl.gz"]])
+        self.assertTrue(all(c[:3] == ["release", "download", "nms-archive-2026-11"] for c in calls), calls)
+        self.assertTrue(all(arg(c, "--repo") == ["metacog-osint/cordon"] for c in calls), calls)
+        self.assertIn("nms: 2026-11-25 was not in the cache; fetched from release nms-archive-2026-11", out)
+        self.assertIn("nms: 2026-11-24 is in neither the cache nor release nms-archive-2026-11", out)
+        self.assertEqual(sorted(p.name for p in self.days.iterdir()),
+                         ["2026-11-25.jsonl.gz", "2026-11-26.jsonl.gz", "2026-11-27.jsonl.gz"])
+
+    def test_across_a_month_and_with_no_cache_at_all(self):
+        shutil.rmtree(self.root / "cache")
+        (self.release / "nms-2026-11-30.jsonl.gz").write_bytes(b"30th")
+        rc, calls, out = self.run_step("2026-12-01")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual([c[2] for c in calls], ["nms-archive-2026-11"] * 3)
+        self.assertEqual([arg(c, "--pattern")[0] for c in calls],
+                         ["nms-2026-11-30.jsonl.gz", "nms-2026-11-29.jsonl.gz", "nms-2026-11-28.jsonl.gz"])
+        self.assertEqual(sorted(p.name for p in self.days.iterdir()), ["2026-11-30.jsonl.gz"])
+
+    def test_nothing_fetched_when_the_cache_holds_the_closed_days(self):
+        for d in ("2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"):
+            (self.days / f"{d}.jsonl.gz").write_bytes(d.encode())
+        rc, calls, out = self.run_step("2026-11-27")
+        self.assertEqual((rc, calls), (0, []), out)
+
+    def test_a_lost_cache_day_reaches_lane_nms(self):
+        (self.days / "2026-11-27.jsonl.gz").write_bytes(b"today")     # a lost cache: only today's copy, rebuilt
+        archive_env = {"GH_TOKEN": "token", "COLLECTED": "skipped", "HISTORY": "skipped", "HISTORY_FAILED": "",
+                       "DEPLOYED": "false"}
+        rc, calls, out = self.run_step("2026-11-27", STEPS[STEP_NAME], archive_env)
+        self.assertEqual((rc, calls), (0, []), out)
+        self.assertIn("nms: no closed NMS archive day in the cache this run", out)
+        (self.release / "nms-2026-11-26.jsonl.gz").write_bytes(b"the 26th")
+        self.assertEqual(self.run_step("2026-11-27")[0], 0)
+        rc, calls, out = self.run_step("2026-11-27", STEPS[STEP_NAME], archive_env)
+        self.assertEqual(rc, 0, out)
+        (nms_call,) = calls
+        self.assertEqual(arg(nms_call, "--lane"), ["nms"])
+        self.assertEqual(arg(nms_call, "--src"), ["cache/nms/archive/days"])
+        self.assertEqual(arg(nms_call, "--exclude"), ["2026-11-27.jsonl.gz"])
+
+
 if __name__ == "__main__":
     unittest.main()

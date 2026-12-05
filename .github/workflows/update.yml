@@ -184,13 +184,42 @@ jobs:
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # A lost Actions cache: cordon/nmsarchive.py then rebuilds only today's file from the release, so a closed day
+      # the cache lost would never reach lane nms below. Each of the last 3 closed UTC days (the cache keeps closed
+      # days 3 days) that cache/nms/archive/days/ lacks is fetched from this repository's public release
+      # nms-archive-YYYY-MM, byte for byte, with the workflow's own token. After "Save the NMS store", so the cache
+      # itself is unchanged. A day the release lacks too is said, not failed; a day already in the private archive
+      # makes no new upload there (a snapshot identical to the one before is skipped).
+      - name: Fetch closed NMS days the cache lost (from the public release)
+        if: ${{ !cancelled() }}
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          days=cache/nms/archive/days
+          today=$(date -u +%Y-%m-%d)
+          for n in 1 2 3; do
+            day=$(date -u -d "$today - $n day" +%Y-%m-%d)
+            if [ -f "$days/$day.jsonl.gz" ]; then continue; fi
+            tmp=$(mktemp -d)
+            if gh release download "nms-archive-${day:0:7}" --repo "$GITHUB_REPOSITORY" \
+                --pattern "nms-$day.jsonl.gz" --dir "$tmp" && [ -s "$tmp/nms-$day.jsonl.gz" ]; then
+              mkdir -p "$days"
+              mv "$tmp/nms-$day.jsonl.gz" "$days/$day.jsonl.gz"
+              echo "nms: $day was not in the cache; fetched from release nms-archive-${day:0:7}"
+            else
+              echo "nms: $day is in neither the cache nor release nms-archive-${day:0:7}"
+            fi
+            rm -rf "$tmp"
+          done
       # What this public repository replaces, or keeps only for a while, to the private archive, one lane each
       # (release cordon-<lane>-YYYY-MM; a snapshot per run, only changed files uploaded, nothing replaced or deleted):
       #   nms      cache/nms/archive/days/: the NMS archive's closed UTC days (cordon/nmsarchive.py), byte for byte
       #            the day assets of release nms-archive-YYYY-MM. Today's file is left out: it is rebuilt during the
       #            day, each copy holding every record of the one before (a union), so the closed day holds them all;
       #            it goes up with the first run after midnight UTC. A closed day leaves the cache after 3 days and
-      #            stays restorable from the snapshots that held it. The dedupe index (seen.json.gz), the significance
+      #            stays restorable from the snapshots that held it; one the cache lost sooner is fetched back from
+      #            the public release by the step before. The dedupe index (seen.json.gz), the significance
       #            chains and the NMS store are working state built from these records, so they are not archived.
       #   data     data/ without history/: each source's last good copy, and health.json and nms_state.json, which
       #            are committed only beside another change. Only once collect finished.
