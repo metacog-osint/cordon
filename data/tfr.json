@@ -4289,6 +4289,7 @@
    "description": "MIDDLEBURG, VA, Sunday, December 6, 2026 through Monday, December 7, 2026 Local",
    "created": "12/06/2026",
    "first_seen": "2026-12-06T21:10:31Z",
+   "subject": "6/1403",
    "detail": {
     "name": "261206-07 Middleburg VIP",
     "issued": "2026-12-06T20:56:18Z",
@@ -4456,8 +4457,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/1403"
+   }
   },
   "6/2478": {
    "notam_id": "6/2478",
@@ -8710,36 +8710,6 @@
    "subject": "6/7165",
    "left_at": "2026-11-29T05:10:33Z"
   },
-  "6/7660": {
-   "type": "UAS PUBLIC GATHERING",
-   "state": "CT",
-   "bbox": [
-    -114.1689,
-    45.6167,
-    -113.9311,
-    45.7833
-   ],
-   "area_km2": 266.2,
-   "ceiling_ft": 12500,
-   "first_seen": "2026-11-16T11:40:33Z",
-   "subject": "6/7660",
-   "left_at": "2026-11-22T21:10:34Z"
-  },
-  "6/8702": {
-   "type": "SPACE OPERATIONS",
-   "state": "ID",
-   "bbox": [
-    -116.3698,
-    43.2042,
-    -116.2786,
-    43.2708
-   ],
-   "area_km2": 42.6,
-   "ceiling_ft": 44000,
-   "first_seen": "2026-11-18T20:40:34Z",
-   "subject": "6/8702",
-   "left_at": "2026-11-22T21:10:34Z"
-  },
   "6/8704": {
    "type": "SPACE OPERATIONS",
    "state": "ID",
@@ -8814,21 +8784,6 @@
    "first_seen": "2026-11-19T19:40:35Z",
    "subject": "6/7567",
    "left_at": "2026-11-25T22:10:37Z"
-  },
-  "6/9141": {
-   "type": "VIP",
-   "state": "VA",
-   "bbox": [
-    -77.8627,
-    38.8813,
-    -77.649,
-    39.0481
-   ],
-   "area_km2": 266.6,
-   "ceiling_ft": 4999,
-   "first_seen": "2026-11-20T14:40:34Z",
-   "subject": "6/9141",
-   "left_at": "2026-11-22T21:10:34Z"
   },
   "6/9186": {
    "type": "HAZARDS",
