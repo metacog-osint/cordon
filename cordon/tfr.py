@@ -186,7 +186,7 @@ def health_detail(tfrs: dict, read: int, failed: int) -> str:
         n = sum(1 for r in tfrs.values() if r.get("type") == kind)
         if n:
             out += f"; {n} {kind.lower()} {'TFR' if n == 1 else 'TFRs'} left to {program}"
-    return out + f"; {read} detail files read" + (f", {failed} failed" if failed else "")
+    return out + f"; {read} detail files re-read this run" + (f", {failed} failed" if failed else "")
 
 
 def collect(old: dict | None, when: str | None = None, fetch=fetch_or_none, pause: float = PAUSE_S):
