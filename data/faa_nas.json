@@ -3,21 +3,6 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2026-12-06T17:30:00Z",
-   "end": "2026-12-06T22:59:00Z",
-   "updated": "2026-12-06T14:50:48Z",
-   "reason": "airport volume",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=49&adv_date=12062026&facId=SAN&title=ATCSCC ADVZY 049 SAN/ZLA 12/06/2026 CDM GROUND DELAY PROGRAM&titleDate=12/06/2026",
-   "included_facilities": 0,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 36.0,
-   "max_delay_min": 72.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "YYZ",
    "airport_name": "Toronto Pearson International Airport",
    "start": "2026-12-06T23:30:00Z",
@@ -30,6 +15,20 @@
    "included_flights": "ALL CNDN AND CONTIGUOUS US DEP",
    "avg_delay_min": 70.0,
    "max_delay_min": 181.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "ATL",
+   "airport_name": "Hartsfield-Jackson Atlanta International",
+   "start": "2026-12-06T21:29:00Z",
+   "end": "2026-12-06T22:45:00Z",
+   "updated": "2026-12-06T21:55:20Z",
+   "reason": "thunderstorms",
+   "center": "ZTL",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=12062026&facId=ATL&title=ATCSCC ADVZY 082 ATL/ZTL 12/06/2026 CDM GROUND STOP&titleDate=12/06/2026",
+   "included_facilities": 8,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
