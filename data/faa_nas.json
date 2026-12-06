@@ -30,20 +30,6 @@
    "included_flights": "ALL CNDN AND CONTIGUOUS US DEP",
    "avg_delay_min": 14.0,
    "max_delay_min": 50.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "ORD",
-   "airport_name": "Chicago OHare International",
-   "start": "2026-12-06T17:30:00Z",
-   "end": "2026-12-06T18:30:00Z",
-   "updated": "2026-12-06T17:31:34Z",
-   "reason": "low ceilings",
-   "center": "ZAU",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=60&adv_date=12062026&facId=ORD&title=ATCSCC ADVZY 060 ORD/ZAU 12/06/2026 CDM GROUND STOP&titleDate=12/06/2026",
-   "included_facilities": 9,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
