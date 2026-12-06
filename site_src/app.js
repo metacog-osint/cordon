@@ -79,7 +79,7 @@
     var src = { state: byIso(d.advisories), fcdo: byIso(d.fcdo), canada: byIso(d.canada), safetravel: byIso(d.safetravel), cdc: byIso(d.cdc),
       japan: byIso((d.japan || []).filter(function (c) { return !c.type_en; })), netherlands: byIso(d.netherlands) };
     var names = {};
-    [["netherlands", /^Netherlands, /], ["japan", /^Japan, /], ["safetravel", /^New Zealand, /], ["canada", /^Canada, /], ["fcdo", /^UK FCDO, /], ["state", null]].forEach(function (p) {
+    [["netherlands", /^The Netherlands' advice for /], ["japan", /^Japan's advice for /], ["safetravel", /^New Zealand's advice for /], ["canada", /^Canada's advice for /], ["fcdo", /^UK FCDO's advice for /], ["state", null]].forEach(function (p) {
       Object.keys(src[p[0]]).forEach(function (iso) { names[iso] = placeName(src[p[0]][iso][0], p[1]); }); });
     var sel = document.getElementById("dest");
     if (sel.options.length < 2) {
@@ -400,7 +400,7 @@
       return (y.tier === "anomaly") - (x.tier === "anomaly") || (y.updated || "").localeCompare(x.updated || ""); });
     document.getElementById("fcdo").replaceChildren(uk.length ? table(["Place", "UK FCDO advice", "Latest update", "Updated"],
       uk.map(function (u) {
-        var name = u.title.replace(/^UK FCDO, /, "").split(":")[0];
+        var name = u.title.replace(/^UK FCDO's advice for /, "").split(":")[0];
         return [link(u.link, name), ukWords(u.alert_status) + (u.tier === "anomaly" ? " (changed; was: " + (u.from_advice || "—") + ")" : ""),
           u.new ? (u.change || "—") : "—", { td: when(u.updated), cls: "num" }]; }))
       : h("p", { "class": "empty" }, [(d.health["uk-fcdo-travel-advice"] || {}).state === "fresh"
@@ -437,7 +437,7 @@
         || (y.updated || "").localeCompare(x.updated || ""); });
     document.getElementById("safetravel").replaceChildren(nz.length ? table(["Place", "New Zealand's advice", "Other levels", "Updated"],
       nz.map(function (c) {
-        var name = c.title.replace(/^New Zealand, /, "").split(":")[0];
+        var name = c.title.replace(/^New Zealand's advice for /, "").split(":")[0];
         var was = c.tier !== "anomaly" ? "" : c.from_advice ? " (changed; was: " + c.from_advice + ")" : " (regional note changed)";
         return [link(c.link, name), c.advice + was, c.regional_note || "—", { td: c.updated ? day(c.updated) : "—", cls: "num" }]; }))
       : h("p", { "class": "empty" }, [(d.health["nz-mfat-safetravel"] || {}).state === "fresh"
@@ -449,7 +449,7 @@
         || (y.updated || "").localeCompare(x.updated || ""); });
     document.getElementById("japan").replaceChildren(jl.length ? table(["Place", "Japan's advice", "Latest danger notice (Japanese)", "Updated"],
       jl.map(function (c) {
-        var name = c.title.replace(/^Japan, /, "").split(":")[0];
+        var name = c.title.replace(/^Japan's (advice|notice) for /, "").split(":")[0];
         var was = c.tier !== "anomaly" ? "" : c.from_advice ? " (changed; was: " + c.from_advice + ")"
           : c.declared_move ? " (Japan's notice: levels " + c.declared_move + ")" : " (levels in some areas changed)";
         return [link(c.link, name), c.advice + (c.levels && c.levels.length > 1 ? " (other levels in some areas)" : "") + was,
@@ -460,7 +460,7 @@
       .sort(function (x, y) { return (y.issued || "").localeCompare(x.issued || ""); });
     document.getElementById("japan-notices").replaceChildren(jn.length ? table(["Place", "Kind", "Headline (Japanese, as published)", "Issued"],
       jn.map(function (c) {
-        var name = c.title.replace(/^Japan, /, "").split(":")[0];
+        var name = c.title.replace(/^Japan's (advice|notice) for /, "").split(":")[0];
         return [link(c.link, name), c.type_en.charAt(0).toUpperCase() + c.type_en.slice(1), h("span", { lang: "ja" }, [c.title_ja || ""]),
           { td: when(c.issued), cls: "num" }]; }))
       : h("p", { "class": "empty" }, [fresh(d, "jp-mofa-overseas-safety")
@@ -471,7 +471,7 @@
         || x.title.localeCompare(y.title); });
     document.getElementById("netherlands").replaceChildren(nlr.length ? table(["Place", "Netherlands' advice", "Updated"],
       nlr.map(function (c) {
-        var name = c.title.replace(/^Netherlands, /, "").split(":")[0];
+        var name = c.title.replace(/^The Netherlands' advice for /, "").split(":")[0];
         var was = c.tier !== "anomaly" ? "" : c.from_advice ? " (changed; was: " + c.from_advice + ")" : " (colours in some areas changed)";
         return [link(c.link, name), c.advice + (c.regional ? " (the colour differs by area)" : "") + was + nlUnread(c),
           { td: c.updated ? T.format(c.updated, { year: true, time: false }) : "—", cls: "num" }]; }))
@@ -484,7 +484,7 @@
         || x.title.localeCompare(y.title); });
     document.getElementById("prn").replaceChildren(pr.length ? table(["Where", "What the FAA lists", "FIRs"],
       pr.map(function (s) {
-        var name = s.title.replace(/^FAA, /, "").split(": ")[0];
+        var name = s.title.replace(/^FAA flight rules for /, "").split(": ")[0];
         var list = h("span", null, (s.entries || []).reduce(function (acc, e, i) {
           return acc.concat((i ? ["; "] : []).concat([link(e.url, e.label), " (" + e.kind + ")"])); }, []));
         var was = s.tier !== "anomaly" ? "" : " \u2014 changed" + ((s.added || []).length ? "; new: " + s.added.join(", ") : "")
