@@ -55,7 +55,9 @@ def run(when: str | None = None) -> dict:
         before = (load("health.json", {}).get("nga-navwarnings") or {}).get("held_areas") or {}
         held_areas = {a: {"error": e, "since": (before.get(a) or {}).get("since") or when} for a, e in held.items()}
         kept = "".join(f"; {a} kept from the list of {h['since']} ({h['error']})" for a, h in held_areas.items())
-        health("nga-navwarnings", True, f"{len(warnings)} warnings in force{kept}", when, newest_item=newest,
+        shown = [w for w in warnings if w.get("geometry") and navarea.in_force(w, when)]
+        placed = len(shown) - len(navarea.rebroadcasts(shown)[1])  # a warning NGA also broadcast elsewhere is drawn once
+        health("nga-navwarnings", True, f"{len(warnings)} warnings held, {placed} of them in force with a position, drawn on the map{kept}", when, newest_item=newest,
                held_areas=held_areas)
     summary["nga"] = err or f"{len(warnings)} warnings"
 
@@ -80,7 +82,7 @@ def run(when: str | None = None) -> dict:
         unread = sum(1 for r in countries.values() if r.get("alert_status") is None)
         against = sum(1 for r in countries.values() if r.get("alert_status"))
         health("uk-fcdo-travel-advice", True, f"{len(countries)} countries, {against} with advice against some travel; "
-               f"{read} country pages read" + (f", {failed} failed" if failed else "")
+               f"{read} country pages re-read this run" + (f", {failed} failed" if failed else "")
                + (f", {unread} not yet read" if unread else ""), when)
     summary["fcdo"] = err or f"{len(countries)} countries, {len(uk_changes)} changes, {read} pages read"
 
@@ -108,7 +110,7 @@ def run(when: str | None = None) -> dict:
         unread = sum(1 for r in dests.values() if not r.get("page_for"))
         health("nz-mfat-safetravel", True, f"{len(dests)} destinations: {n['avoid']} do not travel, {n['high']} avoid "
                f"non-essential travel, {n['medium']} increased caution, {regional} with other levels in some areas; "
-               f"{read} country pages read" + (f", {failed} failed" if failed else "")
+               f"{read} country pages re-read this run" + (f", {failed} failed" if failed else "")
                + (f", {unread} not yet read" if unread else ""), when)
     summary["safetravel"] = err or f"{len(dests)} destinations, {len(nz_changes)} changes, {read} pages read"
 
@@ -129,7 +131,7 @@ def run(when: str | None = None) -> dict:
                (f", {unplaced} naming no country" if unplaced else "") + f"); danger levels for {len(cs)} of "
                f"{japan.READABLE} countries: {sum(1 for r in cs.values() if r['max_level'] >= 4)} at level 4, "
                f"{sum(1 for r in cs.values() if r['max_level'] == 3)} at level 3, "
-               f"{sum(1 for r in cs.values() if r['max_level'] == 2)} at level 2; {read} country files read"
+               f"{sum(1 for r in cs.values() if r['max_level'] == 2)} at level 2; {read} country files re-read this run"
                + (f", {failed} failed" if failed else ""), when)
     summary["japan"] = err or f"{len(jp['notices'])} notices, {len(jp['countries'])} countries, {len(jp_changes)} changes, {read} files read"
 

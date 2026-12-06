@@ -41,6 +41,8 @@
     return e;
   }
   function day(d) { if (!d) return "—"; var p = String(d).slice(0, 10).split("-"); return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0]; }
+  // A source's own status line may carry an ISO stamp; show it in the reader's zone like the Last good column.
+  function stamps(text) { return String(text).replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ/g, function (m) { return T.format(m); }); }
   function when(iso) { return iso ? T.format(iso) : "—"; }
   // A Dutch destination whose introduction has named no colour since unread_since shows the last colour read.
   function nlUnread(c) { return c.unread_since ? " (last colour read; no colour readable since " + T.format(c.unread_since, { year: true }) + ")" : ""; }
@@ -526,7 +528,7 @@
       var old = s.state === "stale" || s.state === "never";
       var bad = !s.last_ok || (s.failures || 0) > 0 || old;
       return [names[k], { td: when(s.last_ok), cls: "num" },
-        { td: h("span", { "class": bad ? "bad" : "ok" }, [(old ? "Stale, not shown: " : "") + (s.detail || "—")]) }]; })));
+        { td: h("span", { "class": bad ? "bad" : "ok" }, [(old ? "Stale, not shown: " : "") + stamps(s.detail || "—")]) }]; })));
 
     document.getElementById("asof").setAttribute("datetime", d.generated_at);
     T.renderAll(document);

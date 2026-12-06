@@ -957,11 +957,11 @@ class Tfr(unittest.TestCase):
         self.assertEqual(fc["health"]["faa-tfr"]["skipped"], 1)
         line = tfr.health_detail(held, 0, 0)
         self.assertIn("; 1 space operations TFR left to Launch;", line)
-        self.assertTrue(line.endswith("; 0 detail files read"))
+        self.assertTrue(line.endswith("; 0 detail files re-read this run"))
         saved, tfr.SKIP_TYPES = tfr.SKIP_TYPES, {}
         try:
             self.assertNotIn("left to", tfr.health_detail(held, 2, 1))
-            self.assertTrue(tfr.health_detail(held, 2, 1).endswith("; 2 detail files read, 1 failed"))
+            self.assertTrue(tfr.health_detail(held, 2, 1).endswith("; 2 detail files re-read this run, 1 failed"))
         finally:
             tfr.SKIP_TYPES = saved
 
