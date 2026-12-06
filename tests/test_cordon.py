@@ -832,9 +832,9 @@ class Fcdo(unittest.TestCase):
         self.assertEqual(fc["dropped"], [])
         items = {f["properties"]["id"]: f["properties"] for f in fc["features"]}
         self.assertEqual(sorted(items), ["cordon:fcdo:poland", "cordon:fcdo:ukraine", "cordon:fcdo:usa"])
-        self.assertEqual(items["cordon:fcdo:ukraine"]["title"], "UK FCDO, Ukraine: advises against all travel to parts")
+        self.assertEqual(items["cordon:fcdo:ukraine"]["title"], "UK FCDO's advice for Ukraine: advises against all travel to parts")
         self.assertEqual(items["cordon:fcdo:usa"]["title"],
-                         "UK FCDO, Usa: no advice against travel (updated: Updated information on air traffic.)")
+                         "UK FCDO's advice for Usa: no advice against travel (updated: Updated information on air traffic.)")
         self.assertEqual(items["cordon:fcdo:poland"]["tier"], "anomaly")
         self.assertEqual(items["cordon:fcdo:poland"]["baseline_ref"]["id"], "previous-fcdo-alert-status")
         self.assertEqual(items["cordon:fcdo:poland"]["measures"]["from_advice"],
@@ -1139,9 +1139,9 @@ class Canada(unittest.TestCase):
         self.assertEqual(sorted(items), ["cordon:canada:AF", "cordon:canada:ML", "cordon:canada:MX", "cordon:canada:TH",
                                          "cordon:canada:US"])
         self.assertEqual(items["cordon:canada:MX"]["tier"], "anomaly")  # the note, not the kind, says so
-        self.assertEqual(items["cordon:canada:AF"]["title"], "Canada, Afghanistan: Avoid all travel")
+        self.assertEqual(items["cordon:canada:AF"]["title"], "Canada's advice for Afghanistan: Avoid all travel")
         self.assertEqual(items["cordon:canada:AF"]["tier"], "routine")
-        self.assertEqual(items["cordon:canada:US"]["title"], "Canada, United States: Exercise normal security "
+        self.assertEqual(items["cordon:canada:US"]["title"], "Canada's advice for United States: Exercise normal security "
                          "precautions (updated: Updated information on a nationwide ground stop)")
         self.assertEqual(items["cordon:canada:US"]["tier"], "routine")
         self.assertEqual((items["cordon:canada:TH"]["tier"], items["cordon:canada:TH"]["baseline_ref"]["id"]),
@@ -1269,10 +1269,10 @@ class SafeTravel(unittest.TestCase):
         self.assertEqual(sorted(items), ["cordon:safetravel:AF", "cordon:safetravel:DE", "cordon:safetravel:DZ",
                                          "cordon:safetravel:ML", "cordon:safetravel:MX"])
         self.assertEqual((items["cordon:safetravel:AF"]["title"], items["cordon:safetravel:AF"]["tier"]),
-                         ("New Zealand, Afghanistan: Do not travel", "routine"))
+                         ("New Zealand's advice for Afghanistan: Do not travel", "routine"))
         self.assertTrue(items["cordon:safetravel:DE"]["measures"]["new"])
         self.assertEqual(items["cordon:safetravel:DZ"]["title"],
-                         "New Zealand, Algeria: Exercise normal safety and security precautions (other levels apply in some areas)")
+                         "New Zealand's advice for Algeria: Exercise normal safety and security precautions (other levels apply in some areas)")
         ml = items["cordon:safetravel:ML"]
         self.assertEqual((ml["tier"], ml["baseline_ref"]["id"], ml["measures"]["from_advice"]),
                          ("anomaly", "previous-mfat-advice", "Avoid non-essential travel"))
@@ -1545,13 +1545,13 @@ class FaaPrn(unittest.TestCase):
         self.assertEqual(sorted(items), ["cordon:faaprn:afghanistan", "cordon:faaprn:belarus", "cordon:faaprn:colombia",
                                          "cordon:faaprn:korea-north", "cordon:faaprn:pacific-ocean"])
         af = items["cordon:faaprn:afghanistan"]
-        self.assertEqual(af["properties"]["title"], "FAA, Afghanistan: US flight prohibition (SFAR 119, KICZ NOTAM A0007/25)")
+        self.assertEqual(af["properties"]["title"], "FAA flight rules for Afghanistan: US flight prohibition (SFAR 119, KICZ NOTAM A0007/25)")
         self.assertEqual((af["properties"]["tier"], af["properties"]["countries"], af["geometry"]["type"]),
                          ("routine", ["AF"], "Point"))
         co = items["cordon:faaprn:colombia"]["properties"]
         self.assertEqual((co["tier"], co["measures"]["added"], co["measures"]["new"], co["baseline_ref"]["id"]),
                          ("anomaly", ["KICZ NOTAM A0050/26"], True, "previous-faa-prohibitions"))
-        self.assertTrue(co["title"].startswith("FAA, Colombia: US advisory for potentially hazardous airspace"))
+        self.assertTrue(co["title"].startswith("FAA flight rules for Colombia: US advisory for potentially hazardous airspace"))
         po = items["cordon:faaprn:pacific-ocean"]
         self.assertEqual((po["geometry"], po["properties"]["countries"], po["properties"]["precision_class"],
                           po["properties"]["visual"]["url"]), (None, [], "none", faaprn.PAGE_URL + "#pacific-ocean"))

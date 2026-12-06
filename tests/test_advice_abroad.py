@@ -228,7 +228,7 @@ class JapanFeed(unittest.TestCase):
                                          "cordon:japan:UA", "cordon:japannotice:169200", "cordon:japannotice:169214".replace(
                                              "169214", "169220")])
         ua = items["cordon:japan:UA"]
-        self.assertEqual((ua["title"], ua["tier"]), ("Japan, Ukraine: Level 4: Evacuate, do not travel (evacuation advisory)", "routine"))
+        self.assertEqual((ua["title"], ua["tier"]), ("Japan's advice for Ukraine: Level 4: Evacuate, do not travel (evacuation advisory)", "routine"))
         self.assertEqual(ua["measures"]["title_ja"], "ウクライナの危険情報【危険レベル継続】（内容の更新）")
         self.assertEqual(ua["measures"]["advice_ja"], japan.LEVELS_JA[4])
         self.assertEqual(ua["signal"]["value"], 4)
@@ -242,7 +242,7 @@ class JapanFeed(unittest.TestCase):
         sa = items["cordon:japan:SA"]
         self.assertEqual((sa["tier"], sa["measures"]["from_levels"], sa["last_change"]), ("anomaly", [2], "changed"))
         n = items["cordon:japannotice:169220"]
-        self.assertEqual(n["title"], "Japan, France: consular mail (general): 11月26日のデモ等に関する注意喚起")
+        self.assertEqual(n["title"], "Japan's notice for France: consular mail (general): 11月26日のデモ等に関する注意喚起")
         self.assertEqual((n["tier"], n["data_as_of"], n["measures"]["mission_ja"]),
                          ("routine", "2026-11-25T17:51:05Z", "在リヨン領事事務所"))
         self.assertNotIn("cordon:japannotice:169214", items, "no country")
@@ -435,7 +435,7 @@ class NetherlandsFeed(unittest.TestCase):
         self.assertEqual(sorted(items), ["cordon:netherlands:BQ-SA", "cordon:netherlands:DEU", "cordon:netherlands:MLI",
                                          "cordon:netherlands:UKR", "cordon:netherlands:ZMB"])
         self.assertEqual((items["cordon:netherlands:UKR"]["title"], items["cordon:netherlands:UKR"]["tier"]),
-                         ("Netherlands, Ukraine: Red: do not travel", "routine"))
+                         ("The Netherlands' advice for Ukraine: Red: do not travel", "routine"))
         self.assertIn("other colours apply in some areas", items["cordon:netherlands:ZMB"]["title"])
         self.assertEqual(items["cordon:netherlands:ZMB"]["signal"], {"name": "Netherlands colour code 1-4", "value": 3, "unit": "colour 1-4"})
         ml = items["cordon:netherlands:MLI"]
@@ -456,13 +456,13 @@ class NetherlandsFeed(unittest.TestCase):
         feats = {f["properties"]["id"]: f for f in fc["features"]}
         items = {k: f["properties"] for k, f in feats.items()}
         ml = items["cordon:netherlands:MLI"]
-        self.assertEqual(ml["title"], "Netherlands, Mali: Red: do not travel "
+        self.assertEqual(ml["title"], "The Netherlands' advice for Mali: Red: do not travel "
                                       "(last colour read; no colour readable since 24 Nov 2026 06:05 UTC)")
         self.assertEqual((ml["measures"]["unread_since"], ml["measures"]["advice"]),
                          ("2026-11-24T06:05:00Z", netherlands.LEVELS["rood"]))
-        self.assertEqual(ml["title"].replace("Netherlands, ", "").split(":")[0], "Mali")  # how the site reads the name
+        self.assertEqual(ml["title"].replace("The Netherlands' advice for ", "").split(":")[0], "Mali")  # how the site reads the name
         uk = items["cordon:netherlands:UKR"]
-        self.assertEqual(uk["title"], "Netherlands, Ukraine: Red: do not travel")
+        self.assertEqual(uk["title"], "The Netherlands' advice for Ukraine: Red: do not travel")
         self.assertNotIn("unread_since", uk["measures"])
         regs = registers.ids(ROOT / "doctrine")
         self.assertEqual([m for _, sev, m in contract.check(feats["cordon:netherlands:MLI"], regs) if sev == "error"], [])

@@ -252,7 +252,7 @@ def fcdo_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
         is_new = bool(r.get("updated") and r["updated"] >= new_from)
         if not st and not ch and not is_new:
             continue
-        title = f"UK FCDO, {r['name']}: {fcdo.words(st)}"
+        title = f"UK FCDO's advice for {r['name']}: {fcdo.words(st)}"
         if is_new and r.get("change"):
             title += f" (updated: {r['change']})"
         props = {**_base(fetched), "id": f"cordon:fcdo:{slug}", "title": title, "tier": "anomaly" if ch else "routine",
@@ -293,7 +293,7 @@ def canada_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
         lc, rc = lvl.get(key), reg.get(key)
         if not (r["level"] >= 1 or r.get("regional") or lc or rc or is_new):
             continue
-        title = f"Canada, {r['name']}: {r['advisory']}"
+        title = f"Canada's advice for {r['name']}: {r['advisory']}"
         if is_new and r.get("update"):
             title += f" (updated: {r['update']})"
         props = {**_base(fetched), "id": f"cordon:canada:{key}", "title": title,
@@ -344,7 +344,7 @@ def safetravel_items(data: dict, now: datetime, changes: list[dict]) -> list[dic
         lc, rc = lvl.get(key), reg.get(key)
         if not (safetravel.level_rank(r["level"]) >= 2 or r.get("regional_note") or lc or rc or is_new):
             continue
-        title = f"New Zealand, {r['name']}: {r['advice']}"
+        title = f"New Zealand's advice for {r['name']}: {r['advice']}"
         if r.get("regional_note"):
             # MFAT words this note four ways (14 Nov 2026: "with higher advice levels in some areas" 54 times, "See
             # regional advice below", "There are areas of Bolivia where higher advice levels apply ...", "in Mozambique
@@ -401,7 +401,7 @@ def japan_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
             continue
         name = japan.english_title(r)
         advice = japan.LEVELS.get(top, "No danger level in force")
-        title = f"Japan, {name}: {advice}"
+        title = f"Japan's advice for {name}: {advice}"
         if len(r.get("levels") or []) > 1:
             title += " (other levels apply in some areas)"
         if move:
@@ -446,7 +446,7 @@ def japan_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
             continue  # danger notices are the levels above; a notice naming no country has nowhere to go
         name = japan.english_title(n)
         kind = japan.INFO_TYPES.get(n["type"], n["type"])
-        props = {**_base(fetched), "id": f"cordon:japannotice:{key}", "title": f"Japan, {name}: {kind}: {n['title_ja']}",
+        props = {**_base(fetched), "id": f"cordon:japannotice:{key}", "title": f"Japan's notice for {name}: {kind}: {n['title_ja']}",
                  "tier": "routine", "data_as_of": n["at"], "countries": [n["iso"]], "precision_class": "country",
                  "requirement_ids": ["CD-PIR-12"], "ie_aspect": ["informational"], "pmesii_pt": ["political"],
                  "ascope": ["events"], "sources": [{**JAPAN_SRC, "url": n["link"], "accessed_at": fetched}],
@@ -484,7 +484,7 @@ def netherlands_items(data: dict, now: datetime, changes: list[dict]) -> list[di
         lc, rc = lvl.get(key), reg.get(key)
         if not (rank >= 2 or lc or rc or is_new):
             continue
-        title = f"Netherlands, {r['name']}: {r['advice']}"
+        title = f"The Netherlands' advice for {r['name']}: {r['advice']}"
         if r.get("regional"):
             title += " (other colours apply in some areas)"
         if r.get("unread_since"):
@@ -657,7 +657,7 @@ def faaprn_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
         link = f"{faaprn.PAGE_URL}#{s.get('anchor') or skey}"
         iso = s.get("iso")
         props = {**_base(fetched), "id": f"cordon:faaprn:{skey}",
-                 "title": f"FAA, {s['name']}: {faaprn.WORDS[top]} (" + ", ".join(e["label"] for e in ents) + ")",
+                 "title": f"FAA flight rules for {s['name']}: {faaprn.WORDS[top]} (" + ", ".join(e["label"] for e in ents) + ")",
                  "tier": "anomaly" if (added or removed) else "routine", "data_as_of": fetched,
                  "countries": [iso] if iso else [], "precision_class": "country" if iso else "none",
                  "ncf": ["transport_by_air"], "sector": vocab.derive_sectors(["transport_by_air"]),
