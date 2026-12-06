@@ -1,6 +1,17 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [],
+ "programs": [
+  {
+   "kind": "closure",
+   "airport": "SAN",
+   "airport_name": "San Diego-Lindbergh Field",
+   "start": "2026-12-06T09:00:00Z",
+   "end": "2026-12-06T14:00:00Z",
+   "updated": "2026-11-30T16:03:58Z",
+   "notam": "!SAN 11/120 SAN AD AP CLSD 2612060900-2612061400",
+   "issued": "2026-11-30T16:02:00Z"
+  }
+ ],
  "airports": {
   "ABQ": [
    -106.6129,
