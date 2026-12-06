@@ -15,6 +15,35 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 36.0,
    "max_delay_min": 72.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "YVR",
+   "airport_name": "Vancouver International Airport",
+   "start": "2026-12-06T18:45:00Z",
+   "end": "2026-12-06T20:59:00Z",
+   "updated": "2026-12-06T16:02:55Z",
+   "reason": "other",
+   "center": "CZV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6009&adv_date=12062026&facId=YVR&title=ATCSCC ADVZY 009 CYVR/CZV 12/06/2026 CDM GROUND DELAY PROGRAM&titleDate=12/06/2026",
+   "included_facilities": 8,
+   "included_flights": "ALL CNDN AND CONTIGUOUS US DEP",
+   "avg_delay_min": 14.0,
+   "max_delay_min": 50.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "DEN",
+   "airport_name": "Denver International",
+   "start": "2026-12-06T15:29:00Z",
+   "end": "2026-12-06T16:45:00Z",
+   "updated": "2026-12-06T15:42:23Z",
+   "reason": "snow or ice",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=51&adv_date=12062026&facId=DEN&title=ATCSCC ADVZY 051 DEN/ZDV 12/06/2026 CDM GROUND STOP&titleDate=12/06/2026",
+   "included_facilities": 7,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
