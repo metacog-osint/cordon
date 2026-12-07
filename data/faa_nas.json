@@ -73,6 +73,20 @@
    "included_facilities": 13,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "LGA",
+   "airport_name": "La Guardia",
+   "start": "2026-12-07T19:06:00Z",
+   "end": "2026-12-07T20:30:00Z",
+   "updated": "2026-12-07T19:22:02Z",
+   "reason": "wind",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=70&adv_date=12072026&facId=LGA&title=ATCSCC ADVZY 070 LGA/ZNY 12/07/2026 CDM GROUND STOP&titleDate=12/07/2026",
+   "included_facilities": 16,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {

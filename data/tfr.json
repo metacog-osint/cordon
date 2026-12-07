@@ -4813,6 +4813,184 @@
     }
    }
   },
+  "6/1611": {
+   "notam_id": "6/1611",
+   "type": "HAZARDS",
+   "facility": "ZLC",
+   "state": "UT",
+   "description": "SALT LAKE CITY, UT, Thursday, December 10, 2026 UTC",
+   "created": "12/07/2026",
+   "first_seen": "2026-12-07T19:40:30Z",
+   "detail": {
+    "name": "6/1611",
+    "issued": "2026-12-07T19:35:57Z",
+    "effective": "2026-12-10T14:00:00Z",
+    "expires": "2026-12-10T23:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "SALT LAKE CITY",
+    "floor": "surface",
+    "ceiling": "15000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/1611 ZLC UT..AIRSPACE SALT LAKE CITY, UT..TEMPORARY FLIGHT RESTRICTIONS WI AN AREA DEFINED AS 3NM RADIUS OF 405519N1131158W (BVL053028.0) SFC-15000FT EXPLOSIVE ORDINANCE DISPOSAL. PURSUANT TO 14 CFR SECTION 91.137(A)(1) TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT. ONLY RELIEF AIRCRAFT OPERATIONS UNDER DIRECTION OF CLOVER CONTROL ARE AUTHORIZED IN THE AIRSPACE. CLOVER CONTROL TELEPHONE 801-777-4401 IS IN CHARGE OF ON SCENE EMERGENCY RESPONSE ACTIVITY. SALT LAKE CITY /ZLC/ ARTCC TELEPHONE 801-320-2560 IS THE FAA COORDINATION FACILITY. 2612101400-2612102300",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -113.19944,
+        40.97197
+       ],
+       [
+        -113.18798,
+        40.97121
+       ],
+       [
+        -113.17687,
+        40.96896
+       ],
+       [
+        -113.16644,
+        40.96527
+       ],
+       [
+        -113.15702,
+        40.96026
+       ],
+       [
+        -113.14889,
+        40.95409
+       ],
+       [
+        -113.1423,
+        40.94695
+       ],
+       [
+        -113.13745,
+        40.93904
+       ],
+       [
+        -113.13448,
+        40.93061
+       ],
+       [
+        -113.13349,
+        40.92193
+       ],
+       [
+        -113.1345,
+        40.91324
+       ],
+       [
+        -113.13748,
+        40.90482
+       ],
+       [
+        -113.14234,
+        40.89692
+       ],
+       [
+        -113.14894,
+        40.88977
+       ],
+       [
+        -113.15707,
+        40.88361
+       ],
+       [
+        -113.16649,
+        40.87861
+       ],
+       [
+        -113.1769,
+        40.87493
+       ],
+       [
+        -113.188,
+        40.87267
+       ],
+       [
+        -113.19944,
+        40.87191
+       ],
+       [
+        -113.21089,
+        40.87267
+       ],
+       [
+        -113.22199,
+        40.87493
+       ],
+       [
+        -113.2324,
+        40.87861
+       ],
+       [
+        -113.24182,
+        40.88361
+       ],
+       [
+        -113.24995,
+        40.88977
+       ],
+       [
+        -113.25654,
+        40.89692
+       ],
+       [
+        -113.26141,
+        40.90482
+       ],
+       [
+        -113.26439,
+        40.91324
+       ],
+       [
+        -113.2654,
+        40.92193
+       ],
+       [
+        -113.26441,
+        40.93061
+       ],
+       [
+        -113.26144,
+        40.93904
+       ],
+       [
+        -113.25659,
+        40.94695
+       ],
+       [
+        -113.25,
+        40.95409
+       ],
+       [
+        -113.24187,
+        40.96026
+       ],
+       [
+        -113.23245,
+        40.96527
+       ],
+       [
+        -113.22202,
+        40.96896
+       ],
+       [
+        -113.21091,
+        40.97121
+       ],
+       [
+        -113.19944,
+        40.97197
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/1611"
+  },
   "6/2478": {
    "notam_id": "6/2478",
    "type": "SECURITY",
