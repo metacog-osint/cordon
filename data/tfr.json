@@ -2069,184 +2069,6 @@
     }
    }
   },
-  "6/1124": {
-   "notam_id": "6/1124",
-   "type": "HAZARDS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "BROWNSVILLE, TX, Friday, December 4, 2026 through Friday, January 1, 2027 UTC",
-   "created": "12/04/2026",
-   "first_seen": "2026-12-04T03:10:32Z",
-   "subject": "6/7165",
-   "detail": {
-    "name": "6/1124",
-    "issued": "2026-12-04T02:41:57Z",
-    "effective": "2026-12-04T13:00:00Z",
-    "expires": "2027-01-01T05:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "BROWNSVILLE",
-    "floor": "surface",
-    "ceiling": "5000 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/1124 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) HIGH ENERGY TESTING GROUND HAZARD WI AN AREA DEFINED AS 1.5NM RADIUS OF 255716N971459W (BRO066007.0) SFC-5000FT AGL ONLY RELIEF ACFT OPS UNDER DIRECTION OF SPACEX ARE AUTH IN THE AIRSPACE. SPACEX, KYLE HURN TEL 956-346-8311 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. HOUSTON/ZHU/ARTCC TEL 281-230-5560 IS THE FAA CDN FAC. 2612041300-2701010500",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.24972,
-        25.97952
-       ],
-       [
-        -97.2449,
-        25.97914
-       ],
-       [
-        -97.24023,
-        25.97801
-       ],
-       [
-        -97.23585,
-        25.97616
-       ],
-       [
-        -97.23189,
-        25.97365
-       ],
-       [
-        -97.22847,
-        25.97056
-       ],
-       [
-        -97.2257,
-        25.96698
-       ],
-       [
-        -97.22366,
-        25.96302
-       ],
-       [
-        -97.22241,
-        25.9588
-       ],
-       [
-        -97.22199,
-        25.95444
-       ],
-       [
-        -97.22241,
-        25.95009
-       ],
-       [
-        -97.22366,
-        25.94587
-       ],
-       [
-        -97.2257,
-        25.9419
-       ],
-       [
-        -97.22848,
-        25.93832
-       ],
-       [
-        -97.2319,
-        25.93523
-       ],
-       [
-        -97.23586,
-        25.93273
-       ],
-       [
-        -97.24024,
-        25.93088
-       ],
-       [
-        -97.24491,
-        25.92975
-       ],
-       [
-        -97.24972,
-        25.92937
-       ],
-       [
-        -97.25454,
-        25.92975
-       ],
-       [
-        -97.25921,
-        25.93088
-       ],
-       [
-        -97.26359,
-        25.93273
-       ],
-       [
-        -97.26755,
-        25.93523
-       ],
-       [
-        -97.27097,
-        25.93832
-       ],
-       [
-        -97.27374,
-        25.9419
-       ],
-       [
-        -97.27578,
-        25.94587
-       ],
-       [
-        -97.27704,
-        25.95009
-       ],
-       [
-        -97.27746,
-        25.95444
-       ],
-       [
-        -97.27704,
-        25.9588
-       ],
-       [
-        -97.27579,
-        25.96302
-       ],
-       [
-        -97.27375,
-        25.96698
-       ],
-       [
-        -97.27097,
-        25.97056
-       ],
-       [
-        -97.26755,
-        25.97365
-       ],
-       [
-        -97.26359,
-        25.97616
-       ],
-       [
-        -97.25921,
-        25.97801
-       ],
-       [
-        -97.25454,
-        25.97914
-       ],
-       [
-        -97.24972,
-        25.97952
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/1205": {
    "notam_id": "6/1205",
    "type": "SECURITY",
@@ -4617,6 +4439,7 @@
    "description": "EAST RUTHERFORD, NJ, Wednesday, December 9, 2026 through Friday, December 11, 2026 Local",
    "created": "12/07/2026",
    "first_seen": "2026-12-07T16:40:35Z",
+   "subject": "6/1488",
    "detail": {
     "name": "261209-11 Army-Navy CUAS FBI - UAS Only",
     "issued": "2026-12-07T16:14:28Z",
@@ -4784,8 +4607,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/1488"
+   }
   },
   "6/2478": {
    "notam_id": "6/2478",
@@ -8962,6 +8784,21 @@
    "first_seen": "2026-12-04T01:10:36Z",
    "subject": "6/1104",
    "left_at": "2026-12-04T01:40:33Z"
+  },
+  "6/1124": {
+   "type": "HAZARDS",
+   "state": "TX",
+   "bbox": [
+    -97.2775,
+    25.9294,
+    -97.222,
+    25.9795
+   ],
+   "area_km2": 24.1,
+   "ceiling_ft": 5000,
+   "first_seen": "2026-12-04T03:10:32Z",
+   "subject": "6/7165",
+   "left_at": "2026-12-07T17:10:33Z"
   },
   "6/1125": {
    "type": "SECURITY",
