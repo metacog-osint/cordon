@@ -44,6 +44,20 @@
    "included_facilities": 14,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "YYZ",
+   "airport_name": "Toronto Pearson International Airport",
+   "start": "2026-12-07T00:45:00Z",
+   "end": "2026-12-07T02:00:00Z",
+   "updated": "2026-12-07T00:42:49Z",
+   "reason": "wind",
+   "center": "CZY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6001&adv_date=12072026&facId=YYZ&title=ATCSCC ADVZY 001 CYYZ/CZY 12/07/2026 CDM GROUND STOP&titleDate=12/07/2026",
+   "included_facilities": 10,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
