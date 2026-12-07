@@ -2,17 +2,170 @@
  "source": "https://msi.nga.mil/apology_objects/DailyMem*.txt",
  "warnings": [
   {
-   "id": "4-1172-2026",
+   "id": "4-1183-2026",
    "area": "NAVAREA IV",
    "subregion": null,
-   "number": "NAVAREA IV 1172/2026",
-   "issued": "030716Z DEC 2026",
+   "number": "NAVAREA IV 1183/2026",
+   "issued": "071327Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "Caribbean Sea",
+   "place": "Dominican Republic",
+   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL 20 DEC IN AREA BOUND BY 18-39.36N 068-21.97W, 18-39.45N 068-21.91W, 18-39.53N 068-21.86W, 18-39.47N 068-21.75W, 18-39.38",
+   "text": "CARIBBEAN SEA.\nDOMINICAN REPUBLIC.\n1. UNDERWATER OPERATIONS IN PROGRESS UNTIL 20 DEC\n   IN AREA BOUND BY\n   18-39.36N 068-21.97W, 18-39.45N 068-21.91W,\n   18-39.53N 068-21.86W, 18-39.47N 068-21.75W,\n   18-39.38N 068-21.68W, 18-39.10N 068-21.26W,\n   18-39.04N 068-21.19W, 18-39.14N 068-21.39W,\n   18-39.18N 068-21.50W, 18-39.24N 068-21.60W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 210001Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -68.366,
+       18.656
+      ],
+      [
+       -68.365,
+       18.657
+      ],
+      [
+       -68.364,
+       18.659
+      ],
+      [
+       -68.362,
+       18.658
+      ],
+      [
+       -68.361,
+       18.656
+      ],
+      [
+       -68.354,
+       18.652
+      ],
+      [
+       -68.353,
+       18.651
+      ],
+      [
+       -68.356,
+       18.652
+      ],
+      [
+       -68.358,
+       18.653
+      ],
+      [
+       -68.36,
+       18.654
+      ],
+      [
+       -68.366,
+       18.656
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-21T00:01:00Z"
+  },
+  {
+   "id": "4-1182-2026",
+   "area": "NAVAREA IV",
+   "subregion": null,
+   "number": "NAVAREA IV 1182/2026",
+   "issued": "061916Z DEC 2026",
+   "authority": "",
+   "category": "ice",
+   "sea": null,
+   "place": null,
+   "headline": "NORTH AMERICAN ICE SERVICE (NAIS) ICEBERG BULLETIN 070001Z DEC.",
+   "text": "1. NORTH AMERICAN ICE SERVICE (NAIS)\n   ICEBERG BULLETIN 070001Z DEC.\n2. ICEBERG LIMIT ALONG TRACKLINE JOINING\n   52-24N 055-45W, 49-45N 050-30W,\n   50-00N 048-45W, 51-15N 048-15W,\n   60-00N 058-00W.\n3. ESTIMATED ICEBERG LIMIT ALONG\n   TRACKLINE JOINING\n   60-00N 058-00W, 60-55N 054-40W,\n   58-35N 044-20W, 60-00N 040-50W,\n   64-25N 036-50W, 65-00N 028-00W.\n4. SEA ICE LIMIT ALONG TRACKLINES\n   JOINING:\n   A. 47-56N 069-30W, 48-15N 069-21W,\n      49-20N 067-07W, 50-00N 065-50W,\n      49-53N 060-04W, 51-25N 057-37W.\n   B. 53-47N 056-30W, 54-45N 056-45W,\n      55-45N 059-30W, 59-14N 062-38W,\n      60-17N 064-24W.\n   C. 60-24N 064-51W, 59-17N 066-49W,\n      59-52N 068-41W, 60-54N 068-09W,\n      61-58N 070-54W, 62-26N 070-49W,\n      61-02N 063-59W, 61-17N 063-16W,\n      62-00N 061-09W, 63-59N 057-54W.\n5. MOST RECENT RECONNAISSANCE:\n   EASTERN LIMIT SATELLITE PASS 06 DEC 26.\n6. REPORT POSITION AND TIME OF ANY ICEBERGS\n   SEA ICE OR STATIONARY RADAR TARGETS THAT\n   MAY LIKELY BE ICE TO THE NEAREST CANADIAN\n   COAST GUARD MARINE COMMUNICATIONS AND\n   TRAFFIC SERVICE STATION OR\n   USING INMARSAT CODE 42.\n7. FOR MORE REPORTING INFORMATION OR TO\n   DOWNLOAD SHAPEFILES AND WEEKLY PREDICTIONS,\n   GO TO WWW.NAVCEN.USCG.GOV/INTERNATIONAL-ICE-PATROL.\n8. CANCEL THIS MSG 080001Z DEC 26.",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -55.75,
+       52.4
+      ],
+      [
+       -50.5,
+       49.75
+      ],
+      [
+       -48.75,
+       50.0
+      ],
+      [
+       -48.25,
+       51.25
+      ],
+      [
+       -58.0,
+       60.0
+      ]
+     ],
+     [
+      [
+       -58.0,
+       60.0
+      ],
+      [
+       -54.667,
+       60.917
+      ],
+      [
+       -44.333,
+       58.583
+      ],
+      [
+       -40.833,
+       60.0
+      ],
+      [
+       -36.833,
+       64.417
+      ],
+      [
+       -28.0,
+       65.0
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-08T00:01:00Z"
+  },
+  {
+   "id": "4-1179-2026",
+   "area": "NAVAREA IV",
+   "subregion": null,
+   "number": "NAVAREA IV 1179/2026",
+   "issued": "042324Z DEC 2026",
+   "authority": "",
+   "category": "cable_pipeline",
+   "sea": "Caribbean Sea",
+   "place": "Virgin Islands",
+   "headline": "CABLE OPERATIONS 06 DEC UNTIL FURTHER NOTICE BY CABLESHIP WAVE SENTINEL IN 17-57.67N 064-34.14W.",
+   "text": "CARIBBEAN SEA.\nVIRGIN ISLANDS.\nCABLE OPERATIONS 06 DEC UNTIL FURTHER NOTICE\nBY CABLESHIP WAVE SENTINEL IN 17-57.67N 064-34.14W.\nWIDE BERTH REQUESTED.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -64.569,
+     17.961
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "4-1175-2026",
+   "area": "NAVAREA IV",
+   "subregion": null,
+   "number": "NAVAREA IV 1175/2026",
+   "issued": "040238Z DEC 2026",
    "authority": "",
    "category": "launch",
    "sea": "North Atlantic",
    "place": "Virginia",
-   "headline": "HAZARDOUS OPERATIONS, ROCKET LAUNCHING 081800Z TO 082215Z DEC, ALTERNATE 1800Z TO 2215Z DAILY 09 AND 10 DEC IN AREAS BOUND BY",
-   "text": "NORTH ATLANTIC.\nVIRGINIA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   081800Z TO 082215Z DEC, ALTERNATE\n   1800Z TO 2215Z DAILY 09 AND 10 DEC\n   IN AREAS BOUND BY:\n   A. 37-50.00N 075-29.00W, 37-53.00N 075-25.00W,\n      37-53.00N 075-23.00W, 37-50.00N 075-06.00W,\n      37-44.00N 075-05.00W, 37-38.00N 075-10.00W,\n      37-35.00N 075-17.00W, 37-46.00N 075-30.00W.\n   B. 37-27.00N 075-01.00W, 37-41.00N 074-53.00W,\n      37-47.00N 074-38.00W, 37-42.00N 074-25.00W,\n      37-29.00N 074-25.00W, 37-16.00N 074-35.00W,\n      37-09.00N 074-49.00W, 37-15.00N 075-00.00W.\n2. CANCEL THIS MSG 102315Z DEC 26.",
+   "headline": "HAZARDOUS OPERATIONS, ROCKET LAUNCHING 081700Z TO 082215Z DEC, ALTERNATE 1700Z TO 2215Z DAILY 09 AND 10 DEC IN AREAS BOUND BY",
+   "text": "NORTH ATLANTIC.\nVIRGINIA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   081700Z TO 082215Z DEC, ALTERNATE\n   1700Z TO 2215Z DAILY 09 AND 10 DEC\n   IN AREAS BOUND BY:\n   A. 37-50.00N 075-29.00W, 37-53.00N 075-25.00W,\n      37-53.00N 075-23.00W, 37-50.00N 075-06.00W,\n      37-44.00N 075-05.00W, 37-38.00N 075-10.00W,\n      37-35.00N 075-17.00W, 37-46.00N 075-30.00W.\n   B. 37-27.00N 075-01.00W, 37-41.00N 074-53.00W,\n      37-47.00N 074-38.00W, 37-42.00N 074-25.00W,\n      37-29.00N 074-25.00W, 37-16.00N 074-35.00W,\n      37-09.00N 074-49.00W, 37-15.00N 075-00.00W.\n2. CANCEL NAVAREA IV 1172/26.\n3. CANCEL THIS MSG 102315Z DEC 26.",
    "geometry": {
     "type": "MultiPolygon",
     "coordinates": [
@@ -101,513 +254,17 @@
    "cancel_at": "2026-12-10T23:15:00Z"
   },
   {
-   "id": "4-1171-2026",
+   "id": "4-1173-2026",
    "area": "NAVAREA IV",
    "subregion": null,
-   "number": "NAVAREA IV 1171/2026",
-   "issued": "022035Z DEC 2026",
-   "authority": "",
-   "category": "ice",
-   "sea": null,
-   "place": null,
-   "headline": "NORTH AMERICAN ICE SERVICE (NAIS) ICEBERG BULLETIN 030001Z DEC.",
-   "text": "1. NORTH AMERICAN ICE SERVICE (NAIS)\n   ICEBERG BULLETIN 030001Z DEC.\n2. ICEBERG LIMIT ALONG TRACKLINE JOINING\n   52-25N 055-55W, 51-00N 051-30W,\n   50-45N 050-00W, 51-45N 048-30W,\n   60-00N 058-00W.\n3. ESTIMATED ICEBERG LIMIT ALONG\n   TRACKLINE JOINING\n   60-00N 058-00W, 60-55N 054-40W,\n   58-35N 044-20W, 60-00N 040-50W,\n   64-25N 036-50W, 65-00N 028-00W.\n4. SEA ICE LIMIT ALONG TRACKLINES\n   JOINING:\n   A. 48-55N 068-37W, 49-09N 067-14W,\n      50-00N 065-50W, 49-59N 061-48W,\n      50-11N 060-12W.\n   B. 53-47N 056-30W, 54-45N 056-45W,\n      55-45N 059-30W, 59-14N 062-38W,\n      60-14N 064-22W.\n   C. 61-31N 063-30W, 62-00N 061-37W.\n   D. 60-15N 064-58W, 59-01N 067-20W,\n      59-37N 068-33W, 61-07N 068-43W,\n      63-39N 076-09W, 63-57N 076-05W,\n      62-26N 070-49W, 61-12N 064-35W,\n      61-31N 063-30W.\n   E. 62-00N 061-37W, 64-03N 058-07W,\n      64-29N 057-51W.\n5. MOST RECENT RECONNAISSANCE:\n   EASTERN LIMIT SATELLITE PASS 02 DEC 26.\n6. REPORT POSITION AND TIME OF ANY ICEBERGS\n   SEA ICE OR STATIONARY RADAR TARGETS THAT\n   MAY LIKELY BE ICE TO THE NEAREST CANADIAN\n   COAST GUARD MARINE COMMUNICATIONS AND\n   TRAFFIC SERVICE STATION OR\n   USING INMARSAT CODE 42.\n7. FOR MORE REPORTING INFORMATION OR TO\n   DOWNLOAD SHAPEFILES AND WEEKLY PREDICTIONS,\n   GO TO\n   WWW.NAVCEN.USCG.GOV/INTERNATIONAL-ICE-PATROL.\n8. CANCEL THIS MSG 040001Z DEC 26.",
-   "geometry": {
-    "type": "MultiLineString",
-    "coordinates": [
-     [
-      [
-       -55.917,
-       52.417
-      ],
-      [
-       -51.5,
-       51.0
-      ],
-      [
-       -50.0,
-       50.75
-      ],
-      [
-       -48.5,
-       51.75
-      ],
-      [
-       -58.0,
-       60.0
-      ]
-     ],
-     [
-      [
-       -58.0,
-       60.0
-      ],
-      [
-       -54.667,
-       60.917
-      ],
-      [
-       -44.333,
-       58.583
-      ],
-      [
-       -40.833,
-       60.0
-      ],
-      [
-       -36.833,
-       64.417
-      ],
-      [
-       -28.0,
-       65.0
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T00:01:00Z"
-  },
-  {
-   "id": "4-1170-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1170/2026",
-   "issued": "021822Z DEC 2026",
-   "authority": "",
-   "category": "other",
-   "sea": null,
-   "place": null,
-   "headline": "NGA NAVSAFETY WATCH E-MAIL NAVSAFETY@NGA.MIL UNUSABLE.",
-   "text": "NGA NAVSAFETY WATCH E-MAIL NAVSAFETY@NGA.MIL\nUNUSABLE. FOR URGENT SERVICE, CONTACT NGA\nNAVSAFETY VIA EMAIL AT\nNGA.NAVSAFETY@GMAIL.COM OR VIA PHONE AT\n571 557 5455, 800 362 6289.",
-   "geometry": null,
-   "cancel_at": null
-  },
-  {
-   "id": "4-1169-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1169/2026",
-   "issued": "011946Z DEC 2026",
-   "authority": "",
-   "category": "search_and_rescue",
-   "sea": "North Atlantic",
-   "place": null,
-   "headline": "VESSEL CAPSIZED AND ADRIFT IN 36-06.40N 039-01.40W AT 301120Z NOV.",
-   "text": "NORTH ATLANTIC.\nVESSEL CAPSIZED AND ADRIFT IN 36-06.40N 039-01.40W\nAT 301120Z NOV. VESSELS IN VICINITY REQUESTED TO\nKEEP A SHARP LOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -39.023,
-     36.107
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "4-1167-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1167/2026",
-   "issued": "010935Z DEC 2026",
-   "authority": "",
-   "category": "other",
-   "sea": "Caribbean Sea",
-   "place": "Colombia",
-   "headline": "NAVAL OPERATIONS 040700Z TO 041230Z DEC IN AREA BOUND BY 10-24.23N 075-37.95W, 10-23.20N 075-38.06W, 10-23.20N 075-39.08W, 10-24.23N 075-39.08W.",
-   "text": "CARIBBEAN SEA.\nCOLOMBIA.\n1. NAVAL OPERATIONS 040700Z TO 041230Z DEC\n   IN AREA BOUND BY\n   10-24.23N 075-37.95W, 10-23.20N 075-38.06W,\n   10-23.20N 075-39.08W, 10-24.23N 075-39.08W.\n2. CANCEL THIS MSG 041330Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -75.632,
-       10.404
-      ],
-      [
-       -75.634,
-       10.387
-      ],
-      [
-       -75.651,
-       10.387
-      ],
-      [
-       -75.651,
-       10.404
-      ],
-      [
-       -75.632,
-       10.404
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T13:30:00Z"
-  },
-  {
-   "id": "4-1165-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1165/2026",
-   "issued": "292318Z NOV 2026",
-   "authority": "",
-   "category": "radio_service",
-   "sea": "North Atlantic",
-   "place": "Virginia",
-   "headline": "USCG REMOTE COMMUNICATION FACILITIY CHESAPEAKE 36-44.00N 076-01.00W VOBRA SERVICES OFF AIR.",
-   "text": "NORTH ATLANTIC.\nVIRGINIA.\nUSCG REMOTE COMMUNICATION FACILITIY\nCHESAPEAKE 36-44.00N 076-01.00W VOBRA\nSERVICES OFF AIR.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -76.017,
-     36.733
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "4-1162-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1162/2026",
-   "issued": "291345Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Atlantic",
-   "place": "French Guiana",
-   "headline": "HAZARDOUS OPERATIONS 300800Z NOV TO 041800Z DEC",
-   "text": "NORTH ATLANTIC.\nFRENCH GUIANA.\n1. HAZARDOUS OPERATIONS 300800Z NOV TO 041800Z DEC\n   A. IN AREA BOUND BY\n      05-27.41N 052-39.99W, 05-27.40N 052-32.71W,\n      05-20.01N 052-32.70W, 05-20.02N 052-35.43W,\n      05-24.40N 052-40.49W.\n   B. IN AREA WITHIN 15 MILES OF\n      06-00.00N 052-30.00W.\n2. CANCEL NAVAREA IV 1142/26.\n3. CANCEL THIS MSG 041900Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -52.666,
-        5.457
-       ],
-       [
-        -52.545,
-        5.457
-       ],
-       [
-        -52.545,
-        5.333
-       ],
-       [
-        -52.59,
-        5.334
-       ],
-       [
-        -52.675,
-        5.407
-       ],
-       [
-        -52.666,
-        5.457
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -52.5,
-        6.2498
-       ],
-       [
-        -52.451,
-        6.245
-       ],
-       [
-        -52.4039,
-        6.2308
-       ],
-       [
-        -52.3604,
-        6.2077
-       ],
-       [
-        -52.3224,
-        6.1767
-       ],
-       [
-        -52.2911,
-        6.1388
-       ],
-       [
-        -52.2679,
-        6.0956
-       ],
-       [
-        -52.2536,
-        6.0487
-       ],
-       [
-        -52.2488,
-        6.0
-       ],
-       [
-        -52.2536,
-        5.9513
-       ],
-       [
-        -52.2679,
-        5.9044
-       ],
-       [
-        -52.2911,
-        5.8612
-       ],
-       [
-        -52.3224,
-        5.8233
-       ],
-       [
-        -52.3604,
-        5.7923
-       ],
-       [
-        -52.4039,
-        5.7692
-       ],
-       [
-        -52.451,
-        5.755
-       ],
-       [
-        -52.5,
-        5.7502
-       ],
-       [
-        -52.549,
-        5.755
-       ],
-       [
-        -52.5961,
-        5.7692
-       ],
-       [
-        -52.6396,
-        5.7923
-       ],
-       [
-        -52.6776,
-        5.8233
-       ],
-       [
-        -52.7089,
-        5.8612
-       ],
-       [
-        -52.7321,
-        5.9044
-       ],
-       [
-        -52.7464,
-        5.9513
-       ],
-       [
-        -52.7512,
-        6.0
-       ],
-       [
-        -52.7464,
-        6.0487
-       ],
-       [
-        -52.7321,
-        6.0956
-       ],
-       [
-        -52.7089,
-        6.1388
-       ],
-       [
-        -52.6776,
-        6.1767
-       ],
-       [
-        -52.6396,
-        6.2077
-       ],
-       [
-        -52.5961,
-        6.2308
-       ],
-       [
-        -52.549,
-        6.245
-       ],
-       [
-        -52.5,
-        6.2498
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T19:00:00Z",
-   "radius_m": [
-    27780.0
-   ]
-  },
-  {
-   "id": "4-1161-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1161/2026",
-   "issued": "290445Z NOV 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "North Atlantic",
-   "place": "Florida",
-   "headline": "HAZARDOUS OPERATIONS, ROCKET LAUNCHING 041245Z TO 041417Z DEC, ALTERNATE 1245Z TO 1417Z DAILY 05 THRU 10 DEC IN AREAS BOUND BY",
-   "text": "NORTH ATLANTIC.\nFLORIDA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   041245Z TO 041417Z DEC, ALTERNATE\n   1245Z TO 1417Z DAILY 05 THRU 10 DEC\n   IN AREAS BOUND BY:\n   A. 29-06.00N 080-08.00W, 29-00.00N 080-00.00W,\n      28-33.00N 080-21.00W, 28-30.25N 080-32.92W,\n      28-37.50N 080-36.52W.\n   B. 32-58.00N 077-06.00W, 33-08.00N 076-27.00W,\n      32-48.00N 075-51.00W, 32-21.00N 076-03.00W,\n      31-00.00N 078-03.00W, 31-18.00N 078-21.00W.\n2. CANCEL THIS MSG 101517Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -80.133,
-        29.1
-       ],
-       [
-        -80.0,
-        29.0
-       ],
-       [
-        -80.35,
-        28.55
-       ],
-       [
-        -80.549,
-        28.504
-       ],
-       [
-        -80.609,
-        28.625
-       ],
-       [
-        -80.133,
-        29.1
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -77.1,
-        32.967
-       ],
-       [
-        -76.45,
-        33.133
-       ],
-       [
-        -75.85,
-        32.8
-       ],
-       [
-        -76.05,
-        32.35
-       ],
-       [
-        -78.05,
-        31.0
-       ],
-       [
-        -78.35,
-        31.3
-       ],
-       [
-        -77.1,
-        32.967
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-10T15:17:00Z"
-  },
-  {
-   "id": "4-1159-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1159/2026",
-   "issued": "201248Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Atlantic",
-   "place": "French Guiana",
-   "headline": "HAZARDOUS OPERATIONS 030900Z TO 031600Z DEC IN AREA BOUND BY 05-27.41N 052-39.99W, 05-27.40N 052-32.71W, 05-20.01N 052-32.70W, 05-20.02N 052-35.43W, 05-24.40N 0",
-   "text": "NORTH ATLANTIC.\nFRENCH GUIANA.\n1. HAZARDOUS OPERATIONS 030900Z TO 031600Z DEC\n   IN AREA BOUND BY\n   05-27.41N 052-39.99W, 05-27.40N 052-32.71W,\n   05-20.01N 052-32.70W, 05-20.02N 052-35.43W,\n   05-24.40N 052-40.49W.\n2. CANCEL THIS MSG 031700Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -52.666,
-       5.457
-      ],
-      [
-       -52.545,
-       5.457
-      ],
-      [
-       -52.545,
-       5.333
-      ],
-      [
-       -52.59,
-       5.334
-      ],
-      [
-       -52.675,
-       5.407
-      ],
-      [
-       -52.666,
-       5.457
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-03T17:00:00Z"
-  },
-  {
-   "id": "4-1156-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1156/2026",
-   "issued": "271236Z NOV 2026",
-   "authority": "",
-   "category": "search_and_rescue",
-   "sea": "North Atlantic",
-   "place": "Cuba",
-   "headline": "VESSEL SANK IN 23-05.00N 082-59.53W.",
-   "text": "NORTH ATLANTIC.\nSTRAITS OF FLORIDA.\nCUBA.\nVESSEL SANK IN 23-05.00N 082-59.53W.\nSEARCH AND RESCUE OPERATIONS IN PROGRESS IN\nVICINITY. VESSELS IN VICINITY REQUESTED TO KEEP A\nSHARP LOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -82.992,
-     23.083
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "4-1151-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 1151/2026",
-   "issued": "251802Z NOV 2026",
+   "number": "NAVAREA IV 1173/2026",
+   "issued": "031723Z DEC 2026",
    "authority": "",
    "category": "drilling_survey",
    "sea": null,
    "place": null,
-   "headline": "NAVAREA IV MOBILE OFFSHORE DRILLING UNITS POSITIONS AT 251750Z NOV",
-   "text": "1. NAVAREA IV MOBILE OFFSHORE DRILLING UNITS\n   POSITIONS AT 251750Z NOV:\n   A. AGOSTO 12 19-23.0N 092-03.1W.\n   B. ARGOS PLATFORM 27-10.4N 090-22.0W.\n   C. ATLANTIS 19-23.9N 092-02.3W.\n   D. AUGER TLP 27-32.7N 092-26.6W.\n   E. BLUE EAGLE 18-31.8N 093-20.3W.\n   F. BORR RAN 18-20.4N 093-53.6W.\n   G. BORR SIF 07-08.3N 055-41.1W.\n   H. BP ATLANTIS PLATFORM 27-11.7N 090-01.6W.\n   I. CAMPECHE 19-33.7N 092-11.0W.\n   J. CENTENARIO GR 21-07.7N 097-08.1W.\n   K. CHIHUAHUA 19-17.7N 091-57.5W.\n   L. CME I 19-34.6N 092-02.7W.\n   M. CME II 18-34.4N 092-46.2W.\n   N. COATZACOALCOS 18-14.0N 094-12.9W.\n   O. CPOC MAGNOLIA 27-12.2N 092-12.2W.\n   P. DEEPWATER ATLAS 26-40.1N 091-33.5W.\n   Q. DEEPWATER CONQUEROR 27-19.0N 090-45.1W.\n   R. DEEPWATER INVICTUS 26-40.7N 092-34.6W.\n   S. DEEPWATER PONTUS 28-00.4N 089-09.7W.\n   T. DEEPWATER POSEIDON 26-10.5N 094-46.4W.\n   U. DEEPWATER PROTEUS 27-32.0N 090-09.9W.\n   V. DEEPWATER THALASSA 25-45.0N 095-24.3W.\n   W. DEEPWATER TITAN 27-09.1N 091-12.7W.\n   X. DEFENDER 18-28.6N 094-01.9W.\n   Y. DEVELOPMENT DRILLER III 10-38.5N 061-39.0W.\n   Z. ERREA WITTU 07-59.5N 056-49.5W.\n   AA. ESSAR WILDCAT 18-51.5N 091-45.7W.\n   AB. FRIDA I 19-36.1N 092-31.6W.\n   AC. GALAR 18-44.5N 093-07.2W.\n   AD. GERSEMI 19-02.5N 092-14.8W.\n   AE. GULF DRILLER VI 18-29.3N 093-20.6W.\n   AF. GULF DRILLER VIII 18-29.9N 094-00.4W.\n   AG. HILD 18-49.0N 091-46.0W.\n   AH. INDEPENDENCIA 1 19-02.5N 092-26.6W.\n   AI. INDEPENDENCIA 2 12-23.2N 070-08.5W.\n   AJ. IOLAIR 19-36.0N 092-14.1W.\n   AK. JACK ST MALO 26-14.1N 091-15.7W.\n   AL. (NEW POSITION) JOE DOUGLAS\n       10-07.3N 060-18.7W.\n   AM. KUKULKAN 18-16.4N 094-03.6W.\n   AN. LA COVADONGA 19-29.3N 091-57.9W.\n   AO. LA SANTA MARIA 18-36.8N 093-17.7W.\n   AP. LIZA DESTINY 08-00.7N 056-59.5W.\n   AQ. LIZA UNITY 08-00.6N 056-54.9W.\n   AR. MAD DOG 27-11.3N 090-16.1W.\n   AS. MARLIN TLP 29-06.5N 087-56.7W.\n   AT. MARS TLP 28-10.4N 089-13.4W.\n   AU. MAZU 18-18.9N 093-49.6W.\n   AV. MIAMTE MV34 18-24.3N 093-46.2W.\n   AW. NABARIMA 10-14.8N 062-09.0W.\n   AX. NFE PIONEER III 22-39.2N 097-40.8W.\n   AY. NJORD 19-15.9N 092-26.2W.\n   AZ. NOBLE BLACKHAWK 29-05.1N 087-57.6W.\n   AAA. NOBLE BLACKHORNET 27-13.4N 090-01.9W.\n   AAB. NOBLE BLACKLION 27-08.8N 090-19.1W.\n   AAC. (NEW POSITION) NOBLE BOB DOUGLAS\n        08-01.2N 056-46.1W.\n   AAD. (NEW POSITION) NOBLE DEVELOPER\n        07-45.0N 057-06.7W.\n   AAE. (NEW POSITION) NOBLE DON TAYLOR\n        07-57.6N 057-06.1W.\n   AAF. NOBLE GLOBETROTTER II 28-51.4N 090-07.4W.\n   AAG. (NEW POSITION) NOBLE SAM CROFT\n        07-59.6N 056-42.4W.\n   AAH. NOBLE STANLEY LAFOSSE 28-50.6N 087-51.6W.\n   AAI. (NEW POSITION) NOBLE TOM MADDEN\n        07-57.7N 056-41.3W.\n   AAJ. NOBLE VOYAGER 28-10.7N 089-07.0W.\n   AAK. OLYMPUS N88 28-09.6N 089-12.8W.\n   AAL. ONE GUYANA 07-57.4N 056-43.0W.\n   AAM. PAPALOAPAN 19-33.4N 092-12.9W.\n   AAN. PERRO NEGRO 10 18-20.2N 093-52.2W.\n   AAO. PIONEER 26-41.7N 090-30.6W.\n   AAP. PROSPERITY 08-11.7N 057-00.2W.\n   AAQ. (NEW POSITION) Q4000 27-43.3N 090-45.0W.\n   AAR. Q5000 27-09.6N 091-14.0W.\n   AAS. RALPH COFFMAN 10-14.8N 060-30.9W.\n   AAT. ROWAN RELENTLESS 07-34.5N 055-27.2W.\n   AAU. SANDUNGA 18-52.9N 091-49.0W.\n   AAV. SEAROSE FPSO 46-47.2N 048-00.8W.\n   AAW. SEVAN LOUISIANA 28-15.9N 088-50.6W.\n   AAX. SHELL WHALE 26-13.4N 094-40.4W.\n   AAY. (NEW POSITION) STENA CARRON\n        08-55.1N 057-19.3W.\n   AAZ. TABASCO 19-35.5N 092-16.3W.\n   AAAA. TAHITI SPAR 27-19.6N 090-42.9W.\n   AAAB. TERRA NOVA 46-28.3N 048-27.9W.\n   AAAC. THUNDER HORSE PDQ 28-11.4N 088-29.7W.\n   AAAD. TURRITELLA 26-25.7N 090-48.8W.\n   AAAE. TUXPAN 18-45.8N 091-45.7W.\n   AAAF. UXPANAPA 18-32.4N 093-17.7W.\n   AAAG. VALARIS DS-16 29-04.5N 087-55.6W.\n   AAAH. VITO FPU 28-01.5N 089-12.6W.\n   AAAI. WEST COURAGEOUS 19-10.3N 092-25.7W.\n   AAAJ. WEST INTREPID 19-34.6N 092-02.8W.\n   AAAK. (NEW POSITION) WEST NEPTUNE\n         28-25.2N 089-05.0W.\n   AAAL. (NEW POSITION) WEST VELA\n         26-19.2N 092-38.7W.\n   AAAM. WFD 400 28-41.0N 090-08.9W.\n   AAAN. YUNUEN 19-32.4N 092-10.5W.\n   AAAO. YUUM K'AK' NAAB 19-36.7N 092-17.9W.\n   AAAP. ZACATECAS 19-29.1N 091-57.1W.\n2. TO REPORT A MOBILE OFFSHORE DRILLING UNIT AS\n   PER IMO RESOLUTION A.1023(26), PARAGRAPH 11.5.1,\n   CONTACT NAVSAFETY@NGA.MIL SUBJ: MODU REPORT.\n3. CANCEL NAVAREA IV 1117/26.",
+   "headline": "NAVAREA IV MOBILE OFFSHORE DRILLING UNITS POSITIONS AT 031600Z DEC",
+   "text": "1. NAVAREA IV MOBILE OFFSHORE DRILLING UNITS\n   POSITIONS AT 031600Z DEC:\n   A. AGOSTO 12 19-23.0N 092-03.1W.\n   B. ARGOS PLATFORM 27-10.4N 090-22.0W.\n   C. ATLANTIS 19-23.9N 092-02.3W.\n   D. AUGER TLP 27-32.7N 092-26.6W.\n   E. BLUE EAGLE 18-31.8N 093-20.3W.\n   F. BORR RAN 18-20.4N 093-53.6W.\n   G. BORR SIF 07-08.3N 055-41.1W.\n   H. BP ATLANTIS PLATFORM 27-11.7N 090-01.6W.\n   I. CAMPECHE 19-33.7N 092-11.0W.\n   J. CENTENARIO GR 21-07.7N 097-08.1W.\n   K. CHIHUAHUA 19-17.7N 091-57.5W.\n   L. CME I 19-34.6N 092-02.7W.\n   M. CME II 18-34.4N 092-46.2W.\n   N. COATZACOALCOS 18-14.0N 094-12.9W.\n   O. CPOC MAGNOLIA 27-12.2N 092-12.2W.\n   P. DEEPWATER ATLAS 26-40.1N 091-33.5W.\n   Q. DEEPWATER CONQUEROR 27-19.0N 090-45.1W.\n   R. DEEPWATER INVICTUS 26-40.7N 092-34.6W.\n   S. DEEPWATER PONTUS 28-00.4N 089-09.7W.\n   T. (NEW POSITION) DEEPWATER POSEIDON\n      26-27.4N 090-46.2W.\n   U. DEEPWATER PROTEUS 27-32.0N 090-09.9W.\n   V. DEEPWATER THALASSA 25-45.0N 095-24.3W.\n   W. DEEPWATER TITAN 27-09.1N 091-12.7W.\n   X. DEFENDER 18-28.6N 094-01.9W.\n   Y. DEVELOPMENT DRILLER III 10-38.5N 061-39.0W.\n   Z. ERREA WITTU 07-59.5N 056-49.5W.\n   AA. ESSAR WILDCAT 18-51.5N 091-45.7W.\n   AB. FRIDA I 19-36.1N 092-31.6W.\n   AC. GALAR 18-44.5N 093-07.2W.\n   AD. GERSEMI 19-02.5N 092-14.8W.\n   AE. GULF DRILLER VI 18-29.3N 093-20.6W.\n   AF. GULF DRILLER VIII 18-29.9N 094-00.4W.\n   AG. HILD 18-49.0N 091-46.0W.\n   AH. INDEPENDENCIA 1 19-02.5N 092-26.6W.\n   AI. INDEPENDENCIA 2 12-23.2N 070-08.5W.\n   AJ. IOLAIR 19-36.0N 092-14.1W.\n   AK. JACK ST MALO 26-14.1N 091-15.7W.\n   AL. (NEW POSITION) JOE DOUGLAS\n       10-07.3N 060-18.7W.\n   AM. KUKULKAN 18-16.4N 094-03.6W.\n   AN. LA COVADONGA 19-29.3N 091-57.9W.\n   AO. LA SANTA MARIA 18-36.8N 093-17.7W.\n   AP. LIZA DESTINY 08-00.7N 056-59.5W.\n   AQ. LIZA UNITY 08-00.6N 056-54.9W.\n   AR. MAD DOG 27-11.3N 090-16.1W.\n   AS. MARLIN TLP 29-06.5N 087-56.7W.\n   AT. MARS TLP 28-10.4N 089-13.4W.\n   AU. MAZU 18-18.9N 093-49.6W.\n   AV. MIAMTE MV34 18-24.3N 093-46.2W.\n   AW. NABARIMA 10-14.8N 062-09.0W.\n   AX. NFE PIONEER III 22-39.2N 097-40.8W.\n   AY. NJORD 19-15.9N 092-26.2W.\n   AZ. NOBLE BLACKHAWK 29-05.1N 087-57.6W.\n   AAA. NOBLE BLACKHORNET 27-13.4N 090-01.9W.\n   AAB. NOBLE BLACKLION 27-08.8N 090-19.1W.\n   AAC. NOBLE BOB DOUGLAS 08-01.2N 056-46.1W.\n   AAD. NOBLE DEVELOPER 07-45.0N 057-06.7W.\n   AAE. (NEW POSITION) NOBLE DON TAYLOR\n        07-57.8N 057-07.1W.\n   AAF. NOBLE GLOBETROTTER II 28-51.4N 090-07.4W.\n   AAG. (NEW POSITION)NOBLE SAM CROFT\n        07-59.6N 056-42.4W.\n   AAH. (NEW POSITION) NOBLE STANLEY LAFOSSE\n        28-35.6N 088-20.2W.\n   AAI. (NEW POSITION) NOBLE TOM MADDEN\n        07-57.7N 056-41.3W.\n   AAJ. NOBLE VOYAGER 28-10.7N 089-07.0W.\n   AAK. OLYMPUS N88 28-09.6N 089-12.8W.\n   AAL. ONE GUYANA 07-57.4N 056-43.0W.\n   AAM. PAPALOAPAN 19-33.4N 092-12.9W.\n   AAN. PERRO NEGRO 10 18-20.2N 093-52.2W.\n   AAO. PIONEER 26-41.7N 090-30.6W.\n   AAP. PROSPERITY 08-11.7N 057-00.2W.\n   AAQ. Q4000 27-43.3N 090-45.0W. (NEW POSITION)\n   AAR. Q5000 27-09.6N 091-14.0W.\n   AAS. RALPH COFFMAN 10-14.8N 060-30.9W.\n   AAT. ROWAN RELENTLESS 07-34.5N 055-27.2W.\n   AAU. SANDUNGA 18-52.9N 091-49.0W.\n   AAV. SEAROSE FPSO 46-47.2N 048-00.8W.\n   AAW. SEVAN LOUISIANA 28-15.9N 088-50.6W.\n   AAX. SHELL WHALE 26-13.4N 094-40.4W.\n   AAY. STENA CARRON 08-55.1N 057-19.3W.\n   AAZ. TABASCO 19-35.5N 092-16.3W.\n   AAAA. TAHITI SPAR 27-19.6N 090-42.9W.\n   AAAB. TERRA NOVA 46-28.3N 048-27.9W.\n   AAAC. THUNDER HORSE PDQ 28-11.4N 088-29.7W.\n   AAAD. TURRITELLA 26-25.7N 090-48.8W.\n   AAAE. TUXPAN 18-45.8N 091-45.7W.\n   AAAF. UXPANAPA 18-32.4N 093-17.7W.\n   AAAG. VALARIS DS-16 29-04.5N 087-55.6W.\n   AAAH. VITO FPU 28-01.5N 089-12.6W.\n   AAAI. WEST COURAGEOUS 19-10.3N 092-25.7W.\n   AAAJ. WEST INTREPID 19-34.6N 092-02.8W.\n   AAAK. WEST NEPTUNE 28-25.2N 089-05.0W.\n   AAAL. (NEW POSITION) WEST VELA\n         26-19.2N 092-38.7W.\n   AAAM. WFD 400 28-41.0N 090-08.9W.\n   AAAN. YUNUEN 19-32.4N 092-10.5W.\n   AAAO. YUUM K'AK' NAAB 19-36.7N 092-17.9W.\n   AAAP. ZACATECAS 19-29.1N 091-57.1W.\n2. TO REPORT A MOBILE OFFSHORE DRILLING UNIT AS\n   PER IMO RESOLUTION A.1023(26), PARAGRAPH 11.5.1,\n   CONTACT NAVSAFETY@NGA.MIL SUBJ: MODU REPORT.\n3. CANCEL NAVAREA IV 1151/26.",
    "geometry": {
     "type": "MultiPoint",
     "coordinates": [
@@ -688,8 +345,8 @@
       28.007
      ],
      [
-      -94.773,
-      26.175
+      -90.77,
+      26.457
      ],
      [
       -90.165,
@@ -836,8 +493,8 @@
       7.75
      ],
      [
-      -57.102,
-      7.96
+      -57.118,
+      7.963
      ],
      [
       -90.123,
@@ -848,8 +505,8 @@
       7.993
      ],
      [
-      -87.86,
-      28.843
+      -88.337,
+      28.593
      ],
      [
       -56.688,
@@ -987,6 +644,63 @@
       -91.952,
       19.485
      ]
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "4-1170-2026",
+   "area": "NAVAREA IV",
+   "subregion": null,
+   "number": "NAVAREA IV 1170/2026",
+   "issued": "021822Z DEC 2026",
+   "authority": "",
+   "category": "other",
+   "sea": null,
+   "place": null,
+   "headline": "NGA NAVSAFETY WATCH E-MAIL NAVSAFETY@NGA.MIL UNUSABLE.",
+   "text": "NGA NAVSAFETY WATCH E-MAIL NAVSAFETY@NGA.MIL\nUNUSABLE. FOR URGENT SERVICE, CONTACT NGA\nNAVSAFETY VIA EMAIL AT\nNGA.NAVSAFETY@GMAIL.COM OR VIA PHONE AT\n571 557 5455, 800 362 6289.",
+   "geometry": null,
+   "cancel_at": null
+  },
+  {
+   "id": "4-1165-2026",
+   "area": "NAVAREA IV",
+   "subregion": null,
+   "number": "NAVAREA IV 1165/2026",
+   "issued": "292318Z NOV 2026",
+   "authority": "",
+   "category": "radio_service",
+   "sea": "North Atlantic",
+   "place": "Virginia",
+   "headline": "USCG REMOTE COMMUNICATION FACILITIY CHESAPEAKE 36-44.00N 076-01.00W VOBRA SERVICES OFF AIR.",
+   "text": "NORTH ATLANTIC.\nVIRGINIA.\nUSCG REMOTE COMMUNICATION FACILITIY\nCHESAPEAKE 36-44.00N 076-01.00W VOBRA\nSERVICES OFF AIR.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -76.017,
+     36.733
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "4-1156-2026",
+   "area": "NAVAREA IV",
+   "subregion": null,
+   "number": "NAVAREA IV 1156/2026",
+   "issued": "271236Z NOV 2026",
+   "authority": "",
+   "category": "search_and_rescue",
+   "sea": "North Atlantic",
+   "place": "Cuba",
+   "headline": "VESSEL SANK IN 23-05.00N 082-59.53W.",
+   "text": "NORTH ATLANTIC.\nSTRAITS OF FLORIDA.\nCUBA.\nVESSEL SANK IN 23-05.00N 082-59.53W.\nSEARCH AND RESCUE OPERATIONS IN PROGRESS IN\nVICINITY. VESSELS IN VICINITY REQUESTED TO KEEP A\nSHARP LOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -82.992,
+     23.083
     ]
    },
    "cancel_at": null
@@ -2055,27 +1769,6 @@
     ]
    },
    "cancel_at": null
-  },
-  {
-   "id": "4-832-2026",
-   "area": "NAVAREA IV",
-   "subregion": null,
-   "number": "NAVAREA IV 832/2026",
-   "issued": "271037Z AUG 2026",
-   "authority": "",
-   "category": "underwater_ops",
-   "sea": "North Atlantic",
-   "place": "Trinidad And Tobago",
-   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL 052200Z DEC BY M/V SEVEN SEAS IN 10-06.05N 060-17.51W.",
-   "text": "NORTH ATLANTIC.\nTRINIDAD AND TOBAGO.\n1. UNDERWATER OPERATIONS IN PROGRESS UNTIL\n   052200Z DEC BY M/V SEVEN SEAS\n   IN 10-06.05N 060-17.51W.\n   500 METER BERTH REQUESTED.\n2. CANCEL THIS MSG 052300Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -60.292,
-     10.101
-    ]
-   },
-   "cancel_at": "2026-12-05T23:00:00Z"
   },
   {
    "id": "4-817-2026",
@@ -3865,6 +3558,353 @@
    "cancel_at": null
   },
   {
+   "id": "12-869-2026",
+   "area": "NAVAREA XII",
+   "subregion": null,
+   "number": "NAVAREA XII 869/2026",
+   "issued": "060309Z DEC 2026",
+   "authority": "",
+   "category": "radio_service",
+   "sea": "North Pacific",
+   "place": "Oregon",
+   "headline": "USCG REMOTE COMMUNICATION FACILITY ASTORIA 46-10.00N 123-49.00W HF AND MF SERVICES OFF AIR 101300Z TO 101800Z DEC.",
+   "text": "NORTH PACIFIC.\nOREGON.\n1. USCG REMOTE COMMUNICATION FACILITY\n   ASTORIA 46-10.00N 123-49.00W HF AND\n   MF SERVICES OFF AIR 101300Z TO 101800Z DEC.\n2. CANCEL THIS MSG 101900Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.817,
+     46.167
+    ]
+   },
+   "cancel_at": "2026-12-10T19:00:00Z"
+  },
+  {
+   "id": "12-867-2026",
+   "area": "NAVAREA XII",
+   "subregion": null,
+   "number": "NAVAREA XII 867/2026",
+   "issued": "052107Z DEC 2026",
+   "authority": "",
+   "category": "cable_pipeline",
+   "sea": "North Pacific",
+   "place": null,
+   "headline": "CABLE OPERATIONS 06 THRU 19 DEC BY M/V GRACE WITHIN THREE MILES OF TRACKLINE JOINING 36-25.65N 130-29.00W, 34-42.70N 133-46.70W.",
+   "text": "NORTH PACIFIC.\n1. CABLE OPERATIONS 06 THRU 19 DEC\n   BY M/V GRACE WITHIN THREE MILES OF\n   TRACKLINE JOINING\n   36-25.65N 130-29.00W, 34-42.70N 133-46.70W.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 200001Z DEC 26.",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -130.483,
+      36.428
+     ],
+     [
+      -133.778,
+      34.712
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-20T00:01:00Z",
+   "corridor_half_width_m": [
+    5556
+   ]
+  },
+  {
+   "id": "12-866-2026",
+   "area": "NAVAREA XII",
+   "subregion": null,
+   "number": "NAVAREA XII 866/2026",
+   "issued": "032353Z DEC 2026",
+   "authority": "",
+   "category": "launch",
+   "sea": "North Pacific",
+   "place": "California",
+   "headline": "HAZARDOUS OPERATIONS, ROCKET LAUNCHING",
+   "text": "NORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:\n   A. 101350Z TO 101534Z DEC, ALTERNATE\n      1350Z TO 1534Z DAILY 11 THRU 15 AND\n      161351Z TO 161535Z DEC IN AREA BOUND BY\n      34-28.00N 120-28.00W, 33-33.00N 121-04.00W,\n      31-18.00N 123-36.00W, 31-33.00N 123-44.00W,\n      31-57.00N 123-32.00W, 32-45.00N 122-25.00W,\n      34-39.00N 120-49.00W, 34-46.00N 120-38.00W.\n   B. 101350Z TO 101553Z DEC, ALTERNATE\n      1350Z TO 1553 DAILY 11 THRU 15 DEC AND\n      161351Z TO 161554Z IN AREA BOUND BY\n      31-39.00N 123-59.00W, 31-33.00N 123-44.00W,\n      31-03.00N 123-27.00W, 30-49.00N 123-30.00W,\n      30-38.00N 123-56.00W, 30-44.00N 124-11.00W,\n      31-15.00N 124-28.00W, 31-28.00N 124-25.00W.\n2. CANCEL THIS MSG 161654Z DEC 26.",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -120.467,
+        34.467
+       ],
+       [
+        -121.067,
+        33.55
+       ],
+       [
+        -123.6,
+        31.3
+       ],
+       [
+        -123.733,
+        31.55
+       ],
+       [
+        -123.533,
+        31.95
+       ],
+       [
+        -122.417,
+        32.75
+       ],
+       [
+        -120.817,
+        34.65
+       ],
+       [
+        -120.633,
+        34.767
+       ],
+       [
+        -120.467,
+        34.467
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -123.983,
+        31.65
+       ],
+       [
+        -123.733,
+        31.55
+       ],
+       [
+        -123.45,
+        31.05
+       ],
+       [
+        -123.5,
+        30.817
+       ],
+       [
+        -123.933,
+        30.633
+       ],
+       [
+        -124.183,
+        30.733
+       ],
+       [
+        -124.467,
+        31.25
+       ],
+       [
+        -124.417,
+        31.467
+       ],
+       [
+        -123.983,
+        31.65
+       ]
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-16T16:54:00Z"
+  },
+  {
+   "id": "12-862-2026",
+   "area": "NAVAREA XII",
+   "subregion": null,
+   "number": "NAVAREA XII 862/2026",
+   "issued": "040856Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "North Pacific",
+   "place": "California",
+   "headline": "HAZARDOUS OPERATIONS 081500Z TO 110400Z DEC IN AREA WITHIN ONE MILE OF 33-01.82N 118-35.26W.",
+   "text": "NORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS 081500Z TO 110400Z DEC\n   IN AREA WITHIN ONE MILE OF 33-01.82N 118-35.26W.\n2. CANCEL THIS MSG 110500Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -118.588,
+       33.0467
+      ],
+      [
+       -118.5841,
+       33.0463
+      ],
+      [
+       -118.5804,
+       33.0454
+      ],
+      [
+       -118.577,
+       33.0438
+      ],
+      [
+       -118.574,
+       33.0418
+      ],
+      [
+       -118.5715,
+       33.0393
+      ],
+      [
+       -118.5696,
+       33.0364
+      ],
+      [
+       -118.5685,
+       33.0332
+      ],
+      [
+       -118.5681,
+       33.03
+      ],
+      [
+       -118.5685,
+       33.0268
+      ],
+      [
+       -118.5696,
+       33.0236
+      ],
+      [
+       -118.5715,
+       33.0207
+      ],
+      [
+       -118.574,
+       33.0182
+      ],
+      [
+       -118.577,
+       33.0162
+      ],
+      [
+       -118.5804,
+       33.0146
+      ],
+      [
+       -118.5841,
+       33.0137
+      ],
+      [
+       -118.588,
+       33.0133
+      ],
+      [
+       -118.5919,
+       33.0137
+      ],
+      [
+       -118.5956,
+       33.0146
+      ],
+      [
+       -118.599,
+       33.0162
+      ],
+      [
+       -118.602,
+       33.0182
+      ],
+      [
+       -118.6045,
+       33.0207
+      ],
+      [
+       -118.6064,
+       33.0236
+      ],
+      [
+       -118.6075,
+       33.0268
+      ],
+      [
+       -118.6079,
+       33.03
+      ],
+      [
+       -118.6075,
+       33.0332
+      ],
+      [
+       -118.6064,
+       33.0364
+      ],
+      [
+       -118.6045,
+       33.0393
+      ],
+      [
+       -118.602,
+       33.0418
+      ],
+      [
+       -118.599,
+       33.0438
+      ],
+      [
+       -118.5956,
+       33.0454
+      ],
+      [
+       -118.5919,
+       33.0463
+      ],
+      [
+       -118.588,
+       33.0467
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-11T05:00:00Z",
+   "radius_m": [
+    1852
+   ]
+  },
+  {
+   "id": "12-859-2026",
+   "area": "NAVAREA XII",
+   "subregion": null,
+   "number": "NAVAREA XII 859/2026",
+   "issued": "032105Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "North Pacific",
+   "place": "California",
+   "headline": "HAZARDOUS OPERATIONS 1500Z TO 0200Z DAILY 07 AND 10 DEC AND 081400Z TO 090100Z DEC, ALTERNATE 1500Z TO 0200Z DAILY 09 AND 12 DEC IN AREA BOUND BY 33-18.00N 120-",
+   "text": "NORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS 1500Z TO 0200Z DAILY\n   07 AND 10 DEC AND 081400Z TO 090100Z DEC,\n   ALTERNATE 1500Z TO 0200Z DAILY 09 AND 12 DEC\n   IN AREA BOUND BY\n   33-18.00N 120-19.00W, 33-41.00N 119-08.00W,\n   33-56.00N 119-16.00W, 33-33.00N 120-25.00W.\n2. CANCEL THIS MSG 130300Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -120.317,
+       33.3
+      ],
+      [
+       -119.133,
+       33.683
+      ],
+      [
+       -119.267,
+       33.933
+      ],
+      [
+       -120.417,
+       33.55
+      ],
+      [
+       -120.317,
+       33.3
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-13T03:00:00Z"
+  },
+  {
    "id": "12-858-2026",
    "area": "NAVAREA XII",
    "subregion": null,
@@ -4020,432 +4060,6 @@
     ]
    },
    "cancel_at": null
-  },
-  {
-   "id": "12-851-2026",
-   "area": "NAVAREA XII",
-   "subregion": null,
-   "number": "NAVAREA XII 851/2026",
-   "issued": "290400Z NOV 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "North Pacific",
-   "place": "South Pacific",
-   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 1547Z TO 1708Z DAILY 04 THRU 10 DEC IN AREA BOUND BY 15-14.00N 126-31.00W, 13-47.00N 124-19.00W, 04-42.00N 130-34.00W, 04-27.",
-   "text": "NORTH PACIFIC.\nSOUTH PACIFIC.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   1547Z TO 1708Z DAILY 04 THRU 10 DEC\n   IN AREA BOUND BY\n   15-14.00N 126-31.00W, 13-47.00N 124-19.00W,\n   04-42.00N 130-34.00W, 04-27.00S 136-40.00W,\n   03-00.00S 138-48.00W, 06-09.00N 132-46.00W.\n2. CANCEL THIS MSG 101808Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -126.517,
-       15.233
-      ],
-      [
-       -124.317,
-       13.783
-      ],
-      [
-       -130.567,
-       4.7
-      ],
-      [
-       -136.667,
-       -4.45
-      ],
-      [
-       -138.8,
-       -3.0
-      ],
-      [
-       -132.767,
-       6.15
-      ],
-      [
-       -126.517,
-       15.233
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-10T18:08:00Z"
-  },
-  {
-   "id": "12-850-2026",
-   "area": "NAVAREA XII",
-   "subregion": null,
-   "number": "NAVAREA XII 850/2026",
-   "issued": "271827Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Pacific",
-   "place": "California",
-   "headline": "HAZARDOUS OPERATIONS 290600Z NOV THRU 041930Z DEC IN AREAS BOUND BY",
-   "text": "NORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS 290600Z NOV\n   THRU 041930Z DEC IN AREAS BOUND BY:\n   A. 35-27.00N 124-45.00W, 35-27.00N 122-54.00W,\n      34-15.00N 122-54.00W, 34-15.00N 124-45.00W.\n   B. 35-09.00N 129-15.00W, 35-09.00N 125-45.00W,\n      34-48.00N 125-45.00W, 34-48.00N 129-15.00W.\n   C. 35-15.00N 134-45.00W, 35-15.00N 131-45.00W,\n      34-48.00N 131-45.00W, 34-48.00N 134-45.00W.\n   D. 32-39.00N 163-30.00W, 32-39.00N 160-30.00W,\n      31-30.00N 160-30.00W, 31-30.00N 163-30.00W.\n   E. 16-15.00N 158-45.00E, 16-15.00N 156-45.00E,\n      18-15.00N 156-45.00E, 18-15.00N 158-45.00E.\n2. CANCEL THIS MSG 042030Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -124.75,
-        35.45
-       ],
-       [
-        -122.9,
-        35.45
-       ],
-       [
-        -122.9,
-        34.25
-       ],
-       [
-        -124.75,
-        34.25
-       ],
-       [
-        -124.75,
-        35.45
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -129.25,
-        35.15
-       ],
-       [
-        -125.75,
-        35.15
-       ],
-       [
-        -125.75,
-        34.8
-       ],
-       [
-        -129.25,
-        34.8
-       ],
-       [
-        -129.25,
-        35.15
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -134.75,
-        35.25
-       ],
-       [
-        -131.75,
-        35.25
-       ],
-       [
-        -131.75,
-        34.8
-       ],
-       [
-        -134.75,
-        34.8
-       ],
-       [
-        -134.75,
-        35.25
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -163.5,
-        32.65
-       ],
-       [
-        -160.5,
-        32.65
-       ],
-       [
-        -160.5,
-        31.5
-       ],
-       [
-        -163.5,
-        31.5
-       ],
-       [
-        -163.5,
-        32.65
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        158.75,
-        16.25
-       ],
-       [
-        156.75,
-        16.25
-       ],
-       [
-        156.75,
-        18.25
-       ],
-       [
-        158.75,
-        18.25
-       ],
-       [
-        158.75,
-        16.25
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T20:30:00Z"
-  },
-  {
-   "id": "12-849-2026",
-   "area": "NAVAREA XII",
-   "subregion": null,
-   "number": "NAVAREA XII 849/2026",
-   "issued": "271806Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Pacific",
-   "place": "California",
-   "headline": "HAZARDOUS OPERATIONS 1500Z TO 0100Z DAILY 03 THRU 05 DEC IN AREAS BOUND BY",
-   "text": "NORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS 1500Z TO 0100Z DAILY\n   03 THRU 05 DEC IN AREAS BOUND BY:\n   A. 32-52.10N 123-24.10W, 32-37.10N 124-57.30W,\n      32-13.60N 124-51.80W, 32-28.60N 123-19.00W.\n   B. 33-17.12N 119-31.70W, 33-20.27N 119-40.16W,\n      33-22.00N 119-47.43W, 33-19.13N 119-54.50W,\n      33-10.80N 120-19.36W, 33-06.87N 120-18.52W,\n      33-07.42N 119-44.72W, 33-09.45N 119-37.88W,\n      33-13.92N 119-32.62W.\n2. CANCEL THIS MSG 060200Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -123.402,
-        32.868
-       ],
-       [
-        -124.955,
-        32.618
-       ],
-       [
-        -124.863,
-        32.227
-       ],
-       [
-        -123.317,
-        32.477
-       ],
-       [
-        -123.402,
-        32.868
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -119.528,
-        33.285
-       ],
-       [
-        -119.669,
-        33.338
-       ],
-       [
-        -119.79,
-        33.367
-       ],
-       [
-        -119.908,
-        33.319
-       ],
-       [
-        -120.323,
-        33.18
-       ],
-       [
-        -120.309,
-        33.114
-       ],
-       [
-        -119.745,
-        33.124
-       ],
-       [
-        -119.631,
-        33.157
-       ],
-       [
-        -119.544,
-        33.232
-       ],
-       [
-        -119.528,
-        33.285
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-06T02:00:00Z"
-  },
-  {
-   "id": "12-847-2026",
-   "area": "NAVAREA XII",
-   "subregion": null,
-   "number": "NAVAREA XII 847/2026",
-   "issued": "252116Z NOV 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "North Pacific",
-   "place": "California",
-   "headline": "HAZARDOUS OPERATIONS, ROCKET LAUNCHING",
-   "text": "NORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:\n   A. 022030Z TO 022353Z DEC, ALTERNATE\n      032016Z TO 032339Z, 042002Z TO 042325Z,\n      051948Z TO 052311Z, 061934Z TO 062257Z,\n      071920Z TO 072243Z AND\n      081906Z TO 082229Z DEC IN AREAS BOUND BY\n      34-19.00N 120-34.00W, 34-27.00N 120-37.00W,\n      34-36.00N 120-39.00W, 34-40.00N 120-38.00W,\n      34-31.00N 120-18.00W, 34-12.00N 120-06.00W,\n      33-15.00N 119-38.00W, 32-30.00N 119-18.00W,\n      32-05.00N 119-08.00W, 32-05.00N 119-09.00W.\n   B. 022030Z TO 022354Z DEC, ALTERNATE\n      032016Z TO 032340Z, 042002Z TO 042326Z,\n      051948Z TO 052312Z, 061934Z TO 062258Z,\n      071920Z TO 072244Z AND\n      081906Z TO 082230Z DEC IN AREA BOUND BY\n      30-26.00N 118-31.00W, 31-23.00N 118-47.00W,\n      30-46.00N 118-15.00W, 29-48.00N 117-39.00W,\n      29-52.00N 117-54.00W, 29-35.00N 118-12.00W.\n   C. 022030Z TO 030013Z DEC, ALTERNATE\n      032016Z TO 032359Z, 042002Z TO 042345Z,\n      051948Z TO 052331Z, 061934Z TO 062317Z,\n      071920Z TO 072303Z AND\n      081906Z TO 082249Z DEC IN AREA BOUND BY\n      29-15.00N 118-02.00W, 29-24.00N 118-08.00W,\n      29-35.00N 118-12.00W, 29-52.00N 117-54.00W,\n      29-48.00N 117-39.00W, 29-36.00N 117-16.00W,\n      28-50.00N 117-19.00W, 28-15.00N 117-19.00W,\n      28-16.00N 117-21.00W, 28-50.00N 117-49.00W,\n      29-02.00N 117-59.00W.\n2. CANCEL THIS MSG 082349Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -120.567,
-        34.317
-       ],
-       [
-        -120.617,
-        34.45
-       ],
-       [
-        -120.65,
-        34.6
-       ],
-       [
-        -120.633,
-        34.667
-       ],
-       [
-        -120.3,
-        34.517
-       ],
-       [
-        -120.1,
-        34.2
-       ],
-       [
-        -119.633,
-        33.25
-       ],
-       [
-        -119.3,
-        32.5
-       ],
-       [
-        -119.133,
-        32.083
-       ],
-       [
-        -119.15,
-        32.083
-       ],
-       [
-        -120.567,
-        34.317
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -118.517,
-        30.433
-       ],
-       [
-        -118.783,
-        31.383
-       ],
-       [
-        -118.25,
-        30.767
-       ],
-       [
-        -117.65,
-        29.8
-       ],
-       [
-        -117.9,
-        29.867
-       ],
-       [
-        -118.2,
-        29.583
-       ],
-       [
-        -118.517,
-        30.433
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -118.033,
-        29.25
-       ],
-       [
-        -118.133,
-        29.4
-       ],
-       [
-        -118.2,
-        29.583
-       ],
-       [
-        -117.9,
-        29.867
-       ],
-       [
-        -117.65,
-        29.8
-       ],
-       [
-        -117.267,
-        29.6
-       ],
-       [
-        -117.317,
-        28.833
-       ],
-       [
-        -117.317,
-        28.25
-       ],
-       [
-        -117.35,
-        28.267
-       ],
-       [
-        -117.817,
-        28.833
-       ],
-       [
-        -117.983,
-        29.033
-       ],
-       [
-        -118.033,
-        29.25
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-08T23:49:00Z"
   },
   {
    "id": "12-846-2026",
@@ -5542,95 +5156,754 @@
    "cancel_at": null
   },
   {
-   "id": "A-2444-2026",
+   "id": "A-2474-2026",
    "area": "HYDROLANT",
    "subregion": null,
-   "number": "HYDROLANT 2444/2026",
-   "issued": "031335Z DEC 2026",
+   "number": "HYDROLANT 2474/2026",
+   "issued": "071833Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "North Atlantic",
+   "place": "Morocco",
+   "headline": "HAZARDOUS OPERATIONS 080001Z TO 082359Z DEC IN ARE BOUND BY 33-41.00N 008-03.00W, 33-41.00N 008-27.00W, 33-50.50N 008-23.90W, 33-58.60N 008-14.30W, 34-01.00N 00",
+   "text": "NORTH ATLANTIC.\nMOROCCO.\n1. HAZARDOUS OPERATIONS 080001Z TO 082359Z DEC\n   IN ARE BOUND BY\n   33-41.00N 008-03.00W, 33-41.00N 008-27.00W,\n   33-50.50N 008-23.90W, 33-58.60N 008-14.30W,\n   34-01.00N 008-03.00W.\n2. CANCEL THIS MSG 090100Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -8.05,
+       33.683
+      ],
+      [
+       -8.45,
+       33.683
+      ],
+      [
+       -8.398,
+       33.842
+      ],
+      [
+       -8.238,
+       33.977
+      ],
+      [
+       -8.05,
+       34.017
+      ],
+      [
+       -8.05,
+       33.683
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-09T01:00:00Z"
+  },
+  {
+   "id": "A-2473-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2473/2026",
+   "issued": "071528Z DEC 2026",
    "authority": "",
    "category": "ice",
    "sea": "South Atlantic",
    "place": "South Shetland Islands",
    "headline": "ICEBERGS REPORTED IN",
-   "text": "SOUTH ATLANTIC.\nSCOTIA SEA.\nSOUTH SHETLAND ISLANDS.\n1. ICEBERGS REPORTED IN:\n   A. A81, 53-34.00S 036-24.00W.\n   B. D33B, 55-22.00S 035-45.00W.\n   C. D33A, 64-35.00S 055-07.00W.\n   D. D35, 60-02.00S 042-53.00W.\n   E. D33D, 63-37.00S 055-26.00W.\n   F. A83, 59-06.00S 048-23.00W.\n   G. A85, 54-50.00S 043-23.00W.\n   H. D32, 58-23.00S 039-22.00W.\n   I. 54-52.00S 040-34.00W.\n   J. 58-53.00S 040-21.00W.\n   K. 60-20.00S 056-50.00W.\n   L. 61-40.00S 054-00.00W.\n   M. 59-31.00S 043-23.00W.\n   N. 61-52.00S 054-14.00W.\n   O. 64-08.00S 054-00.00W.\n   P. 63-22.00S 052-33.00W.\n   Q. 60-51.00S 043-51.00W.\n   R. 64-06.00S 066-07.00W.\n2. CANCEL THIS MSG 041406Z DEC 26.",
+   "text": "SOUTH ATLANTIC.\nSCOTIA SEA.\nSOUTH SHETLAND ISLANDS.\n1. ICEBERGS REPORTED IN:\n   A. A81, 53-29.00S 036-21.00W.\n   B. D33B, 55-22.00S 035-45.00W.\n   C. D33A, 64-38.00S 055-09.00W.\n   D. D35, 59-53.00S 042-49.00W.\n   E. D33D, 63-39.00S 055-09.00W.\n   F. A83, 59-20.00S 048-04.00W.\n   G. A85, 54-10.00S 042-54.00W.\n   H. D32, 58-18.00S 039-02.00W.\n   I. 54-52.00S 040-34.00W.\n   J. 61-48.00S 053-47.00W.\n   K. 59-24.00S 043-18.00W.\n   L. 61-55.00S 053-59.00W.\n   M. 64-01.00S 053-51.00W.\n   N. 63-17.00S 052-40.00W.\n   O. 60-51.00S 043-51.00W.\n   P. 63-56.00S 065-48.00W.\n2. CANCEL THIS MSG 081528Z DEC 26.",
    "geometry": {
     "type": "MultiPoint",
     "coordinates": [
      [
-      -36.4,
-      -53.567
+      -36.35,
+      -53.483
      ],
      [
       -35.75,
       -55.367
      ],
      [
-      -55.117,
-      -64.583
+      -55.15,
+      -64.633
      ],
      [
-      -42.883,
-      -60.033
+      -42.817,
+      -59.883
      ],
      [
-      -55.433,
-      -63.617
+      -55.15,
+      -63.65
      ],
      [
-      -48.383,
-      -59.1
+      -48.067,
+      -59.333
      ],
      [
-      -43.383,
-      -54.833
+      -42.9,
+      -54.167
      ],
      [
-      -39.367,
-      -58.383
+      -39.033,
+      -58.3
      ],
      [
       -40.567,
       -54.867
      ],
      [
-      -40.35,
-      -58.883
+      -53.783,
+      -61.8
      ],
      [
-      -56.833,
-      -60.333
+      -43.3,
+      -59.4
      ],
      [
-      -54.0,
-      -61.667
+      -53.983,
+      -61.917
      ],
      [
-      -43.383,
-      -59.517
+      -53.85,
+      -64.017
      ],
      [
-      -54.233,
-      -61.867
-     ],
-     [
-      -54.0,
-      -64.133
-     ],
-     [
-      -52.55,
-      -63.367
+      -52.667,
+      -63.283
      ],
      [
       -43.85,
       -60.85
      ],
      [
-      -66.117,
-      -64.1
+      -65.8,
+      -63.933
      ]
     ]
    },
-   "cancel_at": "2026-12-04T14:06:00Z"
+   "cancel_at": "2026-12-08T15:28:00Z"
+  },
+  {
+   "id": "A-2471-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2471/2026",
+   "issued": "061656Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "North Atlantic",
+   "place": "Western Sahara",
+   "headline": "HAZARDOUS OPERATIONS 110001Z TO 112359Z DEC IN AREA BOUND BY 23-35.00N 017-00.00W, 23-35.08N 017-21.75W, 23-44.54N 017-19.04W, 23-52.58N 017-10.39W, 23-55.07N 0",
+   "text": "NORTH ATLANTIC.\nWESTERN SAHARA.\n1. HAZARDOUS OPERATIONS 110001Z TO 112359Z DEC\n   IN AREA BOUND BY\n   23-35.00N 017-00.00W, 23-35.08N 017-21.75W,\n   23-44.54N 017-19.04W, 23-52.58N 017-10.39W,\n   23-55.07N 017-00.00W, 23-35.00N 017-00.00W.\n2. CANCEL THIS MSG 120100Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -17.0,
+       23.583
+      ],
+      [
+       -17.363,
+       23.585
+      ],
+      [
+       -17.317,
+       23.742
+      ],
+      [
+       -17.173,
+       23.876
+      ],
+      [
+       -17.0,
+       23.918
+      ],
+      [
+       -17.0,
+       23.583
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-12T01:00:00Z"
+  },
+  {
+   "id": "A-2469-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2469/2026",
+   "issued": "061454Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "North Atlantic",
+   "place": "Morocco",
+   "headline": "HAZARDOUS OPERATIONS 080001Z TO 082359Z DEC IN AREA BOUND BY 26-50.00N 014-00.00W, 26-50.00N 014-22.36W, 26-57.65N 014-20.62W, 27-04.27N 014-15.70W, 27-08.60N 0",
+   "text": "NORTH ATLANTIC.\nMOROCCO.\n1. HAZARDOUS OPERATIONS 080001Z TO 082359Z DEC\n   IN AREA BOUND BY\n   26-50.00N 014-00.00W, 26-50.00N 014-22.36W,\n   26-57.65N 014-20.62W, 27-04.27N 014-15.70W,\n   27-08.60N 014-08.43W, 27-10.00N 014-00.00W.\n2. CANCEL THIS MSG 090100Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -14.0,
+       26.833
+      ],
+      [
+       -14.373,
+       26.833
+      ],
+      [
+       -14.344,
+       26.961
+      ],
+      [
+       -14.262,
+       27.071
+      ],
+      [
+       -14.14,
+       27.143
+      ],
+      [
+       -14.0,
+       27.167
+      ],
+      [
+       -14.0,
+       26.833
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-09T01:00:00Z"
+  },
+  {
+   "id": "A-2467-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2467/2026",
+   "issued": "052342Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS 0800Z TO 1800Z DAILY 07 THRU 21 DEC BY M/V COMANDO B AND M/V LV MANGAS IN 20-23.60S 040-09.68W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS 0800Z TO 1800Z\n   DAILY 07 THRU 21 DEC BY M/V COMANDO B\n   AND M/V LV MANGAS IN 20-23.60S 040-09.68W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 211900Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.161,
+     -20.393
+    ]
+   },
+   "cancel_at": "2026-12-21T19:00:00Z"
+  },
+  {
+   "id": "A-2466-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2466/2026",
+   "issued": "052321Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS 0800Z TO 1800Z DAILY 07 THRU 21 DEC BY M/V AM SHRADDHA M/V COMANDO B IN 20-23.80S 040-09.27W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS 0800Z TO 1800Z\n   DAILY 07 THRU 21 DEC BY M/V AM SHRADDHA\n   M/V COMANDO B IN 20-23.80S 040-09.27W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 211900Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.154,
+     -20.397
+    ]
+   },
+   "cancel_at": "2026-12-21T19:00:00Z"
+  },
+  {
+   "id": "A-2465-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2465/2026",
+   "issued": "052304Z DEC 2026",
+   "authority": "",
+   "category": "cable_pipeline",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "SURVEY OPERATIONS 07 THRU 21 DEC BY TUG C ITAJAI, M/V OCEAN MERMAID, M/V RAMFORM TITAN AND M/V DRS IPANEMA TOWING TEN 10000 METER LONG CABLES IN AREA BOUND BY 3",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. SURVEY OPERATIONS 07 THRU 21 DEC\n   BY TUG C ITAJAI, M/V OCEAN MERMAID,\n   M/V RAMFORM TITAN AND M/V DRS IPANEMA\n   TOWING TEN 10000 METER LONG CABLES\n   IN AREA BOUND BY\n   35-44.52S 050-08.24W, 34-38.29S 051-57.40W,\n   34-37.27S 051-59.20W, 34-17.30S 051-37.31W,\n   34-11.71S 051-36.50W, 33-39.37S 051-03.34W,\n   33-36.40S 050-50.45W, 33-21.95S 050-33.57W,\n   33-06.34S 050-28.58W, 32-20.33S 050-13.41W,\n   31-31.23S 049-50.13W, 31-17.58S 049-36.35W,\n   30-58.57S 049-17.26W, 30-54.47S 049-13.26W,\n   32-30.47S 046-56.35W, 33-16.40S 047-35.25W,\n   34-35.59S 048-55.47W.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROLANT 2428/26.\n3. CANCEL THIS MSG 220001Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -50.137,
+       -35.742
+      ],
+      [
+       -51.957,
+       -34.638
+      ],
+      [
+       -51.987,
+       -34.621
+      ],
+      [
+       -51.622,
+       -34.288
+      ],
+      [
+       -51.608,
+       -34.195
+      ],
+      [
+       -51.056,
+       -33.656
+      ],
+      [
+       -50.841,
+       -33.607
+      ],
+      [
+       -50.559,
+       -33.366
+      ],
+      [
+       -50.476,
+       -33.106
+      ],
+      [
+       -50.224,
+       -32.339
+      ],
+      [
+       -49.836,
+       -31.52
+      ],
+      [
+       -49.606,
+       -31.293
+      ],
+      [
+       -49.288,
+       -30.976
+      ],
+      [
+       -49.221,
+       -30.908
+      ],
+      [
+       -46.939,
+       -32.508
+      ],
+      [
+       -47.587,
+       -33.273
+      ],
+      [
+       -48.925,
+       -34.593
+      ],
+      [
+       -50.137,
+       -35.742
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-22T00:01:00Z"
+  },
+  {
+   "id": "A-2464-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2464/2026",
+   "issued": "052015Z DEC 2026",
+   "authority": "",
+   "category": "wreck",
+   "sea": "North Atlantic",
+   "place": null,
+   "headline": "DERELICT VESSEL, RIGID INFLATABLE, ADRIFT IN VICINITY 35-04.44N 008-38.72W AT 051300Z DEC.",
+   "text": "NORTH ATLANTIC.\n1. DERELICT VESSEL, RIGID INFLATABLE, ADRIFT\n   IN VICINITY 35-04.44N 008-38.72W\n   AT 051300Z DEC.\n   REPORTS TO NAVAREA II,\n   E-MAIL: COORD.NAVAREA2@SHOM.FR.\n2. CANCEL THIS MSG 082015Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8.645,
+     35.074
+    ]
+   },
+   "cancel_at": "2026-12-08T20:15:00Z"
+  },
+  {
+   "id": "A-2461-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2461/2026",
+   "issued": "050119Z DEC 2026",
+   "authority": "",
+   "category": "drilling_survey",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "SURVEY OPERATIONS IN PROGRESS UNTIL 132000Z DEC BY M/V VICTORIA M IN AREA BOUND BY 03-43.45S 038-26.94W, 03-31.85S 038-01.83W, 03-33.70S 038-00.50W, 03-45.55S 0",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. SURVEY OPERATIONS IN PROGRESS\n   UNTIL 132000Z DEC BY M/V VICTORIA M\n   IN AREA BOUND BY\n   03-43.45S 038-26.94W, 03-31.85S 038-01.83W,\n   03-33.70S 038-00.50W, 03-45.55S 038-25.89W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 132100Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -38.449,
+       -3.724
+      ],
+      [
+       -38.031,
+       -3.531
+      ],
+      [
+       -38.008,
+       -3.562
+      ],
+      [
+       -38.431,
+       -3.759
+      ],
+      [
+       -38.449,
+       -3.724
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-13T21:00:00Z"
+  },
+  {
+   "id": "A-2460-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2460/2026",
+   "issued": "050101Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL 170300Z DEC BY M/V SIEM PILOT IN 22-38.07S 040-05.62W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS IN PROGRESS UNTIL\n   170300Z DEC BY M/V SIEM PILOT\n   IN 22-38.07S 040-05.62W.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROLANT 2452/26.\n3. CANCEL THIS MSG 170400Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.094,
+     -22.634
+    ]
+   },
+   "cancel_at": "2026-12-17T04:00:00Z"
+  },
+  {
+   "id": "A-2459-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2459/2026",
+   "issued": "042300Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Baltic Sea",
+   "place": "Lithuania",
+   "headline": "HAZARDOUS OPERATIONS 090800Z TO 091400Z DEC IN VICINITY 55-29.60N 020-51.00E.",
+   "text": "BALTIC SEA.\nLITHUANIA.\n1. HAZARDOUS OPERATIONS 090800Z TO 091400Z DEC\n   IN VICINITY 55-29.60N 020-51.00E.\n2. CANCEL THIS MSG 091500Z DEC 26.\n\n041659 DEC 26.\nHYDROLANT 2457/26.\n1. HYDROLANT WARNINGS IN FORCE AS OF 041659 DEC.\n   ALL THE INFORCE WARNINGS ARE LISTED HERE.\n   2456/2026, 2455/2026, 2454/2026, 2453/2026,\n   2452/2026, 2451/2026, 2450/2026, 2449/2026,\n   2447/2026, 2446/2026, 2445/2026, 2443/2026,\n   2442/2026, 2441/2026, 2438/2026, 2437/2026,\n   2435/2026, 2428/2026, 2427/2026, 2426/2026,\n   2415/2026, 2414/2026, 2413/2026, 2410/2026,\n   2408/2026, 2405/2026, 2400/2026, 2399/2026,\n   2398/2026, 2397/2026, 2396/2026, 2394/2026,\n   2389/2026, 2379/2026, 2378/2026, 2373/2026,\n   2369/2026, 2362/2026, 2355/2026, 2353/2026,\n   2343/2026, 2340/2026, 2338/2026, 2328/2026,\n   2326/2026, 2323/2026, 2314/2026, 2310/2026,\n   2305/2026, 2299/2026, 2292/2026, 2291/2026,\n   2280/2026, 2267/2026, 2227/2026, 2203/2026,\n   2185/2026, 2182/2026, 2160/2026, 2151/2026,\n   2112/2026, 2109/2026, 2099/2026, 2038/2026,\n   1978/2026, 1907/2026, 1898/2026, 1784/2026,\n   1739/2026, 1699/2026, 1698/2026, 1634/2026,\n   1545/2026, 1541/2026, 1529/2026, 1525/2026,\n   1457/2026, 1279/2026, 1258/2026, 986/2026,\n   585/2026, 582/2026, 238/2026, 237/2026,\n   236/2026.\n   1204/2025, 915/2025, 87/2025.\n   2607/2024, 2306/2024, 2088/2024, 2005/2024,\n   682/2024.\n   2452/2023, 2017/2023.\n   838/2022, 564/2022.\n2. THE COMPLETE TEXT OF ALL IN-FORCE HYDROLANT\n   BROADCAST WARNINGS ARE AVAILABLE ON THE NGA\n   MARITIME SAFETY INFORMATION WEBSITE AT:\n   MSI.NGA.MIL/NAVWARNINGS.\n   ALTERNATIVELY, THESE MAY BE REQUESTED BY E-MAIL\n   FROM NGA AT NAVSAFETY@NGA.MIL.\n3. CANCEL HYDROLANT 2293/26, 2361/26, 2391/26, 2403/26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.85,
+     55.493
+    ]
+   },
+   "cancel_at": "2026-12-09T15:00:00Z"
+  },
+  {
+   "id": "A-2455-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2455/2026",
+   "issued": "040955Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS 1100Z TO 2100Z DAILY 05 THRU 19 DEC BY M/V BBG YULIN AND M/V COMANDO B IN 20-19.33S 040-07.93W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS 1100Z TO 2100Z\n   DAILY 05 THRU 19 DEC BY M/V BBG YULIN\n   AND M/V COMANDO B IN 20-19.33S 040-07.93W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 192200Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.132,
+     -20.322
+    ]
+   },
+   "cancel_at": "2026-12-19T22:00:00Z"
+  },
+  {
+   "id": "A-2454-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2454/2026",
+   "issued": "040946Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS 1100Z TO 2100Z DAILY 05 THRU 19 DEC BY M/V LOWLANDS CONCORD AND M/V COMANDO B IN 20-23.47S 040-09.88W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS 1100Z TO 2100Z\n   DAILY 05 THRU 19 DEC BY M/V LOWLANDS CONCORD\n   AND M/V COMANDO B IN 20-23.47S 040-09.88W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 192200Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.165,
+     -20.391
+    ]
+   },
+   "cancel_at": "2026-12-19T22:00:00Z"
+  },
+  {
+   "id": "A-2453-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2453/2026",
+   "issued": "040942Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS 1100Z TO 2100Z DAILY 05 THRU 19 DEC BY M/V COMANDO B AND M/V CAPTAIN HADDOCK IN 20-23.52S 040-09.63W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS 1100Z TO 2100Z\n   DAILY 05 THRU 19 DEC BY M/V COMANDO B\n   AND M/V CAPTAIN HADDOCK\n   IN 20-23.52S 040-09.63W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 192200Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.16,
+     -20.392
+    ]
+   },
+   "cancel_at": "2026-12-19T22:00:00Z"
+  },
+  {
+   "id": "A-2451-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2451/2026",
+   "issued": "040935Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "HAZARDOUS OPERATIONS 090900Z TO 092000Z DEC IN AREA WITHIN 15 MILES OF 13-31.00S 038-19.00W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. HAZARDOUS OPERATIONS 090900Z TO 092000Z DEC\n   IN AREA WITHIN 15 MILES OF 13-31.00S 038-19.00W.\n2. CANCEL THIS MSG 092100Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -38.317,
+       -13.2672
+      ],
+      [
+       -38.2669,
+       -13.272
+      ],
+      [
+       -38.2187,
+       -13.2862
+      ],
+      [
+       -38.1742,
+       -13.3093
+      ],
+      [
+       -38.1353,
+       -13.3403
+      ],
+      [
+       -38.1034,
+       -13.3782
+      ],
+      [
+       -38.0796,
+       -13.4214
+      ],
+      [
+       -38.065,
+       -13.4683
+      ],
+      [
+       -38.0601,
+       -13.517
+      ],
+      [
+       -38.065,
+       -13.5657
+      ],
+      [
+       -38.0796,
+       -13.6126
+      ],
+      [
+       -38.1034,
+       -13.6558
+      ],
+      [
+       -38.1353,
+       -13.6937
+      ],
+      [
+       -38.1742,
+       -13.7247
+      ],
+      [
+       -38.2187,
+       -13.7478
+      ],
+      [
+       -38.2669,
+       -13.762
+      ],
+      [
+       -38.317,
+       -13.7668
+      ],
+      [
+       -38.3671,
+       -13.762
+      ],
+      [
+       -38.4153,
+       -13.7478
+      ],
+      [
+       -38.4598,
+       -13.7247
+      ],
+      [
+       -38.4987,
+       -13.6937
+      ],
+      [
+       -38.5306,
+       -13.6558
+      ],
+      [
+       -38.5544,
+       -13.6126
+      ],
+      [
+       -38.569,
+       -13.5657
+      ],
+      [
+       -38.5739,
+       -13.517
+      ],
+      [
+       -38.569,
+       -13.4683
+      ],
+      [
+       -38.5544,
+       -13.4214
+      ],
+      [
+       -38.5306,
+       -13.3782
+      ],
+      [
+       -38.4987,
+       -13.3403
+      ],
+      [
+       -38.4598,
+       -13.3093
+      ],
+      [
+       -38.4153,
+       -13.2862
+      ],
+      [
+       -38.3671,
+       -13.272
+      ],
+      [
+       -38.317,
+       -13.2672
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-09T21:00:00Z",
+   "radius_m": [
+    27780.0
+   ]
+  },
+  {
+   "id": "A-2449-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2449/2026",
+   "issued": "040156Z DEC 2026",
+   "authority": "",
+   "category": "drilling_survey",
+   "sea": "North Atlantic",
+   "place": "Brazil",
+   "headline": "SURVEY OPERATIONS IN PROGRESS UNTIL 19 DEC BY TUG GARNIER SAMPAIO AND VESSEL TENENTE CASTELO IN AREA BOUND BY 01-15.40N 049-38.37W, 01-19.14N 049-29.57W, 00-58.",
+   "text": "NORTH ATLANTIC.\nBRAZIL.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL\n   19 DEC BY TUG GARNIER SAMPAIO AND\n   VESSEL TENENTE CASTELO IN AREA BOUND BY\n   01-15.40N 049-38.37W, 01-19.14N 049-29.57W,\n   00-58.80N 049-32.24W, 00-50.90N 049-44.99W,\n   00-54.61N 049-48.89W, 00-58.47N 049-53.05W.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROLANT 2448/26.\n3. CANCEL THIS MSG 200001Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -49.639,
+       1.257
+      ],
+      [
+       -49.493,
+       1.319
+      ],
+      [
+       -49.537,
+       0.98
+      ],
+      [
+       -49.75,
+       0.848
+      ],
+      [
+       -49.815,
+       0.91
+      ],
+      [
+       -49.884,
+       0.975
+      ],
+      [
+       -49.639,
+       1.257
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-20T00:01:00Z"
+  },
+  {
+   "id": "A-2445-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2445/2026",
+   "issued": "032209Z DEC 2026",
+   "authority": "",
+   "category": "radio_service",
+   "sea": "North Sea",
+   "place": "England",
+   "headline": "SOUTHWOLD LIGHT 52-19.60N 001-40.90E UNRELIABLE.",
+   "text": "NORTH SEA.\nENGLAND.\nSOUTHWOLD LIGHT 52-19.60N 001-40.90E\nUNRELIABLE.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.682,
+     52.327
+    ]
+   },
+   "cancel_at": null
   },
   {
    "id": "A-2443-2026",
@@ -5786,37 +6059,6 @@
    "cancel_at": null
   },
   {
-   "id": "A-2440-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2440/2026",
-   "issued": "030403Z DEC 2026",
-   "authority": "",
-   "category": "ice",
-   "sea": "South Atlantic",
-   "place": "Antarctica",
-   "headline": "ICEBERGS REPORTED IN",
-   "text": "SOUTH ATLANTIC.\nSCOTIA SEA.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A84, 68-30.00S 087-18.60W.\n   B. A85, 55-15.00S 044-06.00W.\n   C. D33A, 64-35.40S 055-19.20W.\n2. CANCEL THIS MSG 040403Z DEC 26.",
-   "geometry": {
-    "type": "MultiPoint",
-    "coordinates": [
-     [
-      -87.31,
-      -68.5
-     ],
-     [
-      -44.1,
-      -55.25
-     ],
-     [
-      -55.32,
-      -64.59
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T04:03:00Z"
-  },
-  {
    "id": "A-2438-2026",
    "area": "HYDROLANT",
    "subregion": null,
@@ -5827,7 +6069,7 @@
    "sea": null,
    "place": null,
    "headline": "NGA MARITIME DISSEMINATION ADVISORY",
-   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. NGA IS EXPERIENCING WEBSITE OUTAGES FOR WWW\n   AND NIPR SITES.\n   THIS AFFECTS DNC, ENC, CPENC, NAVIGATIONAL\n   WARNINGS, AND NAUTICAL PRODUCTS.\n   WEBSITES IMPACTED ARE DNC, MSI, MCDP, AND\n   ESYNC. TO DOWNLOAD AFFECTED PRODUCTS, USE:\n   NIPR INTELDOCS\n   (HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-E070-4770-868A-71E0D4E410C1)\n   SIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\n   SIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\n   IF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\n   REQUESTS FOR DIRECT DOWNLOADS\n   VIA DOD SAFE, PLEASE CONTACT NGA.NAVSAFETY@GMAIL.COM\n   OR 571 557 5455.\n2. CANCEL HYDROLANT 2423/26.",
+   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. NGA IS EXPERIENCING WEBSITE OUTAGES FOR WWW\nAND NIPR SITES.\nTHIS AFFECTS DNC, ENC, CPENC, NAVIGATIONAL\nWARNINGS, AND NAUTICAL PRODUCTS.\nWEBSITES IMPACTED ARE DNC, MSI, MCDP, AND\nESYNC. TO DOWNLOAD AFFECTED PRODUCTS, USE:\nNIPR INTELDOCS\n(HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-E070-4770-868A-71E0D4E410C1)\nSIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\nSIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\nIF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\nREQUESTS FOR DIRECT DOWNLOADS\nVIA DOD SAFE, PLEASE CONTACT NGA.NAVSAFETY@GMAIL.COM\nOR 571 557 5455.\n2. CANCEL HYDROLANT 2423/26.",
    "geometry": null,
    "cancel_at": null
   },
@@ -5886,144 +6128,6 @@
     ]
    },
    "cancel_at": "2026-12-07T22:00:00Z"
-  },
-  {
-   "id": "A-2432-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2432/2026",
-   "issued": "020117Z DEC 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Atlantic",
-   "place": "Western Sahara",
-   "headline": "HAZARDOUS OPERATIONS 030001Z TO 032359Z DEC IN AREA BOUND BY 23-35.00N 017-00.00W, 23-35.08N 017-21.75W, 23-44.54N 017-19.04W, 23-52.58N 017-10.39W, 23-55.07N 0",
-   "text": "NORTH ATLANTIC.\nWESTERN SAHARA.\n1. HAZARDOUS OPERATIONS 030001Z TO\n   032359Z DEC IN AREA BOUND BY\n   23-35.00N 017-00.00W, 23-35.08N 017-21.75W,\n   23-44.54N 017-19.04W, 23-52.58N 017-10.39W,\n   23-55.07N 017-00.00W.\n2. CANCEL THIS MSG 040100Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -17.0,
-       23.583
-      ],
-      [
-       -17.363,
-       23.585
-      ],
-      [
-       -17.317,
-       23.742
-      ],
-      [
-       -17.173,
-       23.876
-      ],
-      [
-       -17.0,
-       23.918
-      ],
-      [
-       -17.0,
-       23.583
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T01:00:00Z"
-  },
-  {
-   "id": "A-2428-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2428/2026",
-   "issued": "010105Z DEC 2026",
-   "authority": "",
-   "category": "cable_pipeline",
-   "sea": "South Atlantic",
-   "place": "Brazil",
-   "headline": "SURVEY OPERATIONS IN PROGRESS UNTIL 07 DEC BY M/V RAMFORM TITAN, VESSEL C.ITAJAI, M/V DRS IPANEMA AND M/V OCEAN MERMAID TOWING TEN 10000 METER LONG CABLES IN AR",
-   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 07 DEC\n   BY M/V RAMFORM TITAN, VESSEL C.ITAJAI,\n   M/V DRS IPANEMA AND M/V OCEAN MERMAID\n   TOWING TEN 10000 METER LONG CABLES\n   IN AREA BOUND BY\n   35-44.52S 050-08.24W, 34-38.29S 051-57.40W,\n   34-37.27S 051-59.20W, 34-17.30S 051-37.31W,\n   34-11.71S 051-36.50W, 33-39.37S 051-03.34W,\n   33-36.40S 050-50.45W, 33-21.95S 050-33.57W,\n   33-06.34S 050-28.58W, 32-20.33S 050-13.41W,\n   31-31.23S 049-50.13W, 31-17.58S 049-36.35W,\n   30-58.57S 049-17.26W, 30-54.47S 049-13.26W,\n   32-30.47S 046-56.35W, 33-16.40S 047-35.25W,\n   34-35.59S 048-55.47W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 080001Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -50.137,
-       -35.742
-      ],
-      [
-       -51.957,
-       -34.638
-      ],
-      [
-       -51.987,
-       -34.621
-      ],
-      [
-       -51.622,
-       -34.288
-      ],
-      [
-       -51.608,
-       -34.195
-      ],
-      [
-       -51.056,
-       -33.656
-      ],
-      [
-       -50.841,
-       -33.607
-      ],
-      [
-       -50.559,
-       -33.366
-      ],
-      [
-       -50.476,
-       -33.106
-      ],
-      [
-       -50.224,
-       -32.339
-      ],
-      [
-       -49.836,
-       -31.52
-      ],
-      [
-       -49.606,
-       -31.293
-      ],
-      [
-       -49.288,
-       -30.976
-      ],
-      [
-       -49.221,
-       -30.908
-      ],
-      [
-       -46.939,
-       -32.508
-      ],
-      [
-       -47.587,
-       -33.273
-      ],
-      [
-       -48.925,
-       -34.593
-      ],
-      [
-       -50.137,
-       -35.742
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-08T00:01:00Z"
   },
   {
    "id": "A-2427-2026",
@@ -6230,137 +6334,6 @@
    "cancel_at": null
   },
   {
-   "id": "A-2419-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2419/2026",
-   "issued": "300841Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Atlantic",
-   "place": "Morocco",
-   "headline": "HAZARDOUS OPERATIONS 030001Z TO 040001Z DEC IN AREA BOUND BY 26-50.00N 014-00.00W, 26-50.00N 014-22.36W, 26-57.65N 014-20.62W, 27-04.27N 014-15.70W, 27-08.60N 0",
-   "text": "NORTH ATLANTIC.\nMOROCCO.\n1. HAZARDOUS OPERATIONS\n   030001Z TO 040001Z DEC IN AREA BOUND BY\n   26-50.00N 014-00.00W, 26-50.00N 014-22.36W,\n   26-57.65N 014-20.62W, 27-04.27N 014-15.70W,\n   27-08.60N 014-08.43W, 27-10.00N 014-00.00W.\n2. CANCEL THIS MSG 040101Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -14.0,
-       26.833
-      ],
-      [
-       -14.373,
-       26.833
-      ],
-      [
-       -14.344,
-       26.961
-      ],
-      [
-       -14.262,
-       27.071
-      ],
-      [
-       -14.14,
-       27.143
-      ],
-      [
-       -14.0,
-       27.167
-      ],
-      [
-       -14.0,
-       26.833
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T01:01:00Z"
-  },
-  {
-   "id": "A-2415-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2415/2026",
-   "issued": "291318Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "South Atlantic",
-   "place": "Brazil",
-   "headline": "HAZARDOUS OPERATIONS 040700Z TO 042200Z DEC IN AREA BOUND BY 23-44.20S 041-40.30W, 24-25.70S 041-21.00W, 24-29.40S 042-39.60W, 23-46.30S 042-25.00W.",
-   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. HAZARDOUS OPERATIONS 040700Z TO 042200Z DEC\n   IN AREA BOUND BY\n   23-44.20S 041-40.30W, 24-25.70S 041-21.00W,\n   24-29.40S 042-39.60W, 23-46.30S 042-25.00W.\n2. CANCEL THIS MSG 042300Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -41.672,
-       -23.737
-      ],
-      [
-       -41.35,
-       -24.428
-      ],
-      [
-       -42.66,
-       -24.49
-      ],
-      [
-       -42.417,
-       -23.772
-      ],
-      [
-       -41.672,
-       -23.737
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T23:00:00Z"
-  },
-  {
-   "id": "A-2414-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2414/2026",
-   "issued": "291314Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "South Atlantic",
-   "place": "Brazil",
-   "headline": "HAZARDOUS OPERATIONS 040700Z TO 042200Z DEC IN AREA BOUND BY 23-20.60S 041-10.50W, 23-44.30S 040-28.80W, 24-25.70S 041-21.00W, 23-44.20S 041-40.30W.",
-   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. HAZARDOUS OPERATIONS 040700Z TO 042200Z DEC\n   IN AREA BOUND BY\n   23-20.60S 041-10.50W, 23-44.30S 040-28.80W,\n   24-25.70S 041-21.00W, 23-44.20S 041-40.30W.\n2. CANCEL THIS MSG 042300Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -41.175,
-       -23.343
-      ],
-      [
-       -40.48,
-       -23.738
-      ],
-      [
-       -41.35,
-       -24.428
-      ],
-      [
-       -41.672,
-       -23.737
-      ],
-      [
-       -41.175,
-       -23.343
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T23:00:00Z"
-  },
-  {
    "id": "A-2413-2026",
    "area": "HYDROLANT",
    "subregion": null,
@@ -6380,75 +6353,6 @@
     ]
    },
    "cancel_at": "2026-12-14T19:00:00Z"
-  },
-  {
-   "id": "A-2410-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2410/2026",
-   "issued": "281339Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "South Atlantic",
-   "place": "Brazil",
-   "headline": "HAZARDOUS OPERATIONS 1000Z TO 2130Z DAILY 02 THRU 04 DEC IN AREA BOUND BY 05-53.44S 035-09.75W, 05-38.82S 035-03.20W, 05-33.00S 034-52.91W, 05-35.41S 034-26.85W",
-   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. HAZARDOUS OPERATIONS 1000Z TO 2130Z DAILY\n   02 THRU 04 DEC IN AREA BOUND BY\n   05-53.44S 035-09.75W, 05-38.82S 035-03.20W,\n   05-33.00S 034-52.91W, 05-35.41S 034-26.85W,\n   05-41.13S 034-15.18W, 05-56.49S 034-13.35W,\n   06-20.19S 034-36.13W, 06-17.52S 034-54.47W,\n   06-12.53S 034-58.33W, 05-58.26S 035-05.35W,\n   05-56.03S 035-09.85W.\n2. CANCEL HYDROLANT 2395/26.\n3. CANCEL THIS MSG 042230Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -35.163,
-       -5.891
-      ],
-      [
-       -35.053,
-       -5.647
-      ],
-      [
-       -34.882,
-       -5.55
-      ],
-      [
-       -34.447,
-       -5.59
-      ],
-      [
-       -34.253,
-       -5.686
-      ],
-      [
-       -34.222,
-       -5.941
-      ],
-      [
-       -34.602,
-       -6.337
-      ],
-      [
-       -34.908,
-       -6.292
-      ],
-      [
-       -34.972,
-       -6.209
-      ],
-      [
-       -35.089,
-       -5.971
-      ],
-      [
-       -35.164,
-       -5.934
-      ],
-      [
-       -35.163,
-       -5.891
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T22:30:00Z"
   },
   {
    "id": "A-2408-2026",
@@ -6691,47 +6595,6 @@
    "cancel_at": null
   },
   {
-   "id": "A-2391-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2391/2026",
-   "issued": "270054Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "South Atlantic",
-   "place": "Brazil",
-   "headline": "HAZARDOUS OPERATIONS 011500Z TO 102100Z DEC IN AREA BOUND BY 30-15.00S 049-54.50W, 30-15.00S 050-06.75W, 31-15.00S 050-42.34W, 31-15.00S 050-26.24W.",
-   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. HAZARDOUS OPERATIONS 011500Z TO\n   102100Z DEC IN AREA BOUND BY\n   30-15.00S 049-54.50W, 30-15.00S 050-06.75W,\n   31-15.00S 050-42.34W, 31-15.00S 050-26.24W.\n2. CANCEL THIS MSG 102200Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -49.908,
-       -30.25
-      ],
-      [
-       -50.112,
-       -30.25
-      ],
-      [
-       -50.706,
-       -31.25
-      ],
-      [
-       -50.437,
-       -31.25
-      ],
-      [
-       -49.908,
-       -30.25
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-10T22:00:00Z"
-  },
-  {
    "id": "A-2389-2026",
    "area": "HYDROLANT",
    "subregion": null,
@@ -6928,27 +6791,6 @@
     ]
    },
    "cancel_at": "2028-11-23T00:01:00Z"
-  },
-  {
-   "id": "A-2361-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2361/2026",
-   "issued": "240156Z NOV 2026",
-   "authority": "",
-   "category": "aids_to_navigation",
-   "sea": "South Atlantic",
-   "place": "Brazil",
-   "headline": "ILHA DA PAZ LIGHT 26-10.63S 048-29.09W UNLIT UNTIL 22 MAY 27.",
-   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. ILHA DA PAZ LIGHT 26-10.63S 048-29.09W UNLIT\n   UNTIL 22 MAY 27.\n2. CANCEL THIS MSG 230001Z MAY 27.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -48.485,
-     -26.177
-    ]
-   },
-   "cancel_at": "2027-05-23T00:01:00Z"
   },
   {
    "id": "A-2355-2026",
@@ -7413,27 +7255,6 @@
    "cancel_at": null
   },
   {
-   "id": "A-2293-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2293/2026",
-   "issued": "141844Z NOV 2026",
-   "authority": "",
-   "category": "search_and_rescue",
-   "sea": "Strait Of Gibraltar",
-   "place": "Spain",
-   "headline": "F/V CAPTAIN MUSTAPHA, BLUE HULL, SIX PERSONS ON BOARD, UNREPORTED.",
-   "text": "STRAIT OF GIBRALTAR.\nSPAIN.\nF/V CAPTAIN MUSTAPHA, BLUE HULL, SIX PERSONS ON BOARD, UNREPORTED.\nLAST KNOWN POSITION IN VICINITY STRAIT OF GIBRALTAR\n(35-57.00N 005-30.00W) AT 130900Z NOV.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO MRCC MOROCCO,\nPHONE: 2125 3762 5877,\nEMAIL: MRCC.MOROCCO@MARITIMERESCUE.GOV.MA.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -5.5,
-     35.95
-    ]
-   },
-   "cancel_at": null
-  },
-  {
    "id": "A-2292-2026",
    "area": "HYDROLANT",
    "subregion": null,
@@ -7453,33 +7274,6 @@
     ]
    },
    "cancel_at": null
-  },
-  {
-   "id": "A-2291-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2291/2026",
-   "issued": "141610Z NOV 2026",
-   "authority": "",
-   "category": "cable_pipeline",
-   "sea": "North Atlantic",
-   "place": "Gibraltar",
-   "headline": "PIPELINE OPERATIONS 18 NOV THRU 05 DEC BY M/V STRIL SERVER ALONG TRACKLINE JOINING 36-06.64N 005-52.21W, 35-45.14N 005-56.96W.",
-   "text": "NORTH ATLANTIC.\nSTRAIT OF GIBRALTAR.\nGIBRALTAR.\n1. PIPELINE OPERATIONS 18 NOV THRU 05 DEC\n   BY M/V STRIL SERVER ALONG TRACKLINE JOINING\n   36-06.64N 005-52.21W, 35-45.14N 005-56.96W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 060001Z DEC 26.",
-   "geometry": {
-    "type": "LineString",
-    "coordinates": [
-     [
-      -5.87,
-      36.111
-     ],
-     [
-      -5.949,
-      35.752
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-06T00:01:00Z"
   },
   {
    "id": "A-2280-2026",
@@ -8738,27 +8532,6 @@
     ]
    },
    "cancel_at": "2027-08-22T00:01:00Z"
-  },
-  {
-   "id": "A-1545-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 1545/2026",
-   "issued": "101439Z AUG 2026",
-   "authority": "",
-   "category": "radio_service",
-   "sea": "North Atlantic",
-   "place": "Azores",
-   "headline": "MF/HF VOICE AND DSC SERVICES FROM AZORES STATIONS 37-47.65N 25-49.42W OFF AIR.",
-   "text": "NORTH ATLANTIC.\nAZORES.\n1. MF/HF VOICE AND DSC SERVICES FROM AZORES STATIONS\n    37-47.65N 25-49.42W OFF AIR.\n2. CANCEL HYDROLANT 1527/26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -25.824,
-     37.794
-    ]
-   },
-   "cancel_at": null
   },
   {
    "id": "A-1541-2026",
@@ -10432,135 +10205,63 @@
    ]
   },
   {
-   "id": "P-3596-2026",
+   "id": "P-3634-2026",
    "area": "HYDROPAC",
    "subregion": null,
-   "number": "HYDROPAC 3596/2026",
-   "issued": "031513Z DEC 2026",
+   "number": "HYDROPAC 3634/2026",
+   "issued": "071547Z DEC 2026",
    "authority": "",
-   "category": "underwater_ops",
-   "sea": "Bass Strait",
-   "place": "Australia",
-   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNITL FUTHER NOTICE BY M/V SEA1 AQUAMARINE ALONG TRACKLINE JOINING 38-01.57S 148-27.03E, 38-00.25S 148-26.64E.",
-   "text": "BASS STRAIT.\nAUSTRALIA.\n1. UNDERWATER OPERATIONS IN PROGRESS UNITL FUTHER\n   NOTICE BY M/V SEA1 AQUAMARINE ALONG TRACKLINE JOINING\n   38-01.57S 148-27.03E, 38-00.25S 148-26.64E.\n   ONE MILE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3595/26.",
+   "category": "cable_pipeline",
+   "sea": "Arabian Sea",
+   "place": "Pakistan",
+   "headline": "CABLE OPERATIONS IN PROGRESS UNTIL FUTHER NOTICE BY CABLESHIP MARAM IN AREA BOUND BY 24-42.51N 066-40.61E, 24-43.53N 066-40.29E, 24-41.96N 066-34.64E, 24-40.93N",
+   "text": "ARABIAN SEA.\nPAKISTAN.\n1. CABLE OPERATIONS IN PROGRESS UNTIL\n   FUTHER NOTICE BY CABLESHIP MARAM\n   IN AREA BOUND BY\n   24-42.51N 066-40.61E, 24-43.53N 066-40.29E,\n   24-41.96N 066-34.64E, 24-40.93N 066-35.01E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3561/26.",
    "geometry": {
-    "type": "LineString",
+    "type": "Polygon",
     "coordinates": [
      [
-      148.451,
-      -38.026
-     ],
-     [
-      148.444,
-      -38.004
+      [
+       66.677,
+       24.709
+      ],
+      [
+       66.671,
+       24.726
+      ],
+      [
+       66.577,
+       24.699
+      ],
+      [
+       66.584,
+       24.682
+      ],
+      [
+       66.677,
+       24.709
+      ]
      ]
     ]
    },
    "cancel_at": null
   },
   {
-   "id": "P-3594-2026",
+   "id": "P-3633-2026",
    "area": "HYDROPAC",
    "subregion": null,
-   "number": "HYDROPAC 3594/2026",
-   "issued": "031304Z DEC 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Eastern Indian Ocean",
-   "place": "Reunion",
-   "headline": "MILITARY EXERCISE 090001Z TO 092359Z DEC IN AREA BOUND BY 21-00.00S 055-00.00E, 20-55.00S 055-00.00E, 20-55.00S 054-54.00E, 21-00.00S 054-54.00E.",
-   "text": "EASTERN INDIAN OCEAN.\nREUNION.\n1. MILITARY EXERCISE 090001Z TO 092359Z DEC\n   IN AREA BOUND BY\n   21-00.00S 055-00.00E, 20-55.00S 055-00.00E,\n   20-55.00S 054-54.00E, 21-00.00S 054-54.00E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 100001Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       55.0,
-       -21.0
-      ],
-      [
-       55.0,
-       -20.917
-      ],
-      [
-       54.9,
-       -20.917
-      ],
-      [
-       54.9,
-       -21.0
-      ],
-      [
-       55.0,
-       -21.0
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-10T00:01:00Z"
-  },
-  {
-   "id": "P-3593-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3593/2026",
-   "issued": "031042Z DEC 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Bay Of Bengal",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 040230Z TO 040530Z DEC IN AREA BOUND BY 16-59.30N 082-57.10E, 17-14.40N 082-57.10E, 17-14.40N 083-16.60E, 16-59.30N 083-16.60E.",
-   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 040230Z TO 040530Z DEC\n   IN AREA BOUND BY\n   16-59.30N 082-57.10E, 17-14.40N 082-57.10E,\n   17-14.40N 083-16.60E, 16-59.30N 083-16.60E.\n2. CANCEL THIS MSG 040630Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       82.952,
-       16.988
-      ],
-      [
-       82.952,
-       17.24
-      ],
-      [
-       83.277,
-       17.24
-      ],
-      [
-       83.277,
-       16.988
-      ],
-      [
-       82.952,
-       16.988
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T06:30:00Z"
-  },
-  {
-   "id": "P-3592-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3592/2026",
-   "issued": "031034Z DEC 2026",
+   "number": "HYDROPAC 3633/2026",
+   "issued": "071247Z DEC 2026",
    "authority": "",
    "category": "cable_pipeline",
    "sea": "Arabian Sea",
    "place": "India",
-   "headline": "PIPELINE OPERATIONS IN PROGRESS UNTIL 01 FEB 27 BY M/V ORION LAXMI, M/V SEAMEC II AND M/V FUGRO MAPPER IN AREAS BOUND BY",
-   "text": "ARABIAN SEA.\nGULF OF KHAMBHAT.\nINDIA.\n1. PIPELINE OPERATIONS IN PROGRESS UNTIL\n   01 FEB 27 BY M/V ORION LAXMI, M/V SEAMEC II\n   AND M/V FUGRO MAPPER IN AREAS BOUND BY:\n   A. 20-21.93N 071-18.12E, 20-27.62N 072-27.79E,\n      20-00.87N 072-27.20E, 20-01.97N 071-19.79E.\n   B. 19-41.00N 071-06.00E, 19-41.07N 071-06.86E,\n      19-40.69N 071-36.43E, 19-12.14N 071-35.97E,\n      19-12.00N 071-35.00E, 19-12.00N 071-06.00E.\n   C. 19-03.38N 072-06.96E, 19-03.25N 072-14.56E,\n      18-58.38N 072-14.46E, 18-58.51N 072-06.87E.\n   D. 18-36.49N 072-10.51E, 18-36.34N 072-19.25E,\n      18-29.63N 072-19.12E, 18-29.78N 072-10.39E.\n   E. 19-01.56N 071-35.73E, 19-01.47N 071-41.95E,\n      18-56.38N 071-41.87E, 18-56.47N 071-35.65E.\n   F. 19-24.28N 071-55.82E, 19-23.94N 072-16.01E,\n      19-08.52N 072-15.70E, 19-08.86N 071-55.54E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3361/26.\n3. CANCEL THIS MSG 020001Z FEB 27.",
+   "headline": "PIPELINE OPERATIONS IN PROGRESS UNTIL 01 FEB 27 BY M/V SEAMEC III, M/V SEAMEC II, M/V SEAMEC PRINCESS, M/V FUGRO MAPPER AND M/V ORION LAXMI IN AREAS BOUND BY: A",
+   "text": "ARABIAN SEA.\nGULF OF KHAMBHAT.\nINDIA.\n1. PIPELINE OPERATIONS IN PROGRESS UNTIL 01 FEB 27\n   BY M/V SEAMEC III, M/V SEAMEC II, M/V SEAMEC PRINCESS,\n   M/V FUGRO MAPPER AND M/V ORION LAXMI\n   IN AREAS BOUND BY:\n   A. 20-27.62N 072-27.79E, 20-00.87N 072-27.20E,\n      20-01.97N 071-19.79E, 20-21.93N 071-18.12E.\n   B. 19-41.00N 071-06.00E, 19-41.07N 071-06.86E,\n      19-40.69N 071-36.43E, 19-12.14N 071-35.97E,\n      19-12.00N 071-35.00E, 19-12.00N 071-06.00E.\n   C. 19-03.38N 072-06.96E, 19-03.25N 072-14.56E,\n      18-58.38N 072-14.46E, 18-58.51N 072-06.87E.\n   D. 18-36.49N 072-10.51E, 18-36.34N 072-19.25E,\n      18-29.63N 072-19.12E, 18-29.78N 072-10.39E.\n   E. 19-01.56N 071-35.73E, 19-01.47N 071-41.95E,\n       18-56.38N 071-41.87E, 18-56.47N 071-35.65E.\n   F. 19-24.28N 071-55.82E, 19-23.94N 072-16.01E,\n      19-08.52N 072-15.70E, 19-08.86N 071-55.54E.\n   G. 19-02.77N 071-42.67E, 19-02.67N 071-48.89E,\n      18-57.58N 071-48.80E, 18-57.67N 071-42.59E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3617/26.\n3. CANCEL THIS MSG 020001Z FEB 27.",
    "geometry": {
     "type": "MultiPolygon",
     "coordinates": [
      [
       [
-       [
-        71.302,
-        20.366
-       ],
        [
         72.463,
         20.46
@@ -10576,6 +10277,10 @@
        [
         71.302,
         20.366
+       ],
+       [
+        72.463,
+        20.46
        ]
       ]
      ],
@@ -10706,51 +10411,907 @@
         19.405
        ]
       ]
+     ],
+     [
+      [
+       [
+        71.711,
+        19.046
+       ],
+       [
+        71.815,
+        19.044
+       ],
+       [
+        71.813,
+        18.96
+       ],
+       [
+        71.71,
+        18.961
+       ],
+       [
+        71.711,
+        19.046
+       ]
+      ]
      ]
     ]
    },
    "cancel_at": "2027-02-02T00:01:00Z"
   },
   {
-   "id": "P-3591-2026",
+   "id": "P-3632-2026",
    "area": "HYDROPAC",
    "subregion": null,
-   "number": "HYDROPAC 3591/2026",
-   "issued": "031021Z DEC 2026",
+   "number": "HYDROPAC 3632/2026",
+   "issued": "071159Z DEC 2026",
    "authority": "",
-   "category": "military",
-   "sea": "Bay Of Bengal",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 070030Z TO 071030Z DEC IN AREA BOUND BY 17-42.00N 083-53.00E, 17-31.00N 084-10.00E, 17-14.00N 083-58.00E, 17-25.00N 083-41.00E.",
-   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 070030Z TO 071030Z DEC\n   IN AREA BOUND BY\n   17-42.00N 083-53.00E, 17-31.00N 084-10.00E,\n   17-14.00N 083-58.00E, 17-25.00N 083-41.00E.\n2. CANCEL THIS MSG 071130Z DEC 26.",
+   "category": "drilling_survey",
+   "sea": "Eastern Indian Ocean",
+   "place": "Sri Lanka",
+   "headline": "SURVEY OPERATIONS 08 DEC THRU 19 JAN 27 BY M/V SW DUCHESS IN AREA BOUND BY 07-38.00N 078-40.00E, 07-27.00N 078-35.00E, 07-01.00N 078-08.00E, 07-33.00N 077-40.00",
+   "text": "EASTERN INDIAN OCEAN.\nGULF OF MANNAR.\nSRI LANKA.\n1. SURVEY OPERATIONS 08 DEC THRU 19 JAN 27\n   BY M/V SW DUCHESS IN AREA BOUND BY\n   07-38.00N 078-40.00E, 07-27.00N 078-35.00E,\n   07-01.00N 078-08.00E, 07-33.00N 077-40.00E,\n   08-05.00N 078-16.00E.\n   SEVEN MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 200001Z JAN 27.",
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       83.883,
-       17.7
+       78.667,
+       7.633
       ],
       [
-       84.167,
-       17.517
+       78.583,
+       7.45
       ],
       [
-       83.967,
-       17.233
+       78.133,
+       7.017
       ],
       [
-       83.683,
-       17.417
+       77.667,
+       7.55
       ],
       [
-       83.883,
-       17.7
+       78.267,
+       8.083
+      ],
+      [
+       78.667,
+       7.633
       ]
      ]
     ]
    },
-   "cancel_at": "2026-12-07T11:30:00Z"
+   "cancel_at": "2027-01-20T00:01:00Z"
+  },
+  {
+   "id": "P-3631-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3631/2026",
+   "issued": "071141Z DEC 2026",
+   "authority": "",
+   "category": "drilling_survey",
+   "sea": "Arabian Sea",
+   "place": "India",
+   "headline": "SURVEY OPERATIONS 08 THRU 18 DEC BY M/V SAMUDRA SHAUDHIKAMA IN AREA BOUND BY 16-13.82N 072-57.87E, 16-17.17N 073-10.96E, 15-54.34N 073-17.08E, 15-51.48N 073-03.",
+   "text": "ARABIAN SEA.\nINDIA.\n1. SURVEY OPERATIONS 08 THRU 18 DEC BY\n   M/V SAMUDRA SHAUDHIKAMA\n   IN AREA BOUND BY\n   16-13.82N 072-57.87E, 16-17.17N 073-10.96E,\n   15-54.34N 073-17.08E, 15-51.48N 073-03.91E.\n   WIDE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3626/26, 3629/26.\n3. CANCEL THIS MSG 190001Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.965,
+       16.23
+      ],
+      [
+       73.183,
+       16.286
+      ],
+      [
+       73.285,
+       15.906
+      ],
+      [
+       73.065,
+       15.858
+      ],
+      [
+       72.965,
+       16.23
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-19T00:01:00Z"
+  },
+  {
+   "id": "P-3630-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3630/2026",
+   "issued": "071111Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Andaman Sea",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 0830Z TO 1030Z DAILY 09 AND 11 DEC IN AREA BOUND BY 12-50.00N 093-40.00E, 12-50.00N 094-10.00E, 13-00.00N 094-10.00E, 13-00.00N 093-40.00E.",
+   "text": "ANDAMAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 0830Z TO 1030Z DAILY\n   09 AND 11 DEC IN AREA BOUND BY\n   12-50.00N 093-40.00E, 12-50.00N 094-10.00E,\n   13-00.00N 094-10.00E, 13-00.00N 093-40.00E.\n2. CANCEL THIS MSG 111130Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       93.667,
+       12.833
+      ],
+      [
+       94.167,
+       12.833
+      ],
+      [
+       94.167,
+       13.0
+      ],
+      [
+       93.667,
+       13.0
+      ],
+      [
+       93.667,
+       12.833
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-11T11:30:00Z"
+  },
+  {
+   "id": "P-3628-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3628/2026",
+   "issued": "070458Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "North Pacific",
+   "place": "Guam",
+   "headline": "HAZARDOUS OPERATIONS 0100Z TO 1300Z DAILY 08 THRU 10 DEC IN VICINITY 13-23.90N 144-39.28E.",
+   "text": "NORTH PACIFIC.\nGUAM.\n1. HAZARDOUS OPERATIONS 0100Z TO 1300Z\n   DAILY 08 THRU 10 DEC IN VICINITY\n   13-23.90N 144-39.28E.\n2. CANCEL THIS MSG 101400Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.655,
+     13.398
+    ]
+   },
+   "cancel_at": "2026-12-10T14:00:00Z"
+  },
+  {
+   "id": "P-3627-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3627/2026",
+   "issued": "070440Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "North Pacific",
+   "place": "Guam",
+   "headline": "HAZARDOUS OPERATIONS, LIVE FIRING 0100Z TO 0600Z DAILY 08 THRU 11 DEC IN AREA BOUND BY 13-39.12N 144-52.14E, 13-38.61N 144-52.84E, 13-38.57N 144-52.88E, 13-39.9",
+   "text": "NORTH PACIFIC.\nGUAM.\n1. HAZARDOUS OPERATIONS, LIVE FIRING\n   0100Z TO 0600Z DAILY 08 THRU 11 DEC\n   IN AREA BOUND BY\n   13-39.12N 144-52.14E, 13-38.61N 144-52.84E,\n   13-38.57N 144-52.88E, 13-39.91N 144-53.62E,\n   13-40.43N 144-52.72E, 13-40.11N 144-52.12E.\n2. CANCEL THIS MSG 110700Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       144.869,
+       13.652
+      ],
+      [
+       144.881,
+       13.643
+      ],
+      [
+       144.881,
+       13.643
+      ],
+      [
+       144.894,
+       13.665
+      ],
+      [
+       144.879,
+       13.674
+      ],
+      [
+       144.869,
+       13.668
+      ],
+      [
+       144.869,
+       13.652
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-11T07:00:00Z"
+  },
+  {
+   "id": "P-3625-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3625/2026",
+   "issued": "070206Z DEC 2026",
+   "authority": "",
+   "category": "search_and_rescue",
+   "sea": "South Pacific",
+   "place": null,
+   "headline": "M/V MATANGI DISABLED AND ADRIFT IN VICINITY 39-14.00S 077-53.00W.",
+   "text": "SOUTH PACIFIC.\nM/V MATANGI DISABLED AND ADRIFT\nIN VICINITY 39-14.00S 077-53.00W.\nVESSELS IN VICINITY REQUESTED TO KEEP A\nSHARP LOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.883,
+     -39.233
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "P-3624-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3624/2026",
+   "issued": "070056Z DEC 2026",
+   "authority": "",
+   "category": "launch",
+   "sea": "South Pacific",
+   "place": null,
+   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 110600Z TO 241430Z DEC IN AREA BOUND BY 40-48.00S 163-00.00W, 41-00.00S 158-15.00W, 42-00.00S 158-18.00W, 41-48.00S 163-06.00",
+   "text": "SOUTH PACIFIC.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   110600Z TO 241430Z DEC IN AREA BOUND BY\n   40-48.00S 163-00.00W, 41-00.00S 158-15.00W,\n   42-00.00S 158-18.00W, 41-48.00S 163-06.00W.\n2. CANCEL THIS MSG 241530Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -163.0,
+       -40.8
+      ],
+      [
+       -158.25,
+       -41.0
+      ],
+      [
+       -158.3,
+       -42.0
+      ],
+      [
+       -163.1,
+       -41.8
+      ],
+      [
+       -163.0,
+       -40.8
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-24T15:30:00Z"
+  },
+  {
+   "id": "P-3623-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3623/2026",
+   "issued": "070032Z DEC 2026",
+   "authority": "",
+   "category": "launch",
+   "sea": "South Pacific",
+   "place": "New Zealand",
+   "headline": "HAZARDOUS OPERATIONS 110600Z TO 241430Z DEC",
+   "text": "SOUTH PACIFIC.\nNEW ZEALAND.\n1. HAZARDOUS OPERATIONS 110600Z TO 241430Z DEC:\n   A. ROCKET LAUNCHING IN AREA BOUND BY\n      39-12.00S 177-45.00E, 39-09.00S 178-00.00E,\n      39-15.00S 178-36.00E, 39-33.00S 178-30.00E,\n      39-24.00S 177-45.00E.\n   B. SPACE DEBRIS IN AREA BOUND BY\n      39-30.00S 176-54.00W, 40-06.00S 170-42.00W,\n      41-18.00S 170-54.00W, 40-42.00S 177-12.00W.\n2. CANCEL THIS MSG 241530Z DEC 26.",
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        177.75,
+        -39.2
+       ],
+       [
+        178.0,
+        -39.15
+       ],
+       [
+        178.6,
+        -39.25
+       ],
+       [
+        178.5,
+        -39.55
+       ],
+       [
+        177.75,
+        -39.4
+       ],
+       [
+        177.75,
+        -39.2
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        -176.9,
+        -39.5
+       ],
+       [
+        -170.7,
+        -40.1
+       ],
+       [
+        -170.9,
+        -41.3
+       ],
+       [
+        -177.2,
+        -40.7
+       ],
+       [
+        -176.9,
+        -39.5
+       ]
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-24T15:30:00Z"
+  },
+  {
+   "id": "P-3622-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3622/2026",
+   "issued": "062318Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Tasman Sea",
+   "place": "Australia",
+   "headline": "HAZARDOUS OPERATIONS 070001Z TO 132359Z DEC IN AREA BOUND BY 34-55.50S 150-51.50E, 35-13.50S 150-33.50E, 36-59.50S 150-46.50E, 36-47.50S 151-49.00E, 36-06.00S 1",
+   "text": "TASMAN SEA.\nAUSTRALIA.\n1. HAZARDOUS OPERATIONS 070001Z TO\n   132359Z DEC IN AREA BOUND BY\n   34-55.50S 150-51.50E, 35-13.50S 150-33.50E,\n   36-59.50S 150-46.50E, 36-47.50S 151-49.00E,\n   36-06.00S 152-40.50E, 35-19.00S 152-56.00E,\n   34-55.50S 152-25.00E.\n2. CANCEL THIS MSG 140100Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       150.858,
+       -34.925
+      ],
+      [
+       150.558,
+       -35.225
+      ],
+      [
+       150.775,
+       -36.992
+      ],
+      [
+       151.817,
+       -36.792
+      ],
+      [
+       152.675,
+       -36.1
+      ],
+      [
+       152.933,
+       -35.317
+      ],
+      [
+       152.417,
+       -34.925
+      ],
+      [
+       150.858,
+       -34.925
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-14T01:00:00Z"
+  },
+  {
+   "id": "P-3621-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3621/2026",
+   "issued": "062250Z DEC 2026",
+   "authority": "",
+   "category": "drilling_survey",
+   "sea": "Bass Strait",
+   "place": "Tasmania",
+   "headline": "SURVEY OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE BY M/V ELITE IN AREA BOUND BY 39-36.00S 146-57.00E, 41-00.00S 146-57.00E, 41-00.00S 146-36.00E, 39-36.00S 146",
+   "text": "BASS STRAIT.\nTASMANIA.\nSURVEY OPERATIONS IN PROGRESS UNTIL\nFURTHER NOTICE BY M/V ELITE\nIN AREA BOUND BY\n39-36.00S 146-57.00E, 41-00.00S 146-57.00E,\n41-00.00S 146-36.00E, 39-36.00S 146-36.00E.\nONE MILE BERTH REQUESTED.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       146.95,
+       -39.6
+      ],
+      [
+       146.95,
+       -41.0
+      ],
+      [
+       146.6,
+       -41.0
+      ],
+      [
+       146.6,
+       -39.6
+      ],
+      [
+       146.95,
+       -39.6
+      ]
+     ]
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "P-3620-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3620/2026",
+   "issued": "062020Z DEC 2026",
+   "authority": "",
+   "category": "piracy",
+   "sea": "Singapore Strait",
+   "place": "Malaysia",
+   "headline": "VESSEL BOARDED BY FIVE PIRATES IN 01-10.00N 103-27.36E AT 061645Z DEC.",
+   "text": "SINGAPORE STRAIT.\nMALAYSIA.\n1. VESSEL BOARDED BY FIVE PIRATES IN\n   01-10.00N 103-27.36E AT 061645Z DEC.\n   VESSELS ARE ADVISED TO KEEP CLEAR OF THIS\n   POSITION AND TO EXERCISE EXTREME CAUTION.\n2. CANCEL THIS MSG 092020Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.456,
+     1.167
+    ]
+   },
+   "cancel_at": "2026-12-09T20:20:00Z"
+  },
+  {
+   "id": "P-3619-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3619/2026",
+   "issued": "061416Z DEC 2026",
+   "authority": "",
+   "category": "aids_to_navigation",
+   "sea": "Strait Of Hormuz",
+   "place": "Oman",
+   "headline": "DIDAMAR LIGHT IN 26-28.60N 056-32.30E.",
+   "text": "STRAIT OF HORMUZ.\nOMAN.\nDIDAMAR LIGHT IN 26-28.60N 056-32.30E.\nUNLIT AND RACON INOPERATIVE.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     56.538,
+     26.477
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "P-3618-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3618/2026",
+   "issued": "061258Z DEC 2026",
+   "authority": "",
+   "category": "search_and_rescue",
+   "sea": "Eastern Indian Ocean",
+   "place": "Mozambique Channel",
+   "headline": "MAURITIUS TO SOUTH AFRICA S/V TAURA, BLACK HULL WITH WHITE SUPERSTRUCTURE, OVERDUE RUDRIGUES ISLAND (19-43.00S 063-25.00E) TO RICHARDS BAY (28-46.20S 032-03.50E",
+   "text": "EASTERN INDIAN OCEAN.\nMOZAMBIQUE CHANNEL.\nMAURITIUS TO SOUTH AFRICA\nS/V TAURA, BLACK HULL WITH WHITE\nSUPERSTRUCTURE, OVERDUE RUDRIGUES ISLAND\n(19-43.00S 063-25.00E) TO RICHARDS BAY\n(28-46.20S 032-03.50E). VESSELS IN VICINITY\nREQUESTED TO KEEP A SHARP LOOKOUT,\nASSIST IF POSSIBLE. REPORTS TO MRCC CAPE TOWN\nAND/OR CAPE TOWN RADIO,\nPHONE: 272 1551 0700,\nEMAIL: MARITIMERADIO@TELKOM.CO.ZA.",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      63.417,
+      -19.717
+     ],
+     [
+      32.058,
+      -28.77
+     ]
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "P-3616-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3616/2026",
+   "issued": "060831Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Arabian Sea",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 080330Z TO 081030Z DEC IN AREA BOUND BY 18-18.50N 072-43.00E, 18-18.50N 072-58.00E, 18-16.50N 072-58.00E, 18-16.50N 072-43.00E.",
+   "text": "ARABIAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 080330Z TO 081030Z DEC\n   IN AREA BOUND BY\n   18-18.50N 072-43.00E, 18-18.50N 072-58.00E,\n   18-16.50N 072-58.00E, 18-16.50N 072-43.00E.\n2. CANCEL THIS MSG 081130Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       72.717,
+       18.308
+      ],
+      [
+       72.967,
+       18.308
+      ],
+      [
+       72.967,
+       18.275
+      ],
+      [
+       72.717,
+       18.275
+      ],
+      [
+       72.717,
+       18.308
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-08T11:30:00Z"
+  },
+  {
+   "id": "P-3615-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3615/2026",
+   "issued": "060238Z DEC 2026",
+   "authority": "",
+   "category": "wreck",
+   "sea": "South Pacific",
+   "place": null,
+   "headline": "SCIENTIFIC BUOY ADRIFT IN VICINITY 38-47.90S 175-57.63W AT 060001Z DEC.",
+   "text": "SOUTH PACIFIC.\n1. SCIENTIFIC BUOY ADRIFT IN VICINITY\n   38-47.90S 175-57.63W AT 060001Z DEC.\n2. CANCEL HYDROPAC 3601/26.\n3. CANCEL THIS MSG 090238Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -175.96,
+     -38.798
+    ]
+   },
+   "cancel_at": "2026-12-09T02:38:00Z"
+  },
+  {
+   "id": "P-3613-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3613/2026",
+   "issued": "040222Z DEC 2026",
+   "authority": "",
+   "category": "launch",
+   "sea": "Eastern Indian Ocean",
+   "place": null,
+   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 1600Z TO 1753Z DAILY 10 THRU 15 DEC AND 161601Z TO 161754Z DEC IN AREA BOUND BY 55-36.00S 083-35.00E, 53-54.00S 112-00.00E, 4",
+   "text": "EASTERN INDIAN OCEAN.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   1600Z TO 1753Z DAILY 10 THRU 15 DEC AND\n   161601Z TO 161754Z DEC IN AREA BOUND BY\n   55-36.00S 083-35.00E, 53-54.00S 112-00.00E,\n   46-28.00S 134-58.00E, 49-02.00S 136-10.00E,\n   56-21.00S 113-34.00E, 58-10.00S 085-03.00E.\n2. CANCEL THIS MSG 161854Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.583,
+       -55.6
+      ],
+      [
+       112.0,
+       -53.9
+      ],
+      [
+       134.967,
+       -46.467
+      ],
+      [
+       136.167,
+       -49.033
+      ],
+      [
+       113.567,
+       -56.35
+      ],
+      [
+       85.05,
+       -58.167
+      ],
+      [
+       83.583,
+       -55.6
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-16T18:54:00Z"
+  },
+  {
+   "id": "P-3612-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3612/2026",
+   "issued": "050248Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "South Pacific",
+   "place": "Peru",
+   "headline": "GUNNERY EXERCISES IN PROGRESS UNTIL 120001Z DEC IN AREA BOUND BY 11-00.00S 078-08.00W, 11-00.00S 077-35.00W, 11-35.60S 077-35.00W, 11-35.60S 078-08.00W.",
+   "text": "SOUTH PACIFIC.\nPERU.\n1. GUNNERY EXERCISES IN PROGRESS\n   UNTIL 120001Z DEC IN AREA BOUND BY\n   11-00.00S 078-08.00W, 11-00.00S 077-35.00W,\n   11-35.60S 077-35.00W, 11-35.60S 078-08.00W.\n2. CANCEL THIS MSG 120100Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -78.133,
+       -11.0
+      ],
+      [
+       -77.583,
+       -11.0
+      ],
+      [
+       -77.583,
+       -11.593
+      ],
+      [
+       -78.133,
+       -11.593
+      ],
+      [
+       -78.133,
+       -11.0
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-12T01:00:00Z"
+  },
+  {
+   "id": "P-3609-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3609/2026",
+   "issued": "042110Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "Eastern Indian Ocean",
+   "place": "Australia",
+   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE BY M/V SKANDI SINGAPORE IN 19-48.50S 114-36.30E.",
+   "text": "EASTERN INDIAN OCEAN.\nAUSTRALIA.\nUNDERWATER OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE BY M/V SKANDI SINGAPORE\nIN 19-48.50S 114-36.30E.\nONE MILE BERTH REQUESTED.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.605,
+     -19.808
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "P-3606-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3606/2026",
+   "issued": "041501Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Arabian Sea",
+   "place": "Pakistan",
+   "headline": "HAZARDOUS OPERATIONS 0300Z TO 1200Z DAILY 07 AND 08 DEC IN AREA BOUND BY 25-05.88N 062-22.35E, 25-02.35N 062-33.95E, 24-58.55N 062-31.56E, 24-55.75N 062-27.32E,",
+   "text": "ARABIAN SEA.\nPAKISTAN.\n1. HAZARDOUS OPERATIONS 0300Z TO 1200Z\n   DAILY 07 AND 08 DEC IN AREA BOUND BY\n   25-05.88N 062-22.35E, 25-02.35N 062-33.95E,\n   24-58.55N 062-31.56E, 24-55.75N 062-27.32E,\n   24-54.75N 062-22.27E, 24-55.65N 062-17.75E,\n   24-57.40N 062-14.65E, 24-59.45N 062-12.52E.\n2. CANCEL THIS MSG 081300Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       62.373,
+       25.098
+      ],
+      [
+       62.566,
+       25.039
+      ],
+      [
+       62.526,
+       24.976
+      ],
+      [
+       62.455,
+       24.929
+      ],
+      [
+       62.371,
+       24.913
+      ],
+      [
+       62.296,
+       24.927
+      ],
+      [
+       62.244,
+       24.957
+      ],
+      [
+       62.209,
+       24.991
+      ],
+      [
+       62.373,
+       25.098
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-08T13:00:00Z"
+  },
+  {
+   "id": "P-3603-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3603/2026",
+   "issued": "041020Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Arabian Sea",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 0330Z TO 0830Z DAILY 07 AND 09 DEC IN AREA BOUND BY 21-32.00N 068-56.00E, 21-32.00N 069-24.00E, 21-17.00N 069-24.00E, 21-17.00N 069-06.00E.",
+   "text": "ARABIAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 0330Z TO 0830Z\n   DAILY 07 AND 09 DEC IN AREA BOUND BY\n   21-32.00N 068-56.00E, 21-32.00N 069-24.00E,\n   21-17.00N 069-24.00E, 21-17.00N 069-06.00E.\n2. CANCEL THIS MSG 090930Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       68.933,
+       21.533
+      ],
+      [
+       69.4,
+       21.533
+      ],
+      [
+       69.4,
+       21.283
+      ],
+      [
+       69.1,
+       21.283
+      ],
+      [
+       68.933,
+       21.533
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-09T09:30:00Z"
+  },
+  {
+   "id": "P-3602-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3602/2026",
+   "issued": "041016Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Bay Of Bengal",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 080430Z TO 080630Z AND 080830Z TO 081030Z DEC IN AREA BOUND BY 11-52.00N 092-19.00E, 11-48.00N 092-29.00E, 11-40.00N 092-27.00E, 11-43.00N",
+   "text": "BAY OF BENGAL.\nANDAMAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 080430Z TO 080630Z\n   AND 080830Z TO 081030Z DEC\n   IN AREA BOUND BY\n   11-52.00N 092-19.00E, 11-48.00N 092-29.00E,\n   11-40.00N 092-27.00E, 11-43.00N 092-16.00E.\n2. CANCEL THIS MSG 081130Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       92.317,
+       11.867
+      ],
+      [
+       92.483,
+       11.8
+      ],
+      [
+       92.45,
+       11.667
+      ],
+      [
+       92.267,
+       11.717
+      ],
+      [
+       92.317,
+       11.867
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-08T11:30:00Z"
+  },
+  {
+   "id": "P-3596-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3596/2026",
+   "issued": "031513Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "Bass Strait",
+   "place": "Australia",
+   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNITL FUTHER NOTICE BY M/V SEA1 AQUAMARINE ALONG TRACKLINE JOINING 38-01.57S 148-27.03E, 38-00.25S 148-26.64E.",
+   "text": "BASS STRAIT.\nAUSTRALIA.\n1. UNDERWATER OPERATIONS IN PROGRESS UNITL FUTHER\n   NOTICE BY M/V SEA1 AQUAMARINE ALONG TRACKLINE JOINING\n   38-01.57S 148-27.03E, 38-00.25S 148-26.64E.\n   ONE MILE BERTH REQUESTED.\n2. CANCEL HYDROPAC 3595/26.",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      148.451,
+      -38.026
+     ],
+     [
+      148.444,
+      -38.004
+     ]
+    ]
+   },
+   "cancel_at": null
+  },
+  {
+   "id": "P-3594-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3594/2026",
+   "issued": "031304Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Eastern Indian Ocean",
+   "place": "Reunion",
+   "headline": "MILITARY EXERCISE 090001Z TO 092359Z DEC IN AREA BOUND BY 21-00.00S 055-00.00E, 20-55.00S 055-00.00E, 20-55.00S 054-54.00E, 21-00.00S 054-54.00E.",
+   "text": "EASTERN INDIAN OCEAN.\nREUNION.\n1. MILITARY EXERCISE 090001Z TO 092359Z DEC\n   IN AREA BOUND BY\n   21-00.00S 055-00.00E, 20-55.00S 055-00.00E,\n   20-55.00S 054-54.00E, 21-00.00S 054-54.00E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 100001Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       55.0,
+       -21.0
+      ],
+      [
+       55.0,
+       -20.917
+      ],
+      [
+       54.9,
+       -20.917
+      ],
+      [
+       54.9,
+       -21.0
+      ],
+      [
+       55.0,
+       -21.0
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-10T00:01:00Z"
   },
   {
    "id": "P-3590-2026",
@@ -10804,27 +11365,6 @@
     ]
    },
    "cancel_at": "2026-12-11T12:00:00Z"
-  },
-  {
-   "id": "P-3588-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3588/2026",
-   "issued": "030551Z DEC 2026",
-   "authority": "",
-   "category": "wreck",
-   "sea": "South Pacific",
-   "place": null,
-   "headline": "SCIENTIFIC BUOY ADRIFT IN VICINITY 38-37.93S 176-23.26W AT 030001Z DEC.",
-   "text": "SOUTH PACIFIC.\n1. SCIENTIFIC BUOY ADRIFT IN VICINITY\n   38-37.93S 176-23.26W AT 030001Z DEC.\n2. CANCEL HYDROPAC 3572/26.\n3. CANCEL THIS MSG 060545Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -176.388,
-     -38.632
-    ]
-   },
-   "cancel_at": "2026-12-06T05:45:00Z"
   },
   {
    "id": "P-3587-2026",
@@ -11121,27 +11661,6 @@
    ]
   },
   {
-   "id": "P-3586-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3586/2026",
-   "issued": "030202Z DEC 2026",
-   "authority": "",
-   "category": "piracy",
-   "sea": "Singapore Strait",
-   "place": "Indonesia",
-   "headline": "VESSEL BOARDED BY FOUR ARMED PIRATES IN 01-09.19N 103-27.27E AT 021800Z DEC.",
-   "text": "SINGAPORE STRAIT.\nINDONESIA.\n1. VESSEL BOARDED BY FOUR ARMED PIRATES\n   IN 01-09.19N 103-27.27E AT 021800Z DEC.\n   VESSELS ARE ADVISED TO KEEP CLEAR OF THIS\n   POSITION AND TO EXERCISE EXTREME CAUTION.\n2. CANCEL THIS MSG 060202Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     103.454,
-     1.153
-    ]
-   },
-   "cancel_at": "2026-12-06T02:02:00Z"
-  },
-  {
    "id": "P-3585-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -11194,7 +11713,7 @@
    "sea": null,
    "place": null,
    "headline": "NGA MARITIME DISSEMINATION ADVISORY",
-   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. NGA IS EXPERIENCING WEBSITE OUTAGES FOR WWW\n   AND NIPR SITES.\n   THIS AFFECTS DNC, ENC, CPENC, NAVIGATIONAL\n   WARNINGS, AND NAUTICAL PRODUCTS.\n   WEBSITES IMPACTED ARE DNC, MSI, MCDP, AND\n   ESYNC. TO DOWNLOAD AFFECTED PRODUCTS, USE:\n   NIPR INTELDOCS\n   (HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-E070-4770-868A-71E0D4E410C1)\n   SIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\n   SIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\n   IF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\n   REQUESTS FOR DIRECT DOWNLOADS\n   VIA DOD SAFE, PLEASE CONTACT NGA.NAVSAFETY@GMAIL.COM\n   OR 571 557 5455.\n2. CANCEL HYDROPAC 3556/26.",
+   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. NGA IS EXPERIENCING WEBSITE OUTAGES FOR WWW\nAND NIPR SITES.\nTHIS AFFECTS DNC, ENC, CPENC, NAVIGATIONAL\nWARNINGS, AND NAUTICAL PRODUCTS.\nWEBSITES IMPACTED ARE DNC, MSI, MCDP, AND\nESYNC. TO DOWNLOAD AFFECTED PRODUCTS, USE:\nNIPR INTELDOCS\n(HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-E070-4770-868A-71E0D4E410C1)\nSIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\nSIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\nIF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\nREQUESTS FOR DIRECT DOWNLOADS\nVIA DOD SAFE, PLEASE CONTACT NGA.NAVSAFETY@GMAIL.COM\nOR 571 557 5455.\n2. CANCEL HYDROPAC 3556/26.",
    "geometry": null,
    "cancel_at": null
   },
@@ -11212,27 +11731,6 @@
    "text": "NGA NAVSAFETY WATCH E-MAIL NAVSAFETY@NGA.MIL\nUNUSABLE. FOR URGENT SERVICE, CONTACT NGA\nNAVSAFETY VIA EMAIL AT\nNGA.NAVSAFETY@GMAIL.COM OR VIA PHONE AT\n571 557 5455, 800 362 6289.",
    "geometry": null,
    "cancel_at": null
-  },
-  {
-   "id": "P-3579-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3579/2026",
-   "issued": "021539Z DEC 2026",
-   "authority": "",
-   "category": "wreck",
-   "sea": "Arabian Sea",
-   "place": "Oman",
-   "headline": "DERELICT M/V STAR LINE ADRIFT IN VICINTY 22-39.11N 060-18.16E.",
-   "text": "ARABIAN SEA.\nOMAN.\n1. DERELICT M/V STAR LINE ADRIFT\n   IN VICINTY 22-39.11N 060-18.16E.\n2. CANCEL THIS MSG 051539Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     60.303,
-     22.652
-    ]
-   },
-   "cancel_at": "2026-12-05T15:39:00Z"
   },
   {
    "id": "P-3578-2026",
@@ -11389,118 +11887,6 @@
    "radius_m": [
     46300.0
    ]
-  },
-  {
-   "id": "P-3577-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3577/2026",
-   "issued": "021113Z DEC 2026",
-   "authority": "",
-   "category": "cable_pipeline",
-   "sea": "Eastern Indian Ocean",
-   "place": null,
-   "headline": "CABLE OPERATIONS BY CABLESHIP RESOLUTE",
-   "text": "EASTERN INDIAN OCEAN.\n1. CABLE OPERATIONS BY CABLESHIP RESOLUTE\n    A. IN PROGRESS THRU 03 DEC IN AREA BOUND BY\n       05-14.98N 093-22.74E, 05-19.58N 093-16.70E,\n       04-57.52N 093-01.52E, 04-52.15N 093-06.90E.\n    B. IN PROGRESS THRU 04 DEC IN AREA BOUND BY\n       04-57.52N 093-01.52E, 04-52.15N 093-06.90E,\n       03-55.53N 092-01.09E, 03-59.69N 091-54.76E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 050001Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        93.379,
-        5.25
-       ],
-       [
-        93.278,
-        5.326
-       ],
-       [
-        93.025,
-        4.959
-       ],
-       [
-        93.115,
-        4.869
-       ],
-       [
-        93.379,
-        5.25
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        93.025,
-        4.959
-       ],
-       [
-        93.115,
-        4.869
-       ],
-       [
-        92.018,
-        3.925
-       ],
-       [
-        91.913,
-        3.995
-       ],
-       [
-        93.025,
-        4.959
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-05T00:01:00Z"
-  },
-  {
-   "id": "P-3574-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3574/2026",
-   "issued": "020444Z DEC 2026",
-   "authority": "",
-   "category": "restricted_area",
-   "sea": "Gulf Of Oman",
-   "place": "U.A.E",
-   "headline": "NAVIGATION PROHIBITED 02 THRU 06 DEC IN AREA BOUND BY 25-09.11N 056-22.38E, 25-07.95N 056-23.15E, 25-07.10N 056-22.11E, 25-07.00N 056-21.55E, 25-09.22N 056-21.2",
-   "text": "GULF OF OMAN.\nU.A.E.\n1. NAVIGATION PROHIBITED 02 THRU 06 DEC\n   IN AREA BOUND BY\n   25-09.11N 056-22.38E, 25-07.95N 056-23.15E,\n   25-07.10N 056-22.11E, 25-07.00N 056-21.55E,\n   25-09.22N 056-21.22E.\n2. CANCEL THIS MSG 070001Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       56.373,
-       25.152
-      ],
-      [
-       56.386,
-       25.133
-      ],
-      [
-       56.368,
-       25.118
-      ],
-      [
-       56.359,
-       25.117
-      ],
-      [
-       56.354,
-       25.154
-      ],
-      [
-       56.373,
-       25.152
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-07T00:01:00Z"
   },
   {
    "id": "P-3569-2026",
@@ -12109,88 +12495,6 @@
    "cancel_at": "2026-12-31T17:00:00Z"
   },
   {
-   "id": "P-3553-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3553/2026",
-   "issued": "301641Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Andaman Sea",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 0330Z TO 0530Z AND 0830Z TO 1030Z DAILY 02 THRU 04 DEC IN AREA BOUND BY: 11-15.00N 092-30.00E, 11-20.00N 092-55.00E, 11-05.00N 092-55.00E,",
-   "text": "ANDAMAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 0330Z TO 0530Z\n   AND 0830Z TO 1030Z DAILY 02 THRU 04 DEC\n   IN AREA BOUND BY:\n   11-15.00N 092-30.00E, 11-20.00N 092-55.00E,\n   11-05.00N 092-55.00E, 11-00.00N 092-30.00E.\n2. CANCEL THIS MSG 041130Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       92.5,
-       11.25
-      ],
-      [
-       92.917,
-       11.333
-      ],
-      [
-       92.917,
-       11.083
-      ],
-      [
-       92.5,
-       11.0
-      ],
-      [
-       92.5,
-       11.25
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T11:30:00Z"
-  },
-  {
-   "id": "P-3552-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3552/2026",
-   "issued": "301632Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Andaman Sea",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 0830Z TO 1030Z DAILY 02 AND 04 DEC IN AREA BOUND BY: 12-50.00N 093-40.00E, 12-50.00N 094-10.00E, 13-00.00N 094-10.00E, 13-00.00N 093-40.00E",
-   "text": "ANDAMAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 0830Z TO 1030Z DAILY\n   02 AND 04 DEC IN AREA BOUND BY:\n   12-50.00N 093-40.00E, 12-50.00N 094-10.00E,\n   13-00.00N 094-10.00E, 13-00.00N 093-40.00E.\n2. CANCEL HYDROPAC 3522/26.\n3. CANCEL THIS MSG 041130Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       93.667,
-       12.833
-      ],
-      [
-       94.167,
-       12.833
-      ],
-      [
-       94.167,
-       13.0
-      ],
-      [
-       93.667,
-       13.0
-      ],
-      [
-       93.667,
-       12.833
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T11:30:00Z"
-  },
-  {
    "id": "P-3551-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -12376,47 +12680,6 @@
    "cancel_at": null
   },
   {
-   "id": "P-3546-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3546/2026",
-   "issued": "300132Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "South Pacific",
-   "place": "Chile",
-   "headline": "HAZARDOUS OPERATIONS 032000Z TO 032300Z AND 041030Z TO 041400Z DEC IN AREA BOUND BY 33-07.00S 072-31.50W, 33-07.00S 072-08.00W, 33-27.00S 072-12.40W, 33-27.00S",
-   "text": "SOUTH PACIFIC.\nCHILE.\n1. HAZARDOUS OPERATIONS 032000Z TO\n   032300Z AND 041030Z TO 041400Z DEC\n   IN AREA BOUND BY\n   33-07.00S 072-31.50W, 33-07.00S 072-08.00W,\n   33-27.00S 072-12.40W, 33-27.00S 072-31.50W.\n2. CANCEL THIS MSG 041500Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -72.525,
-       -33.117
-      ],
-      [
-       -72.133,
-       -33.117
-      ],
-      [
-       -72.207,
-       -33.45
-      ],
-      [
-       -72.525,
-       -33.45
-      ],
-      [
-       -72.525,
-       -33.117
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T15:00:00Z"
-  },
-  {
    "id": "P-3545-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -12470,47 +12733,6 @@
     ]
    },
    "cancel_at": "2027-01-01T00:01:00Z"
-  },
-  {
-   "id": "P-3544-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3544/2026",
-   "issued": "292014Z NOV 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "Great Australian Bight",
-   "place": "Australia",
-   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 1150Z TO 1720Z DAILY 04 THRU 11 DEC IN AREA BOUND BY 32-01.64S 132-15.12E, 32-36.62S 131-29.95E, 32-25.77S 131-14.20E, 31-43.",
-   "text": "GREAT AUSTRALIAN BIGHT.\nAUSTRALIA.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   1150Z TO 1720Z DAILY 04 THRU 11 DEC\n   IN AREA BOUND BY\n   32-01.64S 132-15.12E, 32-36.62S 131-29.95E,\n   32-25.77S 131-14.20E, 31-43.81S 131-51.58E.\n2. CANCEL THIS MSG 111820Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       132.252,
-       -32.027
-      ],
-      [
-       131.499,
-       -32.61
-      ],
-      [
-       131.237,
-       -32.429
-      ],
-      [
-       131.86,
-       -31.73
-      ],
-      [
-       132.252,
-       -32.027
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-11T18:20:00Z"
   },
   {
    "id": "P-3541-2026",
@@ -12614,457 +12836,6 @@
     ]
    },
    "cancel_at": null
-  },
-  {
-   "id": "P-3537-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3537/2026",
-   "issued": "291138Z NOV 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "North Pacific",
-   "place": null,
-   "headline": "HAZARDOUS OPERATIONS, ROCKET LAUNCHING 052100Z TO 060800Z DEC, ALTERNATE 2100Z TO 0800Z DAILY 03 AND 04 DEC IN AREA WITHIN 25 MILES OF 31-14.14N 144-26.48E.",
-   "text": "NORTH PACIFIC.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   052100Z TO 060800Z DEC, ALTERNATE\n   2100Z TO 0800Z DAILY 03 AND 04 DEC\n   IN AREA WITHIN 25 MILES OF 31-14.14N 144-26.48E.\n2. CANCEL THIS MSG 060900Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       144.441,
-       31.6524
-      ],
-      [
-       144.536,
-       31.6444
-      ],
-      [
-       144.6274,
-       31.6207
-      ],
-      [
-       144.7116,
-       31.5822
-      ],
-      [
-       144.7853,
-       31.5304
-      ],
-      [
-       144.8459,
-       31.4673
-      ],
-      [
-       144.8909,
-       31.3953
-      ],
-      [
-       144.9186,
-       31.3172
-      ],
-      [
-       144.928,
-       31.236
-      ],
-      [
-       144.9186,
-       31.1548
-      ],
-      [
-       144.8909,
-       31.0767
-      ],
-      [
-       144.8459,
-       31.0047
-      ],
-      [
-       144.7853,
-       30.9416
-      ],
-      [
-       144.7116,
-       30.8898
-      ],
-      [
-       144.6274,
-       30.8513
-      ],
-      [
-       144.536,
-       30.8276
-      ],
-      [
-       144.441,
-       30.8196
-      ],
-      [
-       144.346,
-       30.8276
-      ],
-      [
-       144.2546,
-       30.8513
-      ],
-      [
-       144.1704,
-       30.8898
-      ],
-      [
-       144.0967,
-       30.9416
-      ],
-      [
-       144.0361,
-       31.0047
-      ],
-      [
-       143.9911,
-       31.0767
-      ],
-      [
-       143.9634,
-       31.1548
-      ],
-      [
-       143.954,
-       31.236
-      ],
-      [
-       143.9634,
-       31.3172
-      ],
-      [
-       143.9911,
-       31.3953
-      ],
-      [
-       144.0361,
-       31.4673
-      ],
-      [
-       144.0967,
-       31.5304
-      ],
-      [
-       144.1704,
-       31.5822
-      ],
-      [
-       144.2546,
-       31.6207
-      ],
-      [
-       144.346,
-       31.6444
-      ],
-      [
-       144.441,
-       31.6524
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-06T09:00:00Z",
-   "radius_m": [
-    46300.0
-   ]
-  },
-  {
-   "id": "P-3533-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3533/2026",
-   "issued": "290400Z NOV 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "North Pacific",
-   "place": "South Pacific",
-   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 1547Z TO 1708Z DAILY 04 THRU 10 DEC IN AREA BOUND BY 15-14.00N 126-31.00W, 13-47.00N 124-19.00W, 04-42.00N 130-34.00W, 04-27.",
-   "text": "NORTH PACIFIC.\nSOUTH PACIFIC.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   1547Z TO 1708Z DAILY 04 THRU 10 DEC\n   IN AREA BOUND BY\n   15-14.00N 126-31.00W, 13-47.00N 124-19.00W,\n   04-42.00N 130-34.00W, 04-27.00S 136-40.00W,\n   03-00.00S 138-48.00W, 06-09.00N 132-46.00W.\n2. CANCEL THIS MSG 101808Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -126.517,
-       15.233
-      ],
-      [
-       -124.317,
-       13.783
-      ],
-      [
-       -130.567,
-       4.7
-      ],
-      [
-       -136.667,
-       -4.45
-      ],
-      [
-       -138.8,
-       -3.0
-      ],
-      [
-       -132.767,
-       6.15
-      ],
-      [
-       -126.517,
-       15.233
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-10T18:08:00Z"
-  },
-  {
-   "id": "P-3532-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3532/2026",
-   "issued": "290339Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Pacific",
-   "place": "Guam",
-   "headline": "HAZARDOUS OPERATIONS 2200Z TO 0900Z DAILY 04 AND 05 DEC IN AREA BOUND BY 12-40.00N 144-45.00E, 11-00.00N 144-45.00E, 11-00.00N 143-00.00E, 11-45.00N 143-00.00E,",
-   "text": "NORTH PACIFIC.\nGUAM.\n1. HAZARDOUS OPERATIONS 2200Z TO 0900Z\n   DAILY 04 AND 05 DEC IN AREA BOUND BY\n   12-40.00N 144-45.00E, 11-00.00N 144-45.00E,\n   11-00.00N 143-00.00E, 11-45.00N 143-00.00E,\n   12-40.00N 144-16.15E.\n2. CANCEL THIS MSG 061000Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       144.75,
-       12.667
-      ],
-      [
-       144.75,
-       11.0
-      ],
-      [
-       143.0,
-       11.0
-      ],
-      [
-       143.0,
-       11.75
-      ],
-      [
-       144.269,
-       12.667
-      ],
-      [
-       144.75,
-       12.667
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-06T10:00:00Z"
-  },
-  {
-   "id": "P-3531-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3531/2026",
-   "issued": "281817Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "South Pacific",
-   "place": "Chile",
-   "headline": "HAZARDOUS OPERATIONS 041300Z TO 041900Z DEC IN AREA BOUND BY 32-55.00S 072-00.00W, 32-55.00S 071-50.00W, 33-05.00S 071-50.00W, 33-05.00S 072-00.00W.",
-   "text": "SOUTH PACIFIC.\nCHILE.\n1. HAZARDOUS OPERATIONS 041300Z TO 041900Z DEC\n   IN AREA BOUND BY\n   32-55.00S 072-00.00W, 32-55.00S 071-50.00W,\n   33-05.00S 071-50.00W, 33-05.00S 072-00.00W.\n2. CANCEL THIS MSG 042000Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -72.0,
-       -32.917
-      ],
-      [
-       -71.833,
-       -32.917
-      ],
-      [
-       -71.833,
-       -33.083
-      ],
-      [
-       -72.0,
-       -33.083
-      ],
-      [
-       -72.0,
-       -32.917
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T20:00:00Z"
-  },
-  {
-   "id": "P-3524-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3524/2026",
-   "issued": "240749Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Pacific",
-   "place": "Guam",
-   "headline": "HAZARDOUS OPERATIONS 0115Z TO 0530Z DAILY 03 AND 04 DEC IN 13-23.30N 144-33.90E.",
-   "text": "NORTH PACIFIC.\nGUAM.\n1. HAZARDOUS OPERATIONS 0115Z TO 0530Z\n   DAILY 03 AND 04 DEC IN 13-23.30N 144-33.90E.\n2. CANCEL THIS MSG 040630Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     144.565,
-     13.388
-    ]
-   },
-   "cancel_at": "2026-12-04T06:30:00Z"
-  },
-  {
-   "id": "P-3521-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3521/2026",
-   "issued": "271827Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "North Pacific",
-   "place": "California",
-   "headline": "HAZARDOUS OPERATIONS 290600Z NOV THRU 041930Z DEC IN AREAS BOUND BY",
-   "text": "NORTH PACIFIC.\nCALIFORNIA.\n1. HAZARDOUS OPERATIONS 290600Z NOV\n   THRU 041930Z DEC IN AREAS BOUND BY:\n   A. 35-27.00N 124-45.00W, 35-27.00N 122-54.00W,\n      34-15.00N 122-54.00W, 34-15.00N 124-45.00W.\n   B. 35-09.00N 129-15.00W, 35-09.00N 125-45.00W,\n      34-48.00N 125-45.00W, 34-48.00N 129-15.00W.\n   C. 35-15.00N 134-45.00W, 35-15.00N 131-45.00W,\n      34-48.00N 131-45.00W, 34-48.00N 134-45.00W.\n   D. 32-39.00N 163-30.00W, 32-39.00N 160-30.00W,\n      31-30.00N 160-30.00W, 31-30.00N 163-30.00W.\n   E. 16-15.00N 158-45.00E, 16-15.00N 156-45.00E,\n      18-15.00N 156-45.00E, 18-15.00N 158-45.00E.\n2. CANCEL THIS MSG 042030Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        -124.75,
-        35.45
-       ],
-       [
-        -122.9,
-        35.45
-       ],
-       [
-        -122.9,
-        34.25
-       ],
-       [
-        -124.75,
-        34.25
-       ],
-       [
-        -124.75,
-        35.45
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -129.25,
-        35.15
-       ],
-       [
-        -125.75,
-        35.15
-       ],
-       [
-        -125.75,
-        34.8
-       ],
-       [
-        -129.25,
-        34.8
-       ],
-       [
-        -129.25,
-        35.15
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -134.75,
-        35.25
-       ],
-       [
-        -131.75,
-        35.25
-       ],
-       [
-        -131.75,
-        34.8
-       ],
-       [
-        -134.75,
-        34.8
-       ],
-       [
-        -134.75,
-        35.25
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        -163.5,
-        32.65
-       ],
-       [
-        -160.5,
-        32.65
-       ],
-       [
-        -160.5,
-        31.5
-       ],
-       [
-        -163.5,
-        31.5
-       ],
-       [
-        -163.5,
-        32.65
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        158.75,
-        16.25
-       ],
-       [
-        156.75,
-        16.25
-       ],
-       [
-        156.75,
-        18.25
-       ],
-       [
-        158.75,
-        18.25
-       ],
-       [
-        158.75,
-        16.25
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T20:30:00Z"
   },
   {
    "id": "P-3519-2026",
@@ -13334,51 +13105,6 @@
    "cancel_at": "2026-12-28T00:01:00Z"
   },
   {
-   "id": "P-3510-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3510/2026",
-   "issued": "271219Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Bay Of Bengal",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 0730Z TO 1330Z DAILY 01 THRU 04 DEC IN AREA BOUND BY 17-41.80N 083-18.50E, 17-46.10N 083-25.00E, 17-46.10N 083-31.30E, 17-34.00N 083-31.10E",
-   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 0730Z TO 1330Z DAILY\n   01 THRU 04 DEC IN AREA BOUND BY\n   17-41.80N 083-18.50E, 17-46.10N 083-25.00E,\n   17-46.10N 083-31.30E, 17-34.00N 083-31.10E,\n   17-34.10N 083-17.50E.\n2. CANCEL THIS MSG 041430Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       83.308,
-       17.697
-      ],
-      [
-       83.417,
-       17.768
-      ],
-      [
-       83.522,
-       17.768
-      ],
-      [
-       83.518,
-       17.567
-      ],
-      [
-       83.292,
-       17.568
-      ],
-      [
-       83.308,
-       17.697
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T14:30:00Z"
-  },
-  {
    "id": "P-3508-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -13398,27 +13124,6 @@
     ]
    },
    "cancel_at": "2027-04-02T00:01:00Z"
-  },
-  {
-   "id": "P-3507-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3507/2026",
-   "issued": "271032Z NOV 2026",
-   "authority": "",
-   "category": "radio_service",
-   "sea": "Coral Sea",
-   "place": "Australia",
-   "headline": "SANDY CAPE LIGHT 24-43.80S 153-12.53E UNRELIABLE.",
-   "text": "CORAL SEA.\nAUSTRALIA.\nSANDY CAPE LIGHT 24-43.80S 153-12.53E\nUNRELIABLE.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.209,
-     -24.73
-    ]
-   },
-   "cancel_at": null
   },
   {
    "id": "P-3506-2026",
@@ -13446,59 +13151,6 @@
     ]
    },
    "cancel_at": null
-  },
-  {
-   "id": "P-3503-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3503/2026",
-   "issued": "270441Z NOV 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "South Pacific",
-   "place": null,
-   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 022217Z TO 030155Z, 032203Z TO 040141Z, 042149Z TO 050127Z, 052135Z TO 060113Z, 062121Z TO 070059Z, 072107Z TO 080045Z AND 08",
-   "text": "SOUTH PACIFIC.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   022217Z TO 030155Z, 032203Z TO 040141Z,\n   042149Z TO 050127Z, 052135Z TO 060113Z,\n   062121Z TO 070059Z, 072107Z TO 080045Z\n   AND 082053Z TO 090031Z DEC\n   IN AREA BOUND BY\n   27-59.00S 122-44.00W, 27-09.00S 120-43.00W,\n   38-21.00S 115-04.00W, 49-09.00S 107-22.00W,\n   59-09.00S 095-34.00W, 59-58.00S 099-05.00W,\n   44-34.00S 114-13.00W.\n2. CANCEL THIS MSG 090131Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       -122.733,
-       -27.983
-      ],
-      [
-       -120.717,
-       -27.15
-      ],
-      [
-       -115.067,
-       -38.35
-      ],
-      [
-       -107.367,
-       -49.15
-      ],
-      [
-       -95.567,
-       -59.15
-      ],
-      [
-       -99.083,
-       -59.967
-      ],
-      [
-       -114.217,
-       -44.567
-      ],
-      [
-       -122.733,
-       -27.983
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-09T01:31:00Z"
   },
   {
    "id": "P-3498-2026",
@@ -13548,55 +13200,6 @@
     ]
    },
    "cancel_at": "2026-12-11T17:30:00Z"
-  },
-  {
-   "id": "P-3496-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3496/2026",
-   "issued": "261339Z NOV 2026",
-   "authority": "",
-   "category": "drilling_survey",
-   "sea": "Arabian Sea",
-   "place": "India",
-   "headline": "SURVEY OPERATIONS IN PROGRESS UNTIL 03 DEC BY M/V SAMUDRA SHAUDHIKAMA IN AREA BOUND BY 15-37.36N 073-26.25E, 15-32.72N 073-11.34E, 15-55.95N 073-03.61E, 15-59.2",
-   "text": "ARABIAN SEA.\nINDIA.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 03 DEC\n   BY M/V SAMUDRA SHAUDHIKAMA\n   IN AREA BOUND BY\n   15-37.36N 073-26.25E, 15-32.72N 073-11.34E,\n   15-55.95N 073-03.61E, 15-59.27N 073-14.28E,\n   15-51.53N 073-16.86E, 15-52.85N 073-21.12E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 040001Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       73.438,
-       15.623
-      ],
-      [
-       73.189,
-       15.545
-      ],
-      [
-       73.06,
-       15.932
-      ],
-      [
-       73.238,
-       15.988
-      ],
-      [
-       73.281,
-       15.859
-      ],
-      [
-       73.352,
-       15.881
-      ],
-      [
-       73.438,
-       15.623
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-04T00:01:00Z"
   },
   {
    "id": "P-3492-2026",
@@ -13680,47 +13283,6 @@
     ]
    },
    "cancel_at": "2026-12-31T10:00:00Z"
-  },
-  {
-   "id": "P-3482-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3482/2026",
-   "issued": "251207Z NOV 2026",
-   "authority": "",
-   "category": "cable_pipeline",
-   "sea": "Strait Of Malacca",
-   "place": "Malaysia",
-   "headline": "CABLE OPERATIONS 26 NOV UNTIL FURTHER NOTICE BY CABLESHIP TENEO IN AREA BOUND BY 02-41.47N 100-50.93E, 02-43.89N 100-59.98E, 02-42.74N 101-02.21E, 02-39.31N 100",
-   "text": "STRAIT OF MALACCA.\nMALAYSIA.\nCABLE OPERATIONS 26 NOV UNTIL FURTHER NOTICE\nBY CABLESHIP TENEO IN AREA BOUND BY\n02-41.47N 100-50.93E, 02-43.89N 100-59.98E,\n02-42.74N 101-02.21E, 02-39.31N 100-55.01E.\nWIDE BERTH REQUESTED.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       100.849,
-       2.691
-      ],
-      [
-       101.0,
-       2.732
-      ],
-      [
-       101.037,
-       2.712
-      ],
-      [
-       100.917,
-       2.655
-      ],
-      [
-       100.849,
-       2.691
-      ]
-     ]
-    ]
-   },
-   "cancel_at": null
   },
   {
    "id": "P-3471-2026",
@@ -13876,27 +13438,6 @@
    "cancel_at": "2026-12-16T00:01:00Z"
   },
   {
-   "id": "P-3443-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3443/2026",
-   "issued": "230708Z NOV 2026",
-   "authority": "",
-   "category": "radio_service",
-   "sea": "Great Australian Bight",
-   "place": "Australia",
-   "headline": "EVANS ISLAND LIGHT 32-22.71S 133-28.72E UNRELIABLE.",
-   "text": "GREAT AUSTRALIAN BIGHT.\nAUSTRALIA.\nEVANS ISLAND LIGHT 32-22.71S 133-28.72E\nUNRELIABLE.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     133.479,
-     -32.379
-    ]
-   },
-   "cancel_at": null
-  },
-  {
    "id": "P-3435-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -13913,27 +13454,6 @@
     "coordinates": [
      103.92,
      1.214
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "P-3432-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3432/2026",
-   "issued": "221018Z NOV 2026",
-   "authority": "",
-   "category": "underwater_ops",
-   "sea": "Eastern Indian Ocean",
-   "place": "Australia",
-   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE BY M/V SKANDI SINGAPORE IN 19-45.47S 115-47.13E.",
-   "text": "EASTERN INDIAN OCEAN.\nAUSTRALIA.\nUNDERWATER OPERATIONS\nIN PROGRESS UNTIL FURTHER NOTICE\nBY M/V SKANDI SINGAPORE\nIN 19-45.47S 115-47.13E.\nONE MILE BERTH REQUESTED.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     115.785,
-     -19.758
     ]
    },
    "cancel_at": null
@@ -14254,27 +13774,6 @@
    "cancel_at": null
   },
   {
-   "id": "P-3391-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3391/2026",
-   "issued": "181329Z NOV 2026",
-   "authority": "",
-   "category": "restricted_area",
-   "sea": "Persian Gulf",
-   "place": "Kuwait",
-   "headline": "WELL SUSPENDED IN 28-55.30N 048-28.44E.",
-   "text": "PERSIAN GULF.\nKUWAIT.\nWELL SUSPENDED IN 28-55.30N 048-28.44E.\n500 METER RESTRICTED AREA.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     48.474,
-     28.922
-    ]
-   },
-   "cancel_at": null
-  },
-  {
    "id": "P-3390-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -14337,54 +13836,6 @@
    "cancel_at": null
   },
   {
-   "id": "P-3354-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3354/2026",
-   "issued": "151555Z NOV 2026",
-   "authority": "",
-   "category": "search_and_rescue",
-   "sea": "Eastern Indian Ocean",
-   "place": null,
-   "headline": "MAN OVERBOARD FROM VESSEL IN VICINITY 05-14.19N 091-55.24E AT 140047Z NOV.",
-   "text": "EASTERN INDIAN OCEAN.\nMAN OVERBOARD FROM VESSEL IN VICINITY\n05-14.19N 091-55.24E AT 140047Z NOV.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     91.921,
-     5.237
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "P-3337-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3337/2026",
-   "issued": "141057Z NOV 2026",
-   "authority": "",
-   "category": "search_and_rescue",
-   "sea": "South China Sea",
-   "place": "Vietnam",
-   "headline": "F/V QNG 98807 TS, EIGHT PERSONS ON BOARD, DISABLED AND ADRIFT DUE TO ENGINE FAILURE IN 14-56.00N 110-56.00E AT 140048Z NOV.",
-   "text": "SOUTH CHINA SEA.\nVIETNAM.\n1. F/V QNG 98807 TS, EIGHT PERSONS ON BOARD,\n   DISABLED AND ADRIFT DUE TO ENGINE FAILURE IN\n   14-56.00N 110-56.00E AT 140048Z NOV.\n2. F/V QNG 94079 TS,  EIGHT PERSONS ON BOARD,\n   DISABLED AND ADRIFT DUE TO LACK OF FUEL IN\n   14-54.00N 110-57.00E.\n3. VESSELS IN VICINITY REQUESTED TO KEEP A\n   SHARP LOOKOUT, ASSIST IF POSSIBLE.\n   REPORTS TO MRCC VIETNAM,\n   EMAIL: HPLES-GMDSS@HPLES.COM.VN.",
-   "geometry": {
-    "type": "MultiPoint",
-    "coordinates": [
-     [
-      110.933,
-      14.933
-     ],
-     [
-      110.95,
-      14.9
-     ]
-    ]
-   },
-   "cancel_at": null
-  },
-  {
    "id": "P-3335-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -14436,27 +13887,6 @@
     ]
    },
    "cancel_at": "2027-01-13T00:01:00Z"
-  },
-  {
-   "id": "P-3322-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3322/2026",
-   "issued": "131517Z NOV 2026",
-   "authority": "",
-   "category": "security",
-   "sea": "Strait Of Hormuz",
-   "place": "Oman",
-   "headline": "TUG SELAT STORM SUFFERED A SECURITY INCIDENT AND SANK IN 26-22.55N 056-20.47E.",
-   "text": "STRAIT OF HORMUZ.\nOMAN.\nTUG SELAT STORM SUFFERED A SECURITY\nINCIDENT AND SANK IN 26-22.55N 056-20.47E.\nVESSELS IN VICINITY REQUESTED TO KEEP A SHARP\nLOOKOUT, ASSIST IF POSSIBLE.\nREPORTS TO ANY COASTAL RADIO STATION.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     56.341,
-     26.376
-    ]
-   },
-   "cancel_at": null
   },
   {
    "id": "P-3319-2026",
@@ -14690,47 +14120,6 @@
     ]
    },
    "cancel_at": "2026-12-13T00:01:00Z"
-  },
-  {
-   "id": "P-3302-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3302/2026",
-   "issued": "121106Z NOV 2026",
-   "authority": "",
-   "category": "drilling_survey",
-   "sea": "Bay Of Bengal",
-   "place": "India",
-   "headline": "SURVEY OPERATIONS 13 NOV THRU 05 DEC BY M/V TEJA IN AREA BOUND BY 13-18.00N 092-35.50E, 13-18.00N 092-39.00E, 13-14.50N 092-39.00E, 13-14.50N 092-35.50E.",
-   "text": "BAY OF BENGAL.\nINDIA.\n1. SURVEY OPERATIONS 13 NOV THRU 05 DEC BY\n   M/V TEJA IN AREA BOUND BY\n   13-18.00N 092-35.50E, 13-18.00N 092-39.00E,\n   13-14.50N 092-39.00E, 13-14.50N 092-35.50E.\n   TWO MILE BERTH REQUESTED.\n2. CANCEL THIS MSG 060001Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       92.592,
-       13.3
-      ],
-      [
-       92.65,
-       13.3
-      ],
-      [
-       92.65,
-       13.242
-      ],
-      [
-       92.592,
-       13.242
-      ],
-      [
-       92.592,
-       13.3
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-06T00:01:00Z"
   },
   {
    "id": "P-3283-2026",
@@ -15274,47 +14663,6 @@
     "coordinates": [
      121.371,
      9.775
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "P-3084-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3084/2026",
-   "issued": "231123Z OCT 2026",
-   "authority": "",
-   "category": "drilling_survey",
-   "sea": "Eastern Indian Ocean",
-   "place": "India",
-   "headline": "SURVEY OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE IN AREA BOUND BY 14-50.90N 074-02.80E, 14-50.90N 074-08.15E, 14-47.20N 074-08.15E, 14-47.20N 074-02.80E.",
-   "text": "EASTERN INDIAN OCEAN.\nINDIA.\nSURVEY OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE\nIN AREA BOUND BY\n14-50.90N 074-02.80E, 14-50.90N 074-08.15E,\n14-47.20N 074-08.15E, 14-47.20N 074-02.80E.\nWIDE BERTH REQUESTED.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       74.047,
-       14.848
-      ],
-      [
-       74.136,
-       14.848
-      ],
-      [
-       74.136,
-       14.787
-      ],
-      [
-       74.047,
-       14.787
-      ],
-      [
-       74.047,
-       14.848
-      ]
-     ]
     ]
    },
    "cancel_at": null
@@ -16122,47 +15470,6 @@
     "coordinates": [
      -73.578,
      -45.808
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "P-2288-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 2288/2026",
-   "issued": "100658Z AUG 2026",
-   "authority": "",
-   "category": "underwater_ops",
-   "sea": "Indian Ocean",
-   "place": "Australia",
-   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE BY VESSEL VE CONSTRUCTOR IN AREA BOUND BY 19-12.00S 116-30.00E, 19-21.00S 116-30.00E, 19-21.00S 116-50.00",
-   "text": "INDIAN OCEAN.\nAUSTRALIA.\nUNDERWATER OPERATIONS IN PROGRESS UNTIL\nFURTHER NOTICE BY VESSEL VE CONSTRUCTOR\nIN AREA BOUND BY\n19-12.00S 116-30.00E, 19-21.00S 116-30.00E,\n19-21.00S 116-50.00E, 19-12.00S 116-50.00E.\nONE MILE BERTH REQUESTED.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       116.5,
-       -19.2
-      ],
-      [
-       116.5,
-       -19.35
-      ],
-      [
-       116.833,
-       -19.35
-      ],
-      [
-       116.833,
-       -19.2
-      ],
-      [
-       116.5,
-       -19.2
-      ]
-     ]
     ]
    },
    "cancel_at": null
@@ -17418,6 +16725,88 @@
    "cancel_at": null
   },
   {
+   "id": "C-369-2026",
+   "area": "HYDROARC",
+   "subregion": null,
+   "number": "HYDROARC 369/2026",
+   "issued": "071815Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Barents Sea",
+   "place": "Russia",
+   "headline": "HAZARDOUS OPERATIONS 120500Z TO 121900Z DEC IN AREA BOUND BY 69-58.00N 033-38.00E, 69-58.00N 034-48.00E, 69-34.50N 034-48.00E, 69-34.50N 033-38.00E.",
+   "text": "BARENTS SEA.\nRUSSIA.\n1. HAZARDOUS OPERATIONS 120500Z TO 121900Z DEC\n   IN AREA BOUND BY\n   69-58.00N 033-38.00E, 69-58.00N 034-48.00E,\n   69-34.50N 034-48.00E, 69-34.50N 033-38.00E.\n2. CANCEL THIS MSG 122000Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       33.633,
+       69.967
+      ],
+      [
+       34.8,
+       69.967
+      ],
+      [
+       34.8,
+       69.575
+      ],
+      [
+       33.633,
+       69.575
+      ],
+      [
+       33.633,
+       69.967
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-12T20:00:00Z"
+  },
+  {
+   "id": "C-368-2026",
+   "area": "HYDROARC",
+   "subregion": null,
+   "number": "HYDROARC 368/2026",
+   "issued": "041738Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Barents Sea",
+   "place": "Russia",
+   "headline": "HAZARDOUS OPERATIONS 0600Z TO 1500Z DAILY 10 THRU 12 DEC IN AREA BOUND BY 69-59.00N 033-40.00E, 69-59.00N 034-39.00E, 69-34.00N 034-39.00E, 69-34.00N 033-40.00E",
+   "text": "BARENTS SEA.\nRUSSIA.\n1. HAZARDOUS OPERATIONS 0600Z TO 1500Z DAILY\n   10 THRU 12 DEC IN AREA BOUND BY\n   69-59.00N 033-40.00E, 69-59.00N 034-39.00E,\n   69-34.00N 034-39.00E, 69-34.00N 033-40.00E.\n2. CANCEL THIS MSG 121600Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       33.667,
+       69.983
+      ],
+      [
+       34.65,
+       69.983
+      ],
+      [
+       34.65,
+       69.567
+      ],
+      [
+       33.667,
+       69.567
+      ],
+      [
+       33.667,
+       69.983
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-12T16:00:00Z"
+  },
+  {
    "id": "C-365-2026",
    "area": "HYDROARC",
    "subregion": null,
@@ -17428,7 +16817,7 @@
    "sea": null,
    "place": null,
    "headline": "NGA MARITIME DISSEMINATION ADVISORY",
-   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. NGA IS EXPERIENCING WEBSITE OUTAGES FOR WWW\n   AND NIPR SITES.\n   THIS AFFECTS DNC, ENC, CPENC, NAVIGATIONAL\n   WARNINGS, AND NAUTICAL PRODUCTS.\n   WEBSITES IMPACTED ARE DNC, MSI, MCDP, AND\n   ESYNC. TO DOWNLOAD AFFECTED PRODUCTS, USE:\n   NIPR INTELDOCS\n   (HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-E070-4770-868A-71E0D4E410C1)\n   SIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\n   SIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\n   IF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\n   REQUESTS FOR DIRECT DOWNLOADS\n   VIA DOD SAFE, PLEASE CONTACT NGA.NAVSAFETY@GMAIL.COM\n   OR 571 557 5455.\n2. CANCEL HYDROARC 359/26.",
+   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. NGA IS EXPERIENCING WEBSITE OUTAGES FOR WWW\nAND NIPR SITES.\nTHIS AFFECTS DNC, ENC, CPENC, NAVIGATIONAL\nWARNINGS, AND NAUTICAL PRODUCTS.\nWEBSITES IMPACTED ARE DNC, MSI, MCDP, AND\nESYNC. TO DOWNLOAD AFFECTED PRODUCTS, USE:\nNIPR INTELDOCS\n(HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-E070-4770-868A-71E0D4E410C1)\nSIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\nSIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\nIF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\nREQUESTS FOR DIRECT DOWNLOADS\nVIA DOD SAFE, PLEASE CONTACT NGA.NAVSAFETY@GMAIL.COM\nOR 571 557 5455.\n2. CANCEL HYDROARC 359/26.",
    "geometry": null,
    "cancel_at": null
   },
@@ -17489,73 +16878,6 @@
    "cancel_at": null
   },
   {
-   "id": "C-362-2026",
-   "area": "HYDROARC",
-   "subregion": null,
-   "number": "HYDROARC 362/2026",
-   "issued": "021814Z DEC 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "Barents Sea",
-   "place": "Russia",
-   "headline": "HAZARDOUS OPERATIONS, ROCKET LAUNCHING 022100Z TO 072100Z DEC IN AREAS BOUND BY",
-   "text": "BARENTS SEA.\nRUSSIA.\n1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING\n   022100Z TO 072100Z DEC IN AREAS BOUND BY:\n   A. 70-13.00N 045-43.00E, 70-02.00N 047-12.00E,\n      68-49.00N 045-50.00E, 69-00.00N 044-27.00E.\n   B. 77-52.00N 061-55.00E, 77-37.00N 063-39.00E,\n      76-39.00N 060-30.00E, 76-56.00N 058-52.00E.\n2. CANCEL THIS MSG 072200Z DEC 26.",
-   "geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        45.717,
-        70.217
-       ],
-       [
-        47.2,
-        70.033
-       ],
-       [
-        45.833,
-        68.817
-       ],
-       [
-        44.45,
-        69.0
-       ],
-       [
-        45.717,
-        70.217
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        61.917,
-        77.867
-       ],
-       [
-        63.65,
-        77.617
-       ],
-       [
-        60.5,
-        76.65
-       ],
-       [
-        58.867,
-        76.933
-       ],
-       [
-        61.917,
-        77.867
-       ]
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-07T22:00:00Z"
-  },
-  {
    "id": "C-361-2026",
    "area": "HYDROARC",
    "subregion": null,
@@ -17575,87 +16897,6 @@
     ]
    },
    "cancel_at": null
-  },
-  {
-   "id": "C-357-2026",
-   "area": "HYDROARC",
-   "subregion": null,
-   "number": "HYDROARC 357/2026",
-   "issued": "261735Z NOV 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Barents Sea",
-   "place": "Russia",
-   "headline": "HAZARDOUS OPERATIONS 0300Z TO 2000Z DAILY 01 THRU 05 DEC IN AREA BOUND BY 69-43.00N 033-50.50E, 70-17.40N 045-06.00E, 70-30.00N 045-08.00E, 70-22.00N 055-58.50E",
-   "text": "BARENTS SEA.\nKARA SEA.\nRUSSIA.\n1. HAZARDOUS OPERATIONS 0300Z TO 2000Z DAILY\n   01 THRU 05 DEC IN AREA BOUND BY\n   69-43.00N 033-50.50E, 70-17.40N 045-06.00E,\n   70-30.00N 045-08.00E, 70-22.00N 055-58.50E,\n   70-30.10N 058-32.00E, 70-26.00N 058-49.00E,\n   69-54.00N 060-26.00E, 69-50.00N 060-45.00E,\n   69-30.00N 060-12.00E, 69-49.50N 059-10.00E,\n   69-38.00N 056-02.00E, 69-45.00N 045-15.00E,\n   69-58.00N 045-07.30E, 69-24.15N 034-05.00E.\n2. CANCEL THIS MSG 052100Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       33.842,
-       69.717
-      ],
-      [
-       45.1,
-       70.29
-      ],
-      [
-       45.133,
-       70.5
-      ],
-      [
-       55.975,
-       70.367
-      ],
-      [
-       58.533,
-       70.502
-      ],
-      [
-       58.817,
-       70.433
-      ],
-      [
-       60.433,
-       69.9
-      ],
-      [
-       60.75,
-       69.833
-      ],
-      [
-       60.2,
-       69.5
-      ],
-      [
-       59.167,
-       69.825
-      ],
-      [
-       56.033,
-       69.633
-      ],
-      [
-       45.25,
-       69.75
-      ],
-      [
-       45.122,
-       69.967
-      ],
-      [
-       34.083,
-       69.403
-      ],
-      [
-       33.842,
-       69.717
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-05T21:00:00Z"
   },
   {
    "id": "C-353-2026",
