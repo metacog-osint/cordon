@@ -5975,6 +5975,7 @@
    "description": "Palm Beach, FL, Tuesday, December 8, 2026 Local",
    "created": "12/07/2026",
    "first_seen": "2026-12-07T22:10:50Z",
+   "subject": "6/1668",
    "detail": {
     "name": "261208 Palm Beach Drone Testing",
     "issued": "2026-12-07T21:37:23Z",
@@ -6070,8 +6071,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/1668"
+   }
   },
   "6/1669": {
    "notam_id": "6/1669",
@@ -6081,6 +6081,7 @@
    "description": "Palm Beach, FL, Wednesday, December 9, 2026 Local",
    "created": "12/07/2026",
    "first_seen": "2026-12-07T22:10:50Z",
+   "subject": "6/1669",
    "detail": {
     "name": "261209 Palm beach Drone Testing South",
     "issued": "2026-12-07T21:54:53Z",
@@ -6180,8 +6181,185 @@
       ]
      ]
     }
+   }
+  },
+  "6/1671": {
+   "notam_id": "6/1671",
+   "type": "SECURITY",
+   "facility": "ZMA",
+   "state": "FL",
+   "description": "MIAMI, FL, Saturday, December 12, 2026 through Wednesday, December 16, 2026 Local",
+   "created": "12/07/2026",
+   "first_seen": "2026-12-07T22:40:43Z",
+   "detail": {
+    "name": "261212-16 G20 Miami USSS",
+    "issued": "2026-12-07T22:37:06Z",
+    "effective": "2026-12-12T14:00:00Z",
+    "expires": "2026-12-17T04:59:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "MIAMI",
+    "floor": "surface",
+    "ceiling": "2000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/1671 ZMA FL..AIRSPACE MIAMI, FL..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 12-16, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/1301 CHANGE IN ACTIVE TIMES. . PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 9NM RADIUS OF 254946N0801318W (VKZ326005.9) SFC-2000FT AGL EFFECTIVE 2612121400 UTC (0900 LOCAL 12/12/26) UNTIL 2612170459 UTC (2359 LOCAL 12/16/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612121400-2612170459",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -80.22167,
+        25.9799
+       ],
+       [
+        -80.19276,
+        25.97761
+       ],
+       [
+        -80.16474,
+        25.97081
+       ],
+       [
+        -80.13845,
+        25.95972
+       ],
+       [
+        -80.1147,
+        25.94466
+       ],
+       [
+        -80.09421,
+        25.9261
+       ],
+       [
+        -80.0776,
+        25.9046
+       ],
+       [
+        -80.06538,
+        25.88082
+       ],
+       [
+        -80.05791,
+        25.85548
+       ],
+       [
+        -80.05542,
+        25.82935
+       ],
+       [
+        -80.05798,
+        25.80323
+       ],
+       [
+        -80.06552,
+        25.7779
+       ],
+       [
+        -80.07779,
+        25.75415
+       ],
+       [
+        -80.09442,
+        25.73268
+       ],
+       [
+        -80.11491,
+        25.71415
+       ],
+       [
+        -80.13864,
+        25.69912
+       ],
+       [
+        -80.16487,
+        25.68805
+       ],
+       [
+        -80.19283,
+        25.68127
+       ],
+       [
+        -80.22167,
+        25.67899
+       ],
+       [
+        -80.2505,
+        25.68127
+       ],
+       [
+        -80.27846,
+        25.68805
+       ],
+       [
+        -80.3047,
+        25.69912
+       ],
+       [
+        -80.32842,
+        25.71415
+       ],
+       [
+        -80.34891,
+        25.73268
+       ],
+       [
+        -80.36555,
+        25.75415
+       ],
+       [
+        -80.37782,
+        25.7779
+       ],
+       [
+        -80.38535,
+        25.80323
+       ],
+       [
+        -80.38791,
+        25.82935
+       ],
+       [
+        -80.38542,
+        25.85548
+       ],
+       [
+        -80.37795,
+        25.88082
+       ],
+       [
+        -80.36573,
+        25.9046
+       ],
+       [
+        -80.34912,
+        25.9261
+       ],
+       [
+        -80.32863,
+        25.94466
+       ],
+       [
+        -80.30488,
+        25.95972
+       ],
+       [
+        -80.27859,
+        25.97081
+       ],
+       [
+        -80.25057,
+        25.97761
+       ],
+       [
+        -80.22167,
+        25.9799
+       ]
+      ]
+     ]
+    }
    },
-   "subject": "6/1669"
+   "subject": "6/1671"
   },
   "6/2478": {
    "notam_id": "6/2478",
