@@ -4609,6 +4609,210 @@
     }
    }
   },
+  "6/1565": {
+   "notam_id": "6/1565",
+   "type": "SECURITY",
+   "facility": "ZSU",
+   "state": "PR",
+   "description": "Ceiba, PR, Wednesday, December 9, 2026 Local",
+   "created": "12/07/2026",
+   "first_seen": "2026-12-07T18:40:36Z",
+   "detail": {
+    "name": "261209 Puerto Rico MQ9",
+    "issued": "2026-12-07T18:16:31Z",
+    "effective": "2026-12-09T09:00:00Z",
+    "expires": "2026-12-09T14:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "Ceiba",
+    "floor": "9000 ft MSL",
+    "ceiling": "10000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/1565 ZSU PR..AIRSPACE CEIBA, PR..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 9, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 6NM RADIUS OF 181442N0653836W (SJU132023.1) 9000FT MSL-10000FT MSL EFFECTIVE 2612090900 UTC (0500 LOCAL 12/09/26) UNTIL 2612091400 UTC (1000 LOCAL 12/09/26). WI AN AREA DEFINED AS 180959N0654021W (SJU144024.7) TO 180943N0653812W (SJU141026.4) TO 175231N0653602W (SJU158040.7) TO 175220N0653810W (SJU160039.8) TO POINT OF ORIGIN 9000FT MSL-10000FT MSL EFFECTIVE 2612090900 UTC (0500 LOCAL 12/09/26) UNTIL 2612091400 UTC (1000 LOCAL 12/09/26). EXC AS SPECIFIED BLW AND/OR UNLESS AUTH BY ATC: 1. ALL ACFT ENTERING OR EXITING THE TFR MUST BE ON AN ACT IFR OR VFR FLT PLAN WITH A DISCRETE CODE ASSIGNED BY AN AIR TFC CTL (ATC) FAC. ACFT MUST BE SQUAWKING THE DISCRETE CODE PRIOR TO DEP AND AT ALL TIMES WHILE IN THE TFR. 2. ALL ACFT ENTERING OR EXITING THE TFR MUST REMAIN IN TWO - WAY RADIO COM WITH ATC. THE SAN JUAN /ZSU/ ARTCC, TEL 787-253-2664, IS THE CDN FAC. 2612090900-2612091400",
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -65.64333,
+         18.34539
+        ],
+        [
+         -65.62508,
+         18.34387
+        ],
+        [
+         -65.60738,
+         18.33934
+        ],
+        [
+         -65.59077,
+         18.33194
+        ],
+        [
+         -65.57577,
+         18.32189
+        ],
+        [
+         -65.56282,
+         18.30952
+        ],
+        [
+         -65.55231,
+         18.29518
+        ],
+        [
+         -65.54458,
+         18.27931
+        ],
+        [
+         -65.53985,
+         18.26241
+        ],
+        [
+         -65.53826,
+         18.24497
+        ],
+        [
+         -65.53987,
+         18.22754
+        ],
+        [
+         -65.54462,
+         18.21064
+        ],
+        [
+         -65.55237,
+         18.19478
+        ],
+        [
+         -65.56287,
+         18.18045
+        ],
+        [
+         -65.57583,
+         18.16808
+        ],
+        [
+         -65.59082,
+         18.15805
+        ],
+        [
+         -65.60742,
+         18.15066
+        ],
+        [
+         -65.6251,
+         18.14613
+        ],
+        [
+         -65.64333,
+         18.1446
+        ],
+        [
+         -65.66157,
+         18.14613
+        ],
+        [
+         -65.67925,
+         18.15066
+        ],
+        [
+         -65.69584,
+         18.15805
+        ],
+        [
+         -65.71084,
+         18.16808
+        ],
+        [
+         -65.72379,
+         18.18045
+        ],
+        [
+         -65.7343,
+         18.19478
+        ],
+        [
+         -65.74205,
+         18.21064
+        ],
+        [
+         -65.7468,
+         18.22754
+        ],
+        [
+         -65.7484,
+         18.24497
+        ],
+        [
+         -65.74682,
+         18.26241
+        ],
+        [
+         -65.74209,
+         18.27931
+        ],
+        [
+         -65.73435,
+         18.29518
+        ],
+        [
+         -65.72385,
+         18.30952
+        ],
+        [
+         -65.7109,
+         18.32189
+        ],
+        [
+         -65.69589,
+         18.33194
+        ],
+        [
+         -65.67929,
+         18.33934
+        ],
+        [
+         -65.66159,
+         18.34387
+        ],
+        [
+         -65.64333,
+         18.34539
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         -65.6725,
+         18.16639
+        ],
+        [
+         -65.63667,
+         18.16194
+        ],
+        [
+         -65.60056,
+         17.87528
+        ],
+        [
+         -65.63611,
+         17.87222
+        ],
+        [
+         -65.6725,
+         18.16639
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/1565"
+  },
   "6/2478": {
    "notam_id": "6/2478",
    "type": "SECURITY",
