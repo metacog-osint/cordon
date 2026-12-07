@@ -2,6 +2,16 @@
  "source": "https://nasstatus.faa.gov/api/airport-events",
  "programs": [
   {
+   "kind": "closure",
+   "airport": "PHF",
+   "airport_name": "Newport News/Williamsburg International",
+   "start": "2026-12-07T20:16:00Z",
+   "end": "2026-12-08T01:00:00Z",
+   "updated": "2026-12-07T20:26:44Z",
+   "notam": "!PHF 12/011 PHF AD AP CLSD 2612072016-2612080100",
+   "issued": "2026-12-07T20:16:00Z"
+  },
+  {
    "kind": "ground_delay",
    "airport": "BOS",
    "airport_name": "General Edward Lawrence Logan International",
@@ -281,6 +291,11 @@
    -87.9073,
    41.9742,
    "Chicago OHare International"
+  ],
+  "PHF": [
+   -76.4939,
+   37.1307,
+   "Newport News/Williamsburg International"
   ],
   "PHL": [
    -75.2424,
