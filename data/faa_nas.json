@@ -33,21 +33,6 @@
   },
   {
    "kind": "ground_delay",
-   "airport": "LAS",
-   "airport_name": "Harry Reid International",
-   "start": "2026-12-07T19:15:00Z",
-   "end": "2026-12-07T23:59:00Z",
-   "updated": "2026-12-07T18:29:54Z",
-   "reason": "wind",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=62&adv_date=12072026&facId=LAS&title=ATCSCC ADVZY 062 LAS/ZLA 12/07/2026 CDM GROUND DELAY PROGRAM&titleDate=12/07/2026",
-   "included_facilities": 20,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 37.0,
-   "max_delay_min": 80.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "LGA",
    "airport_name": "La Guardia",
    "start": "2026-12-07T19:45:00Z",
