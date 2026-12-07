@@ -17,32 +17,19 @@
    "max_delay_min": 84.0
   },
   {
-   "kind": "ground_stop",
-   "airport": "IAD",
-   "airport_name": "Washington Dulles International",
-   "start": "2026-12-07T15:11:00Z",
-   "end": "2026-12-07T16:15:00Z",
-   "updated": "2026-12-07T15:29:45Z",
+   "kind": "ground_delay",
+   "airport": "LGA",
+   "airport_name": "La Guardia",
+   "start": "2026-12-07T18:00:00Z",
+   "end": "2026-12-08T04:59:00Z",
+   "updated": "2026-12-07T16:31:30Z",
    "reason": "wind",
-   "center": "ZDC",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=43&adv_date=12072026&facId=IAD&title=ATCSCC ADVZY 043 IAD/ZDC 12/07/2026 CDM GROUND STOP&titleDate=12/07/2026",
-   "included_facilities": 7,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "TEB",
-   "airport_name": "Teterboro",
-   "start": "2026-12-07T15:55:00Z",
-   "end": "2026-12-07T17:15:00Z",
-   "updated": "2026-12-07T16:07:39Z",
-   "reason": "airspace volume",
    "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=47&adv_date=12072026&facId=TEB&title=ATCSCC ADVZY 047 TEB/ZNY 12/07/2026 CDM GROUND STOP&titleDate=12/07/2026",
-   "included_facilities": 1,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=50&adv_date=12072026&facId=LGA&title=ATCSCC ADVZY 050 LGA/ZNY 12/07/2026 CDM GROUND DELAY PROGRAM&titleDate=12/07/2026",
+   "included_facilities": 26,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 73.0,
+   "max_delay_min": 141.0
   }
  ],
  "airports": {

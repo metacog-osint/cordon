@@ -1,6 +1,6 @@
 {
  "source": "https://data.international.gc.ca/travel-voyage/index-alpha-eng.json",
- "generated": "2026-12-07T15:00:19Z",
+ "generated": "2026-12-07T16:40:17Z",
  "countries": {
   "AD": {
    "key": "AD",
@@ -523,11 +523,11 @@
    "iso": "CN",
    "name": "China",
    "level": 1,
-   "advisory": "Exercise a high degree of caution (with regional advisories)",
-   "regional": true,
-   "updated": "2026-11-24T12:20:33Z",
-   "update_type": "Regional advisory modified",
-   "update": "Risk level section – avoid non-essential travel to parts of Gyirong County; Natural disasters and climate section – updated information on severe flash flooding and mudslides in the China-Nepal border area",
+   "advisory": "Exercise a high degree of caution",
+   "regional": false,
+   "updated": "2026-12-07T16:27:00Z",
+   "update_type": "Regional advisory removed",
+   "update": "Risk level section – removal of regional advisory for parts of Gyirong County; Natural disasters and climate section – updated information on severe flash flooding and mudslides in August 2026",
    "link": "https://travel.gc.ca/destinations/china"
   },
   "CO": {
@@ -1855,11 +1855,11 @@
    "iso": "NP",
    "name": "Nepal",
    "level": 1,
-   "advisory": "Exercise a high degree of caution (with regional advisories)",
-   "regional": true,
-   "updated": "2026-11-03T16:56:03Z",
-   "update_type": "Regional advisory modified",
-   "update": "Risk levels section – avoid non-essential travel to parts of the Trishuli River corridor; Natural disasters and climate section – updated information on severe flooding and mudslides in Rasuwa district",
+   "advisory": "Exercise a high degree of caution",
+   "regional": false,
+   "updated": "2026-12-07T16:12:50Z",
+   "update_type": "Regional advisory removed",
+   "update": "Risk level section – removal of regional advisory for Trishuli River corridor in Rasuwa and Nuwakot districts; Natural disasters and climate section – updated information on monsoons",
    "link": "https://travel.gc.ca/destinations/nepal"
   },
   "NR": {
