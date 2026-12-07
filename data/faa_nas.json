@@ -32,21 +32,6 @@
    "max_delay_min": 111.0
   },
   {
-   "kind": "ground_delay",
-   "airport": "YYZ",
-   "airport_name": "Toronto Pearson International Airport",
-   "start": "2026-12-06T23:30:00Z",
-   "end": "2026-12-07T04:59:00Z",
-   "updated": "2026-12-06T20:20:17Z",
-   "reason": "wind",
-   "center": "CZY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6012&adv_date=12062026&facId=YYZ&title=ATCSCC ADVZY 012 CYYZ/CZY 12/06/2026 CDM GROUND DELAY PROGRAM&titleDate=12/06/2026",
-   "included_facilities": 16,
-   "included_flights": "ALL CNDN AND CONTIGUOUS US DEP",
-   "avg_delay_min": 70.0,
-   "max_delay_min": 181.0
-  },
-  {
    "kind": "ground_stop",
    "airport": "CLT",
    "airport_name": "Charlotte Douglas International",
@@ -57,20 +42,6 @@
    "center": "ZTL",
    "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=13&adv_date=12072026&facId=CLT&title=ATCSCC ADVZY 013 CLT/ZTL 12/07/2026 CDM GROUND STOP&titleDate=12/07/2026",
    "included_facilities": 1,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "YYZ",
-   "airport_name": "Toronto Pearson International Airport",
-   "start": "2026-12-07T01:17:00Z",
-   "end": "2026-12-07T03:00:00Z",
-   "updated": "2026-12-07T01:56:07Z",
-   "reason": "airport volume",
-   "center": "CZY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6002&adv_date=12072026&facId=YYZ&title=ATCSCC ADVZY 002 CYYZ/CZY 12/07/2026 CDM GROUND STOP&titleDate=12/07/2026",
-   "included_facilities": 10,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
   }
