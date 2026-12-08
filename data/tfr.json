@@ -6333,6 +6333,56 @@
     }
    }
   },
+  "6/1898": {
+   "notam_id": "6/1898",
+   "type": "HAZARDS",
+   "facility": "ZOA",
+   "state": "CA",
+   "description": "BRIDGEPORT, CA, Wednesday, December 9, 2026 UTC",
+   "created": "12/08/2026",
+   "first_seen": "2026-12-08T21:10:35Z",
+   "detail": {
+    "name": "6/1898",
+    "issued": "2026-12-08T20:36:25Z",
+    "effective": "2026-12-09T14:00:00Z",
+    "expires": "2026-12-09T23:00:00Z",
+    "regulation": "91.137(a)(3)",
+    "purpose": null,
+    "city": "BRIDGEPORT",
+    "floor": "surface",
+    "ceiling": "12000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/1898 ZOA CA..AIRSPACE BRIDGEPORT, CA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(3) TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT AVALANCHE CONTROL WI AN AREA DEFINED AS 381836N1193636W (HNW098059.0) TO 381836N1193524W (HNW097059.9) TO 381536N1193712W (HNW100060.0) TO 381648N1193748W (HNW100059.0) TO POINT OF ORIGIN SFC-12000FT UNITED STATES MARINE CORPS, BRIAN CALLAWAY TEL 760-932-1516 OR FREQ 120.725 IS IN CHARGE OF THE OPERATION. OAKLAND/ZOA/ARTCC TEL 510-745-3331 OR EMAIL 9-AWP-ZOA-MOS@FAA.GOV IS THE FAA CDN FAC. 2612091400-2612092300",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -119.61,
+        38.31
+       ],
+       [
+        -119.59,
+        38.31
+       ],
+       [
+        -119.62,
+        38.26
+       ],
+       [
+        -119.63,
+        38.28
+       ],
+       [
+        -119.61,
+        38.31
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/1898"
+  },
   "6/2478": {
    "notam_id": "6/2478",
    "type": "SECURITY",
