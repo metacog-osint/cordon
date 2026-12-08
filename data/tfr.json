@@ -3897,184 +3897,6 @@
     }
    }
   },
-  "6/1455": {
-   "notam_id": "6/1455",
-   "type": "HAZARDS",
-   "facility": "ZOA",
-   "state": "CA",
-   "description": "BRIDGEPORT, CA, Monday, December 7, 2026 through Tuesday, December 8, 2026 UTC",
-   "created": "12/07/2026",
-   "first_seen": "2026-12-07T15:28:49Z",
-   "subject": "6/1455",
-   "detail": {
-    "name": "6/1455",
-    "issued": "2026-12-07T15:13:25Z",
-    "effective": "2026-12-07T17:00:00Z",
-    "expires": "2026-12-08T01:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "BRIDGEPORT",
-    "floor": "surface",
-    "ceiling": "12000 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/1455 ZOA CA..AIRSPACE BRIDGEPORT, CA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) MILITARY DEMOLITION OPERATIONS WI AN AREA DEFINED AS 0.5NM RADIUS OF 382435N1193059W (SWR126058.2) SFC-12000FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF MCMWTC ARE AUTH IN THE AIRSPACE. MCMWTC, BRIAN CALLAWAY TEL 760-932-1435 OR FREQ 120.725 OR EMAIL BRIAN.CALLAWAY@USMC.MIL IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. OAKLAND/ZOA/ARTCC TEL 510-745-3331 IS THE FAA CDN FAC. 2612071700-2612080100",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -119.51639,
-        38.41806
-       ],
-       [
-        -119.51455,
-        38.41794
-       ],
-       [
-        -119.51276,
-        38.41756
-       ],
-       [
-        -119.51109,
-        38.41695
-       ],
-       [
-        -119.50957,
-        38.41611
-       ],
-       [
-        -119.50827,
-        38.41508
-       ],
-       [
-        -119.50721,
-        38.41389
-       ],
-       [
-        -119.50643,
-        38.41257
-       ],
-       [
-        -119.50595,
-        38.41117
-       ],
-       [
-        -119.50579,
-        38.40972
-       ],
-       [
-        -119.50595,
-        38.40827
-       ],
-       [
-        -119.50643,
-        38.40687
-       ],
-       [
-        -119.50721,
-        38.40555
-       ],
-       [
-        -119.50827,
-        38.40436
-       ],
-       [
-        -119.50957,
-        38.40333
-       ],
-       [
-        -119.51109,
-        38.4025
-       ],
-       [
-        -119.51276,
-        38.40188
-       ],
-       [
-        -119.51455,
-        38.40151
-       ],
-       [
-        -119.51639,
-        38.40138
-       ],
-       [
-        -119.51823,
-        38.40151
-       ],
-       [
-        -119.52001,
-        38.40188
-       ],
-       [
-        -119.52169,
-        38.4025
-       ],
-       [
-        -119.5232,
-        38.40333
-       ],
-       [
-        -119.52451,
-        38.40436
-       ],
-       [
-        -119.52557,
-        38.40555
-       ],
-       [
-        -119.52635,
-        38.40687
-       ],
-       [
-        -119.52683,
-        38.40827
-       ],
-       [
-        -119.52699,
-        38.40972
-       ],
-       [
-        -119.52683,
-        38.41117
-       ],
-       [
-        -119.52635,
-        38.41257
-       ],
-       [
-        -119.52557,
-        38.41389
-       ],
-       [
-        -119.52451,
-        38.41508
-       ],
-       [
-        -119.5232,
-        38.41611
-       ],
-       [
-        -119.52169,
-        38.41695
-       ],
-       [
-        -119.52002,
-        38.41756
-       ],
-       [
-        -119.51823,
-        38.41794
-       ],
-       [
-        -119.51639,
-        38.41806
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/1488": {
    "notam_id": "6/1488",
    "type": "SECURITY",
@@ -6013,6 +5835,7 @@
    "description": "CONCORD, CA, Thursday, December 10, 2026 through Monday, January 18, 2027 Local",
    "created": "12/08/2026",
    "first_seen": "2026-12-08T00:40:36Z",
+   "subject": "6/1677",
    "detail": {
     "name": "261210-270118 MOTCO Concord, CA  ARMY",
     "issued": "2026-12-08T00:28:48Z",
@@ -6052,8 +5875,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/1677"
+   }
   },
   "6/2478": {
    "notam_id": "6/2478",
@@ -10380,6 +10202,21 @@
    "first_seen": "2026-12-06T21:10:31Z",
    "subject": "6/1403",
    "left_at": "2026-12-07T13:10:41Z"
+  },
+  "6/1455": {
+   "type": "HAZARDS",
+   "state": "CA",
+   "bbox": [
+    -119.527,
+    38.4014,
+    -119.5058,
+    38.4181
+   ],
+   "area_km2": 2.7,
+   "ceiling_ft": 12000,
+   "first_seen": "2026-12-07T15:28:49Z",
+   "subject": "6/1455",
+   "left_at": "2026-12-08T01:10:34Z"
   },
   "6/7165": {
    "type": "HAZARDS",
