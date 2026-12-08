@@ -2,6 +2,16 @@
  "source": "https://nasstatus.faa.gov/api/airport-events",
  "programs": [
   {
+   "kind": "closure",
+   "airport": "PHF",
+   "airport_name": "Newport News/Williamsburg International",
+   "start": "2026-12-07T23:45:00Z",
+   "end": "2026-12-08T04:00:00Z",
+   "updated": "2026-12-07T23:48:12Z",
+   "notam": "!PHF 12/015 PHF AD AP CLSD 2612072345-2612080400",
+   "issued": "2026-12-07T23:45:00Z"
+  },
+  {
    "kind": "ground_delay",
    "airport": "BOS",
    "airport_name": "General Edward Lawrence Logan International",
@@ -35,30 +45,16 @@
    "kind": "ground_delay",
    "airport": "LGA",
    "airport_name": "La Guardia",
-   "start": "2026-12-07T19:45:00Z",
+   "start": "2026-12-08T00:00:00Z",
    "end": "2026-12-08T05:59:00Z",
-   "updated": "2026-12-07T19:59:28Z",
+   "updated": "2026-12-08T00:07:31Z",
    "reason": "wind",
    "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=77&adv_date=12072026&facId=LGA&title=ATCSCC ADVZY 077 LGA/ZNY 12/07/2026 CDM GROUND DELAY PROGRAM&titleDate=12/07/2026",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=1&adv_date=12082026&facId=LGA&title=ATCSCC ADVZY 001 LGA/ZNY 12/08/2026 CDM GROUND DELAY PROGRAM&titleDate=12/08/2026",
    "included_facilities": 26,
    "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 131.0,
-   "max_delay_min": 369.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "LGA",
-   "airport_name": "La Guardia",
-   "start": "2026-12-07T23:08:00Z",
-   "end": "2026-12-08T00:00:00Z",
-   "updated": "2026-12-07T23:24:05Z",
-   "reason": "wind",
-   "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=88&adv_date=12072026&facId=LGA&title=ATCSCC ADVZY 088 LGA/ZNY 12/07/2026 CDM GROUND STOP&titleDate=12/07/2026",
-   "included_facilities": 16,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
+   "avg_delay_min": 162.0,
+   "max_delay_min": 702.0
   }
  ],
  "airports": {
