@@ -3923,184 +3923,6 @@
     }
    }
   },
-  "6/1652": {
-   "notam_id": "6/1652",
-   "type": "HAZARDS",
-   "facility": "ZMP",
-   "state": "ND",
-   "description": "19NM SE LISBON, ND, Tuesday, December 8, 2026 through Thursday, December 10, 2026 UTC",
-   "created": "12/07/2026",
-   "first_seen": "2026-12-07T21:10:31Z",
-   "subject": "6/1652",
-   "detail": {
-    "name": "6/1652",
-    "issued": "2026-12-07T20:53:19Z",
-    "effective": "2026-12-08T14:00:00Z",
-    "expires": "2026-12-10T01:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "19NM SE LISBON",
-    "floor": "surface",
-    "ceiling": "2000 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/1652 ZMP ND..AIRSPACE 19NM SE LISBON, ND..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) TO PROTECT PERSONS AND PROPERTY ON THE SFC OR IN THE AIR FM A HAZARD ASSOCIATED WITH AN INCIDENT ON THE SFC WI AN AREA DEFINED AS 1NM RADIUS OF 462000N0971730W (FAR207031.1) SFC-2000FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF MILES CITY INTERAGENCY DISPATCH ARE AUTH IN THE AIRSPACE. MILES CITY INTERAGENCY DISPATCH TEL 406-233-2900 OR FREQ 121.275 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. DLY 1400-0100 2612081400-2612100100EST",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.29167,
-        46.34999
-       ],
-       [
-        -97.28749,
-        46.34974
-       ],
-       [
-        -97.28344,
-        46.34899
-       ],
-       [
-        -97.27964,
-        46.34776
-       ],
-       [
-        -97.2762,
-        46.3461
-       ],
-       [
-        -97.27324,
-        46.34404
-       ],
-       [
-        -97.27083,
-        46.34166
-       ],
-       [
-        -97.26906,
-        46.33903
-       ],
-       [
-        -97.26798,
-        46.33622
-       ],
-       [
-        -97.26761,
-        46.33333
-       ],
-       [
-        -97.26798,
-        46.33044
-       ],
-       [
-        -97.26907,
-        46.32763
-       ],
-       [
-        -97.27084,
-        46.325
-       ],
-       [
-        -97.27324,
-        46.32262
-       ],
-       [
-        -97.27621,
-        46.32057
-       ],
-       [
-        -97.27964,
-        46.3189
-       ],
-       [
-        -97.28344,
-        46.31768
-       ],
-       [
-        -97.28749,
-        46.31693
-       ],
-       [
-        -97.29167,
-        46.31667
-       ],
-       [
-        -97.29584,
-        46.31693
-       ],
-       [
-        -97.29989,
-        46.31768
-       ],
-       [
-        -97.30369,
-        46.3189
-       ],
-       [
-        -97.30712,
-        46.32057
-       ],
-       [
-        -97.31009,
-        46.32262
-       ],
-       [
-        -97.31249,
-        46.325
-       ],
-       [
-        -97.31427,
-        46.32763
-       ],
-       [
-        -97.31535,
-        46.33044
-       ],
-       [
-        -97.31572,
-        46.33333
-       ],
-       [
-        -97.31536,
-        46.33622
-       ],
-       [
-        -97.31427,
-        46.33903
-       ],
-       [
-        -97.3125,
-        46.34166
-       ],
-       [
-        -97.3101,
-        46.34404
-       ],
-       [
-        -97.30713,
-        46.3461
-       ],
-       [
-        -97.3037,
-        46.34776
-       ],
-       [
-        -97.2999,
-        46.34899
-       ],
-       [
-        -97.29584,
-        46.34974
-       ],
-       [
-        -97.29167,
-        46.34999
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/1653": {
    "notam_id": "6/1653",
    "type": "HAZARDS",
@@ -6341,6 +6163,7 @@
    "description": "BRIDGEPORT, CA, Wednesday, December 9, 2026 UTC",
    "created": "12/08/2026",
    "first_seen": "2026-12-08T21:10:35Z",
+   "subject": "6/1898",
    "detail": {
     "name": "6/1898",
     "issued": "2026-12-08T20:36:25Z",
@@ -6380,8 +6203,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/1898"
+   }
   },
   "6/2478": {
    "notam_id": "6/2478",
@@ -10768,6 +10590,21 @@
    "first_seen": "2026-12-07T15:28:49Z",
    "subject": "6/1455",
    "left_at": "2026-12-08T01:10:34Z"
+  },
+  "6/1652": {
+   "type": "HAZARDS",
+   "state": "ND",
+   "bbox": [
+    -97.3157,
+    46.3167,
+    -97.2676,
+    46.35
+   ],
+   "area_km2": 10.6,
+   "ceiling_ft": 2000,
+   "first_seen": "2026-12-07T21:10:31Z",
+   "subject": "6/1652",
+   "left_at": "2026-12-08T21:40:35Z"
   },
   "6/1668": {
    "type": "HAZARDS",
