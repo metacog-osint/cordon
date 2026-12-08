@@ -10,6 +10,20 @@
    "updated": "2026-12-04T06:11:00Z",
    "notam": "!SNA 12/024 SNA AD AP CLSD DLY 0730-1415 2612080730-2612121415",
    "issued": "2026-12-04T06:06:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "TEB",
+   "airport_name": "Teterboro",
+   "start": "2026-12-08T15:57:00Z",
+   "end": "2026-12-08T17:00:00Z",
+   "updated": "2026-12-08T16:10:01Z",
+   "reason": "airspace volume",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=38&adv_date=12082026&facId=TEB&title=ATCSCC ADVZY 038 TEB/ZNY 12/08/2026 CDM GROUND STOP&titleDate=12/08/2026",
+   "included_facilities": 1,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
