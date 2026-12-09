@@ -41,7 +41,11 @@ def display_text(text: str) -> str:
 EARTH_M = 6371008.8
 MONTHS = {m: i for i, m in enumerate(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"], 1)}
 AREAS = {"4": "NAVAREA IV", "12": "NAVAREA XII", "A": "HYDROLANT", "P": "HYDROPAC", "C": "HYDROARC"}
-POS_RE = re.compile(r"(\d{1,2})-(\d{2}(?:\.\d+)?)\s*([NS])\s+(\d{1,3})-(\d{2}(?:\.\d+)?)\s*([EW])")
+# Degrees-minutes ("28-30.5N 080-33W") or degrees-minutes-seconds ("18-42-17N 095-11-18W", NAVAREA IV 278/21).
+POS_RE = re.compile(r"(\d{1,2})-(\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?\s*([NS])\s+"
+                    r"(\d{1,3})-(\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?\s*([EW])")
+# Anything written like a latitude and longitude pair, however punctuated: what POS_RE should have read.
+POS_LIKE_RE = re.compile(r"\d{1,2}[-\s]\d{2}(?:[-.]\d+)*\s*[NS]\s*[,/]?\s*\d{1,3}[-\s]\d{2}(?:[-.]\d+)*\s*[EW]\b")
 # First match wins, most consequential first.
 CATEGORIES = [
     ("launch", r"ROCKET|MISSILE|SPACE DEBRIS|LAUNCH"),
@@ -112,13 +116,19 @@ def header(text: str) -> tuple[str | None, str | None, str]:
 def positions(text: str) -> list[list[float]]:
     """[[lon, lat], ...] in the order written, rounded to 0.001 degree."""
     out = []
-    for d1, m1, ns, d2, m2, ew in POS_RE.findall(text or ""):
-        lat = int(d1) + float(m1) / 60
-        lon = int(d2) + float(m2) / 60
+    for d1, m1, s1, ns, d2, m2, s2, ew in POS_RE.findall(text or ""):
+        lat = int(d1) + float(m1) / 60 + float(s1 or 0) / 3600
+        lon = int(d2) + float(m2) / 60 + float(s2 or 0) / 3600
         if lat > 90 or lon > 180:
             continue
         out.append([round(-lon if ew == "W" else lon, 3), round(-lat if ns == "S" else lat, 3)])
     return out
+
+
+def unread_positions(text: str) -> int:
+    """How many positions a warning writes that positions() does not return: a form POS_RE does not know, or a
+    latitude or longitude out of range. Counted in the source's health, so a shape Cordon missed is not silent."""
+    return max(0, len(POS_LIKE_RE.findall(text or "")) - len(positions(text)))
 
 
 def category(text: str) -> str:
@@ -241,6 +251,17 @@ def geometry(text: str, pts: list[list[float]]):
     if len(pts) == 1:
         return {"type": "Point", "coordinates": pts[0]}
     return {"type": "MultiPoint", "coordinates": pts}
+
+
+def health_detail(warnings: list[dict], placed: int, when: str) -> str:
+    """The source's health line: what is held, what is drawn, and what could not be drawn. A warning in force with no
+    shape either gives no position (a radio service notice) or gives one Cordon did not read; the second is counted
+    apart, with warnings that were drawn from only some of their positions."""
+    live = [w for w in warnings if in_force(w, when)]
+    bare = sum(1 for w in live if not w.get("geometry"))
+    unread = sum(1 for w in live if unread_positions(w.get("text")))
+    return (f"{len(warnings)} warnings held, {placed} of them in force with a position, drawn on the map; "
+            f"{bare} in force with no shape" + (f"; {unread} with a position Cordon could not read" if unread else ""))
 
 
 def issued_time(s: str) -> str | None:

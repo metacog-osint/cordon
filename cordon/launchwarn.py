@@ -14,7 +14,8 @@ from datetime import datetime, timedelta, timezone
 HAZARD = re.compile(r"ROCKET LAUNCH\w*(?: SUSPENDED)?|SPACE DEBRIS|SPACE VEHICLE|SPACECRAFT|RE-?ENTRY")
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 MON = "(" + "|".join(MONTHS) + ")"
-COORD = re.compile(r"(\d{1,2})-(\d{2}(?:\.\d+)?)\s?([NS])[,\s]+(\d{1,3})-(\d{2}(?:\.\d+)?)\s?([EW])")
+COORD = re.compile(r"(\d{1,2})-(\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?\s?([NS])[,\s]+"
+                   r"(\d{1,3})-(\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?\s?([EW])")  # seconds are optional
 SPAN = re.compile(r"\b(\d{2})(\d{2})(\d{2})Z TO (\d{2})(\d{2})(\d{2})Z\b")
 DAILY = re.compile(r"\b(\d{2})(\d{2})Z TO (\d{2})(\d{2})Z (?:COMMENCING )?DAILY (\d{1,2})(?: " + MON + r")?"
                    r" (?:THRU|THR|TO) (\d{1,2}) " + MON)
@@ -160,10 +161,10 @@ def parse_coords(text: str) -> list[list[float]]:
     """Every vertex as [lon, lat], longitudes unwrapped so an area across 180 degrees stays one shape."""
     pts = []
     for m in COORD.finditer(text):
-        la = int(m.group(1)) + float(m.group(2)) / 60
-        lo = int(m.group(4)) + float(m.group(5)) / 60
-        la = -la if m.group(3) == "S" else la
-        lo = -lo if m.group(6) == "W" else lo
+        la = int(m.group(1)) + float(m.group(2)) / 60 + float(m.group(3) or 0) / 3600
+        lo = int(m.group(5)) + float(m.group(6)) / 60 + float(m.group(7) or 0) / 3600
+        la = -la if m.group(4) == "S" else la
+        lo = -lo if m.group(8) == "W" else lo
         if pts:
             while lo - pts[-1][0] > 180:
                 lo -= 360

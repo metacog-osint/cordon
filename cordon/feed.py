@@ -7,7 +7,7 @@ previous value. Each item is checked with the doctrine kit's linter; a failing i
 import re
 from datetime import datetime, timedelta, timezone
 
-from . import (airports, canada, cdc, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, rev21,
+from . import (airports, canada, cdc, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, rev21,
                safetravel, tfr)
 from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
 from tic_doctrine import CONTRACT, CONTRACT_REV, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
@@ -739,8 +739,8 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
     cz_fetched = czibs.get("fetched_at") or fetched
     czib_revised = {c["id"]: c for c in changes if c.get("lane") == "easa" and c.get("kind") in ("new", "revised", "status")}
     for b in czibs.get("bulletins") or []:
-        if b["status"] != "active":
-            continue
+        if not easa.in_force(b, now.strftime("%Y-%m-%d")):
+            continue  # withdrawn, or past its own validity day with no renewal (the health detail counts those)
         pts = [p["coordinates"] for p in (point(c) for c in b["countries"]) if p]
         props = {**_base(cz_fetched), "id": f"cordon:czib:{b['id']}", "title": f"EASA {b['number']}: {b['subject']}",
                  "tier": "routine", "data_as_of": f"{b['issued']}T00:00:00Z" if b.get("issued") else cz_fetched,

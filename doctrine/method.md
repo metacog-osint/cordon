@@ -12,7 +12,9 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   from the advisory text with a phrase set. "Suspended operations" counts only when the sentence names the embassy.
   Every change is flagged for a person to review before it counts.
 - **US embassy alerts**, from each post's RSS feed, for every level 3 and 4 country plus a fixed list.
-- **EASA Conflict Zone Information Bulletins**: number, revision, status and validity date.
+- **EASA Conflict Zone Information Bulletins**: number, revision, status and validity date. A bulletin EASA still
+  lists as active after its validity date, neither renewed nor withdrawn, is not shown as in force; the source's
+  health line counts it.
 - **NGA navigational warnings in force**, with positions read from the text and a category from the wording.
 - **FAA National Airspace System status** (`nasstatus.faa.gov/api/airport-events`, the JSON behind the FAA's NAS
   status page; keyless): ground stops, ground delay programs and airport closures in effect, with the reason in the
@@ -132,7 +134,7 @@ those come through warning problem CD-WP-1 and through Verdict, which scores for
 
 ## Places
 Countries are drawn at a label point inside the country (the kit's Natural Earth points), not at the capital. Gaza and
-the West Bank, which State files under Israel's code, are placed by hand. NGA positions are drawn as written, in the
+the West Bank, which State files under Israel's code, are placed by hand. NGA positions (degrees and minutes, or degrees, minutes and seconds) are drawn as written, in the
 shape the warning's words give: "area bound by" is a polygon, "trackline joining" a line, and "within N miles of" a
 position a circle (a 32-sided polygon; NGA's miles are nautical). "Within N miles of trackline joining" is drawn as
 the line, with N in `measures.corridor_half_width_m`; circle radii are in `measures.radius_m`. Positions with none of
