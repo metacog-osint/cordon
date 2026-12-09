@@ -15,7 +15,9 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
 - **EASA Conflict Zone Information Bulletins**: number, revision, status and validity date. A bulletin EASA still
   lists as active after its validity date, neither renewed nor withdrawn, is not shown as in force; the source's
   health line counts it.
-- **NGA navigational warnings in force**, with positions read from the text and a category from the wording.
+- **NGA navigational warnings in force**, with positions read from the text and a category from the wording. Each
+  daily list opens with the time NGA says it was current; the source's health carries the oldest of them
+  (`list_as_of`) and marks the lists late (`list_late`) once that is 30 hours old.
 - **FAA National Airspace System status** (`nasstatus.faa.gov/api/airport-events`, the JSON behind the FAA's NAS
   status page; keyless): ground stops, ground delay programs and airport closures in effect, with the reason in the
   FAA's own words and UTC start and end times. Each run's count of programs goes to `data/faa_counts.jsonl`.

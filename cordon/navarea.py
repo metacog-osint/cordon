@@ -253,15 +253,28 @@ def geometry(text: str, pts: list[list[float]]):
     return {"type": "MultiPoint", "coordinates": pts}
 
 
-def health_detail(warnings: list[dict], placed: int, when: str) -> str:
+def oldest_list(lists: dict | None) -> str | None:
+    """The earliest of the dates NGA put on the lists read this run; None when none was read (or the API answered)."""
+    return min((at for at in (lists or {}).values() if at), default=None)
+
+
+def health_detail(warnings: list[dict], placed: int, when: str, lists: dict | None = None) -> str:
     """The source's health line: what is held, what is drawn, and what could not be drawn. A warning in force with no
     shape either gives no position (a radio service notice) or gives one Cordon did not read; the second is counted
-    apart, with warnings that were drawn from only some of their positions."""
+    apart, with warnings that were drawn from only some of their positions. With `lists` (the dates NGA put on its
+    daily lists) it ends with the oldest of them, and says so when NGA has not re-issued that list for
+    LIST_LATE_HOURS: a list NGA has stopped updating still answers every request, so only its own date shows it."""
     live = [w for w in warnings if in_force(w, when)]
     bare = sum(1 for w in live if not w.get("geometry"))
     unread = sum(1 for w in live if unread_positions(w.get("text")))
-    return (f"{len(warnings)} warnings held, {placed} of them in force with a position, drawn on the map; "
-            f"{bare} in force with no shape" + (f"; {unread} with a position Cordon could not read" if unread else ""))
+    out = (f"{len(warnings)} warnings held, {placed} of them in force with a position, drawn on the map; "
+           f"{bare} in force with no shape" + (f"; {unread} with a position Cordon could not read" if unread else ""))
+    at = oldest_list(lists)
+    if at and list_late(at, when):
+        out += f"; NGA last re-issued its lists {at}: later warnings are not here"
+    elif at:
+        out += f"; NGA's lists are dated {at}"
+    return out
 
 
 def issued_time(s: str) -> str | None:
@@ -346,6 +359,35 @@ def parse_text(text: str, area: str) -> list[dict]:
     return out
 
 
+LIST_LATE_HOURS = 30  # NGA re-issues each list once a day; past this the lists are late, though still shown
+LIST_AS_OF_RE = re.compile(r"^\s*(?:NAVAREA\s+[IVX]+|HYDRO[A-Z]+)\s+IN\s+FORCE\s+AS\s+OF\s+(\d{2})(\d{2})(\d{2})Z\s+([A-Z]{3})\b",
+                           re.M)
+
+
+def list_as_of(text: str, when: str) -> str | None:
+    """When NGA says a daily list was current: its first line, "NAVAREA IV IN FORCE AS OF 091440Z DEC." ->
+    "2026-12-09T14:40:00Z". The header gives no year: it is the latest one that does not put the list more than two
+    days after `when` (a list dated 31 December, read on 1 January, is last year's). None when there is no such line."""
+    m = LIST_AS_OF_RE.search((text or "")[:600].upper())
+    if not m or m.group(4) not in MONTHS:
+        return None
+    year = int(when[:4])
+    limit = (datetime.strptime(when, "%Y-%m-%dT%H:%M:%SZ") + timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for y in (year + 1, year, year - 1):
+        at = issued_time(f"{m.group(1)}{m.group(2)}{m.group(3)}Z {m.group(4)} {y}")
+        if at and at <= limit:
+            return at
+    return None
+
+
+def list_late(as_of: str | None, when: str) -> bool:
+    """True when the oldest list read is dated more than LIST_LATE_HOURS before `when`: NGA has not re-issued it."""
+    if not as_of:
+        return False
+    limit = datetime.strptime(when, "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=LIST_LATE_HOURS)
+    return as_of < limit.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _fresh(new: list[dict], when: str):
     at = newest(new)
     return (None, f"stale: newest warning {(at or 'undated')[:10]}") if is_stale(at, when) else (new, None)
@@ -362,18 +404,22 @@ def _from_api(fetch, when: str):
     return _fresh(new, when) if new else (None, "no warnings parsed")
 
 
-def _from_text(fetch, when: str, old: list[dict] | None = None):
+def _from_text(fetch, when: str, old: list[dict] | None = None, lists: dict | None = None):
     """(warnings, error, held). One file per area. A file that fails, or yields no warnings, keeps that area's
     warnings from `old` while at least one other file answers; `held` maps each such area to the reason. With every
-    file failing, the error names the first."""
+    file failing, the error names the first. `lists`, when given, is filled with {area: the date in its list's
+    header} for every file read (None for a header that could not be read)."""
     out, held = [], {}
     for area, name in TEXT_FILES.items():
         body, err = fetch(TEXT_URL.format(name), 60)
-        got = parse_text(body.decode("utf-8", "replace"), area) if body is not None else []
+        text = body.decode("utf-8", "replace") if body is not None else ""
+        got = parse_text(text, area)
         if not got:
             held[AREAS[area]] = err or "no warnings parsed"
             out += [w for w in old or [] if w.get("area") == AREAS[area]]
             continue
+        if lists is not None:
+            lists[AREAS[area]] = list_as_of(text, when)
         out += got
     if len(held) == len(TEXT_FILES):
         name, err = next(iter(held.items()))
@@ -439,16 +485,17 @@ def held_too_long(held_areas: dict | None, when: str, hours: float) -> set[str]:
     return {a for a, h in (held_areas or {}).items() if (h.get("since") or when) < limit}
 
 
-def collect(old: list[dict] | None, when: str | None = None, fetch=fetch_or_none):
+def collect(old: list[dict] | None, when: str | None = None, fetch=fetch_or_none, lists: dict | None = None):
     """(warnings, error, source, held). The API first, then the daily text lists; a form that fails, or whose newest
     warning is over STALE_DAYS old, is passed over. With neither usable the previous warnings are kept and the error
     names both failures, so health never records a stale list as a good fetch. `held` names the areas whose text file
-    failed this run and whose previous warnings were kept (see _from_text)."""
+    failed this run and whose previous warnings were kept (see _from_text). `lists`, when given, is filled with the
+    date NGA puts at the head of each daily list read (see _from_text); it stays empty when the API answered."""
     when = when or now_utc()
     new, api_err = _from_api(fetch, when)
     if new:
         return new, None, SOURCE_URL, {}
-    new, text_err, held = _from_text(fetch, when, old)
+    new, text_err, held = _from_text(fetch, when, old, lists)
     if new:
         return new, None, TEXT_URL.format("*"), held
     return old or [], f"API: {api_err}; daily lists: {text_err}", None, {}
