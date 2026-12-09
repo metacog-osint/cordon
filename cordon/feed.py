@@ -97,7 +97,9 @@ def source_health(health: dict | None, nav: dict, now: datetime) -> dict:
     never    no good fetch on record
     A stale or never source has its items withheld from the feed (counted in `withheld`): it reads as no data.
     NGA's `held_areas` names any area whose daily file failed and whose earlier warnings were kept, with the time its
-    file last answered; an area held for STALE_HOURS is withheld the same way (see build)."""
+    file last answered; an area held for STALE_HOURS is withheld the same way (see build). NGA's `list_as_of` is the
+    oldest date NGA put on the daily lists read; `list_late` is true once that is navarea.LIST_LATE_HOURS old (the
+    lists still answer, but NGA has stopped re-issuing them, so the warnings shown may not be the latest)."""
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     out = {}
     for sid, h in sorted((health or {}).items()):
@@ -109,6 +111,9 @@ def source_health(health: dict | None, nav: dict, now: datetime) -> dict:
                     "failures": h.get("failures", 0), "checked_at": h.get("checked_at"), "detail": h.get("detail")}
         if h.get("held_areas"):
             out[sid]["held_areas"] = h["held_areas"]
+        if h.get("list_as_of"):
+            out[sid]["list_as_of"] = h["list_as_of"]
+            out[sid]["list_late"] = navarea.list_late(h["list_as_of"], stamp)
     held = nav.get("warnings") or []
     if held or NGA_SRC["id"] in out:
         e = out.setdefault(NGA_SRC["id"], {"state": "fresh"})

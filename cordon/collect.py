@@ -48,7 +48,8 @@ def run(when: str | None = None) -> dict:
                when)
     summary["easa"] = err or f"{len(czibs)} bulletins, {len(cz_changes)} changes"
 
-    warnings, err, source, held = navarea.collect(load("navarea.json", {}).get("warnings"), when)
+    nga_lists = {}
+    warnings, err, source, held = navarea.collect(load("navarea.json", {}).get("warnings"), when, lists=nga_lists)
     newest = navarea.newest(warnings)  # of what is held now, new or kept: the feed reads staleness from this
     if err:
         health("nga-navwarnings", False, err, when, newest_item=newest)
@@ -60,8 +61,9 @@ def run(when: str | None = None) -> dict:
         kept = "".join(f"; {a} kept from the list of {h['since']} ({h['error']})" for a, h in held_areas.items())
         shown = [w for w in warnings if w.get("geometry") and navarea.in_force(w, when)]
         placed = len(shown) - len(navarea.rebroadcasts(shown)[1])  # a warning NGA also broadcast elsewhere is drawn once
-        health("nga-navwarnings", True, navarea.health_detail(warnings, placed, when) + kept, when, newest_item=newest,
-               held_areas=held_areas)
+        # list_as_of: the oldest date NGA put on the lists read this run (None when its API answered instead)
+        health("nga-navwarnings", True, navarea.health_detail(warnings, placed, when, nga_lists) + kept, when,
+               newest_item=newest, held_areas=held_areas, list_as_of=navarea.oldest_list(nga_lists), lists=nga_lists)
     summary["nga"] = err or f"{len(warnings)} warnings"
 
     programs, airports, err = faa.collect(when)

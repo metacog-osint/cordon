@@ -236,6 +236,51 @@ class Navarea(unittest.TestCase):
         self.assertEqual(navarea.health_detail(ws[:2], 1, when),
                          "2 warnings held, 1 of them in force with a position, drawn on the map; 1 in force with no shape")
 
+    def test_the_date_nga_puts_on_a_list_is_read(self):
+        """A list NGA has stopped re-issuing still answers every request (3 to 7 Dec 2026: "IN FORCE AS OF 031535Z
+        DEC" for four days), so the fetch succeeds and only the list's own first line shows its age."""
+        self.assertEqual(navarea.list_as_of(NGA_TEXT, "2026-11-12T17:00:00Z"), "2026-11-12T16:15:00Z")
+        self.assertEqual(navarea.list_as_of("\nHYDROPAC IN FORCE AS OF 031535Z DEC.\n", "2026-12-07T18:10:00Z"),
+                         "2026-12-03T15:35:00Z")
+        self.assertEqual(navarea.list_as_of("NAVAREA XII IN FORCE AS OF 312300Z DEC.", "2027-01-01T00:10:00Z"),
+                         "2026-12-31T23:00:00Z", "the header gives no year: a December list read in January")
+        self.assertEqual(navarea.list_as_of("NAVAREA IV IN FORCE AS OF 010010Z JAN.", "2026-12-31T23:55:00Z"),
+                         "2027-01-01T00:10:00Z", "and a list dated just after midnight, by a clock a little behind")
+        self.assertIsNone(navarea.list_as_of("120859Z NOV 26\nNAVAREA IV 1090/26.\n", "2026-11-12T17:00:00Z"))
+        self.assertFalse(navarea.list_late("2026-12-03T15:35:00Z", "2026-12-04T21:00:00Z"), "29 h 25 min")
+        self.assertTrue(navarea.list_late("2026-12-03T15:35:00Z", "2026-12-04T22:00:00Z"), "30 h 25 min")
+        self.assertFalse(navarea.list_late(None, "2026-12-04T22:00:00Z"), "the API form has no list date")
+
+        lists = {}
+        got, err, _, held = navarea.collect([], "2026-11-12T17:00:00Z", nga_site(down=("PAC",)), lists=lists)
+        self.assertIsNone(err)
+        self.assertEqual(lists, {a: "2026-11-12T16:15:00Z" for a in navarea.AREAS.values() if a != "HYDROPAC"},
+                         "one date for each list read; the file that failed gives none")
+        self.assertEqual(navarea.oldest_list({"NAVAREA IV": "2026-12-09T14:40:00Z", "HYDROPAC": "2026-12-03T15:35:00Z",
+                                              "HYDROARC": None}), "2026-12-03T15:35:00Z")
+        self.assertIsNone(navarea.oldest_list({}))
+        lists = {}
+        navarea.collect([], "2026-10-31T00:00:00Z", nga_site(api=NGA, text=None), lists=lists)
+        self.assertEqual(lists, {}, "the API answered: no list was read")
+
+        ws = navarea.parse_text(NGA_TEXT, "4")
+        self.assertTrue(navarea.health_detail(ws, 1, "2026-11-12T17:00:00Z", {"NAVAREA IV": "2026-11-12T16:15:00Z"})
+                        .endswith("; NGA's lists are dated 2026-11-12T16:15:00Z"))
+        self.assertTrue(navarea.health_detail(ws, 1, "2026-11-14T17:00:00Z", {"NAVAREA IV": "2026-11-12T16:15:00Z"})
+                        .endswith("; NGA last re-issued its lists 2026-11-12T16:15:00Z: later warnings are not here"))
+
+    def test_the_feed_marks_late_nga_lists(self):
+        nav = {"warnings": navarea.parse_text(NGA_TEXT, "4")}
+        ok = {"last_ok": "2026-11-14T17:00:00Z", "failures": 0, "checked_at": "2026-11-14T17:00:00Z", "detail": "x"}
+        at = lambda now, **h: feed.source_health({"nga-navwarnings": {**ok, **h}}, nav, now)["nga-navwarnings"]
+        late = at(datetime(2026, 11, 14, 17, 5, tzinfo=timezone.utc), list_as_of="2026-11-12T16:15:00Z")
+        self.assertEqual((late["state"], late["list_as_of"], late["list_late"]), ("fresh", "2026-11-12T16:15:00Z", True),
+                         "the lists still answer and their warnings stand, so the set is shown, marked late")
+        on_time = at(datetime(2026, 11, 14, 17, 5, tzinfo=timezone.utc), list_as_of="2026-11-14T15:00:00Z")
+        self.assertIs(on_time["list_late"], False)
+        self.assertNotIn("list_late", at(datetime(2026, 11, 14, 17, 5, tzinfo=timezone.utc), list_as_of=None))
+        self.assertEqual(contract.check_health({"nga-navwarnings": late}, strict=True), [])
+
     def test_index_lists_and_self_cancels_are_skipped(self):
         self.assertEqual(sorted(self.w), ["12-101-2026", "4-102-2026", "A-105-2026"])
 
@@ -1923,6 +1968,23 @@ class RetentionC4C5(unittest.TestCase):
         self.assertEqual(rows[0]["item"]["properties"]["id"], victim)
         self.assertEqual(len(plain["features"]), len(fc["features"]) + 1)
         self.assertEqual(plain["features"][1:], fc["features"])
+
+
+class Site(unittest.TestCase):
+    def test_the_legend_explains_every_embassy_badge(self):
+        """The map draws AD, OD and S badges; the legend showed only "OD", so "S" was unexplained."""
+        import re
+        js = (ROOT / "site_src" / "app.js").read_text(encoding="utf-8")
+        table = js[js.index("var POSTURE = {"):js.index("};", js.index("var POSTURE = {"))]
+        states = re.findall(r"(\w+): \[", table)
+        self.assertEqual(states, ["authorized_departure", "ordered_departure", "suspended_operations"])
+        for state in states:
+            self.assertIn(f'badge("{state}")', js, state)
+
+    def test_the_sources_table_marks_a_list_its_source_stopped_updating(self):
+        js = (ROOT / "site_src" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("s.list_late === true", js)
+        self.assertIn("Not updated by the source: ", js)
 
 
 if __name__ == "__main__":

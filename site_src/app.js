@@ -294,6 +294,7 @@
     });
 
     var lg = document.getElementById("legend");
+    function badge(k) { return h("span", { "class": "posture-icon", style: "display:inline-block;padding:0 4px;margin-right:4px" }, [POSTURE[k][0]]); }
     lg.replaceChildren(
       h("span", null, [h("span", { "class": "sw", style: "background:" + css("--l1") }), "Level 1"]),
       h("span", null, [h("span", { "class": "sw", style: "background:" + css("--l2") }), "2"]),
@@ -303,7 +304,10 @@
       h("span", null, [h("span", { "class": "ln prn" }), "FAA prohibition or advisory"]),
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--nav-key") }), "launch, military, mines, GNSS"]),
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--nav") }), "other maritime warnings"]),
-      h("span", null, [h("span", { "class": "posture-icon", style: "display:inline-block;padding:0 4px;margin-right:4px" }, ["OD"]), "embassy status"]),
+      // One entry for each badge the map can show (POSTURE), so none is left unexplained.
+      h("span", null, [badge("authorized_departure"), "US embassy on authorized departure"]),
+      h("span", null, [badge("ordered_departure"), "ordered departure"]),
+      h("span", null, [badge("suspended_operations"), "operations suspended"]),
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--faa") }), "FAA airport program"]),
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--faa-key") }), "unusual number of ground stops"]),
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--tfr") }), "FAA flight restriction"]),
@@ -526,9 +530,10 @@
     document.getElementById("health").replaceChildren(table(["Source", "Last good", "Status"], Object.keys(names).map(function (k) {
       var s = d.health[k] || {};
       var old = s.state === "stale" || s.state === "never";
-      var bad = !s.last_ok || (s.failures || 0) > 0 || old;
+      var late = !old && s.list_late === true;  // the source answers, but its own list date is old (NGA's daily lists)
+      var bad = !s.last_ok || (s.failures || 0) > 0 || old || late;
       return [names[k], { td: when(s.last_ok), cls: "num" },
-        { td: h("span", { "class": bad ? "bad" : "ok" }, [(old ? "Stale, not shown: " : "") + stamps(s.detail || "—")]) }]; })));
+        { td: h("span", { "class": bad ? "bad" : "ok" }, [(old ? "Stale, not shown: " : late ? "Not updated by the source: " : "") + stamps(s.detail || "—")]) }]; })));
 
     document.getElementById("asof").setAttribute("datetime", d.generated_at);
     T.renderAll(document);
