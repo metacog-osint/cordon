@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cordon import collect, events, feed, navarea, nms  # noqa: E402
+from cordon import collect, easa, events, feed, navarea, nms  # noqa: E402
 from cordon.common import load, read_jsonl  # noqa: E402
 from tic_doctrine import contract, geo, registers  # noqa: E402
 
@@ -56,7 +56,7 @@ def map_data(d: dict, fc: dict) -> dict:
         "advisories": [{"key": k, "iso": r["iso"], "name": r["name"], "level": r["level"], "level_text": r["level_text"],
                         "link": r["link"], "updated": r.get("updated"), "posture": r["posture"]["state"],
                         "sentence": r["posture"]["sentence"]} for k, r in sorted(adv.items())],
-        "czibs": [b for b in d["czibs.json"].get("bulletins") or [] if b["status"] == "active"],
+        "czibs": [b for b in d["czibs.json"].get("bulletins") or [] if easa.in_force(b, now)],
         # A stale warning list is not drawn: the Sources table says why (see feed.source_health).
         "warnings": [{**{k: w.get(k) for k in ("id", "number", "category", "headline", "sea", "place", "issued",
                                                "geometry", "cancel_at")},

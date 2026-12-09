@@ -80,6 +80,18 @@ def parse(text: str) -> list[dict]:
     return out
 
 
+def in_force(b: dict, today: str) -> bool:
+    """True for a bulletin EASA lists as active whose own "Valid until" day has not passed. EASA renews most bulletins
+    before that day; one it has neither renewed nor withdrawn is no longer valid by its own text. `today` is
+    YYYY-MM-DD (UTC); a bulletin with no end date stands on its status alone."""
+    return b.get("status") == "active" and not (b.get("valid_until") and b["valid_until"] < today[:10])
+
+
+def lapsed(bulletins: list[dict], today: str) -> list[dict]:
+    """Bulletins still listed as active but past their validity day: held, and not shown as in force."""
+    return [b for b in bulletins if b.get("status") == "active" and not in_force(b, today)]
+
+
 def diff(old: list[dict], new: list[dict], when: str) -> list[dict]:
     """Renewals (new revision or later validity), status changes and new bulletins."""
     before = {b["id"]: b for b in old}

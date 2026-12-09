@@ -171,6 +171,23 @@ class State(unittest.TestCase):
 
 
 class Easa(unittest.TestCase):
+    def test_a_bulletin_past_its_validity_day_is_not_in_force(self):
+        """EASA's Status still says Active after the "Valid until" day when a bulletin was neither renewed nor
+        withdrawn: the feed, the map and the health count all read the day as well."""
+        bulletins = easa.parse(EASA_CSV)  # Gulf and Iran run to 16 Nov 2026, Russia and Sudan to 31 Jan 2027
+        on = lambda day: {b["id"] for b in bulletins if easa.in_force(b, day)}
+        self.assertEqual(on("2026-11-16"), {"CZIB-2026-07", "CZIB-2026-04", "CZIB-2025-01", "CZIB-2023-01"},
+                         "valid through its last day")
+        self.assertEqual(on("2026-11-17T00:10:00Z"), {"CZIB-2025-01", "CZIB-2023-01"})
+        self.assertEqual({b["id"] for b in easa.lapsed(bulletins, "2026-11-17")}, {"CZIB-2026-07", "CZIB-2026-04"},
+                         "a withdrawn bulletin is not counted as lapsed")
+        self.assertTrue(easa.in_force({"status": "active", "valid_until": None}, "2030-01-01"), "no end date given")
+        fc = feed.build({}, {}, {"bulletins": bulletins, "fetched_at": "2026-11-17T09:00:00Z"}, {},
+                        datetime(2026, 11, 17, 9, tzinfo=timezone.utc))
+        ids = {f["properties"]["id"] for f in fc["features"]}
+        self.assertEqual({i for i in ids if i.startswith("cordon:czib:")},
+                         {"cordon:czib:CZIB-2025-01", "cordon:czib:CZIB-2023-01"})
+
     def test_parse_and_countries(self):
         b = {x["id"]: x for x in easa.parse(EASA_CSV)}
         self.assertEqual(b["CZIB-2026-07"]["countries"], ["BH", "KW", "QA", "OM", "AE"])
@@ -188,6 +205,36 @@ class Easa(unittest.TestCase):
 class Navarea(unittest.TestCase):
     def setUp(self):
         self.w = {x["id"]: x for x in navarea.parse(NGA)}
+
+    def test_positions_with_seconds_are_read(self):
+        """NAVAREA IV 278/21 and 1157/21 give lights in degrees, minutes and seconds; a summary warning that lists
+        them beside degree-minute lights was drawn from only some of its positions."""
+        self.assertEqual(navarea.positions("ROCA PARTIDA LIGHT 18-42-17N 095-11-18W UNLIT."), [[-95.188, 18.705]])
+        self.assertEqual(navarea.positions("ILE DE LA TORTUE W. POINT LIGHT\n20-03-44N 072-58-02W UNLIT."),
+                         [[-72.967, 20.062]])
+        mixed = ("KLEIN CURACAO LIGHT 11-59.4N 068-38.6W UNLIT.\nTONALA LIGHT 18-12-45N 094-08-00W UNLIT.\n"
+                 "PUNTA LAGUNA LIGHT 18-08.3N 068-45.3W UNLIT.")
+        self.assertEqual(navarea.positions(mixed), [[-68.643, 11.99], [-94.133, 18.212], [-68.755, 18.138]])
+        self.assertEqual(navarea.geometry(mixed, navarea.positions(mixed))["type"], "MultiPoint")
+        ring = navarea.areas("AREA BOUND BY 18-42-17N 095-11-18W, 18-42-17N 094-00-00W, 19-30-00N 094-30-00W.")
+        self.assertEqual(ring, [[[-95.188, 18.705], [-94.0, 18.705], [-94.5, 19.5], [-95.188, 18.705]]])
+        self.assertEqual(navarea.positions("28-30.5N 080-33W, 28-30N 080-33.25W"), [[-80.55, 28.508], [-80.554, 28.5]],
+                         "degree-minute positions read as before")
+
+    def test_health_counts_what_was_not_drawn(self):
+        when = "2026-12-09T18:00:00Z"
+        self.assertEqual(navarea.unread_positions("LIGHT 18-42-17N 095-11-18W UNLIT, BUOY 28-30.5N 080-33W."), 0)
+        self.assertEqual(navarea.unread_positions("WRECK IN 28 30.5N 080 33.0W."), 1, "a form the reader does not know")
+        self.assertEqual(navarea.unread_positions("CAPE TOWN RADIO E-MAIL UNUSABLE."), 0)
+        ws = [{"text": "BUOY 28-30.5N 080-33W.", "geometry": {"type": "Point", "coordinates": [-80.55, 28.508]}},
+              {"text": "RADIO E-MAIL UNUSABLE.", "geometry": None},
+              {"text": "WRECK IN 28 30.5N 080 33.0W.", "geometry": None},
+              {"text": "WRECK IN 10 30.5N 080 33.0W.", "geometry": None, "cancel_at": "2026-12-01T00:00:00Z"}]
+        self.assertEqual(navarea.health_detail(ws, 1, when),
+                         "4 warnings held, 1 of them in force with a position, drawn on the map; 2 in force with no "
+                         "shape; 1 with a position Cordon could not read")
+        self.assertEqual(navarea.health_detail(ws[:2], 1, when),
+                         "2 warnings held, 1 of them in force with a position, drawn on the map; 1 in force with no shape")
 
     def test_index_lists_and_self_cancels_are_skipped(self):
         self.assertEqual(sorted(self.w), ["12-101-2026", "4-102-2026", "A-105-2026"])
@@ -1334,6 +1381,10 @@ DEBRIS_1081 = ("GULF OF AMERICA.\nTEXAS.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\
 
 class LaunchWarn(unittest.TestCase):
     """Windows, hazard and cancels for Cordon's launch category (ported from Orbit, 17 Nov 2026)."""
+
+    def test_vertices_with_seconds_are_read(self):
+        self.assertEqual(launchwarn.parse_coords("28-30-36N 080-33-00W, 28-30.6N 080-33W"),
+                         [[-80.55, 28.51], [-80.55, 28.51]])
 
     def test_lettered_areas_alternates_and_cancel(self):
         m = launchwarn.measures(VSFB_801, "2026-11-13T00:14:00Z", "NAVAREA XII")

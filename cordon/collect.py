@@ -42,7 +42,10 @@ def run(when: str | None = None) -> dict:
     else:
         save("czibs.json", {"source": easa.SOURCE_URL, "bulletins": czibs})
         append_jsonl("changes.jsonl", [{**c, "lane": "easa"} for c in cz_changes])
-        health("easa-czib", True, f"{sum(b['status'] == 'active' for b in czibs)} active", when)
+        past = len(easa.lapsed(czibs, when))
+        health("easa-czib", True, f"{sum(easa.in_force(b, when) for b in czibs)} active"
+               + (f"; {past} more listed as active but past their validity date, not shown as in force" if past else ""),
+               when)
     summary["easa"] = err or f"{len(czibs)} bulletins, {len(cz_changes)} changes"
 
     warnings, err, source, held = navarea.collect(load("navarea.json", {}).get("warnings"), when)
@@ -57,7 +60,7 @@ def run(when: str | None = None) -> dict:
         kept = "".join(f"; {a} kept from the list of {h['since']} ({h['error']})" for a, h in held_areas.items())
         shown = [w for w in warnings if w.get("geometry") and navarea.in_force(w, when)]
         placed = len(shown) - len(navarea.rebroadcasts(shown)[1])  # a warning NGA also broadcast elsewhere is drawn once
-        health("nga-navwarnings", True, f"{len(warnings)} warnings held, {placed} of them in force with a position, drawn on the map{kept}", when, newest_item=newest,
+        health("nga-navwarnings", True, navarea.health_detail(warnings, placed, when) + kept, when, newest_item=newest,
                held_areas=held_areas)
     summary["nga"] = err or f"{len(warnings)} warnings"
 
