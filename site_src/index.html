@@ -2,6 +2,10 @@
 <html lang="en" data-tic-layer="air">
 <head>
 <meta charset="utf-8">
+<!-- What the page may load. GitHub Pages cannot send headers, so the policy is a meta tag (frame-ancestors has no
+     effect there). Scripts: this site's own files only, none inline. Connections: this site and COP (suite status in
+     the menu, related items). Inline style attributes are allowed: the legend and Leaflet set them. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cop.theintelligence.company; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cordon: where authorities warn people away</title>
 <meta name="description" content="US, UK, Canadian, New Zealand, Japanese and Dutch travel advice, CDC travel health notices, US embassy departure status, EASA conflict-zone bulletins, NGA navigational warnings and FAA flight restrictions on one map. A project of The Intelligence Company.">
