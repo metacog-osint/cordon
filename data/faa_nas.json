@@ -10,6 +10,20 @@
    "updated": "2026-12-04T06:11:00Z",
    "notam": "!SNA 12/024 SNA AD AP CLSD DLY 0730-1415 2612080730-2612121415",
    "issued": "2026-12-04T06:06:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "EWR",
+   "airport_name": "Newark International",
+   "start": "2026-12-09T23:14:00Z",
+   "end": "2026-12-10T00:30:00Z",
+   "updated": "2026-12-09T23:28:24Z",
+   "reason": "disabled aircraft on the runway",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=54&adv_date=12092026&facId=EWR&title=ATCSCC ADVZY 054 EWR/ZNY 12/09/2026 CDM GROUND STOP&titleDate=12/09/2026",
+   "included_facilities": 1,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
