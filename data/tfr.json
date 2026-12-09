@@ -4721,116 +4721,6 @@
     }
    }
   },
-  "6/1669": {
-   "notam_id": "6/1669",
-   "type": "HAZARDS",
-   "facility": "ZMA",
-   "state": "FL",
-   "description": "Palm Beach, FL, Wednesday, December 9, 2026 Local",
-   "created": "12/07/2026",
-   "first_seen": "2026-12-07T22:10:50Z",
-   "subject": "6/1669",
-   "detail": {
-    "name": "261209 Palm beach Drone Testing South",
-    "issued": "2026-12-07T21:54:53Z",
-    "effective": "2026-12-09T05:00:00Z",
-    "expires": "2026-12-09T09:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": "Due to UAS Testing",
-    "city": "Palm Beach",
-    "floor": "surface",
-    "ceiling": "1600 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/1669 ZMA FL..AIRSPACE PALM BEACH, FL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1), TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT WI AN AREA DEFINED AS 264032N0800158W (PBI098002.9) TO 264053N0795520W (PBI092008.8) THEN CLOCKWISE ON A 6NM ARC CENTERED ON 264032N0800158W (PBI098002.9) TO 263440N0800051W (PBI151007.2) TO POINT OF ORIGIN SFC-1600FT AGL EFFECTIVE 2612090500 UTC (0000 LOCAL 12/09/26) UNTIL 2612090900 UTC (0400 LOCAL 12/09/26). DUE TO UAS TESTING. ONLY RELIEF ACFT OPS UNDER THE DIRECTION OF PALM BEACH TRACON ARE AUTH IN THE AIRSPACE. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE 263RD AMDC, RONALD KIDD, TEL 443-967-3050 OR ANTHONY KAVANAUGH, TEL 443-915-4757 ARE THE ON SCENE COORDINATORS. THE US ARMY, RONALD KIDD, TEL 443-915-4757, IS IN CHARGE OF THE OPS. PALM BEACH /DJT/ TRACON, TEL 561-275-1430, IS THE FAA CDN FAC. 2612090500-2612090900",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -80.03278,
-        26.67556
-       ],
-       [
-        -79.92222,
-        26.68139
-       ],
-       [
-        -79.92119,
-        26.67269
-       ],
-       [
-        -79.9219,
-        26.66396
-       ],
-       [
-        -79.92345,
-        26.65532
-       ],
-       [
-        -79.92583,
-        26.64684
-       ],
-       [
-        -79.92902,
-        26.63858
-       ],
-       [
-        -79.93301,
-        26.63059
-       ],
-       [
-        -79.93775,
-        26.62295
-       ],
-       [
-        -79.94322,
-        26.61571
-       ],
-       [
-        -79.94936,
-        26.60893
-       ],
-       [
-        -79.95614,
-        26.60265
-       ],
-       [
-        -79.9635,
-        26.59693
-       ],
-       [
-        -79.97139,
-        26.5918
-       ],
-       [
-        -79.97975,
-        26.58731
-       ],
-       [
-        -79.9885,
-        26.5835
-       ],
-       [
-        -79.99759,
-        26.58038
-       ],
-       [
-        -80.00695,
-        26.57799
-       ],
-       [
-        -80.01417,
-        26.57778
-       ],
-       [
-        -80.03278,
-        26.67556
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/1671": {
    "notam_id": "6/1671",
    "type": "SECURITY",
@@ -10670,6 +10560,21 @@
    "first_seen": "2026-12-07T22:10:50Z",
    "subject": "6/1668",
    "left_at": "2026-12-08T09:10:36Z"
+  },
+  "6/1669": {
+   "type": "HAZARDS",
+   "state": "FL",
+   "bbox": [
+    -80.0328,
+    26.5778,
+    -79.9212,
+    26.6814
+   ],
+   "area_km2": 89.7,
+   "ceiling_ft": 1600,
+   "first_seen": "2026-12-07T22:10:50Z",
+   "subject": "6/1669",
+   "left_at": "2026-12-09T09:10:36Z"
   },
   "6/7165": {
    "type": "HAZARDS",
