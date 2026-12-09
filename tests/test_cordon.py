@@ -1981,6 +1981,41 @@ class Site(unittest.TestCase):
         for state in states:
             self.assertIn(f'badge("{state}")', js, state)
 
+    def test_every_page_carries_a_content_security_policy_that_fits_what_it_loads(self):
+        """GitHub Pages sends no Content-Security-Policy header, so each page states one in a meta tag, before
+        anything it loads. Scripts come from this site only and none is inline; every other origin a script fetches
+        from is named in connect-src."""
+        import re
+        src = ROOT / "site_src"
+        pages = sorted(src.glob("*.html"))
+        self.assertEqual([p.name for p in pages], ["404.html", "index.html"])
+        fetched = set()
+        for js in src.glob("*.js"):
+            fetched |= set(re.findall(r'"(https://[a-z0-9.-]+)"', js.read_text(encoding="utf-8")))
+        fetched = {o for o in fetched if any(f'{name} = "{o}"' in js.read_text(encoding="utf-8")
+                                             for js in src.glob("*.js") for name in ("COP",))}
+        self.assertEqual(fetched, {"https://cop.theintelligence.company"}, "the one other origin the scripts read")
+        for p in pages:
+            html = p.read_text(encoding="utf-8")
+            m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html)
+            self.assertIsNotNone(m, p.name)
+            first_load = min(html.index(tag) for tag in ("<script", "<link") if tag in html)
+            self.assertLess(m.start(), first_load, f"{p.name}: the policy comes before anything the page loads")
+            policy = dict(part.strip().split(" ", 1) for part in m.group(1).split(";"))
+            self.assertEqual(policy["default-src"], "'none'")
+            self.assertEqual(policy["script-src"], "'self'", "no inline script, no eval, no other origin")
+            self.assertEqual(policy["base-uri"], "'none'")
+            self.assertEqual(policy["form-action"], "'none'")
+            self.assertEqual(set(policy["connect-src"].split()), {"'self'"} | fetched)
+            self.assertNotIn("frame-ancestors", policy, "ignored in a meta tag")
+            self.assertEqual(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", html), [], f"{p.name}: no inline script")
+            self.assertEqual(re.findall(r"\son[a-z]+\s*=", html), [], f"{p.name}: no inline event handler")
+            for url in re.findall(r'(?:src|href)="(https?:)?//[^"]*"', html.split("<body")[0]):
+                self.fail(f"{p.name}: the head loads from another origin")
+        for js in src.glob("*.js"):
+            code = js.read_text(encoding="utf-8")
+            self.assertIsNone(re.search(r"\beval\(|new Function\(|setTimeout\(\s*[\"']", code), f"{js.name}: needs unsafe-eval")
+
     def test_the_sources_table_marks_a_list_its_source_stopped_updating(self):
         js = (ROOT / "site_src" / "app.js").read_text(encoding="utf-8")
         self.assertIn("s.list_late === true", js)
