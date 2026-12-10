@@ -25,20 +25,6 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 48.0,
    "max_delay_min": 151.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "CLT",
-   "airport_name": "Charlotte Douglas International",
-   "start": "2026-12-10T22:13:00Z",
-   "end": "2026-12-10T23:30:00Z",
-   "updated": "2026-12-10T22:26:26Z",
-   "reason": "thunderstorms",
-   "center": "ZTL",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=63&adv_date=12102026&facId=CLT&title=ATCSCC ADVZY 063 CLT/ZTL 12/10/2026 CDM GROUND STOP&titleDate=12/10/2026",
-   "included_facilities": 6,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
