@@ -10,9 +10,9 @@
   "removed": 10,
   "held": 14471
  },
- "requests": 2,
- "status": "ok",
- "checked_at": "2026-12-10T11:11:00Z",
+ "requests": 1,
+ "status": "failing",
+ "checked_at": "2026-12-10T11:41:23Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
@@ -59,5 +59,6 @@
  "subsets": {
   "launch-areas": 3573,
   "gnss": 3912
- }
+ },
+ "error": "HTTP 403"
 }
