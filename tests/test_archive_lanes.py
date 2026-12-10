@@ -298,6 +298,8 @@ class TestTheToolNeverDeletesOrReplaces(unittest.TestCase):
                 path = rest[0]
                 assert all(a not in args for a in ("-X", "--method", "-f", "-F", "--field", "--raw-field",
                                                     "--input")), args
+                if re.fullmatch(r"repos/[^/]+/[^/]+", path) and args[-2:] == ["--jq", ".visibility"]:
+                    return "private\n"
                 if path.startswith("repos/") and path.endswith("/releases?per_page=100"):
                     return "\n".join(self.rel) + "\n"
                 m = re.match(r"repos/[^/]+/[^/]+/releases/tags/(.+)$", path)
