@@ -3541,184 +3541,6 @@
     }
    }
   },
-  "6/1653": {
-   "notam_id": "6/1653",
-   "type": "HAZARDS",
-   "facility": "ZMP",
-   "state": "ND",
-   "description": "14NM SE LISBON, ND, Tuesday, December 8, 2026 through Thursday, December 10, 2026 UTC",
-   "created": "12/07/2026",
-   "first_seen": "2026-12-07T21:10:31Z",
-   "subject": "6/1653",
-   "detail": {
-    "name": "6/1653",
-    "issued": "2026-12-07T20:53:22Z",
-    "effective": "2026-12-08T14:00:00Z",
-    "expires": "2026-12-10T01:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "14NM SE LISBON",
-    "floor": "surface",
-    "ceiling": "2500 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/1653 ZMP ND..AIRSPACE 14NM SE LISBON, ND..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) TO PROTECT PERSONS AND PROPERTY ON THE SFC OR IN THE AIR FM A HAZARD ASSOCIATED WITH AN INCIDENT ON THE SFC WI AN AREA DEFINED AS 2NM RADIUS OF 462300N0972000W (FAR213029.8) SFC-2500FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF MILES CITY INTERAGENCY DISPATCH CENTER ARE AUTH IN THE AIRSPACE. MILES CITY INTERAGENCY DISPATCH CENTER TEL 406-233-2900 OR FREQ 121.275 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. DLY 1400-0100 2612081400-2612100100EST",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.33333,
-        46.41665
-       ],
-       [
-        -97.32497,
-        46.41615
-       ],
-       [
-        -97.31686,
-        46.41464
-       ],
-       [
-        -97.30925,
-        46.41219
-       ],
-       [
-        -97.30237,
-        46.40885
-       ],
-       [
-        -97.29643,
-        46.40475
-       ],
-       [
-        -97.29162,
-        46.39999
-       ],
-       [
-        -97.28808,
-        46.39472
-       ],
-       [
-        -97.28591,
-        46.38911
-       ],
-       [
-        -97.28518,
-        46.38332
-       ],
-       [
-        -97.28592,
-        46.37754
-       ],
-       [
-        -97.2881,
-        46.37193
-       ],
-       [
-        -97.29165,
-        46.36666
-       ],
-       [
-        -97.29646,
-        46.36191
-       ],
-       [
-        -97.3024,
-        46.3578
-       ],
-       [
-        -97.30927,
-        46.35447
-       ],
-       [
-        -97.31687,
-        46.35202
-       ],
-       [
-        -97.32498,
-        46.35052
-       ],
-       [
-        -97.33333,
-        46.35001
-       ],
-       [
-        -97.34169,
-        46.35052
-       ],
-       [
-        -97.34979,
-        46.35202
-       ],
-       [
-        -97.3574,
-        46.35447
-       ],
-       [
-        -97.36427,
-        46.3578
-       ],
-       [
-        -97.3702,
-        46.36191
-       ],
-       [
-        -97.37502,
-        46.36666
-       ],
-       [
-        -97.37857,
-        46.37193
-       ],
-       [
-        -97.38075,
-        46.37754
-       ],
-       [
-        -97.38148,
-        46.38332
-       ],
-       [
-        -97.38076,
-        46.38911
-       ],
-       [
-        -97.37859,
-        46.39472
-       ],
-       [
-        -97.37504,
-        46.39999
-       ],
-       [
-        -97.37023,
-        46.40475
-       ],
-       [
-        -97.3643,
-        46.40885
-       ],
-       [
-        -97.35742,
-        46.41219
-       ],
-       [
-        -97.34981,
-        46.41464
-       ],
-       [
-        -97.3417,
-        46.41615
-       ],
-       [
-        -97.33333,
-        46.41665
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/1671": {
    "notam_id": "6/1671",
    "type": "SECURITY",
@@ -4417,184 +4239,6 @@
          -77.44433,
          38.69895
         ]
-       ]
-      ]
-     ]
-    }
-   }
-  },
-  "6/2054": {
-   "notam_id": "6/2054",
-   "type": "SECURITY",
-   "facility": "ZNY",
-   "state": "NY",
-   "description": "Myers Grove, NY",
-   "created": "12/09/2026",
-   "first_seen": "2026-12-09T11:40:34Z",
-   "subject": "6/2054",
-   "detail": {
-    "name": "261209 Myers Grove DHS UAS Only",
-    "issued": "2026-12-09T11:25:09Z",
-    "effective": null,
-    "expires": "2026-12-10T01:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Myers Grove",
-    "floor": "surface",
-    "ceiling": "1000 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/2054 ZNY NY..AIRSPACE MYERS GROVE, NY..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 3NM RADIUS OF 412638N0743530W (HUO011002.1) SFC-1000FT AGL EFFECTIVE IMMEDIATELY UNTIL 2612100100 UTC (2000 LOCAL 12/09/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612091124-2612100100",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -74.59167,
-        41.49391
-       ],
-       [
-        -74.58011,
-        41.49315
-       ],
-       [
-        -74.56891,
-        41.4909
-       ],
-       [
-        -74.5584,
-        41.48721
-       ],
-       [
-        -74.54891,
-        41.4822
-       ],
-       [
-        -74.54071,
-        41.47603
-       ],
-       [
-        -74.53407,
-        41.46889
-       ],
-       [
-        -74.52918,
-        41.46098
-       ],
-       [
-        -74.52618,
-        41.45256
-       ],
-       [
-        -74.52518,
-        41.44387
-       ],
-       [
-        -74.5262,
-        41.43518
-       ],
-       [
-        -74.52921,
-        41.42676
-       ],
-       [
-        -74.53411,
-        41.41886
-       ],
-       [
-        -74.54076,
-        41.41172
-       ],
-       [
-        -74.54896,
-        41.40556
-       ],
-       [
-        -74.55845,
-        41.40056
-       ],
-       [
-        -74.56894,
-        41.39688
-       ],
-       [
-        -74.58013,
-        41.39462
-       ],
-       [
-        -74.59167,
-        41.39386
-       ],
-       [
-        -74.6032,
-        41.39462
-       ],
-       [
-        -74.61439,
-        41.39688
-       ],
-       [
-        -74.62489,
-        41.40056
-       ],
-       [
-        -74.63438,
-        41.40556
-       ],
-       [
-        -74.64257,
-        41.41172
-       ],
-       [
-        -74.64922,
-        41.41886
-       ],
-       [
-        -74.65413,
-        41.42676
-       ],
-       [
-        -74.65713,
-        41.43518
-       ],
-       [
-        -74.65815,
-        41.44387
-       ],
-       [
-        -74.65715,
-        41.45256
-       ],
-       [
-        -74.65416,
-        41.46098
-       ],
-       [
-        -74.64927,
-        41.46889
-       ],
-       [
-        -74.64262,
-        41.47603
-       ],
-       [
-        -74.63443,
-        41.4822
-       ],
-       [
-        -74.62493,
-        41.48721
-       ],
-       [
-        -74.61442,
-        41.4909
-       ],
-       [
-        -74.60322,
-        41.49315
-       ],
-       [
-        -74.59167,
-        41.49391
        ]
       ]
      ]
@@ -17090,6 +16734,21 @@
    "subject": "6/1652",
    "left_at": "2026-12-08T21:40:35Z"
   },
+  "6/1653": {
+   "type": "HAZARDS",
+   "state": "ND",
+   "bbox": [
+    -97.3815,
+    46.35,
+    -97.2852,
+    46.4166
+   ],
+   "area_km2": 42.6,
+   "ceiling_ft": 2500,
+   "first_seen": "2026-12-07T21:10:31Z",
+   "subject": "6/1653",
+   "left_at": "2026-12-10T01:10:34Z"
+  },
   "6/1655": {
    "type": "VIP",
    "state": "FL",
@@ -17179,6 +16838,21 @@
    "first_seen": "2026-12-09T02:10:30Z",
    "subject": "6/2036",
    "left_at": "2026-12-09T19:10:32Z"
+  },
+  "6/2054": {
+   "type": "SECURITY",
+   "state": "NY",
+   "bbox": [
+    -74.6582,
+    41.3939,
+    -74.5252,
+    41.4939
+   ],
+   "area_km2": 95.9,
+   "ceiling_ft": 1000,
+   "first_seen": "2026-12-09T11:40:34Z",
+   "subject": "6/2054",
+   "left_at": "2026-12-10T01:10:34Z"
   },
   "6/7165": {
    "type": "HAZARDS",
