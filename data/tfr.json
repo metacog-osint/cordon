@@ -5365,184 +5365,6 @@
     }
    }
   },
-  "6/2129": {
-   "notam_id": "6/2129",
-   "type": "HAZARDS",
-   "facility": "ZMP",
-   "state": "ND",
-   "description": "14NM SE LISBON, ND, Thursday, December 10, 2026 through Saturday, December 12, 2026 UTC",
-   "created": "12/09/2026",
-   "first_seen": "2026-12-09T16:40:35Z",
-   "subject": "6/2129",
-   "detail": {
-    "name": "6/2129",
-    "issued": "2026-12-09T16:36:44Z",
-    "effective": "2026-12-10T14:00:00Z",
-    "expires": "2026-12-12T01:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "14NM SE LISBON",
-    "floor": "surface",
-    "ceiling": "2500 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/2129 ZMP ND..AIRSPACE 14NM SE LISBON, ND..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) TO PROTECT PERSONS AND PROPERTY ON THE SFC OR IN THE AIR FM A HAZARD ASSOCIATED WITH AN INCIDENT ON THE SFC WI AN AREA DEFINED AS 2NM RADIUS OF 462300N0972000W (FAR213029.8) SFC-2500FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF MILES CITY INTERAGENCY DISPATCH CENTER ARE AUTH IN THE AIRSPACE. MILES CITY INTERAGENCY DISPATCH CENTER TEL 406-233-2900 OR FREQ 121.275 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. 2612101400-2612120100EST",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.33333,
-        46.41665
-       ],
-       [
-        -97.32497,
-        46.41615
-       ],
-       [
-        -97.31686,
-        46.41464
-       ],
-       [
-        -97.30925,
-        46.41219
-       ],
-       [
-        -97.30237,
-        46.40885
-       ],
-       [
-        -97.29643,
-        46.40475
-       ],
-       [
-        -97.29162,
-        46.39999
-       ],
-       [
-        -97.28808,
-        46.39472
-       ],
-       [
-        -97.28591,
-        46.38911
-       ],
-       [
-        -97.28518,
-        46.38332
-       ],
-       [
-        -97.28592,
-        46.37754
-       ],
-       [
-        -97.2881,
-        46.37193
-       ],
-       [
-        -97.29165,
-        46.36666
-       ],
-       [
-        -97.29646,
-        46.36191
-       ],
-       [
-        -97.3024,
-        46.3578
-       ],
-       [
-        -97.30927,
-        46.35447
-       ],
-       [
-        -97.31687,
-        46.35202
-       ],
-       [
-        -97.32498,
-        46.35052
-       ],
-       [
-        -97.33333,
-        46.35001
-       ],
-       [
-        -97.34169,
-        46.35052
-       ],
-       [
-        -97.34979,
-        46.35202
-       ],
-       [
-        -97.3574,
-        46.35447
-       ],
-       [
-        -97.36427,
-        46.3578
-       ],
-       [
-        -97.3702,
-        46.36191
-       ],
-       [
-        -97.37502,
-        46.36666
-       ],
-       [
-        -97.37857,
-        46.37193
-       ],
-       [
-        -97.38075,
-        46.37754
-       ],
-       [
-        -97.38148,
-        46.38332
-       ],
-       [
-        -97.38076,
-        46.38911
-       ],
-       [
-        -97.37859,
-        46.39472
-       ],
-       [
-        -97.37504,
-        46.39999
-       ],
-       [
-        -97.37023,
-        46.40475
-       ],
-       [
-        -97.3643,
-        46.40885
-       ],
-       [
-        -97.35742,
-        46.41219
-       ],
-       [
-        -97.34981,
-        46.41464
-       ],
-       [
-        -97.3417,
-        46.41615
-       ],
-       [
-        -97.33333,
-        46.41665
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/2175": {
    "notam_id": "6/2175",
    "type": "VIP",
@@ -16457,6 +16279,21 @@
    "first_seen": "2026-12-09T15:40:44Z",
    "subject": "6/7462",
    "left_at": "2026-12-10T19:40:39Z"
+  },
+  "6/2129": {
+   "type": "HAZARDS",
+   "state": "ND",
+   "bbox": [
+    -97.3815,
+    46.35,
+    -97.2852,
+    46.4166
+   ],
+   "area_km2": 42.6,
+   "ceiling_ft": 2500,
+   "first_seen": "2026-12-09T16:40:35Z",
+   "subject": "6/2129",
+   "left_at": "2026-12-10T22:10:35Z"
   },
   "6/7165": {
    "type": "HAZARDS",
