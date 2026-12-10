@@ -12303,6 +12303,184 @@
     }
    }
   },
+  "6/2404": {
+   "notam_id": "6/2404",
+   "type": "VIP",
+   "facility": "ZMA",
+   "state": "FL",
+   "description": "Doral, FL, Saturday, December 12, 2026 through Saturday, December 12, 2026 Local",
+   "created": "12/10/2026",
+   "first_seen": "2026-12-10T14:10:32Z",
+   "detail": {
+    "name": "261212 Doral, FL VIP",
+    "issued": "2026-12-10T13:49:47Z",
+    "effective": "2026-12-12T20:00:00Z",
+    "expires": "2026-12-13T00:30:00Z",
+    "regulation": "91.141",
+    "purpose": null,
+    "city": "Doral",
+    "floor": "surface",
+    "ceiling": "4999 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/2404 ZMA FL..AIRSPACE DORAL, FLORIDA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 12, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS INCLUDING REMOTE CONTROLLED ACFT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 6NM RADIUS OF 254809N0801847W (DHP090002.0) SFC-4999FT AGL EFFECTIVE 2612122000 UTC (1500 LOCAL 12/12/26) UNTIL 2612130030 UTC (1930 LOCAL 12/12/26). EXC THE FLT OPS LISTED BLW: 1. ACFT MUST BE SQUAWKING AN ATC DISCRETE BEACON CODE AT ALL TIMES WHILE IN THE TFR AND MUST REMAIN IN TWO-WAY RADIO COM WITH ATC. 2. LAW ENFORCEMENT, FIREFIGHTING, AND MEDEVAC/AIR AMBULANCE FLIGHTS ON ACT MISSIONS. 3. TRANSIENT OPS ARE AUTH FOR SAFETY OF FLT OR TO MEET OPERATIONAL DEMANDS. 4. ACFT MAY NOT LOITER. 5. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. 6. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. 7. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612122000-2612130030",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -80.31306,
+        25.9028
+       ],
+       [
+        -80.2938,
+        25.90128
+       ],
+       [
+        -80.27513,
+        25.89675
+       ],
+       [
+        -80.25761,
+        25.88935
+       ],
+       [
+        -80.24179,
+        25.87932
+       ],
+       [
+        -80.22813,
+        25.86695
+       ],
+       [
+        -80.21706,
+        25.85262
+       ],
+       [
+        -80.2089,
+        25.83677
+       ],
+       [
+        -80.20392,
+        25.81988
+       ],
+       [
+        -80.20225,
+        25.80246
+       ],
+       [
+        -80.20395,
+        25.78504
+       ],
+       [
+        -80.20896,
+        25.76816
+       ],
+       [
+        -80.21714,
+        25.75232
+       ],
+       [
+        -80.22822,
+        25.738
+       ],
+       [
+        -80.24188,
+        25.72565
+       ],
+       [
+        -80.25769,
+        25.71562
+       ],
+       [
+        -80.27519,
+        25.70824
+       ],
+       [
+        -80.29383,
+        25.70372
+       ],
+       [
+        -80.31306,
+        25.7022
+       ],
+       [
+        -80.33228,
+        25.70372
+       ],
+       [
+        -80.35092,
+        25.70824
+       ],
+       [
+        -80.36842,
+        25.71562
+       ],
+       [
+        -80.38423,
+        25.72565
+       ],
+       [
+        -80.39789,
+        25.738
+       ],
+       [
+        -80.40897,
+        25.75232
+       ],
+       [
+        -80.41715,
+        25.76816
+       ],
+       [
+        -80.42216,
+        25.78504
+       ],
+       [
+        -80.42386,
+        25.80246
+       ],
+       [
+        -80.42219,
+        25.81988
+       ],
+       [
+        -80.41721,
+        25.83677
+       ],
+       [
+        -80.40906,
+        25.85262
+       ],
+       [
+        -80.39798,
+        25.86695
+       ],
+       [
+        -80.38433,
+        25.87932
+       ],
+       [
+        -80.3685,
+        25.88935
+       ],
+       [
+        -80.35098,
+        25.89675
+       ],
+       [
+        -80.33231,
+        25.90128
+       ],
+       [
+        -80.31306,
+        25.9028
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2404"
+  },
   "6/2478": {
    "notam_id": "6/2478",
    "type": "SECURITY",
