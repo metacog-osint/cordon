@@ -1,6 +1,18 @@
 {
  "source": "https://www.ezairyu.mofa.go.jp/opendata/area/newarrival.xml",
  "notices": {
+  "169499": {
+   "key": "169499",
+   "type": "R10",
+   "at": "2026-12-10T10:41:02Z",
+   "code": "0223",
+   "iso": "ML",
+   "name_ja": "マリ",
+   "title_ja": "年末年始等を控えた安全上の注意喚起",
+   "lead_ja": "●マリ全土で予断を許さない治安状況が続いており、クリスマスや年末年始などの祝祭日やイベント休暇シーズンを迎え、一般犯罪やテロ等の発生が懸念されます。\n●不特定多数の人が多く集まる場所や祝賀行事などで特に警戒が必要です。また、政府・軍関連施設には近づかないでください。\n●常に最新の情報を入手し、万一の事態に備えた安全確保を徹底してください。",
+   "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169499",
+   "mission_ja": "在マリ日本国大使館"
+  },
   "169498": {
    "key": "169498",
    "type": "R10",
@@ -2148,18 +2160,6 @@
    "lead_ja": "●タンザニアでは、プラスチック製の買い物袋の持込みや使用等が禁止されており、規制に違反した所持も罰則の対象となります。\n●日本など国外からタンザニアへお越しの際は、出発前に、機内持込み手荷物と預け荷物の両方をご確認ください。",
    "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169227",
    "mission_ja": "在タンザニア日本国大使館"
-  },
-  "169226": {
-   "key": "169226",
-   "type": "R10",
-   "at": "2026-11-26T10:56:15Z",
-   "code": "0033",
-   "iso": "FR",
-   "name_ja": "フランス",
-   "title_ja": "クリスマス・シーズン等を控えた安全上の注意喚起",
-   "lead_ja": "● クリスマスや年末年始等の祝祭日・イベントシーズンには、観光地周辺、繁華街、ショッピング・モール等に集まる不特定多数の人を標的とした一般犯罪やテロ等の被害が懸念されます。\n\n● 「たびレジ」又は「在留届」に登録する等、常に最新情報の入手に努め、安全確保に十分注意してください。",
-   "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169226",
-   "mission_ja": "在フランス日本国大使館"
   }
  },
  "countries": {
@@ -3732,7 +3732,7 @@
    "risk_at": "2026-04-29T15:00:00Z",
    "link": "https://www.anzen.mofa.go.jp/info/pchazardspecificinfo_2026T045.html",
    "iso": "ML",
-   "name_ja": null
+   "name_ja": "マリ"
   },
   "MM": {
    "code": "0095",
