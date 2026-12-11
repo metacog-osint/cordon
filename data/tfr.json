@@ -13537,6 +13537,72 @@
     }
    }
   },
+  "6/2653": {
+   "notam_id": "6/2653",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZDC",
+   "state": "VA",
+   "description": "WALLOPS, VA, Monday, December 14, 2026 Local",
+   "created": "12/11/2026",
+   "first_seen": "2026-12-11T17:10:31Z",
+   "detail": {
+    "name": "261214 Rocket Lab BLIZZARD ZDC",
+    "issued": "2026-12-11T16:41:00Z",
+    "effective": "2026-12-14T17:20:00Z",
+    "expires": "2026-12-14T23:15:00Z",
+    "regulation": "91.143",
+    "purpose": null,
+    "city": "WALLOPS",
+    "floor": "surface",
+    "ceiling": "FL180",
+    "statutory": false,
+    "text": "!FDC 6/2653 ZDC VA..AIRSPACE WALLOPS, VA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 375700N0752700W (ATR201052.8) TO 375500N0752100W (ATR196053.9) TO 375800N0745900W (ATR177051.7) TO 375400N0750300W (ATR181055.1) TO 374400N0750900W (ATR186064.6) TO 373800N0752000W (ORF050060.8) TO 374000N0753100W (ORF042056.8) TO 375100N0753100W (ATR203059.3) TO POINT OF ORIGIN SFC-FL180 EFFECTIVE 2612141720 UTC (1220 LOCAL 12/14/26) UNTIL 2612142315 UTC (1815 LOCAL 12/14/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. WASHINGTON /ZDC/ ARTCC TEL 703-771-3470 IS THE FAA CDN FAC. 2612141720-2612142315",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -75.45,
+        37.95
+       ],
+       [
+        -75.35,
+        37.91667
+       ],
+       [
+        -74.98333,
+        37.96667
+       ],
+       [
+        -75.05,
+        37.9
+       ],
+       [
+        -75.15,
+        37.73333
+       ],
+       [
+        -75.33333,
+        37.63333
+       ],
+       [
+        -75.51667,
+        37.66667
+       ],
+       [
+        -75.51667,
+        37.85
+       ],
+       [
+        -75.45,
+        37.95
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2653"
+  },
   "6/2656": {
    "notam_id": "6/2656",
    "type": "SECURITY",
@@ -13652,6 +13718,204 @@
      ]
     }
    }
+  },
+  "6/2661": {
+   "notam_id": "6/2661",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZDC",
+   "state": "VA",
+   "description": "WALLOPS, VA, Tuesday, December 15, 2026 Local",
+   "created": "12/11/2026",
+   "first_seen": "2026-12-11T17:10:31Z",
+   "detail": {
+    "name": "261215 Rocket Lab BLIZZARD ZDC",
+    "issued": "2026-12-11T16:58:42Z",
+    "effective": "2026-12-15T17:20:00Z",
+    "expires": "2026-12-15T23:15:00Z",
+    "regulation": "91.143",
+    "purpose": null,
+    "city": "WALLOPS",
+    "floor": "surface",
+    "ceiling": "FL180",
+    "statutory": false,
+    "text": "!FDC 6/2661 ZDC VA..AIRSPACE WALLOPS, VA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 375700N0752700W (ATR201052.8) TO 375500N0752100W (ATR196053.9) TO 375800N0745900W (ATR177051.7) TO 375400N0750300W (ATR181055.1) TO 374400N0750900W (ATR186064.6) TO 373800N0752000W (ORF050060.8) TO 374000N0753100W (ORF042056.8) TO 375100N0753100W (ATR203059.3) TO POINT OF ORIGIN SFC-FL180 EFFECTIVE 2612151720 UTC (1220 LOCAL 12/15/26) UNTIL 2612152315 UTC (1815 LOCAL 12/15/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. WASHINGTON /ZDC/ ARTCC TEL 703-771-3470 IS THE FAA CDN FAC. 2612151720-2612152315",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -75.45,
+        37.95
+       ],
+       [
+        -75.35,
+        37.91667
+       ],
+       [
+        -74.98333,
+        37.96667
+       ],
+       [
+        -75.05,
+        37.9
+       ],
+       [
+        -75.15,
+        37.73333
+       ],
+       [
+        -75.33333,
+        37.63333
+       ],
+       [
+        -75.51667,
+        37.66667
+       ],
+       [
+        -75.51667,
+        37.85
+       ],
+       [
+        -75.45,
+        37.95
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2661"
+  },
+  "6/2665": {
+   "notam_id": "6/2665",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZDC",
+   "state": "VA",
+   "description": "WALLOPS, VA, Wednesday, December 16, 2026 Local",
+   "created": "12/11/2026",
+   "first_seen": "2026-12-11T17:10:31Z",
+   "detail": {
+    "name": "261216 Rocket Lab BLIZZARD ZDC",
+    "issued": "2026-12-11T17:01:03Z",
+    "effective": "2026-12-16T17:20:00Z",
+    "expires": "2026-12-16T23:15:00Z",
+    "regulation": "91.143",
+    "purpose": null,
+    "city": "WALLOPS",
+    "floor": "surface",
+    "ceiling": "FL180",
+    "statutory": false,
+    "text": "!FDC 6/2665 ZDC VA..AIRSPACE WALLOPS, VA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 375700N0752700W (ATR201052.8) TO 375500N0752100W (ATR196053.9) TO 375800N0745900W (ATR177051.7) TO 375400N0750300W (ATR181055.1) TO 374400N0750900W (ATR186064.6) TO 373800N0752000W (ORF050060.8) TO 374000N0753100W (ORF042056.8) TO 375100N0753100W (ATR203059.3) TO POINT OF ORIGIN SFC-FL180 EFFECTIVE 2612161720 UTC (1220 LOCAL 12/16/26) UNTIL 2612162315 UTC (1815 LOCAL 12/16/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. WASHINGTON /ZDC/ ARTCC TEL 703-771-3470 IS THE FAA CDN FAC. 2612161720-2612162315",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -75.45,
+        37.95
+       ],
+       [
+        -75.35,
+        37.91667
+       ],
+       [
+        -74.98333,
+        37.96667
+       ],
+       [
+        -75.05,
+        37.9
+       ],
+       [
+        -75.15,
+        37.73333
+       ],
+       [
+        -75.33333,
+        37.63333
+       ],
+       [
+        -75.51667,
+        37.66667
+       ],
+       [
+        -75.51667,
+        37.85
+       ],
+       [
+        -75.45,
+        37.95
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2665"
+  },
+  "6/2667": {
+   "notam_id": "6/2667",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZDC",
+   "state": "VA",
+   "description": "WALLOPS, VA, Thursday, December 17, 2026 Local",
+   "created": "12/11/2026",
+   "first_seen": "2026-12-11T17:10:31Z",
+   "detail": {
+    "name": "261217 Rocket Lab BLIZZARD ZDC",
+    "issued": "2026-12-11T17:02:04Z",
+    "effective": "2026-12-17T17:20:00Z",
+    "expires": "2026-12-17T23:15:00Z",
+    "regulation": "91.143",
+    "purpose": null,
+    "city": "WALLOPS",
+    "floor": "surface",
+    "ceiling": "FL180",
+    "statutory": false,
+    "text": "!FDC 6/2667 ZDC VA..AIRSPACE WALLOPS, VA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 375700N0752700W (ATR201052.8) TO 375500N0752100W (ATR196053.9) TO 375800N0745900W (ATR177051.7) TO 375400N0750300W (ATR181055.1) TO 374400N0750900W (ATR186064.6) TO 373800N0752000W (ORF050060.8) TO 374000N0753100W (ORF042056.8) TO 375100N0753100W (ATR203059.3) TO POINT OF ORIGIN SFC-FL180 EFFECTIVE 2612171720 UTC (1220 LOCAL 12/17/26) UNTIL 2612172315 UTC (1815 LOCAL 12/17/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. WASHINGTON /ZDC/ ARTCC TEL 703-771-3470 IS THE FAA CDN FAC. 2612171720-2612172315",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -75.45,
+        37.95
+       ],
+       [
+        -75.35,
+        37.91667
+       ],
+       [
+        -74.98333,
+        37.96667
+       ],
+       [
+        -75.05,
+        37.9
+       ],
+       [
+        -75.15,
+        37.73333
+       ],
+       [
+        -75.33333,
+        37.63333
+       ],
+       [
+        -75.51667,
+        37.66667
+       ],
+       [
+        -75.51667,
+        37.85
+       ],
+       [
+        -75.45,
+        37.95
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2667"
   },
   "6/2670": {
    "notam_id": "6/2670",
