@@ -13437,6 +13437,56 @@
     }
    }
   },
+  "6/2595": {
+   "notam_id": "6/2595",
+   "type": "HAZARDS",
+   "facility": "ZTL",
+   "state": "SC",
+   "description": "26 NM NW OF AIKEN, SC, Friday, December 11, 2026 through Sunday, December 13, 2026 UTC",
+   "created": "12/11/2026",
+   "first_seen": "2026-12-11T13:40:37Z",
+   "detail": {
+    "name": "6/2595",
+    "issued": "2026-12-11T13:21:04Z",
+    "effective": "2026-12-11T16:00:00Z",
+    "expires": "2026-12-13T02:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "26 NM NW OF AIKEN",
+    "floor": "surface",
+    "ceiling": "2000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/2595 ZTL SC..AIRSPACE 26 NM NW OF AIKEN, SC..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) TO PROTECT PERSONS AND PROPERTY ON THE SFC OR IN THE AIR FM A HAZARD ASSOCIATED WITH AN INCIDENT ON THE SFC WI AN AREA DEFINED AS 335000N0820900W (IRQ009007.6) TO 335100N0820400W (IRQ033009.8) TO 334630N0820300W (IRQ058006.9) TO 334600N0820830W (IRQ020003.7) TO POINT OF ORIGIN SFC-2000FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF COLUMBIA DISPATCH ARE AUTH IN THE AIRSPACE. COLUMBIA DISPATCH TEL 803-561-4086 OR FREQ 122.025 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. ATLANTA/ZTL/ARTCC TEL 770-210-7622 IS THE FAA CDN FAC. DLY 1600-0200 2612111600-2612130200EST",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -82.15,
+        33.83333
+       ],
+       [
+        -82.06667,
+        33.85
+       ],
+       [
+        -82.05,
+        33.775
+       ],
+       [
+        -82.14167,
+        33.76667
+       ],
+       [
+        -82.15,
+        33.83333
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2595"
+  },
   "6/2652": {
    "notam_id": "6/2652",
    "type": "SECURITY",
