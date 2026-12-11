@@ -1,6 +1,23 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "BB": {
+   "key": "BB",
+   "iso": "BB",
+   "fips": "BB",
+   "name": "Barbados",
+   "title": "Barbados - Level 2: Exercise Increased Caution",
+   "level": 2,
+   "level_text": "Exercise Increased Caution",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html",
+   "updated": "2026-12-10T19:00:00-05:00",
+   "text_hash": "sha256:7f8355b8d7a0e6d5880055b3144f13c8516140d2a158c6f8b1057db59c453341",
+   "posture": {
+    "state": "normal",
+    "sentence": null
+   },
+   "words": 125
+  },
   "AG": {
    "key": "AG",
    "iso": "AG",
@@ -2533,23 +2550,6 @@
     "sentence": null
    },
    "words": 335
-  },
-  "BB": {
-   "key": "BB",
-   "iso": "BB",
-   "fips": "BB",
-   "name": "Barbados",
-   "title": "Barbados - Level 1: Exercise Normal Precautions",
-   "level": 1,
-   "level_text": "Exercise Normal Precautions",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.brb.html",
-   "updated": "2026-04-09T20:00:00-04:00",
-   "text_hash": "sha256:d8b112d2dea82a91246b8c0f8d214181c77c4745545af399172fa9c1f5bb6885",
-   "posture": {
-    "state": "normal",
-    "sentence": null
-   },
-   "words": 56
   },
   "LU": {
    "key": "LU",
