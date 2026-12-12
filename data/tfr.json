@@ -2319,338 +2319,6 @@
     }
    }
   },
-  "6/1448": {
-   "notam_id": "6/1448",
-   "type": "SECURITY",
-   "facility": "ZHN",
-   "state": "HI",
-   "description": "Honolulu, HI, Sunday, December 13, 2026 Local",
-   "created": "12/07/2026",
-   "first_seen": "2026-12-07T15:10:36Z",
-   "subject": "6/1448",
-   "detail": {
-    "name": "261213 Honolulu Marathon FBI UAS Only",
-    "issued": "2026-12-07T14:59:35Z",
-    "effective": "2026-12-13T13:00:00Z",
-    "expires": "2026-12-13T19:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Honolulu",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/1448 ZHN HI..AIRSPACE HONOLULU, HI..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 13, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 211715N1575044W (HNL094004.9) SFC-400FT AGL EFFECTIVE 2612131300 UTC (0300 LOCAL 12/13/26) UNTIL 2612131600 UTC (0600 LOCAL 12/13/26). WI AN AREA DEFINED AS 1NM RADIUS OF 211728N1575124W (HNL093004.3) SFC-400FT AGL EFFECTIVE 2612131600 UTC (0600 LOCAL 12/13/26) UNTIL 2612131900 UTC (0900 LOCAL 12/13/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA EMAIL AT HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612131300-2612131900",
-    "geometry": {
-     "type": "MultiPolygon",
-     "coordinates": [
-      [
-       [
-        [
-         -157.84556,
-         21.30423
-        ],
-        [
-         -157.84246,
-         21.30397
-        ],
-        [
-         -157.83945,
-         21.30322
-        ],
-        [
-         -157.83663,
-         21.30199
-        ],
-        [
-         -157.83408,
-         21.30031
-        ],
-        [
-         -157.83188,
-         21.29825
-        ],
-        [
-         -157.8301,
-         21.29586
-        ],
-        [
-         -157.82878,
-         21.29322
-        ],
-        [
-         -157.82798,
-         21.2904
-        ],
-        [
-         -157.82771,
-         21.2875
-        ],
-        [
-         -157.82798,
-         21.28459
-        ],
-        [
-         -157.82879,
-         21.28178
-        ],
-        [
-         -157.8301,
-         21.27914
-        ],
-        [
-         -157.83188,
-         21.27675
-        ],
-        [
-         -157.83408,
-         21.27469
-        ],
-        [
-         -157.83663,
-         21.27301
-        ],
-        [
-         -157.83945,
-         21.27178
-        ],
-        [
-         -157.84246,
-         21.27103
-        ],
-        [
-         -157.84556,
-         21.27077
-        ],
-        [
-         -157.84865,
-         21.27103
-        ],
-        [
-         -157.85166,
-         21.27178
-        ],
-        [
-         -157.85448,
-         21.27301
-        ],
-        [
-         -157.85703,
-         21.27469
-        ],
-        [
-         -157.85923,
-         21.27675
-        ],
-        [
-         -157.86101,
-         21.27914
-        ],
-        [
-         -157.86233,
-         21.28178
-        ],
-        [
-         -157.86313,
-         21.28459
-        ],
-        [
-         -157.8634,
-         21.2875
-        ],
-        [
-         -157.86313,
-         21.2904
-        ],
-        [
-         -157.86233,
-         21.29322
-        ],
-        [
-         -157.86101,
-         21.29586
-        ],
-        [
-         -157.85923,
-         21.29825
-        ],
-        [
-         -157.85703,
-         21.30031
-        ],
-        [
-         -157.85448,
-         21.30199
-        ],
-        [
-         -157.85166,
-         21.30322
-        ],
-        [
-         -157.84866,
-         21.30397
-        ],
-        [
-         -157.84556,
-         21.30423
-        ]
-       ]
-      ],
-      [
-       [
-        [
-         -157.85667,
-         21.30784
-        ],
-        [
-         -157.85357,
-         21.30758
-        ],
-        [
-         -157.85056,
-         21.30683
-        ],
-        [
-         -157.84774,
-         21.3056
-        ],
-        [
-         -157.84519,
-         21.30392
-        ],
-        [
-         -157.84299,
-         21.30186
-        ],
-        [
-         -157.84121,
-         21.29947
-        ],
-        [
-         -157.83989,
-         21.29683
-        ],
-        [
-         -157.83909,
-         21.29401
-        ],
-        [
-         -157.83882,
-         21.29111
-        ],
-        [
-         -157.83909,
-         21.28821
-        ],
-        [
-         -157.8399,
-         21.28539
-        ],
-        [
-         -157.84121,
-         21.28275
-        ],
-        [
-         -157.843,
-         21.28036
-        ],
-        [
-         -157.8452,
-         21.2783
-        ],
-        [
-         -157.84774,
-         21.27663
-        ],
-        [
-         -157.85056,
-         21.27539
-        ],
-        [
-         -157.85357,
-         21.27464
-        ],
-        [
-         -157.85667,
-         21.27438
-        ],
-        [
-         -157.85977,
-         21.27464
-        ],
-        [
-         -157.86277,
-         21.27539
-        ],
-        [
-         -157.86559,
-         21.27663
-        ],
-        [
-         -157.86814,
-         21.2783
-        ],
-        [
-         -157.87034,
-         21.28036
-        ],
-        [
-         -157.87212,
-         21.28275
-        ],
-        [
-         -157.87344,
-         21.28539
-        ],
-        [
-         -157.87424,
-         21.28821
-        ],
-        [
-         -157.87451,
-         21.29111
-        ],
-        [
-         -157.87424,
-         21.29401
-        ],
-        [
-         -157.87344,
-         21.29683
-        ],
-        [
-         -157.87212,
-         21.29947
-        ],
-        [
-         -157.87034,
-         21.30186
-        ],
-        [
-         -157.86814,
-         21.30392
-        ],
-        [
-         -157.86559,
-         21.3056
-        ],
-        [
-         -157.86277,
-         21.30683
-        ],
-        [
-         -157.85977,
-         21.30758
-        ],
-        [
-         -157.85667,
-         21.30784
-        ]
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/1671": {
    "notam_id": "6/1671",
    "type": "SECURITY",
@@ -13871,6 +13539,516 @@
     }
    }
   },
+  "6/2870": {
+   "notam_id": "6/2870",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZSE",
+   "state": "OR",
+   "description": "70 ZSE AIRSPACE BROTHERS, OR, Sunday, December 13, 2026 through Monday, December 14, 2026 UTC",
+   "created": "12/12/2026",
+   "first_seen": "2026-12-12T16:40:31Z",
+   "detail": {
+    "name": "6/2870",
+    "issued": "2026-12-12T16:09:20Z",
+    "effective": "2026-12-13T16:30:00Z",
+    "expires": "2026-12-14T01:30:00Z",
+    "regulation": "91.143",
+    "purpose": "TO PROVIDE A SAFE ENVIRONMENT FOR AMATEUR ROCKET LAUNCH AND RECOVERY WI AN AREA DEFINED AS 4NM RADIUS OF 434802N1203900W",
+    "city": "70 ZSE AIRSPACE BROTHERS",
+    "floor": "surface",
+    "ceiling": "10000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/2870 ZSE AIRSPACE BROTHERS, OR..TEMPORARY FLIGHT RESTRICTIONS PURSUANT TO 14 CFR SECTION 91.143 TO PROVIDE A SAFE ENVIRONMENT FOR AMATEUR ROCKET LAUNCH AND RECOVERY WI AN AREA DEFINED AS 4NM RADIUS OF 434802N1203900W (DSD116039) 10000FT-FL250 FOR CLASS 2 ROCKETS. ACFT OPS ARE PROHIBITED IN THIS AIRSPACE UNLESS AUTH BY ATC. OREGON ROCKETRY CLUB TEL 503-841-8697 IS IN CHARGE OF THE OPS. SEATTLE /ZSE/ ARTCC TEL 253-351-3520 IS THE FAA CDN FAC. 2612131630-2612140130",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -120.65,
+        43.86723
+       ],
+       [
+        -120.634,
+        43.86621
+       ],
+       [
+        -120.61848,
+        43.8632
+       ],
+       [
+        -120.60393,
+        43.85829
+       ],
+       [
+        -120.59078,
+        43.85161
+       ],
+       [
+        -120.57943,
+        43.84339
+       ],
+       [
+        -120.57023,
+        43.83386
+       ],
+       [
+        -120.56346,
+        43.82333
+       ],
+       [
+        -120.55933,
+        43.8121
+       ],
+       [
+        -120.55795,
+        43.80052
+       ],
+       [
+        -120.55936,
+        43.78894
+       ],
+       [
+        -120.56353,
+        43.77772
+       ],
+       [
+        -120.57032,
+        43.76719
+       ],
+       [
+        -120.57953,
+        43.75768
+       ],
+       [
+        -120.59088,
+        43.74947
+       ],
+       [
+        -120.60402,
+        43.7428
+       ],
+       [
+        -120.61855,
+        43.7379
+       ],
+       [
+        -120.63403,
+        43.73489
+       ],
+       [
+        -120.65,
+        43.73388
+       ],
+       [
+        -120.66597,
+        43.73489
+       ],
+       [
+        -120.68145,
+        43.7379
+       ],
+       [
+        -120.69598,
+        43.7428
+       ],
+       [
+        -120.70912,
+        43.74947
+       ],
+       [
+        -120.72047,
+        43.75768
+       ],
+       [
+        -120.72968,
+        43.76719
+       ],
+       [
+        -120.73647,
+        43.77772
+       ],
+       [
+        -120.74064,
+        43.78894
+       ],
+       [
+        -120.74205,
+        43.80052
+       ],
+       [
+        -120.74067,
+        43.8121
+       ],
+       [
+        -120.73654,
+        43.82333
+       ],
+       [
+        -120.72977,
+        43.83386
+       ],
+       [
+        -120.72057,
+        43.84339
+       ],
+       [
+        -120.70922,
+        43.85161
+       ],
+       [
+        -120.69607,
+        43.85829
+       ],
+       [
+        -120.68152,
+        43.8632
+       ],
+       [
+        -120.666,
+        43.86621
+       ],
+       [
+        -120.65,
+        43.86723
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2870"
+  },
+  "6/2871": {
+   "notam_id": "6/2871",
+   "type": "SECURITY",
+   "facility": "ZHN",
+   "state": "HI",
+   "description": "Honolulu, HI, Sunday, December 13, 2026 Local",
+   "created": "12/12/2026",
+   "first_seen": "2026-12-12T16:40:31Z",
+   "detail": {
+    "name": "261213 Honolulu Marathon FBI UAS Only ZHN",
+    "issued": "2026-12-12T16:25:49Z",
+    "effective": "2026-12-13T13:00:00Z",
+    "expires": "2026-12-13T19:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "Honolulu",
+    "floor": "surface",
+    "ceiling": "400 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/2871 ZHN HI..AIRSPACE HONOLULU, HI..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 13, 2026 LOCAL. THIS NOTAM REPLACES NOTAM 6/1448 DUE TO CHANGE IN RESTRICTION LOCATION. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 211715N1575044W (HNL094004.9) SFC-400FT AGL EFFECTIVE 2612131300 UTC (0300 LOCAL 12/13/26) UNTIL 2612131600 UTC (0600 LOCAL 12/13/26). WI AN AREA DEFINED AS 1NM RADIUS OF 211601N1574900W (CKH260006.4) SFC-400FT AGL EFFECTIVE 2612131600 UTC (0600 LOCAL 12/13/26) UNTIL 2612131900 UTC (0900 LOCAL 12/13/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA EMAIL AT HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612131300-2612131900",
+    "geometry": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -157.84556,
+         21.30423
+        ],
+        [
+         -157.84246,
+         21.30397
+        ],
+        [
+         -157.83945,
+         21.30322
+        ],
+        [
+         -157.83663,
+         21.30199
+        ],
+        [
+         -157.83408,
+         21.30031
+        ],
+        [
+         -157.83188,
+         21.29825
+        ],
+        [
+         -157.8301,
+         21.29586
+        ],
+        [
+         -157.82878,
+         21.29322
+        ],
+        [
+         -157.82798,
+         21.2904
+        ],
+        [
+         -157.82771,
+         21.2875
+        ],
+        [
+         -157.82798,
+         21.28459
+        ],
+        [
+         -157.82879,
+         21.28178
+        ],
+        [
+         -157.8301,
+         21.27914
+        ],
+        [
+         -157.83188,
+         21.27675
+        ],
+        [
+         -157.83408,
+         21.27469
+        ],
+        [
+         -157.83663,
+         21.27301
+        ],
+        [
+         -157.83945,
+         21.27178
+        ],
+        [
+         -157.84246,
+         21.27103
+        ],
+        [
+         -157.84556,
+         21.27077
+        ],
+        [
+         -157.84865,
+         21.27103
+        ],
+        [
+         -157.85166,
+         21.27178
+        ],
+        [
+         -157.85448,
+         21.27301
+        ],
+        [
+         -157.85703,
+         21.27469
+        ],
+        [
+         -157.85923,
+         21.27675
+        ],
+        [
+         -157.86101,
+         21.27914
+        ],
+        [
+         -157.86233,
+         21.28178
+        ],
+        [
+         -157.86313,
+         21.28459
+        ],
+        [
+         -157.8634,
+         21.2875
+        ],
+        [
+         -157.86313,
+         21.2904
+        ],
+        [
+         -157.86233,
+         21.29322
+        ],
+        [
+         -157.86101,
+         21.29586
+        ],
+        [
+         -157.85923,
+         21.29825
+        ],
+        [
+         -157.85703,
+         21.30031
+        ],
+        [
+         -157.85448,
+         21.30199
+        ],
+        [
+         -157.85166,
+         21.30322
+        ],
+        [
+         -157.84866,
+         21.30397
+        ],
+        [
+         -157.84556,
+         21.30423
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         -157.81667,
+         21.28367
+        ],
+        [
+         -157.81357,
+         21.28342
+        ],
+        [
+         -157.81056,
+         21.28266
+        ],
+        [
+         -157.80774,
+         21.28143
+        ],
+        [
+         -157.8052,
+         21.27976
+        ],
+        [
+         -157.803,
+         21.2777
+        ],
+        [
+         -157.80121,
+         21.27531
+        ],
+        [
+         -157.7999,
+         21.27266
+        ],
+        [
+         -157.79909,
+         21.26985
+        ],
+        [
+         -157.79882,
+         21.26694
+        ],
+        [
+         -157.79909,
+         21.26404
+        ],
+        [
+         -157.7999,
+         21.26122
+        ],
+        [
+         -157.80121,
+         21.25858
+        ],
+        [
+         -157.803,
+         21.25619
+        ],
+        [
+         -157.8052,
+         21.25413
+        ],
+        [
+         -157.80775,
+         21.25246
+        ],
+        [
+         -157.81056,
+         21.25123
+        ],
+        [
+         -157.81357,
+         21.25047
+        ],
+        [
+         -157.81667,
+         21.25022
+        ],
+        [
+         -157.81977,
+         21.25047
+        ],
+        [
+         -157.82277,
+         21.25123
+        ],
+        [
+         -157.82559,
+         21.25246
+        ],
+        [
+         -157.82814,
+         21.25413
+        ],
+        [
+         -157.83034,
+         21.25619
+        ],
+        [
+         -157.83212,
+         21.25858
+        ],
+        [
+         -157.83343,
+         21.26122
+        ],
+        [
+         -157.83424,
+         21.26404
+        ],
+        [
+         -157.83451,
+         21.26694
+        ],
+        [
+         -157.83424,
+         21.26985
+        ],
+        [
+         -157.83344,
+         21.27266
+        ],
+        [
+         -157.83212,
+         21.27531
+        ],
+        [
+         -157.83034,
+         21.2777
+        ],
+        [
+         -157.82814,
+         21.27976
+        ],
+        [
+         -157.82559,
+         21.28143
+        ],
+        [
+         -157.82277,
+         21.28266
+        ],
+        [
+         -157.81977,
+         21.28342
+        ],
+        [
+         -157.81667,
+         21.28367
+        ]
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2871"
+  },
   "6/3366": {
    "notam_id": "6/3366",
    "type": "SECURITY",
@@ -16154,6 +16332,21 @@
    "first_seen": "2026-12-06T21:10:31Z",
    "subject": "6/1403",
    "left_at": "2026-12-07T13:10:41Z"
+  },
+  "6/1448": {
+   "type": "SECURITY",
+   "state": "HI",
+   "bbox": [
+    -157.8745,
+    21.2708,
+    -157.8277,
+    21.3078
+   ],
+   "area_km2": 21.4,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-07T15:10:36Z",
+   "subject": "6/1448",
+   "left_at": "2026-12-12T16:40:31Z"
   },
   "6/1455": {
    "type": "HAZARDS",
