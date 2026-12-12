@@ -2,14 +2,18 @@
  "source": "https://nasstatus.faa.gov/api/airport-events",
  "programs": [
   {
-   "kind": "closure",
-   "airport": "SNA",
-   "airport_name": "John Wayne Airport-Orange County",
-   "start": "2026-12-08T07:30:00Z",
-   "end": "2026-12-12T14:15:00Z",
-   "updated": "2026-12-04T06:11:00Z",
-   "notam": "!SNA 12/024 SNA AD AP CLSD DLY 0730-1415 2612080730-2612121415",
-   "issued": "2026-12-04T06:06:00Z"
+   "kind": "ground_stop",
+   "airport": "AUS",
+   "airport_name": "Austin-Bergstrom International",
+   "start": "2026-12-12T14:18:00Z",
+   "end": "2026-12-12T16:00:00Z",
+   "updated": "2026-12-12T14:30:52Z",
+   "reason": "runway construction",
+   "center": "ZHU",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=36&adv_date=12122026&facId=AUS&title=ATCSCC ADVZY 036 AUS/ZHU 12/12/2026 CDM GROUND STOP&titleDate=12/12/2026",
+   "included_facilities": 1,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
