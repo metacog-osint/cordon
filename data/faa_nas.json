@@ -18,6 +18,20 @@
   },
   {
    "kind": "ground_stop",
+   "airport": "CDW",
+   "airport_name": "Essex County Airport",
+   "start": "2026-12-12T22:41:00Z",
+   "end": "2026-12-13T00:00:00Z",
+   "updated": "2026-12-12T22:55:52Z",
+   "reason": "VIP",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=68&adv_date=12122026&facId=CDW&title=ATCSCC ADVZY 068 CDW/ZNY 12/12/2026 CDM GROUND STOP&titleDate=12/12/2026",
+   "included_facilities": 4,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
    "airport": "EWR",
    "airport_name": "Newark International",
    "start": "2026-12-12T22:00:00Z",
@@ -29,6 +43,20 @@
    "included_facilities": 16,
    "included_flights": null,
    "probability_of_extension": "HIGH"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "TEB",
+   "airport_name": "Teterboro",
+   "start": "2026-12-12T22:37:00Z",
+   "end": "2026-12-13T00:00:00Z",
+   "updated": "2026-12-12T22:53:45Z",
+   "reason": "VIP",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=67&adv_date=12122026&facId=TEB&title=ATCSCC ADVZY 067 TEB/ZNY 12/12/2026 CDM GROUND STOP&titleDate=12/12/2026",
+   "included_facilities": 4,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
@@ -86,6 +114,11 @@
    -81.4364,
    40.9149,
    "Akron-Canton Regional"
+  ],
+  "CDW": [
+   -74.2767,
+   40.87598,
+   "Essex County Airport"
   ],
   "CLT": [
    -80.9473,
