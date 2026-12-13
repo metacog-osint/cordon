@@ -8661,184 +8661,6 @@
     }
    }
   },
-  "6/2870": {
-   "notam_id": "6/2870",
-   "type": "SPACE OPERATIONS",
-   "facility": "ZSE",
-   "state": "OR",
-   "description": "70 ZSE AIRSPACE BROTHERS, OR, Sunday, December 13, 2026 through Monday, December 14, 2026 UTC",
-   "created": "12/12/2026",
-   "first_seen": "2026-12-12T16:40:31Z",
-   "subject": "6/2870",
-   "detail": {
-    "name": "6/2870",
-    "issued": "2026-12-12T16:09:20Z",
-    "effective": "2026-12-13T16:30:00Z",
-    "expires": "2026-12-14T01:30:00Z",
-    "regulation": "91.143",
-    "purpose": "TO PROVIDE A SAFE ENVIRONMENT FOR AMATEUR ROCKET LAUNCH AND RECOVERY WI AN AREA DEFINED AS 4NM RADIUS OF 434802N1203900W",
-    "city": "70 ZSE AIRSPACE BROTHERS",
-    "floor": "surface",
-    "ceiling": "10000 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/2870 ZSE AIRSPACE BROTHERS, OR..TEMPORARY FLIGHT RESTRICTIONS PURSUANT TO 14 CFR SECTION 91.143 TO PROVIDE A SAFE ENVIRONMENT FOR AMATEUR ROCKET LAUNCH AND RECOVERY WI AN AREA DEFINED AS 4NM RADIUS OF 434802N1203900W (DSD116039) 10000FT-FL250 FOR CLASS 2 ROCKETS. ACFT OPS ARE PROHIBITED IN THIS AIRSPACE UNLESS AUTH BY ATC. OREGON ROCKETRY CLUB TEL 503-841-8697 IS IN CHARGE OF THE OPS. SEATTLE /ZSE/ ARTCC TEL 253-351-3520 IS THE FAA CDN FAC. 2612131630-2612140130",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -120.65,
-        43.86723
-       ],
-       [
-        -120.634,
-        43.86621
-       ],
-       [
-        -120.61848,
-        43.8632
-       ],
-       [
-        -120.60393,
-        43.85829
-       ],
-       [
-        -120.59078,
-        43.85161
-       ],
-       [
-        -120.57943,
-        43.84339
-       ],
-       [
-        -120.57023,
-        43.83386
-       ],
-       [
-        -120.56346,
-        43.82333
-       ],
-       [
-        -120.55933,
-        43.8121
-       ],
-       [
-        -120.55795,
-        43.80052
-       ],
-       [
-        -120.55936,
-        43.78894
-       ],
-       [
-        -120.56353,
-        43.77772
-       ],
-       [
-        -120.57032,
-        43.76719
-       ],
-       [
-        -120.57953,
-        43.75768
-       ],
-       [
-        -120.59088,
-        43.74947
-       ],
-       [
-        -120.60402,
-        43.7428
-       ],
-       [
-        -120.61855,
-        43.7379
-       ],
-       [
-        -120.63403,
-        43.73489
-       ],
-       [
-        -120.65,
-        43.73388
-       ],
-       [
-        -120.66597,
-        43.73489
-       ],
-       [
-        -120.68145,
-        43.7379
-       ],
-       [
-        -120.69598,
-        43.7428
-       ],
-       [
-        -120.70912,
-        43.74947
-       ],
-       [
-        -120.72047,
-        43.75768
-       ],
-       [
-        -120.72968,
-        43.76719
-       ],
-       [
-        -120.73647,
-        43.77772
-       ],
-       [
-        -120.74064,
-        43.78894
-       ],
-       [
-        -120.74205,
-        43.80052
-       ],
-       [
-        -120.74067,
-        43.8121
-       ],
-       [
-        -120.73654,
-        43.82333
-       ],
-       [
-        -120.72977,
-        43.83386
-       ],
-       [
-        -120.72057,
-        43.84339
-       ],
-       [
-        -120.70922,
-        43.85161
-       ],
-       [
-        -120.69607,
-        43.85829
-       ],
-       [
-        -120.68152,
-        43.8632
-       ],
-       [
-        -120.666,
-        43.86621
-       ],
-       [
-        -120.65,
-        43.86723
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/2871": {
    "notam_id": "6/2871",
    "type": "SECURITY",
@@ -11984,6 +11806,21 @@
    "first_seen": "2026-12-11T23:10:30Z",
    "subject": "6/2802",
    "left_at": "2026-12-12T02:10:31Z"
+  },
+  "6/2870": {
+   "type": "SPACE OPERATIONS",
+   "state": "OR",
+   "bbox": [
+    -120.7421,
+    43.7339,
+    -120.558,
+    43.8672
+   ],
+   "area_km2": 170.4,
+   "ceiling_ft": 10000,
+   "first_seen": "2026-12-12T16:40:31Z",
+   "subject": "6/2870",
+   "left_at": "2026-12-13T18:40:31Z"
   },
   "6/2883": {
    "type": "HAZARDS",
