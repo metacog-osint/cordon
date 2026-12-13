@@ -3,21 +3,6 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2026-12-13T18:00:00Z",
-   "end": "2026-12-13T21:59:00Z",
-   "updated": "2026-12-13T17:08:40Z",
-   "reason": "airport volume",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=51&adv_date=12132026&facId=SAN&title=ATCSCC ADVZY 051 SAN/ZLA 12/13/2026 CDM GROUND DELAY PROGRAM&titleDate=12/13/2026",
-   "included_facilities": 0,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 39.0,
-   "max_delay_min": 86.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "TEB",
    "airport_name": "Teterboro",
    "start": "2026-12-13T20:00:00Z",
@@ -30,6 +15,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 69.0,
    "max_delay_min": 155.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "IAH",
+   "airport_name": "George Bush Intercontinental/Houston",
+   "start": "2026-12-13T21:15:00Z",
+   "end": "2026-12-13T22:45:00Z",
+   "updated": "2026-12-13T21:30:25Z",
+   "reason": "thunderstorms",
+   "center": "ZHU",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=75&adv_date=12132026&facId=IAH&title=ATCSCC ADVZY 075 IAH/ZHU 12/13/2026 CDM GROUND STOP&titleDate=12/13/2026",
+   "included_facilities": 6,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
