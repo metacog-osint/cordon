@@ -17,18 +17,19 @@
    "max_delay_min": 86.0
   },
   {
-   "kind": "ground_stop",
+   "kind": "ground_delay",
    "airport": "TEB",
    "airport_name": "Teterboro",
-   "start": "2026-12-13T19:30:00Z",
-   "end": "2026-12-13T20:45:00Z",
-   "updated": "2026-12-13T19:32:15Z",
+   "start": "2026-12-13T20:00:00Z",
+   "end": "2026-12-14T00:59:00Z",
+   "updated": "2026-12-13T20:00:18Z",
    "reason": "airport volume",
    "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=62&adv_date=12132026&facId=TEB&title=ATCSCC ADVZY 062 TEB/ZNY 12/13/2026 CDM GROUND STOP&titleDate=12/13/2026",
-   "included_facilities": 16,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=66&adv_date=12132026&facId=TEB&title=ATCSCC ADVZY 066 TEB/ZNY 12/13/2026 CDM GROUND DELAY PROGRAM&titleDate=12/13/2026",
+   "included_facilities": 26,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 69.0,
+   "max_delay_min": 155.0
   }
  ],
  "airports": {
