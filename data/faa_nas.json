@@ -18,6 +18,20 @@
   },
   {
    "kind": "ground_stop",
+   "airport": "AUS",
+   "airport_name": "Austin-Bergstrom International",
+   "start": "2026-12-13T21:45:00Z",
+   "end": "2026-12-13T23:00:00Z",
+   "updated": "2026-12-13T21:59:40Z",
+   "reason": "thunderstorms",
+   "center": "ZHU",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=77&adv_date=12132026&facId=AUS&title=ATCSCC ADVZY 077 AUS/ZHU 12/13/2026 CDM GROUND STOP&titleDate=12/13/2026",
+   "included_facilities": 6,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
    "airport": "IAH",
    "airport_name": "George Bush Intercontinental/Houston",
    "start": "2026-12-13T21:15:00Z",
