@@ -1,6 +1,21 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [],
+ "programs": [
+  {
+   "kind": "ground_stop",
+   "airport": "DFW",
+   "airport_name": "Dallas/Ft Worth International",
+   "start": "2026-12-14T00:39:00Z",
+   "end": "2026-12-14T01:45:00Z",
+   "updated": "2026-12-14T00:54:35Z",
+   "reason": "STAFFING",
+   "center": "ZFW",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6&adv_date=12142026&facId=DFW&title=ATCSCC ADVZY 006 DFW/ZFW 12/14/2026 CDM GROUND STOP&titleDate=12/14/2026",
+   "included_facilities": 2,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  }
+ ],
  "airports": {
   "ABQ": [
    -106.6129,
