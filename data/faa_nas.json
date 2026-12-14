@@ -29,6 +29,20 @@
    "included_facilities": 11,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "MIA",
+   "airport_name": "Miami International",
+   "start": "2026-12-14T15:30:00Z",
+   "end": "2026-12-14T16:45:00Z",
+   "updated": "2026-12-14T15:45:54Z",
+   "reason": "thunderstorms",
+   "center": "ZMA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=51&adv_date=12142026&facId=MIA&title=ATCSCC ADVZY 051 MIA/ZMA 12/14/2026 CDM GROUND STOP&titleDate=12/14/2026",
+   "included_facilities": 7,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
