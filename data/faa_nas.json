@@ -15,34 +15,6 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 110.0,
    "max_delay_min": 212.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "MCO",
-   "airport_name": "Orlando International",
-   "start": "2026-12-14T15:23:00Z",
-   "end": "2026-12-14T17:45:00Z",
-   "updated": "2026-12-14T16:39:13Z",
-   "reason": "thunderstorms",
-   "center": "ZMA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=55&adv_date=12142026&facId=MCO&title=ATCSCC ADVZY 055 MCO/ZJX 12/14/2026 CDM GROUND STOP&titleDate=12/14/2026",
-   "included_facilities": 11,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "MIA",
-   "airport_name": "Miami International",
-   "start": "2026-12-14T15:30:00Z",
-   "end": "2026-12-14T17:45:00Z",
-   "updated": "2026-12-14T16:32:29Z",
-   "reason": "thunderstorms",
-   "center": "ZMA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=53&adv_date=12142026&facId=MIA&title=ATCSCC ADVZY 053 MIA/ZMA 12/14/2026 CDM GROUND STOP&titleDate=12/14/2026",
-   "included_facilities": 7,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
