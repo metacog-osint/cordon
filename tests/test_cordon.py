@@ -1907,6 +1907,12 @@ class Rev21(unittest.TestCase):
     NOW = datetime(2026, 11, 18, 21, 40, tzinfo=timezone.utc)
     STAMP = "2026-11-18T21:40:00Z"
 
+    def test_every_level_signal_states_that_higher_is_the_rarer_value(self):
+        for unit in ("level 0-3", "level 1-4", "colour 1-4"):
+            props = {}
+            rev21.signal(props, "a level", 2, unit)
+            self.assertEqual(props["signal"]["tail"], "high", unit)
+
     def test_the_date_is_cut_from_alert_titles_in_every_form_seen(self):
         cut = rev21.cut_date
         self.assertEqual(cut("Security Alert – U.S. Embassy Jerusalem – November 18, 2026"),

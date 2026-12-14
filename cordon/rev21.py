@@ -79,8 +79,9 @@ def day(s: str | None) -> str | None:
 
 
 def signal(props: dict, name: str, value, unit: str) -> None:
+    """The level the tier rests on. Every Cordon signal is a ladder level, so the higher value is the rarer one."""
     if isinstance(value, (int, float)) and not isinstance(value, bool):
-        props["signal"] = {"name": name, "value": value, "unit": unit}
+        props["signal"] = {"name": name, "value": value, "unit": unit, "tail": "high"}
 
 
 def corroboration(state: str, basis: str | None, official: str | None, first: str | None) -> dict:
