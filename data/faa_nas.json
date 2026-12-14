@@ -1,17 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "closure",
-   "airport": "IDA",
-   "airport_name": "Fanning Field",
-   "start": "2026-12-14T06:13:00Z",
-   "end": "2026-12-14T14:00:00Z",
-   "updated": "2026-12-14T06:16:48Z",
-   "notam": "!IDA 12/132 IDA AD AP CLSD EXC 20MIN PPR 118.5 2612140613-2612141400",
-   "issued": "2026-12-14T06:13:00Z"
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,
