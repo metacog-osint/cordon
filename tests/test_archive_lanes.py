@@ -283,7 +283,8 @@ class TestWorkflowLanes(unittest.TestCase):
 
 class TestTheToolNeverDeletesOrReplaces(unittest.TestCase):
     """Every gh call tic_archive.py makes, recorded through a stand-in gh that answers as GitHub does: release list,
-    create, upload (no --clobber: an existing name is refused) and download, and GET API reads. Nothing else."""
+    create, upload (no --clobber: an existing name is refused) and download, and API reads: GETs, and the one
+    GraphQL query that lists release tags (sent as a POST, as GraphQL requires). Nothing else."""
 
     ALLOWED = {("api",), ("release", "create"), ("release", "upload"), ("release", "download")}
 
@@ -293,6 +294,13 @@ class TestTheToolNeverDeletesOrReplaces(unittest.TestCase):
 
         def __call__(self, args):
             self.calls.append(list(args))
+            if args[:2] == ["api", "graphql"]:
+                # The query is pinned word for word: a query cannot change anything, a mutation would not match.
+                assert [a for a in args if a.startswith("query=")] == [f"query={ta.TAGS_QUERY}"], args
+                assert ta.TAGS_QUERY.startswith("query("), ta.TAGS_QUERY
+                assert all(a not in args for a in ("-X", "--method", "-F", "--field", "--raw-field",
+                                                   "--input")), args
+                return "\n".join(self.rel) + "\n"
             if args[0] == "api":
                 rest = [a for a in args[1:] if a not in ("--paginate",)]
                 path = rest[0]
@@ -300,8 +308,6 @@ class TestTheToolNeverDeletesOrReplaces(unittest.TestCase):
                                                     "--input")), args
                 if re.fullmatch(r"repos/[^/]+/[^/]+", path) and args[-2:] == ["--jq", ".visibility"]:
                     return "private\n"
-                if path.startswith("repos/") and path.endswith("/releases?per_page=100"):
-                    return "\n".join(self.rel) + "\n"
                 m = re.match(r"repos/[^/]+/[^/]+/releases/tags/(.+)$", path)
                 if m:
                     if m.group(1) not in self.rel:
