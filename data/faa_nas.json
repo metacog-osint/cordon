@@ -15,6 +15,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 110.0,
    "max_delay_min": 212.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "DCA",
+   "airport_name": "Ronald Reagan Washington National",
+   "start": "2026-12-14T19:49:00Z",
+   "end": "2026-12-14T21:00:00Z",
+   "updated": "2026-12-14T20:03:03Z",
+   "reason": "low ceilings",
+   "center": "ZDC",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=77&adv_date=12142026&facId=DCA&title=ATCSCC ADVZY 077 DCA/ZDC 12/14/2026 CDM GROUND STOP&titleDate=12/14/2026",
+   "included_facilities": 7,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
