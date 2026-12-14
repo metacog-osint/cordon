@@ -218,9 +218,9 @@ fields (`cordon/rev21.py`):
 - **Signal**: the level on its own ladder, named with the ladder ("State Dept advisory level 1-4", "Canada risk level
   0-3", "NZ SafeTravel level 1-4", "CDC travel notice level 1-4"), so the ladders never share one scale. NGA and TFR
   anomalies rest on a new warning of a category, not a number, and carry none.
-- **Corroboration** (kit D11): an embassy alert is its issuer speaking within its remit, `corroborated` on one
-  official origin; an NGA security warning relays an incident others report, `reported` on one origin, and its
-  corroboration is left to COP (18 Nov 2026). Advisories, levels and TFRs are notices, not event reports, and
+- **Corroboration** (kit D11): an embassy alert is its issuer speaking within its remit, `verified` on one
+  official origin; an NGA security warning relays an incident others report, a `lead` on one origin, and its
+  verification is left to COP (18 Nov 2026). Advisories, levels and TFRs are notices, not event reports, and
   carry none.
 - **Grades**: every source is A2, a reliable source that nothing else has confirmed (kit 0.6.2: credibility 1 needs a
   second independence group).
