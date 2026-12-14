@@ -55,7 +55,7 @@ def map_data(d: dict, fc: dict) -> dict:
         "generated_at": fc["generated_at"],
         "advisories": [{"key": k, "iso": r["iso"], "name": r["name"], "level": r["level"], "level_text": r["level_text"],
                         "link": r["link"], "updated": r.get("updated"), "posture": r["posture"]["state"],
-                        "sentence": r["posture"]["sentence"]} for k, r in sorted(adv.items())],
+                        "sentence": r["posture"]["sentence"], "since": r["posture"].get("effective")} for k, r in sorted(adv.items())],
         "czibs": [b for b in d["czibs.json"].get("bulletins") or [] if easa.in_force(b, now)],
         # A stale warning list is not drawn: the Sources table says why (see feed.source_health).
         "warnings": [{**{k: w.get(k) for k in ("id", "number", "category", "headline", "sea", "place", "issued",
