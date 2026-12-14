@@ -80,6 +80,18 @@ def parse(text: str) -> list[dict]:
     return out
 
 
+# EASA words every ban as "not operate", "not to operate", "not to fly" or "not to conduct flights".
+BAN_RE = re.compile(r"\bnot\s+(?:to\s+)?(?:operate|fly|conduct\s+flights)\b", re.I)
+
+
+def stance(recommendation: str | None) -> str | None:
+    """"do_not_operate" when the recommendation says so for any part of the airspace or any level, else "caution";
+    None when the bulletin gives no recommendation."""
+    if not (recommendation or "").strip():
+        return None
+    return "do_not_operate" if BAN_RE.search(recommendation) else "caution"
+
+
 def in_force(b: dict, today: str) -> bool:
     """True for a bulletin EASA lists as active whose own "Valid until" day has not passed. EASA renews most bulletins
     before that day; one it has neither renewed nor withdrawn is no longer valid by its own text. `today` is
@@ -93,17 +105,24 @@ def lapsed(bulletins: list[dict], today: str) -> list[dict]:
 
 
 def diff(old: list[dict], new: list[dict], when: str) -> list[dict]:
-    """Renewals (new revision or later validity), status changes and new bulletins."""
+    """Renewals (new revision or later validity), strengthened bulletins (the recommendation moves from caution to do
+    not operate), status changes and new bulletins. Both stances are read from the recommendations as held, so a
+    snapshot from before this reading compares like with like."""
     before = {b["id"]: b for b in old}
     changes = []
     for b in new:
         p = before.get(b["id"])
-        base = {"at": when, "id": b["id"], "number": b["number"], "subject": b["subject"]}
+        base = {"at": when, "id": b["id"], "number": b["number"], "subject": b["subject"],
+                "countries": b["countries"]}
         if p is None:
             if old:
-                changes.append({**base, "kind": "new", "status": b["status"], "valid_until": b["valid_until"]})
+                changes.append({**base, "kind": "new", "status": b["status"], "issued": b["issued"],
+                                "valid_until": b["valid_until"]})
         elif p["status"] != b["status"]:
             changes.append({**base, "kind": "status", "from": p["status"], "to": b["status"]})
+        elif (stance(p.get("recommendation")), stance(b["recommendation"])) == ("caution", "do_not_operate"):
+            changes.append({**base, "kind": "strengthened", "from": [p["number"], p["valid_until"]],
+                            "to": [b["number"], b["valid_until"]]})
         elif p["number"] != b["number"] or p["valid_until"] != b["valid_until"]:
             changes.append({**base, "kind": "revised", "from": [p["number"], p["valid_until"]],
                             "to": [b["number"], b["valid_until"]]})

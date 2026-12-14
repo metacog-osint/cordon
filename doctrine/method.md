@@ -10,7 +10,8 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   places. State's dates do not move when the text changes, so a revision is found by hashing the text.
 - **Departure status** (authorized or ordered departure, suspended operations): there is no field, so Cordon reads it
   from the advisory text with a phrase set. "Suspended operations" counts only when the sentence names the embassy.
-  Every change is flagged for a person to review before it counts.
+  Every change is flagged for a person to review. The date the sentence gives for the status is kept as exactly as it
+  is given (`measures.effective_date`, with `effective_precision` day, month or year).
 - **US embassy alerts**, from each post's RSS feed, for every level 3 and 4 country plus a fixed list.
 - **EASA Conflict Zone Information Bulletins**: number, revision, status and validity date. A bulletin EASA still
   lists as active after its validity date, neither renewed nor withdrawn, is not shown as in force; the source's
@@ -85,7 +86,12 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
 
 ## Anomaly versus warning
 Everything Cordon publishes is a measurement of what an authority said (kind observation). A level change or a
-departure order in the last 30 days is an anomaly against the previous value. So is a navigational warning of a
+departure order in the last 30 days is an anomaly against the previous value; an embassy status also counts from the
+day State's own sentence gives, so an order issued before Cordon's first read of it is not missed. An EASA bulletin is
+an anomaly for 30 days when it is new by its issue date, when EASA reinstates it, or when its recommendation moves from
+caution to do not operate (`measures.alert_reason`). Renewals and reworded bulletins stay routine, and so does a ban
+widened to more airspace or more levels: Cordon reads only whether a bulletin says not to operate at all
+(`measures.stance`), so a widened ban shows as `changed`. A navigational warning is an anomaly too when it is of a
 security incident, mines, piracy, GNSS interference, a launch or a military exercise issued in the last 72 hours,
 against the warnings in force
 before it; every other warning is routine, and each says whether it is new. An FAA ground stop is an anomaly when
@@ -177,7 +183,7 @@ US state they are in (kit 0.5.7): the FAA's state field for a TFR, else the stat
 Natural Earth's 1:10m outlines (right to about 1 km at a state line). An item placed at a country's label point gets
 none, so a notice for the whole country is never read as one for Kansas.
 
-## Feed contract revision 2.1 (method `cordon-feed-1.2`, 18 Nov 2026)
+## Feed contract revision 2.1 (from method `cordon-feed-1.2`, 18 Nov 2026)
 The feed states `contract_rev: "2.1"` and the kit it was built with (0.6.2), and each item carries the revision's
 fields (`cordon/rev21.py`):
 
@@ -199,7 +205,12 @@ fields (`cordon/rev21.py`):
   advice page, its date of effect; a CDC notice, a New Zealand page and an EASA bulletin, the day only; a TFR, its
   effective and expiry times; an FAA program, its start and end; a navigational warning, the windows in its own words
   (the launch-window reader, used on every category), else from issue to NGA's cancel time; an alert, its post time.
-  The FAA's prohibitions page gives no dates, so those items have none.
+  The FAA's prohibitions page gives no dates, so those items have none. An embassy's status, the day or month State's
+  sentence gives for it (method 1.3); none when it gives only a year or no date, because the advisory's own update
+  stamp is not the status's.
+- **Indicators** (method 1.3): an embassy status change carries CD-IND-1, an advisory raised to level 4 CD-IND-2, and a
+  new, reinstated or strengthened EASA bulletin CD-IND-3. CD-IND-4 (military, launch or mine warnings to mariners) is
+  registered but not stated on items: NGA warnings name no country, and the warning problem is kept per country.
 - **Place basis**: `subject` for advisories and advice (about the country wherever you are), `location` for TFRs,
   FAA programs and prohibitions, CDC notices, EASA bulletins and embassy alerts. **Sea areas** from the geometry and
   the kit's gazetteer (Natural Earth names no Strait of Hormuz: those warnings fall in the Persian Gulf or the Gulf of

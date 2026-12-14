@@ -41,6 +41,12 @@
     return e;
   }
   function day(d) { if (!d) return "—"; var p = String(d).slice(0, 10).split("-"); return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0]; }
+  // The date an advisory gives for an embassy's status, as exactly as it gives it: a day, a month or a year.
+  function since(s) {
+    if (!s || !s.date) return "—";
+    var p = s.date.split("-");
+    return s.precision === "day" ? day(s.date) : s.precision === "month" ? MONTHS[Number(p[1]) - 1] + " " + p[0] : p[0];
+  }
   // A source's own status line may carry an ISO stamp; show it in the reader's zone like the Last good column.
   function stamps(text) { return String(text).replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ/g, function (m) { return T.format(m); }); }
   function when(iso) { return iso ? T.format(iso) : "—"; }
@@ -345,9 +351,11 @@
   function lists(d) {
     header(d);
     destination(d);
-    var post = d.advisories.filter(function (a) { return POSTURE[a.posture]; });
-    document.getElementById("posture").replaceChildren(post.length ? table(["Country", "Status", "What the advisory says"],
-      post.map(function (a) { return [link(a.link, a.name), POSTURE[a.posture][1], a.sentence || "—"]; }))
+    var began = function (a) { return (a.since && a.since.date) || ""; };
+    var post = d.advisories.filter(function (a) { return POSTURE[a.posture]; })
+      .sort(function (x, y) { return began(y).localeCompare(began(x)) || x.name.localeCompare(y.name); });
+    document.getElementById("posture").replaceChildren(post.length ? table(["Country", "Status", "Since", "What the advisory says"],
+      post.map(function (a) { return [link(a.link, a.name), POSTURE[a.posture][1], { td: since(a.since), cls: "num" }, a.sentence || "—"]; }))
       : h("p", { "class": "empty" }, ["No post is on authorized or ordered departure or has suspended operations."]));
 
     var cz = d.czibs.slice().sort(function (x, y) { return (x.valid_until || "9").localeCompare(y.valid_until || "9"); });
@@ -373,6 +381,7 @@
         : c.kind === "level" ? "Advisory level " + c.from + " to " + c.to
         : c.kind === "posture" ? "Embassy status " + String(c.from).replace(/_/g, " ") + " to " + String(c.to).replace(/_/g, " ") + " (under review)"
         : c.kind === "text" ? "Advisory text revised" : c.kind === "revised" ? "Bulletin revised: " + c.to[0] + ", valid until " + day(c.to[1])
+        : c.kind === "strengthened" ? "Bulletin strengthened from caution to do not operate: " + c.to[0] + ", valid until " + day(c.to[1])
         : c.kind === "status" ? "Bulletin " + c.from + " to " + c.to : c.kind === "new" ? "New"
         : c.kind === "alert" ? "UK FCDO advice: " + ukWords(c.from).toLowerCase() + " to " + ukWords(c.to).toLowerCase() : c.kind;
       return [{ td: when(c.at), cls: "num" }, c.name || c.subject || c.number, what]; }))

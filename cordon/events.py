@@ -1,7 +1,8 @@
 """Dated events for Verdict's calendar (site/data/events.json): when each active EASA bulletin expires unless
 renewed, and what changed in the last 30 days in the travel advice Cordon reads: State's advisory levels and embassy
 departure status, the UK FCDO's advise-against statements, Canada's and New Zealand's levels and regional advice,
-CDC's travel health notices (issued, level changed, removed), and the FAA's SFARs and KICZ NOTAMs for foreign
+CDC's travel health notices (issued, level changed, removed), EASA's bulletins (issued, strengthened from caution to do
+not operate, withdrawn or reinstated), and the FAA's SFARs and KICZ NOTAMs for foreign
 airspace (listed, withdrawn).
 
 Shaped like Verdict's calendar/events.json entries, with origin "cordon" and a ref (the bulletin's base number,
@@ -27,13 +28,13 @@ POSTURE_WORDS = {"normal": "normal operations", "authorized_departure": "authori
 RECENT_DAYS = 30
 COVER_DAYS = 2  # a Canada change Cordon saw within this long after Canada's own update is that update
 # The change kinds each lane turns into events (State's text-only edits, new and removed advisories stay out).
-KINDS = {"state": {"level", "posture"}, "fcdo": {"alert"}, "canada": {"level", "regional"},
+KINDS = {"state": {"level", "posture"}, "easa": {"new", "strengthened", "status"}, "fcdo": {"alert"}, "canada": {"level", "regional"},
          "safetravel": {"level", "regional"}, "japan": {"level", "regional"},
          "netherlands": {"level", "regional"}, "cdc": {"new", "level", "removed"}, "faaprn": {"new", "removed"}}
 PUBLISHERS = {"state": STATE_SRC["publisher"], "fcdo": FCDO_SRC["publisher"], "canada": CANADA_SRC["publisher"],
               "safetravel": SAFETRAVEL_SRC["publisher"], "cdc": CDC_SRC["publisher"],
               "faaprn": FAAPRN_SRC["publisher"], "japan": JAPAN_SRC["publisher"],
-              "netherlands": NL_SRC["publisher"]}
+              "netherlands": NL_SRC["publisher"], "easa": "EASA"}
 
 
 def _slug(key: str) -> str:
@@ -85,6 +86,12 @@ def _what(c: dict) -> str:
                     f'"{netherlands.LEVELS.get(a, a)}" to "{netherlands.LEVELS.get(b, b)}"')
         return (f"Netherlands changed the colours in force in some areas ({', '.join(netherlands.COLOURS_EN.get(c, c) for c in a or [])}"
                 f" to {', '.join(netherlands.COLOURS_EN.get(c, c) for c in b or [])})")
+    if lane == "easa":
+        if kind == "new":
+            return f"EASA issued conflict-zone bulletin {c['number']}"
+        if kind == "strengthened":
+            return f"EASA strengthened conflict-zone bulletin {c['number']} from caution to do not operate"
+        return f"EASA {'reinstated' if b == 'active' else 'withdrew'} conflict-zone bulletin {c['number']}"
     if lane == "faaprn":
         what = "listed" if kind == "new" else "withdrew"
         return f"FAA {what} {c.get('label') or c['key']} ({c.get('entry_kind') or 'notice'}) for US operators"
@@ -96,8 +103,16 @@ def _what(c: dict) -> str:
     return f"CDC travel health notice {_moved(a, b)} from level {a} to level {b} ({cdc.LEVELS.get(b, b)})"
 
 
+def _just_issued(c: dict) -> bool:
+    """An active bulletin EASA issued within RECENT_DAYS before Cordon first read it, not an old one listed again."""
+    first = (datetime.strptime(c["at"][:10], "%Y-%m-%d") - timedelta(days=RECENT_DAYS)).strftime("%Y-%m-%d")
+    return c.get("status") == "active" and (c.get("issued") or "") >= first
+
+
 def _change_event(c: dict) -> dict:
-    countries = c.get("countries") if c["lane"] == "cdc" else ([c["iso"]] if c.get("iso") else [])
+    countries = c.get("countries") if c["lane"] in ("cdc", "easa") else ([c["iso"]] if c.get("iso") else [])
+    if c["lane"] == "easa":
+        c = {**c, "key": c["id"], "name": c.get("subject") or c["id"], "link": EASA_PAGE}
     if c["lane"] == "faaprn":  # the FAA's page, at the section; the entry's own document is in the descriptor
         c = {**c, "link": c.get("link") or FAAPRN_SRC["url"]}
     return {
@@ -153,7 +168,8 @@ def build(czibs: list[dict], changes: list[dict], now: datetime | None = None, c
             "source": {"publisher": "EASA", "url": EASA_PAGE,
                        "descriptor": f"{b['number']}, valid until {b['valid_until']} (read by Cordon)"},
         })
-    recent = [c for c in changes if c.get("kind") in KINDS.get(c.get("lane"), ()) and c.get("at", "") >= cutoff]
+    recent = [c for c in changes if c.get("kind") in KINDS.get(c.get("lane"), ()) and c.get("at", "") >= cutoff
+              and not (c["lane"] == "easa" and c["kind"] == "new" and not _just_issued(c))]
     by_id = {}
     for c in recent:  # changes.jsonl is in time order, so the later of two on one day wins
         e = _change_event(c)

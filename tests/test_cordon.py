@@ -150,6 +150,61 @@ class State(unittest.TestCase):
         self.assertEqual(read("The U.S. Embassy suspended operations. Sweden serves as the protecting power."),
                          "suspended_operations")
 
+    def test_a_status_carries_the_date_its_sentence_gives(self):
+        read = lambda text: state.posture_of(text)["effective"]
+        self.assertEqual(self.recs["SA"]["posture"]["effective"], {"date": "2026-10-23", "precision": "day"})
+        self.assertEqual(read("Risk is high. The U.S. Embassy in Sanaa suspended its operations in February 2015."),
+                         {"date": "2015-02", "precision": "month"})
+        self.assertEqual(read("The US Embassy in Kabul suspended operations in 2021."), {"date": "2021", "precision": "year"})
+        self.assertEqual(read("Following the attack of March 3, 2026, on March 5, 2026, the Department ordered the departure "
+                              "of family members."), {"date": "2026-03-05", "precision": "day"})
+        self.assertEqual(read("On 5 March 2026 the Department authorized the departure of family members."),
+                         {"date": "2026-03-05", "precision": "day"})
+        self.assertIsNone(read("It also suspended operations at US Embassy Minsk."))
+        self.assertIsNone(read("On February 30, 2026, the Department ordered the departure of staff."))
+        self.assertIsNone(read("There is no US Embassy in Iran since 1980."), "no post, no status to date")
+
+    def posture_item(self, now, changes=(), key="SA", recs=None):
+        with unittest.mock.patch.object(feed, "recent_changes", return_value=list(changes)):
+            fc = feed.build({"advisories": recs or self.recs, "fetched_at": now.strftime("%Y-%m-%dT%H:%M:%SZ")}, {}, {}, {}, now)
+        self.assertEqual(fc["dropped"], [])
+        return next(f["properties"] for f in fc["features"] if f["properties"]["id"] == f"cordon:posture:{key}")
+
+    def test_a_recent_order_is_an_anomaly_though_cordon_never_saw_it_begin(self):
+        p = self.posture_item(datetime(2026, 10, 31, 21, tzinfo=timezone.utc))
+        self.assertEqual((p["tier"], p["indicator_id"], p["last_change"], p["last_change_at"]),
+                         ("anomaly", "CD-IND-1", "changed", "2026-10-23T00:00:00Z"))
+        self.assertEqual((p["event_start"], p["event_time_precision"], p["measures"]["effective_date"]),
+                         ("2026-10-23T00:00:00Z", "day", "2026-10-23"))
+        p = self.posture_item(datetime(2026, 12, 14, 21, tzinfo=timezone.utc))
+        self.assertEqual((p["tier"], p["event_start"]), ("routine", "2026-10-23T00:00:00Z"), "routine after 30 days, still dated")
+        self.assertIsNone(feed.status_began(self.recs["SA"]["posture"], datetime(2026, 10, 22, 21, tzinfo=timezone.utc)),
+                          "not yet in force")
+
+    def test_a_change_cordon_saw_keeps_its_direction_and_time(self):
+        p = self.posture_item(datetime(2026, 10, 31, 21, tzinfo=timezone.utc), [
+            {"lane": "state", "kind": "posture", "key": "SA", "from": "normal", "at": "2026-10-23T14:00:00Z"}])
+        self.assertEqual((p["last_change"], p["last_change_at"], p["measures"]["needs_review"]),
+                         ("raised", "2026-10-23T14:00:00Z", True))
+
+    def test_a_long_standing_status_has_no_false_start(self):
+        """State's update stamp is the advisory's; a status dated only by year, or not at all, has no event time."""
+        year = {**self.recs, "SA": {**self.recs["SA"], "posture": state.posture_of("The US Embassy suspended operations in 2021.")}}
+        p = self.posture_item(datetime(2026, 10, 31, 21, tzinfo=timezone.utc), recs=year)
+        self.assertEqual((p.get("event_start"), p["measures"]["effective_date"]), (None, "2021"))
+        old = {**self.recs, "SA": {**self.recs["SA"], "posture": {"state": "ordered_departure", "sentence": "x"}}}
+        p = self.posture_item(datetime(2026, 10, 31, 21, tzinfo=timezone.utc), recs=old)  # a snapshot from before dates
+        self.assertEqual(p["tier"], "routine")
+
+    def test_a_rise_to_level_4_carries_its_indicator(self):
+        now = datetime(2026, 10, 31, 21, tzinfo=timezone.utc)
+        for frm, want in ((3, "CD-IND-2"), (None, None)):
+            with unittest.mock.patch.object(feed, "recent_changes", return_value=[
+                    {"lane": "state", "kind": "level", "key": "PS-GZ", "from": frm, "at": "2026-10-30T14:00:00Z"}]):
+                fc = feed.build({"advisories": self.recs, "fetched_at": "2026-10-31T21:00:00Z"}, {}, {}, {}, now)
+            p = next(f["properties"] for f in fc["features"] if f["properties"]["id"] == "cordon:advisory:PS-GZ")
+            self.assertEqual((p["tier"], p.get("indicator_id")), ("anomaly", want))
+
     def test_a_new_reading_of_unchanged_text_is_not_a_change(self):
         new = state.parse(STATE)
         old = {k: {**v, "posture": {"state": "normal", "sentence": None}} for k, v in new.items()}
@@ -200,6 +255,50 @@ class Easa(unittest.TestCase):
         new = easa.parse(EASA_CSV.replace("CZIB-2026-04-R2,08/07/2026,16/11/2026", "CZIB-2026-04-R3,08/07/2026,16/12/2026"))
         ch = easa.diff(old, new, "t")
         self.assertEqual([(c["id"], c["kind"]) for c in ch], [("CZIB-2026-04", "revised")])
+
+    def test_stance_reads_every_wording_of_a_ban(self):
+        for text in ("Air operators should: Not\u00a0operate,\u00a0at all levels", "EASA recommends not to fly within the airspace",
+                     "EASA recommends air operators not to conduct flights over X", "Operators should not operate within"):
+            self.assertEqual(easa.stance(text), "do_not_operate", text)
+        self.assertEqual(easa.stance("Take potential risks into account when operating in the affected airspace"), "caution")
+        self.assertIsNone(easa.stance(""))
+
+    def test_diff_sees_a_strengthened_bulletin(self):
+        old = easa.parse(EASA_CSV)  # the Gulf bulletin's recommendation is caution
+        new = easa.parse(EASA_CSV.replace("CZIB-2026-07R3", "CZIB-2026-07R4").replace("Avoid the waters", "Not operate below FL 260"))
+        ch = easa.diff(old, new, "t")
+        self.assertEqual([(c["id"], c["kind"], c["to"][0]) for c in ch], [("CZIB-2026-07", "strengthened", "CZIB-2026-07R4")])
+        self.assertEqual(ch[0]["countries"], ["BH", "KW", "QA", "OM", "AE"])
+        self.assertEqual([c["kind"] for c in easa.diff(new, old, "t")], ["revised"], "a relaxed one is not strengthened")
+
+    def build(self, bulletins, changes, now=datetime(2026, 10, 31, 21, tzinfo=timezone.utc)):
+        stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        with unittest.mock.patch.object(feed, "recent_changes", return_value=changes):
+            fc = feed.build({}, {}, {"bulletins": bulletins, "fetched_at": stamp}, {}, now)
+        self.assertEqual(fc["dropped"], [])
+        return {f["properties"]["id"][12:]: f["properties"] for f in fc["features"]}
+
+    def test_only_new_reinstated_and_strengthened_bulletins_are_anomalies(self):
+        b = easa.parse(EASA_CSV.replace("CZIB-2026-04-R2,08/07/2026", "CZIB-2026-04,20/10/2026"))
+        at = "2026-10-25T10:00:00Z"
+        got = self.build(b, [
+            {"lane": "easa", "at": at, "id": "CZIB-2025-01", "kind": "strengthened"},
+            {"lane": "easa", "at": at, "id": "CZIB-2023-01", "kind": "revised"},
+            {"lane": "easa", "at": at, "id": "CZIB-2026-07", "kind": "strengthened"}])  # relaxed to caution since
+        self.assertEqual({k: (p["tier"], p["measures"].get("alert_reason")) for k, p in got.items()},
+                         {"CZIB-2026-04": ("anomaly", "new"), "CZIB-2025-01": ("anomaly", "strengthened"),
+                          "CZIB-2023-01": ("routine", None), "CZIB-2026-07": ("routine", None)})
+        new, strong = got["CZIB-2026-04"], got["CZIB-2025-01"]
+        self.assertEqual((new["indicator_id"], new["last_change"], new["last_change_at"]),
+                         ("CD-IND-3", "new", "2026-10-20T00:00:00Z"))
+        self.assertEqual((strong["last_change"], strong["last_change_at"]), ("raised", at))
+        self.assertNotIn("indicator_id", got["CZIB-2023-01"])
+        got = self.build(easa.parse(EASA_CSV), [
+            {"lane": "easa", "at": at, "id": "CZIB-2025-01", "kind": "status", "from": "withdrawn", "to": "active"},
+            {"lane": "easa", "at": at, "id": "CZIB-2023-01", "kind": "new"}])  # issued in 2023, only listed again
+        self.assertEqual((got["CZIB-2025-01"]["tier"], got["CZIB-2025-01"]["measures"]["alert_reason"]),
+                         ("anomaly", "reinstated"))
+        self.assertEqual(got["CZIB-2023-01"]["tier"], "routine")
 
 
 class Navarea(unittest.TestCase):
@@ -1693,6 +1792,22 @@ class Events(unittest.TestCase):
         self.assertIn("normal operations to ordered departure", sa["title"])
         self.assertEqual(sum(e["kind"] == "advisory_change" for e in ev), 1, "old and text-only changes stay out")
         self.assertEqual(ev, sorted(ev, key=lambda e: (e["date"], e["id"])))
+
+    def test_easa_changes_are_events_and_renewals_are_not(self):
+        from cordon import events
+        now = datetime(2026, 11, 30, tzinfo=timezone.utc)
+        row = lambda n, kind, **kw: {"lane": "easa", "at": "2026-11-20T08:00:00Z", "id": f"CZIB-2026-{n}", "kind": kind,
+                                     "number": f"CZIB-2026-{n}", "subject": "Airspace of X", "countries": ["JO"], **kw}
+        ev = events.build([], [
+            row("10", "new", status="active", issued="2026-11-19"), row("11", "new", status="active", issued="2023-01-01"),
+            row("12", "new", status="withdrawn", issued="2026-11-19"), row("08", "strengthened"),
+            row("05", "status", **{"from": "active", "to": "withdrawn"}), row("04", "revised")], now)["events"]
+        self.assertEqual({e["ref"]: e["title"] for e in ev}, {
+            "CZIB-2026-10": "Airspace of X: EASA issued conflict-zone bulletin CZIB-2026-10",
+            "CZIB-2026-08": "Airspace of X: EASA strengthened conflict-zone bulletin CZIB-2026-08 from caution to do not operate",
+            "CZIB-2026-05": "Airspace of X: EASA withdrew conflict-zone bulletin CZIB-2026-05"})
+        self.assertEqual((ev[0]["kind"], ev[0]["occurred"], ev[0]["countries"], ev[0]["source"]["publisher"]),
+                         ("advisory_change", True, ["JO"], "EASA"))
 
     def test_travel_advice_lanes_and_canada_declared_changes(self):
         from cordon import events
