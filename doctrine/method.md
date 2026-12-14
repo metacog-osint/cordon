@@ -228,6 +228,25 @@ fields (`cordon/rev21.py`):
   that time, so no change it records is later than publication. Each source keeps the time it was read
   (`accessed_at`); each health lane gives the newest item it holds (`data_as_of`; NGA, its newest warning).
 
+## Significance of FAA flight restrictions (`tic-significance-0.1`, first part)
+
+`impact` measures what a TFR does to air traffic. `measures.significance` is about the event behind it: its cause, from
+the regulation the FAA cites and then the notice's own words, and a tier. Code: `cordon/tfrsig.py`.
+
+- **Cause:** the legal basis sets the group (91.137(a)(1) a hazard to people, 91.137(a)(2) and (a)(3) disaster response,
+  99.7 security, 91.141 VIP, 91.145 public events). A word names the cause inside that group and never moves it to
+  another. Space operations are Launch's and carry no significance here.
+- **Tier:** `notable` when the notice names a hazard to people (a detonation, a toxic release, an eruption) or a re-issue
+  is larger than the one before it. The legal basis alone is not enough, and planned work (mine blasting, avalanche
+  control, gas venting) stays routine.
+- **Rarity is not measured yet.** The rule needs 90 days of history for a place; Cordon's TFR history starts 14 Nov 2026.
+  No TFR can read `significant` until then.
+- **In the feed:** a newly issued TFR that is notable for a hazard to people is an `anomaly`, whatever its impact on air
+  traffic. Plain re-issues are not.
+- **Replay, 14 Nov to 14 Dec 2026:** 8 of the 261 TFRs listed became anomalies on their cause, beside
+  55 on their impact. Two of the 8 are the controlled detonation at Middletown, Iowa (6/8596 and 6/9186), which
+  `impact` alone rated low.
+
 ## Significance of international NOTAMs (`tic-significance-0.1`, draft)
 Cordon ranks the international NOTAMs it reads through the FAA's NMS-API by the event behind them, not their shape,
 following tic-doctrine's `docs/significance.md` (cause, rarity and dynamics, tier). Only what Cordon alone knows is

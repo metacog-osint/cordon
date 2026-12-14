@@ -8,7 +8,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from . import (airports, canada, cdc, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, rev21,
-               safetravel, tfr)
+               safetravel, tfr, tfrsig)
 from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
 from tic_doctrine import CONTRACT, CONTRACT_REV, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
 
@@ -625,10 +625,13 @@ def tfr_items(data: dict, now: datetime) -> tuple[list[dict], dict]:
         is_new = bool(issued and issued >= new_from)
         imp = tfr.impact(r) if g else {}
         again = tfr.reissue(nid, r, data.get("tfrs") or {}, data.get("gone") or {}) if is_new and g else None
+        sig = tfrsig.assess(r, again)
         fresh = is_new and not (again and not again["enlarged"])
         # New, not a plain re-issue, not statutory, and of some impact (a high one for VIP TFRs); see tfr.impact.
         alert = (fresh and not d.get("statutory") and imp.get("impact") in ("moderate", "high")
                  and (r["type"] in tfr.NEW_ALERT or (r["type"] in tfr.IMPACT_ALERT and imp.get("impact") == "high")))
+        # Or newly issued for a hazard to the people nearby, whatever it does to air traffic; see tfrsig.stands_out.
+        alert = alert or tfrsig.stands_out(sig, fresh)
         page = tfr.PAGE_URL.format(id=tfr.file_id(nid))
         props = {**_base(fetched), "id": f"cordon:tfr:{nid.replace('/', '-')}", "title": title,
                  "tier": "anomaly" if alert else "routine", "data_as_of": issued or fetched,
@@ -641,7 +644,8 @@ def tfr_items(data: dict, now: datetime) -> tuple[list[dict], dict]:
                               **{k: r[k] for k in ("facility", "state", "description", "created") if r.get(k)},
                               **{k: d[k] for k in ("effective", "issued", "regulation", "purpose", "floor", "ceiling",
                                                    "statutory") if d.get(k)},
-                              **({"text": tfr.display_text(d["text"])} if d.get("text") else {}), **imp}}
+                              **({"text": tfr.display_text(d["text"])} if d.get("text") else {}), **imp,
+                              **({"significance": sig} if sig else {})}}
         if again:
             props["measures"]["reissue_of"] = again["of"]
             props["measures"]["enlarged"] = again["enlarged"]
