@@ -4,17 +4,16 @@ Cordon's own change record, signals); finish() then fills what follows from the 
 
 Rules (18 Nov 2026): an embassy alert's subject is its title with the date cut and punctuation folded, one
 item per subject (the newest post, earlier posts in measures.earlier); alerts are placed by location; NGA security
-warnings are reported by one origin, corroboration left to COP. Every source is graded A2: a reliable source that
+warnings are a lead on one origin, verification left to COP. Every source is graded A2: a reliable source that
 nothing else has confirmed (credibility 1 needs a second independence group, kit 0.6.2).
 """
 import json
 import re
 
 from .common import digest
-from tic_doctrine import geo  # noqa: E402  (common puts the kit on sys.path)
+from tic_doctrine import geo, ladder  # noqa: E402  (common puts the kit on sys.path)
 
 GRADE = "A2"
-RULE = "corroborate-1: two independent origins, or one official source within its remit"
 
 # Embassy alert subject (the private planning notes, tested on the 55 alerts of
 # 18 Nov 2026 21:40 UTC: 45 subjects).
@@ -86,7 +85,8 @@ def signal(props: dict, name: str, value, unit: str) -> None:
 
 def corroboration(state: str, basis: str | None, official: str | None, first: str | None) -> dict:
     return {"state": state, "basis": basis, "origins": 1, "official": official, "party_claim": False,
-            "first_reported_at": first, "corroborated_at": first if state == "corroborated" else None, "rule": RULE}
+            "first_reported_at": first, "geolocation": None, "confirmed_at": None,
+            "verified_at": first if state == "verified" else None, "rule": ladder.rule()}
 
 
 # Why an item names its countries: an advisory is about the country wherever you are; a TFR, an airport program, an

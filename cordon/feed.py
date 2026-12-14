@@ -871,8 +871,8 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
         if is_new:
             rev21.stamp(props, "new", issued)
         if w["category"] == "security":
-            # NGA relays an incident others report: one origin, corroboration left to COP (18 Nov 2026).
-            props["corroboration"] = rev21.corroboration("reported", None, None, issued or nv_fetched)
+            # NGA relays an incident others report: one origin, verification left to COP (18 Nov 2026).
+            props["corroboration"] = rev21.corroboration("lead", None, None, issued or nv_fetched)
         if w["id"] in leads:
             props["measures"]["rebroadcasts"] = [{**r, "id": f"cordon:navwarn:{r['id']}"} for r in leads[w["id"]]]
             props["title"] += " (also " + ", ".join(r["number"] for r in leads[w["id"]]) + ")"
@@ -917,7 +917,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
             rev21.stamp(props, "changed" if earlier else "new", pub)
             # The embassy speaks within its own remit: one official origin (D11).
             first = min([pub] + [e.get("published_at") for e in earlier if e.get("published_at")]) if pub else None
-            props["corroboration"] = rev21.corroboration("corroborated", "official", src["id"], first or al_fetched)
+            props["corroboration"] = rev21.corroboration("verified", "official", src["id"], first or al_fetched)
             feats.append({"type": "Feature", "geometry": point(iso), "properties": props})
 
     if nas is not None:

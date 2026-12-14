@@ -1957,7 +1957,8 @@ class Rev21(unittest.TestCase):
                          ("changed", "2026-11-12T12:00:00Z", "2026-11-12T12:00:00Z"))
         c = p["corroboration"]
         self.assertEqual((c["state"], c["basis"], c["official"], c["origins"], c["first_reported_at"]),
-                         ("corroborated", "official", "usembassy-il", 1, "2026-11-06T12:00:00Z"))
+                         ("verified", "official", "usembassy-il", 1, "2026-11-06T12:00:00Z"))
+        self.assertEqual((c["verified_at"], c["rule"].split(":")[0]), ("2026-11-06T12:00:00Z", "ladder-1"))
         self.assertEqual((p["place_basis"], p["sources"][0]["lane"], p["sources"][0]["grade"]),
                          ("location", "us-embassy-alerts", "A2"))
         lone = next(i for i in items if "Tel Aviv" in i["title"])
