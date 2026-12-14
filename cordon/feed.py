@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from . import (airports, canada, cdc, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, rev21,
                safetravel, tfr, tfrsig)
 from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
-from tic_doctrine import CONTRACT, CONTRACT_REV, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
+from tic_doctrine import CONTRACT, CONTRACT_REV, CONTRACT_REV_LATEST, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
 
 SITE = "https://cordon.theintelligence.company/"
 METHOD = "cordon-feed-1.3"
@@ -1013,7 +1013,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
         from . import dropped as dropped_store
         dropped_store.append(dropped_log, dropped, {f["properties"]["id"]: f for f in feats},
                              now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    return {"type": "FeatureCollection", "contract": CONTRACT, "contract_rev": CONTRACT_REV, "kit": KIT,
+    return {"type": "FeatureCollection", "contract": CONTRACT, "contract_rev": CONTRACT_REV_LATEST, "kit": KIT,
             "program": "cordon", "generated_at": stamp,
             "licence": "Cordon code GNU AGPL-3.0; State Department, NGA and FAA content US public domain; EASA content with "
                        "acknowledgement; UK FCDO content under the Open Government Licence v3.0; Government of Canada "
