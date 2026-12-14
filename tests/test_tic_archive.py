@@ -671,13 +671,13 @@ class GhReadTests(unittest.TestCase):
             ta.time.sleep = sleep
         self.assertEqual(waits, [3])
 
-    def test_a_download_is_tried_again_without_its_partial_file(self):
+    def test_a_download_is_tried_again_in_a_folder_of_its_own(self):
         waits = []
         with tempfile.TemporaryDirectory() as td:
-            part = Path(td) / "a.tar.gz"
             seen = []
 
             def runner(args):
+                part = Path(args[-1]) / "a.tar.gz"
                 seen.append(part.exists())
                 if len(seen) == 1:
                     part.write_bytes(b"half")
@@ -687,6 +687,7 @@ class GhReadTests(unittest.TestCase):
 
             got = ta.GhStore("x/y", runner, sleep=waits.append).download("t", "a.tar.gz", Path(td))
             self.assertEqual((got.read_bytes(), seen, waits), (b"whole", [False, False], [ta.RETRY_WAITS[0]]))
+            self.assertEqual([p.name for p in Path(td).iterdir()], ["a.tar.gz"])
 
     def test_the_reason_survives_the_trim_of_a_long_error(self):
         class Done:

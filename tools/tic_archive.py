@@ -213,8 +213,15 @@ class GhStore:
 
     def download(self, tag: str, name: str, dest_dir: Path) -> Path:
         got = Path(dest_dir) / name
-        self.read(["release", "download", tag, "-R", self.repo, "-p", name, "-D", str(dest_dir)],
-                  before_retry=lambda: got.unlink(missing_ok=True))
+        args = ["release", "download", tag, "-R", self.repo, "-p", name, "-D", str(dest_dir)]
+
+        def fresh_folder():   # gh will not write over the part a failed try left, so each new try has its own folder
+            args[-1] = tempfile.mkdtemp(prefix="retry-", dir=dest_dir)
+
+        self.read(args, before_retry=fresh_folder)
+        if args[-1] != str(dest_dir):
+            os.replace(Path(args[-1]) / name, got)
+            os.rmdir(args[-1])
         return got
 
 
