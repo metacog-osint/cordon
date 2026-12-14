@@ -10,6 +10,20 @@
    "updated": "2026-12-13T08:54:33Z",
    "notam": "!SAN 12/055 SAN AD AP CLSD 2612140900-2612141400",
    "issued": "2026-12-13T08:50:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "MCO",
+   "airport_name": "Orlando International",
+   "start": "2026-12-14T13:01:00Z",
+   "end": "2026-12-14T14:30:00Z",
+   "updated": "2026-12-14T13:17:38Z",
+   "reason": "thunderstorms",
+   "center": "ZMA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=34&adv_date=12142026&facId=MCO&title=ATCSCC ADVZY 034 MCO/ZJX 12/14/2026 CDM GROUND STOP&titleDate=12/14/2026",
+   "included_facilities": 6,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
