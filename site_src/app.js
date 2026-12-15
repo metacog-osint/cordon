@@ -74,6 +74,18 @@
   var TOP = { state: function (a) { return a.level === 4; },
     fcdo: function (u) { return (u.alert_status || []).indexOf("avoid_all_travel_to_whole_country") >= 0; },
     canada: function (c) { return c.level === 3; }, safetravel: function (c) { return c.level === "avoid"; } };
+  // How many governments are at their own highest level for the whole country. A count only: the scales are not
+  // ranked against each other. `list` is [name, read this run, at its highest level] for each government compared.
+  function agreement(list) {
+    var read = list.filter(function (x) { return x[1]; }), at = read.filter(function (x) { return x[2]; });
+    var rest = read.filter(function (x) { return !x[2]; }), unread = list.filter(function (x) { return !x[1]; });
+    function names(l) { return l.map(function (x) { return x[0]; }).join(", "); }
+    if (!read.length) return "Highest level for the whole country: none of these governments could be read.";
+    return "Highest level for the whole country: " + at.length + " of " + read.length + " governments" +
+      (at.length ? " (" + names(at) + ")." : ".") + (at.length && rest.length ? " Not at theirs: " + names(rest) + "." : "") +
+      (unread.length ? " Not read: " + names(unread) + "." : "") +
+      " Japan and the Netherlands set levels by area and are not counted.";
+  }
   function byIso(list) {
     var m = {};
     (list || []).forEach(function (x) { (x.iso ? [x.iso] : x.countries || []).forEach(function (c) { (m[c] = m[c] || []).push(x); }); });
@@ -129,7 +141,10 @@
         rows.push(["CDC health notice", link(n.link, "Level " + n.level + ": " + n.title.replace(/^CDC Level [^:]+: /, "")),
           { td: n.date ? day(n.date) : date(n.published), cls: "num" }]); });
       if (!src.cdc[iso]) rows.push(["CDC health notice", none("cdc-travel-notices", "No travel health notice"), "—"]);
-      out.replaceChildren(h("h3", { "class": "dest-name" }, [names[iso]]),
+      var compared = [["US State Department", "state", "state-travel-advisories"], ["UK FCDO", "fcdo", "uk-fcdo-travel-advice"],
+        ["Canada", "canada", "gac-travel-advisories"], ["New Zealand", "safetravel", "nz-mfat-safetravel"]].map(function (g) {
+        return [g[0], fresh(d, g[2]), (src[g[1]][iso] || []).some(TOP[g[1]])]; });
+      out.replaceChildren(h("h3", { "class": "dest-name" }, [names[iso]]), h("p", { "class": "small muted" }, [agreement(compared)]),
         table(["Government", "Advice", "Updated"], rows.map(function (r) { return [{ td: r[0], cls: "gov" }, r[1], r[2]]; })));
     }
     // Quick picks: places where two or more governments are at their highest level for the whole country.
