@@ -24,7 +24,8 @@ from tic_doctrine import contract, geo, registers  # noqa: E402
 
 SRC, OUT = ROOT / "site_src", ROOT / "site"
 LANES = {"advisories.json": "state-travel-advisories", "alerts.json": "us-embassy-alerts",
-         "czibs.json": "easa-czib", "navarea.json": "nga-navwarnings", "faa_nas.json": "faa-nas-status",
+         "czibs.json": "easa-czib", "sibs.json": "easa-sib",
+         "navarea.json": "nga-navwarnings", "faa_nas.json": "faa-nas-status",
          "fcdo.json": "uk-fcdo-travel-advice", "tfr.json": "faa-tfr", "canada.json": "gac-travel-advisories",
          "cdc.json": "cdc-travel-notices", "safetravel.json": "nz-mfat-safetravel",
          "faa_prn.json": "faa-prohibitions-notices", "japan.json": "jp-mofa-overseas-safety",
@@ -148,7 +149,8 @@ def build() -> dict:
     fc = feed.build(d["advisories.json"], d["alerts.json"], d["czibs.json"], d["navarea.json"],
                     datetime.now(timezone.utc), d["health"], d["faa_nas.json"], uk=d["fcdo.json"], tfrs=d["tfr.json"],
                     ca=d["canada.json"], health_notices=d["cdc.json"], nz=d["safetravel.json"],
-                    prn=d["faa_prn.json"], jp=d["japan.json"], nl=d["netherlands.json"], dropped_log=ROOT / "data" / "history" / "dropped.jsonl")
+                    prn=d["faa_prn.json"], jp=d["japan.json"], nl=d["netherlands.json"], dropped_log=ROOT / "data" / "history" / "dropped.jsonl",
+                    sibs=d["sibs.json"])
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
@@ -179,7 +181,7 @@ def check() -> list[str]:
     fc = feed.build(d["advisories.json"], d["alerts.json"], d["czibs.json"], d["navarea.json"], health=d["health"],
                     nas=d["faa_nas.json"], uk=d["fcdo.json"], tfrs=d["tfr.json"], ca=d["canada.json"],
                     health_notices=d["cdc.json"], nz=d["safetravel.json"], prn=d["faa_prn.json"], jp=d["japan.json"],
-                    nl=d["netherlands.json"])
+                    nl=d["netherlands.json"], sibs=d["sibs.json"])
     errs += [f"dropped {x['id']}: {x['errors']}" for x in fc["dropped"]]
     regs = registers.ids(ROOT / "doctrine")
     for f in fc["features"]:

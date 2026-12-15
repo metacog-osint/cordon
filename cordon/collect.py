@@ -4,7 +4,7 @@ so the hourly workflow commits only when something changed."""
 from datetime import datetime, timedelta
 
 from . import (canada, cdc, easa, embassy, faa, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
-               state, tfr)
+               sib, state, tfr)
 from . import common
 from .common import append_jsonl, health, load, now_utc, save
 
@@ -47,6 +47,15 @@ def run(when: str | None = None) -> dict:
                + (f"; {past} more listed as active but past their validity date, not shown as in force" if past else ""),
                when)
     summary["easa"] = err or f"{len(czibs)} bulletins, {len(cz_changes)} changes"
+
+    sibs, sib_changes, err = sib.collect(load("sibs.json", {}).get("bulletins"), when)
+    if err:
+        health("easa-sib", False, err, when)
+    else:
+        save("sibs.json", {"source": sib.PAGE_URL, "fetched_at": when, "bulletins": sibs})
+        append_jsonl("changes.jsonl", [{**c, "lane": "easa_sib"} for c in sib_changes])
+        health("easa-sib", True, f"{len(sibs)} airspace and GNSS bulletins held", when)
+    summary["easa_sib"] = err or f"{len(sibs)} bulletins, {len(sib_changes)} changes"
 
     nga_lists = {}
     warnings, err, source, held = navarea.collect(load("navarea.json", {}).get("warnings"), when, lists=nga_lists)

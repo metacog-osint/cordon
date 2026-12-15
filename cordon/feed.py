@@ -8,7 +8,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from . import (airports, canada, cdc, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, rev21,
-               safetravel, tfr, tfrsig)
+               safetravel, sib, tfr, tfrsig)
 from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
 from tic_doctrine import CONTRACT, CONTRACT_REV, CONTRACT_REV_LATEST, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
 
@@ -30,6 +30,9 @@ EASA_SRC = {"id": "easa-czib", "publisher": "European Union Aviation Safety Agen
             "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs",
             "licence": "EASA content, reusable with acknowledgement", "grade": "A1", "independence_group": "easa",
             "source_type": "official notice", "descriptor": "Conflict Zone Information Bulletin"}
+SIB_SRC = {"id": "easa-sib", "publisher": EASA_SRC["publisher"], "url": sib.PAGE_URL,
+           "licence": "EASA content, reusable with acknowledgement", "grade": "A1", "independence_group": "easa",
+           "source_type": "official notice", "descriptor": "Safety Information Bulletin"}
 NGA_SRC = {"id": "nga-navwarnings", "publisher": "US National Geospatial-Intelligence Agency (NGA)",
            "url": "https://msi.nga.mil/NavWarnings", "licence": "US public domain", "grade": "A1",
            "independence_group": "nga", "source_type": "official notice",
@@ -182,6 +185,16 @@ def status_began(posture: dict, now: datetime) -> str | None:
         return None
     first = (now - timedelta(days=RECENT_DAYS)).strftime("%Y-%m-%d")
     return rev21.day(e["date"]) if first <= e["date"] <= now.strftime("%Y-%m-%d") else None
+
+
+def sib_items_held(sibs: dict, src_health: dict) -> list[dict]:
+    """The bulletins to publish: none once the source is stale or never read (the health block says so)."""
+    held = sibs.get("bulletins") or []
+    h = src_health.get("easa-sib") or {}
+    if h.get("state") in ("stale", "never"):
+        h["withheld"] = len(held)
+        return []
+    return held
 
 
 def czib_alerts(bulletins: list[dict], changes: list[dict], now: datetime) -> dict:
@@ -719,7 +732,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
           health: dict | None = None, nas: dict | None = None, faa_counts: list[dict] | None = None,
           uk: dict | None = None, tfrs: dict | None = None, ca: dict | None = None,
           health_notices: dict | None = None, nz: dict | None = None, prn: dict | None = None,
-          jp: dict | None = None, nl: dict | None = None, dropped_log=None) -> dict:
+          jp: dict | None = None, nl: dict | None = None, dropped_log=None, sibs: dict | None = None) -> dict:
     """`dropped_log`: a path; the items the linter drops are appended there whole (cordon/dropped.py, C5)."""
     now = now or datetime.now(timezone.utc)
     src_health = source_health(health, nav, now)
@@ -823,6 +836,23 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
         if geom is None:
             props.update({"precision_class": "none", "visual": {"type": "page", "url": EASA_SRC["url"]}})
         feats.append({"type": "Feature", "geometry": geom, "properties": props})
+
+    sibs = sibs or {}
+    sib_fetched = sibs.get("fetched_at") or fetched
+    sib_changed = {c["id"]: c for c in changes if c.get("lane") == "easa_sib"}
+    for b in sib_items_held(sibs, src_health):
+        props = {**_base(sib_fetched), "id": f"cordon:sib:{b['id']}", "title": f"EASA SIB {b['number']}: {b['subject']}",
+                 "tier": "routine", "data_as_of": f"{b['issued']}T00:00:00Z", "countries": [],
+                 "precision_class": "none", "visual": {"type": "page", "url": b["link"]}, "ncf": ["transport_by_air"],
+                 "sector": vocab.derive_sectors(["transport_by_air"]), "requirement_ids": ["CD-PIR-3"],
+                 "ie_aspect": ["informational"], "pmesii_pt": ["infrastructure"], "ascope": ["areas"],
+                 "sources": [{**SIB_SRC, "url": b["link"], "accessed_at": sib_fetched}], "link": b["link"],
+                 "measures": {"revision": b["number"], "issued": b["issued"]}}
+        rev21.event(props, rev21.day(b["issued"]), None, "day")
+        ch = sib_changed.get(b["id"])
+        if ch:
+            rev21.stamp(props, "new" if ch["kind"] == "new" else "changed", ch["at"])
+        feats.append({"type": "Feature", "geometry": None, "properties": props})
 
     nv_fetched = nav.get("fetched_at") or fetched
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
