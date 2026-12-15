@@ -43,10 +43,13 @@
 <main class="wrap" id="main" tabindex="-1">
   <section class="hero">
     <h1>Where governments and aviation and maritime authorities are warning people away.</h1>
-    <p class="lede" id="lede">US travel advisories and embassy departure status, the UK's, Canada's, New Zealand's, Japan's and the Netherlands' travel advice, CDC travel health notices, European
-      aviation conflict-zone bulletins, the FAA's flight prohibitions and advisories for foreign airspace, US navigational warnings to mariners, and the FAA's ground stops, ground delay
-      programs, airport closures and temporary flight restrictions, collected every hour from the issuing authorities.</p>
+    <p class="lede" id="lede">Travel advice, health notices, airspace restrictions and warnings to mariners, collected every hour
+      from the authorities that issue them. <a href="#health-h">All sources</a></p>
     <p class="tic-reading" id="reading" aria-live="polite"></p>
+    <div class="dest-pick">
+      <label for="dest-quick">Check a destination</label>
+      <select id="dest-quick"><option value="">Choose a destination</option></select>
+    </div>
     <div class="tiles tic-tiles" id="tiles"></div>
   </section>
 
@@ -63,6 +66,7 @@
       </fieldset>
       <div class="legend" id="legend"></div>
     </div>
+    <div class="regions" id="regions" role="group" aria-label="Show on the map"></div>
     <div id="map" data-sitecheck=".leaflet-container" role="region" aria-label="Map of advisories, bulletins and warnings"></div>
     <p id="area-note" class="muted small" aria-live="polite"></p>
   </section>

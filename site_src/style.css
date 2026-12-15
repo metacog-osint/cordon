@@ -83,6 +83,10 @@ td.gov { font-weight: 600; }
   margin-bottom: var(--gap); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .chip:focus-visible, .dest-pick select:focus-visible, .fold-lists > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* My area (tic-area.js): rows for places outside the viewer's area */
+.regions { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.regions button { font: inherit; font-size: 13px; min-height: 32px; padding: 4px 10px; cursor: pointer; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.regions button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 tr.outside { opacity: .45; }
 .card p { overflow-wrap: anywhere; } /* a long address in the Sources licence text must wrap, not widen the page on a phone */
 
