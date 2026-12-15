@@ -14,7 +14,8 @@
    "text_hash": "sha256:6c107a8434ebedc14078614f4c03c6b7cbc4db05a44dcdd74ae3c724a61c6c01",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 430
   },
@@ -31,7 +32,8 @@
    "text_hash": "sha256:7f8355b8d7a0e6d5880055b3144f13c8516140d2a158c6f8b1057db59c453341",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 125
   },
@@ -48,7 +50,8 @@
    "text_hash": "sha256:7630beeeb1e2bfab7a55b9ce68060e8fbadf42694b2f141af7e83a16c0347a5c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 53
   },
@@ -65,7 +68,8 @@
    "text_hash": "sha256:1e5c752bd886200412f1ae73661c33b29525570c9932259eb936ba025cdf5cd0",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 427
   },
@@ -82,7 +86,8 @@
    "text_hash": "sha256:8ed755596fc4611d509db533b2d07dd8a9a1b83bb732134095d3d101d6258862",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 463
   },
@@ -99,7 +104,8 @@
    "text_hash": "sha256:d41a083821cae5f9521fe4abacf6b7f223c43a20fd2010a84ff0dbe158096432",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 43
   },
@@ -116,7 +122,8 @@
    "text_hash": "sha256:fbf0cdd2050ca3ee4f325d202788785048c0845d584a8fdae579819bc66995a0",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 214
   },
@@ -133,7 +140,8 @@
    "text_hash": "sha256:2923df5fffd33f6246df0d388dcd29c37458ef92cabb6ceb9aad9750f8fdbb99",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 114
   },
@@ -150,7 +158,8 @@
    "text_hash": "sha256:e184d54bd2e764289cd7d3ce0651d4dde3ee01b4ed30dff23383325024874b03",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 369
   },
@@ -167,7 +176,8 @@
    "text_hash": "sha256:4da6597d9cf03a475d15c1ae2d63db3fe794181b3c04c7d570bba64d75d5d74a",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 44
   },
@@ -184,7 +194,11 @@
    "text_hash": "sha256:583eed88726516f40aad836a4a9d3f68875254ed3263390fb788e271472d1dec",
    "posture": {
     "state": "suspended_operations",
-    "sentence": "The US Embassy in Kabul suspended operations in 2021."
+    "sentence": "The US Embassy in Kabul suspended operations in 2021.",
+    "effective": {
+     "date": "2021",
+     "precision": "year"
+    }
    },
    "words": 630
   },
@@ -201,7 +215,8 @@
    "text_hash": "sha256:948666971a73dbf18c1dc1de9cb976f3c1d5490a46f8bd00d2da1333d48bf72f",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 326
   },
@@ -218,7 +233,8 @@
    "text_hash": "sha256:4c01ac82649af58a50539bae6fdc917294e846fbadb99db6ff3fded6918ac74e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 71
   },
@@ -235,7 +251,8 @@
    "text_hash": "sha256:9552bcbfd7e4a747a03738bf8c8e32afe224e437c648cfdc0599984308c1b283",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 102
   },
@@ -252,7 +269,8 @@
    "text_hash": "sha256:ada0ef5a6072d8a2b7dad54946445cb967d44bf8e2f370b0276602cb97142b36",
    "posture": {
     "state": "no_post",
-    "sentence": "There is no US Embassy in Iran."
+    "sentence": "There is no US Embassy in Iran.",
+    "effective": null
    },
    "words": 711
   },
@@ -269,7 +287,11 @@
    "text_hash": "sha256:86eb5cb42b3ec10f5f7a6b074ae728629aab3ea68e8f92cec12589afccf76fdd",
    "posture": {
     "state": "suspended_operations",
-    "sentence": "The US government suspended US Embassy operations in 2012."
+    "sentence": "The US government suspended US Embassy operations in 2012.",
+    "effective": {
+     "date": "2012",
+     "precision": "year"
+    }
    },
    "words": 599
   },
@@ -286,7 +308,11 @@
    "text_hash": "sha256:8de78a44b07ae16fd7c10f149e2ca1245a652e8a7caa8e859b7a5f90039bdef4",
    "posture": {
     "state": "suspended_operations",
-    "sentence": "The US Embassy in Sana’a suspended its operations in February 2015."
+    "sentence": "The US Embassy in Sana’a suspended its operations in February 2015.",
+    "effective": {
+     "date": "2015-02",
+     "precision": "month"
+    }
    },
    "words": 853
   },
@@ -303,7 +329,8 @@
    "text_hash": "sha256:4eb3a8df1fd4ec6fd92f861836503f87f8101f8adbbfa7e24579f5a56f728535",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 209
   },
@@ -320,7 +347,8 @@
    "text_hash": "sha256:31d753545067b448a1208a24a63a8052c969e08fff3f0a0457e1b0d6665c74d8",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 439
   },
@@ -337,7 +365,8 @@
    "text_hash": "sha256:8b7e776970d1a89c3cf0c7cfa8b156e4614bb02178aecb11b39abfa0355cc81d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 500
   },
@@ -354,7 +383,11 @@
    "text_hash": "sha256:dad9dfea11b475a03d13000b9b40b1fab9347c497448a5d99dbe9a850d2406c8",
    "posture": {
     "state": "ordered_departure",
-    "sentence": "On October 23, 2026, the Department of State ordered non-emergency US government employees and US government employee family members to leave Saudi Arabia due to safety risks."
+    "sentence": "On October 23, 2026, the Department of State ordered non-emergency US government employees and US government employee family members to leave Saudi Arabia due to safety risks.",
+    "effective": {
+     "date": "2026-10-23",
+     "precision": "day"
+    }
    },
    "words": 795
   },
@@ -371,7 +404,8 @@
    "text_hash": "sha256:17fd009d9ccfec1b1caebd4b5b5f2ea0cb4e05c063f4ea7e60c0f219c070b206",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 292
   },
@@ -388,7 +422,8 @@
    "text_hash": "sha256:558b4320ba9e0aebc306635e8749009eb619278923a8946ab06406c4511a0a19",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 399
   },
@@ -405,7 +440,8 @@
    "text_hash": "sha256:fecdbd4006be69d3e942326038c9fcc910dfab9fc110410c7f1671fb32aeeb5c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 316
   },
@@ -422,7 +458,8 @@
    "text_hash": "sha256:3eefe0038ad73b280acde136b2ebbaf312e24bf671e20fa950e15158a75dc4a7",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 161
   },
@@ -439,7 +476,8 @@
    "text_hash": "sha256:55dfab483158b0def0cd442387035d420d340c19846180c00182584cc0726de8",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 329
   },
@@ -456,7 +494,8 @@
    "text_hash": "sha256:7fcc0dc6f3de577905221933cee2858d6024db58f95ad3c194b207cc7454c9b6",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 192
   },
@@ -473,7 +512,8 @@
    "text_hash": "sha256:58625ed1dfe18a62ff20ead48cd465337b4d886fc9341627f3a5440b7fbf1b0c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 1830
   },
@@ -490,7 +530,8 @@
    "text_hash": "sha256:facb42d3cac7b5fe379bdc25248de611a2a4805af7d5f30bc010547aa44ac51f",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 723
   },
@@ -507,7 +548,8 @@
    "text_hash": "sha256:581edad9ef2e1186a2430a01582dde85799fd1ebb8828c014a2b608f98fb08fb",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 330
   },
@@ -524,7 +566,8 @@
    "text_hash": "sha256:d494d30c9222734469e06ecc3787eb78e480950f84a05b9fdb9738d34565ce3c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 107
   },
@@ -541,7 +584,8 @@
    "text_hash": "sha256:82a4aefb80a9bac965075ff6dd0e4f194860576017d003e160c3cbab509a16cb",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 71
   },
@@ -558,7 +602,8 @@
    "text_hash": "sha256:083ed839ff1b86de206ef7bdabd69f6303089d1b0135b1b54047a0a0646210b4",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 32
   },
@@ -575,7 +620,8 @@
    "text_hash": "sha256:d5761517cbc2724e9fe0bd55ae3ac8cc783b1db41bc929e9e2dbaa62628ed4ed",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 133
   },
@@ -592,7 +638,8 @@
    "text_hash": "sha256:af59fc9d03cbbbccd085da38c03df2a4399c76aee8e0450d644fc49060eada61",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 89
   },
@@ -609,7 +656,8 @@
    "text_hash": "sha256:cb8d8bcd7ff553bbde4fa83020e8db6a00c24ebbf56e6b7ef198f24bc9d48be3",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 27
   },
@@ -626,7 +674,8 @@
    "text_hash": "sha256:5b639fde15ebac37142308728cf86e69d08565a19806b6be6435d1098fba7af4",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 600
   },
@@ -643,7 +692,8 @@
    "text_hash": "sha256:87c0c5c272bb0d7f42f9ea855c77fa583ed7be4a6c6a8b7ac07232a37d471e5c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 90
   },
@@ -660,7 +710,8 @@
    "text_hash": "sha256:1b596eb5b496ebc36e62790ada726c94a9afb51fd8c1ed0121de57b79366ee76",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 215
   },
@@ -677,7 +728,8 @@
    "text_hash": "sha256:09c2f8d1d3694f6a9a23f24ef013336d5b7b040bf17cfd6b400c7014c0627cf5",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 39
   },
@@ -694,7 +746,8 @@
    "text_hash": "sha256:08db879a04d02572efa289784b4b376951606e51d54adb6bd933af8171f5490b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 561
   },
@@ -711,7 +764,8 @@
    "text_hash": "sha256:5f85a7b1a5354a23e0c8449e1cd89accbb2136a9cdbb47a3eaf97dd96e3745ba",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 315
   },
@@ -728,7 +782,8 @@
    "text_hash": "sha256:44f8ddab2881b9e12709d45a6ff31b7cad88b13f2e1c51d5b78c0e01f82338cc",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 80
   },
@@ -745,7 +800,8 @@
    "text_hash": "sha256:117b2e38b28e12e344416b1decb1bde1772e649bafd5175b60851afce6ca8b21",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 344
   },
@@ -762,7 +818,8 @@
    "text_hash": "sha256:b9bef2ac5ad7bc2aba8b33586b0a662fb3976bc3afebb291d683d88f877eec05",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 239
   },
@@ -779,7 +836,8 @@
    "text_hash": "sha256:1e55d5c52fa4f23755b70c2e3fbcb9e08f49d71d2ee6036b87d093fc1f364168",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 335
   },
@@ -796,7 +854,8 @@
    "text_hash": "sha256:d2314c53ac4febda4f534939372613233f2645ebf10559043829c8edbf7ca673",
    "posture": {
     "state": "no_post",
-    "sentence": "Restrictions on US Government Personnel Movement There is currently no US Embassy in Libya."
+    "sentence": "Restrictions on US Government Personnel Movement There is currently no US Embassy in Libya.",
+    "effective": null
    },
    "words": 711
   },
@@ -813,7 +872,8 @@
    "text_hash": "sha256:b58c56070e4ff48d53ed229fc1770e16f047376e106fea85c73afc3a1b5aabd2",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 600
   },
@@ -830,7 +890,8 @@
    "text_hash": "sha256:4b4bf9734ddc336e4c6b6c2b9aec8ecb3516f9c2233dcb77b5ec2c6df1cb2ec1",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 67
   },
@@ -847,7 +908,8 @@
    "text_hash": "sha256:a6fc05367318445d9c282d13c2301955ae5411682ab8b482885b08f53780a0da",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 666
   },
@@ -864,7 +926,8 @@
    "text_hash": "sha256:8e8471e2a2154e639adc192c77862577dea4650548d36c1b0a03855487623a5f",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 172
   },
@@ -881,7 +944,8 @@
    "text_hash": "sha256:98c7146060158263c0324e429621e085ecb8dad80f09d08b34cc3c454c91a531",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -898,7 +962,8 @@
    "text_hash": "sha256:274a96c45beba7a4f43d1b9e66f258c24f006e1f6514228fefddf898c59d55e1",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 195
   },
@@ -915,7 +980,8 @@
    "text_hash": "sha256:52487a723e4ac4094e1ac6fcb44187974ce9322e06a4dd09febf988241738379",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 105
   },
@@ -932,7 +998,8 @@
    "text_hash": "sha256:ddb570cc6a7129e711950dc441ade5b883b8fce2646384e66a3201bb502a9b2f",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 76
   },
@@ -949,7 +1016,8 @@
    "text_hash": "sha256:6aeba44ac99db56a11946cca72de05e7a53834a29deeb84ca35e776e2d4d0264",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 248
   },
@@ -966,7 +1034,8 @@
    "text_hash": "sha256:1a1350b60e356acfd136dd7f769949812dc9312522ea4da3bfad6c91aa3840a0",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 238
   },
@@ -983,7 +1052,8 @@
    "text_hash": "sha256:b51cf47b3a85e86748c44e5ef30b9fadd8378a6f68246b30d0c217f48e55e52c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 441
   },
@@ -1000,7 +1070,8 @@
    "text_hash": "sha256:377897651e4f83f5f33f594ed84998af05f0ccecb5066df8c7c0f0cb1ad21c6e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 75
   },
@@ -1017,7 +1088,8 @@
    "text_hash": "sha256:6fca403bd772e5df3e99f93eef3fb776fc08ed9e1ecf79dfcbce2c3cb98817a3",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 137
   },
@@ -1034,7 +1106,8 @@
    "text_hash": "sha256:7cc6c399564328187a2ab602a50115ebbfd82db959a70abfb987823545992559",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 69
   },
@@ -1051,7 +1124,8 @@
    "text_hash": "sha256:e828cce8e5359da40bb831dd6d55664d44395172405ca03a133bb2b5a1884c6f",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 224
   },
@@ -1068,7 +1142,8 @@
    "text_hash": "sha256:204b241f8e635e9ca3db4700c70675a3c577e9e14e224cc95bd107b9b71159f4",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 25
   },
@@ -1085,7 +1160,8 @@
    "text_hash": "sha256:7978572e77599f3f1652745cc85dc60e441e3fb2154a34b68a85bc7cc61b32cb",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 42
   },
@@ -1102,7 +1178,8 @@
    "text_hash": "sha256:51ec1bb701b7d626aef9a97a4e53a4a7fdcc9c1fe1579c4c5053a71c9b893a2b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 47
   },
@@ -1119,7 +1196,8 @@
    "text_hash": "sha256:3053ed022f2beaa7eda85b112cf667e6a92a5bceb1f827ffc9b426dee6e96d63",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 134
   },
@@ -1136,7 +1214,8 @@
    "text_hash": "sha256:5920a5c0d6aeb8036dae373db643f9d1d713db3f8edc460da2889b9acc49c5ce",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 165
   },
@@ -1153,7 +1232,8 @@
    "text_hash": "sha256:0bb775100c80faea6d0b88e590ca03d082235082cac3d1967f473e93e061a8c1",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 113
   },
@@ -1170,7 +1250,8 @@
    "text_hash": "sha256:f19eb77f005dc335213823def7ed0017c546fda01a4a45e56bf4290a826f21b7",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 42
   },
@@ -1187,7 +1268,8 @@
    "text_hash": "sha256:114df835db2fb6a46d046160f45c7d08bf9f50b92002bd3878fe2b2f3559c80c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 137
   },
@@ -1204,7 +1286,8 @@
    "text_hash": "sha256:322ca4a02d562d41b42b2193e994f48519e339ef9658fa1591aeb058726a42fb",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 87
   },
@@ -1221,7 +1304,8 @@
    "text_hash": "sha256:19a5f37f1e86df364803c40d0ec1216e28705207f523016672e35a70ead1bfe9",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 100
   },
@@ -1238,7 +1322,8 @@
    "text_hash": "sha256:a44251655cbf35a26c243b0e203d025155a3eff3a32e4ae636697c69ccad0621",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 384
   },
@@ -1255,7 +1340,8 @@
    "text_hash": "sha256:a64702c76c747476c06b4d7cec34c336f7115e603f203705d3f3d8a5698f694c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 42
   },
@@ -1272,7 +1358,8 @@
    "text_hash": "sha256:b52f96f3f1fd46866f579fa18ac0941ccb65b9de8106c10b3a992b0d7400ea74",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 424
   },
@@ -1289,7 +1376,8 @@
    "text_hash": "sha256:a78870dc585fc4ef19d00250948ff42a2198bd62cf30845a2e0906088390131c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 142
   },
@@ -1306,7 +1394,8 @@
    "text_hash": "sha256:6cbc6ae54da1945e894726612f7dc39fb921e1fa11525045546ee148cb57ad77",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -1323,7 +1412,8 @@
    "text_hash": "sha256:97b4b3d4c3c1c30a8e4254a31ed3155e307104f72d699959ccbdbbceaf21d24c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 43
   },
@@ -1340,7 +1430,8 @@
    "text_hash": "sha256:d8629a5676053a1fff1dbc342abe56a41bbe5a9d254c7cd2525f486bce129e28",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 131
   },
@@ -1357,7 +1448,8 @@
    "text_hash": "sha256:1ac055271c21f4b6bfce2176925cde0f59b04beea3a802061f56f87779e8e5eb",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 41
   },
@@ -1374,7 +1466,8 @@
    "text_hash": "sha256:6fb8401d3e583dc3fa1bbe7d50c7b58022f50570fba417fd14160c3217a7c925",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 53
   },
@@ -1391,7 +1484,8 @@
    "text_hash": "sha256:a3e558a300ad927d5b721863ecadb8c31717e50bb3f3262efd8886c8030b3253",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 91
   },
@@ -1408,7 +1502,8 @@
    "text_hash": "sha256:51720aab27cf0c51ecb99ff9d2f7b43bcf7dfc3cd6f997e66765d7ab452ee4d7",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 297
   },
@@ -1425,7 +1520,8 @@
    "text_hash": "sha256:a0c3cf4ccd08a56880994f71b39186f7e39d4d281a778a3706f5d408f63d88d2",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 28
   },
@@ -1442,7 +1538,8 @@
    "text_hash": "sha256:9f8e2a1e9f07fccc5f061aec14ab74e2b1312729bfb35b2dcdc89a1826e3e790",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 105
   },
@@ -1459,7 +1556,8 @@
    "text_hash": "sha256:e51f45b502bfa3a34259280781e030e85ffcecaa204d2a6718436f3725b73773",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 380
   },
@@ -1476,7 +1574,8 @@
    "text_hash": "sha256:d9bf21e5d362038d42e492bee587f50406aabff69f6727a14cc57d8c7d80a13c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 144
   },
@@ -1493,7 +1592,8 @@
    "text_hash": "sha256:049932da57c76b2cc537c664ebb27f7c1eb07c2bee6eef3643736ea8681e3583",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 106
   },
@@ -1510,7 +1610,8 @@
    "text_hash": "sha256:0a7fb43f5c0f0a28c79b2a6c99f7afc7ee2f3e4744953826c624705a51d0607c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 286
   },
@@ -1527,7 +1628,8 @@
    "text_hash": "sha256:31e8a6e7461ae6865f0196e7943a34d2c80f9c386643e457d325f8f5106bc4ea",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 139
   },
@@ -1544,7 +1646,8 @@
    "text_hash": "sha256:133c11b521c36ed2698107949b7705a7e904b61d9fd704cf723f0e70e77e60d9",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 107
   },
@@ -1561,7 +1664,8 @@
    "text_hash": "sha256:83516acdf462045f24d127c82923761e07a976cde3d35499ff6a22a5bd8914dd",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 61
   },
@@ -1578,7 +1682,8 @@
    "text_hash": "sha256:0d3953d509c192c4cfb6374d7944422279a5a25b48f27f68a9167105ef989797",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 49
   },
@@ -1595,7 +1700,8 @@
    "text_hash": "sha256:b27294b3ef6e05e31130d95c45ce08d898208311354ec35e0f0c876774d26eab",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 428
   },
@@ -1612,7 +1718,8 @@
    "text_hash": "sha256:b51a16d46dc17e462beaa27c75e37ed8ea4a481725dc1283ea1df49e4218f84d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 53
   },
@@ -1629,7 +1736,8 @@
    "text_hash": "sha256:5679b1f665ddac354f73e46d7bb8f25ca46c35a892ab94923f641390a004783b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 40
   },
@@ -1646,7 +1754,8 @@
    "text_hash": "sha256:231eb005841f14eeefcfcf864e2d3341068385402ba876db7a42aae0dae73ed8",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 74
   },
@@ -1663,7 +1772,8 @@
    "text_hash": "sha256:62ff91903ac03c1e306228e904316254b7fb47ef858a0bb74c808dc270922c20",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 309
   },
@@ -1680,7 +1790,8 @@
    "text_hash": "sha256:793ed7758065ee056489d10dabf16391e3e9f112b751f780c1eb643765d3bae2",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 326
   },
@@ -1697,7 +1808,8 @@
    "text_hash": "sha256:e4ecf38f6a8b8a8888e628c32a340ce1f56cbb580b757a75e4369c1cab9e9acb",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 174
   },
@@ -1714,7 +1826,8 @@
    "text_hash": "sha256:7ccef83d51daad4a43237b7c08cae25173849b2765a39b3756f4cf15623ab8d0",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 192
   },
@@ -1731,7 +1844,8 @@
    "text_hash": "sha256:725b400a3417681429575d2744b7ed16a787c2fe152da95ccf5ea825a644e831",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -1748,7 +1862,8 @@
    "text_hash": "sha256:70ff1aa2673efd36426af0c1c0e2414a3d63f99d45adb867442ac50c770ba209",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 94
   },
@@ -1765,7 +1880,8 @@
    "text_hash": "sha256:9a9351348ae7eb490c989ccbf6b92aec18823f3477b849a89fbcb77800e5686a",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 57
   },
@@ -1782,7 +1898,8 @@
    "text_hash": "sha256:e7b658646c4493fc72ebc92850a830764a1285ec88c6096ee12a98e073572b5e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 73
   },
@@ -1799,7 +1916,8 @@
    "text_hash": "sha256:a12e0f83f83deafa5d3aa005f53da8f8021bb65ad578ecd2e8f11e9f6d469fea",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 90
   },
@@ -1816,7 +1934,8 @@
    "text_hash": "sha256:abe35141ec758a222bbb51516d6b0c560ee9fe2c32993c9c5d1151f0b5cac1c1",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 547
   },
@@ -1833,7 +1952,8 @@
    "text_hash": "sha256:15ff36e4816f61b43029ce02779951335456079a97eade2b29955d7af2c7c09e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 232
   },
@@ -1850,7 +1970,8 @@
    "text_hash": "sha256:f5ba47e9bac6ba723be56016a0ac6bf6207a308e6c44b67737fad85bfe3f0a7b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 95
   },
@@ -1867,7 +1988,8 @@
    "text_hash": "sha256:2823439dacce4ba4e8c1a0914b2355eb682d5f67a24f1aa605b647e0facaafef",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 555
   },
@@ -1884,7 +2006,8 @@
    "text_hash": "sha256:feaa0d373278604c272be486df962c2d919dbe8b1a2fb17e741b5fcc4f5177f0",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 124
   },
@@ -1901,7 +2024,8 @@
    "text_hash": "sha256:ed02f8e32c98639a1af92533270b276642b7de4bdc0d45f4f8d7dc7302579b08",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 45
   },
@@ -1918,7 +2042,8 @@
    "text_hash": "sha256:311b8458ed6206ea7aaf01452d72ef354e19b5340742797cb85cb6bf32bbb6de",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 463
   },
@@ -1935,7 +2060,8 @@
    "text_hash": "sha256:7eef82c30cf2f8047474e0621f78148d03e7a173eed1395b728ff1d76d0e3033",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 485
   },
@@ -1952,7 +2078,8 @@
    "text_hash": "sha256:c41114e13034b89797830543a42ddbb1fefe54e055ca5fbd0632bc7c4890ae8d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 213
   },
@@ -1969,7 +2096,8 @@
    "text_hash": "sha256:08888070bf1175d05932dc98fbd721477610bfb31955adc99368ec3707396794",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 469
   },
@@ -1986,7 +2114,8 @@
    "text_hash": "sha256:d6b7320b2daed369dc81908729fd926f155439fe192f75b843b70bc444f83792",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 61
   },
@@ -2003,7 +2132,8 @@
    "text_hash": "sha256:2d9d9764a118076100ae5bb4dde48b62ff877a9a9a3bd3e00a5810eee50b2c64",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 445
   },
@@ -2020,7 +2150,8 @@
    "text_hash": "sha256:532fcae37daea0f7cd026714a6f8806343be21388c150b9cff9e618065c98c81",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 171
   },
@@ -2037,7 +2168,8 @@
    "text_hash": "sha256:66133d78fff447d4102c0d6d4cdec553b55dcd0eeeb3cf1f3b79fe82af03d90e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 109
   },
@@ -2054,7 +2186,8 @@
    "text_hash": "sha256:e21c3e289910174ceb34ced7d403904d9658518f5cb2a934fd1f6e89b53e3933",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 238
   },
@@ -2071,7 +2204,8 @@
    "text_hash": "sha256:19cb14e7b7114cb99e1b85ffde76cd3aa0dc2d8d0fa242fdb36aa5c93adc318c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 55
   },
@@ -2088,7 +2222,8 @@
    "text_hash": "sha256:80c2b637513954e7b973bf671f8dae52a09d225e446a0ccb3913f37904d9ca08",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 43
   },
@@ -2105,7 +2240,8 @@
    "text_hash": "sha256:3d9c7dfbf51f93493df0ceb0b441675667330e877a279b2ffa77830abef04c06",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 701
   },
@@ -2122,7 +2258,8 @@
    "text_hash": "sha256:c8197b138c97cbed61386c4674c3125e5f4b53e8a17e5248f9778c881a413e47",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 353
   },
@@ -2139,7 +2276,8 @@
    "text_hash": "sha256:27e29d194b24ec77cf24a8e60200db411721cd1f4c562f17c09fdc46dd046d2e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 30
   },
@@ -2156,7 +2294,8 @@
    "text_hash": "sha256:77a2d1eafca8a7a48c917c192845e9e57649b2fe2b1c584bfd352c9dfd7b9056",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 52
   },
@@ -2173,7 +2312,8 @@
    "text_hash": "sha256:b6dd293415904fac4d79015eee471a36ae28d4ceb33eb03b71d5cd5fb062f55b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 60
   },
@@ -2190,7 +2330,8 @@
    "text_hash": "sha256:a5d5fcd712f44b44d74084e1bdc82cb86321bb4318acb9c802e2073c0f4da1f1",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 34
   },
@@ -2207,7 +2348,8 @@
    "text_hash": "sha256:a4cda1da941f99c53394ac84d10b69ab1a83e1e6bdad366d98471fb5e25a9a66",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 41
   },
@@ -2224,7 +2366,8 @@
    "text_hash": "sha256:1cf146a9f5232375cecba75262bd3fe8929c051fc561cddb1df7aa129fd10109",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 43
   },
@@ -2241,7 +2384,8 @@
    "text_hash": "sha256:500392f8b4e32bdf06706d8663c1498c890bf545ac905965c03561018de3fb9c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -2258,7 +2402,8 @@
    "text_hash": "sha256:2d5b4431280801332f6b9d468c7d6524fa2f6a1e1c0b3f723e4c8dad88444755",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 91
   },
@@ -2275,7 +2420,8 @@
    "text_hash": "sha256:7f891ad6d2b3fbae642f5c426bc626fc9563447f75c807a6729cc79815afa50d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 404
   },
@@ -2292,7 +2438,11 @@
    "text_hash": "sha256:58a1fe8e26f697af60dc6471503314854d9055fd7434c2a74ce1285ab0550409",
    "posture": {
     "state": "suspended_operations",
-    "sentence": "The US Embassy in Khartoum suspended its operations in April 2023 due to the outbreak of armed conflict in Sudan."
+    "sentence": "The US Embassy in Khartoum suspended its operations in April 2023 due to the outbreak of armed conflict in Sudan.",
+    "effective": {
+     "date": "2023-04",
+     "precision": "month"
+    }
    },
    "words": 428
   },
@@ -2309,7 +2459,8 @@
    "text_hash": "sha256:11f0efb47504c4c130865781a5bccd9324c02cfd9439ec159dfc3375b8451602",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 79
   },
@@ -2326,7 +2477,8 @@
    "text_hash": "sha256:724ed9fc1fed91d5824029ca745e29021b3a6007dcfadeaac02c3aa5be13d550",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 345
   },
@@ -2343,7 +2495,8 @@
    "text_hash": "sha256:e207a1dc6bb85e88a3e5cc09f88af19b9f8644324a77926a0a08d37fcea4437f",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 95
   },
@@ -2360,7 +2513,8 @@
    "text_hash": "sha256:a82572ea17104fecaa3f8d11324b3421e9bda8ec47c9af7a671eeeb1d8f0291a",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 60
   },
@@ -2377,7 +2531,8 @@
    "text_hash": "sha256:f16e437572af8db41b59727dd1ffcf446c012b60060e22ab7d71e72de6ac1377",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 80
   },
@@ -2394,7 +2549,8 @@
    "text_hash": "sha256:b0d9936f6aceaa2b19d67e267fb8bf0de7e9e4996e430587c1759a121549989d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 688
   },
@@ -2411,7 +2567,8 @@
    "text_hash": "sha256:32e90ff0e641f07cf9848699b40a51ae73e8eb64f3712ff504783a04a7261db4",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 650
   },
@@ -2428,7 +2585,8 @@
    "text_hash": "sha256:5bb2297a8b2d2a60e3377fb744cae152ad719f935c3ed823f3b48a6e5bbafec5",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 79
   },
@@ -2445,7 +2603,8 @@
    "text_hash": "sha256:4929c0ccb17a91d7197aa5889fb0214b66bb870bce0e6c583515a2f517f9967a",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 457
   },
@@ -2462,7 +2621,8 @@
    "text_hash": "sha256:45197cc744b7fe3954b55058e782762a9dcb7c8f4d059714141463b9894f98c9",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 32
   },
@@ -2479,7 +2639,8 @@
    "text_hash": "sha256:9cd79b903a25f31c4167f3427d690bb842df505c4dd994a983ebb71bc2f22d73",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -2496,7 +2657,8 @@
    "text_hash": "sha256:4cf116675c2faccad59413edbd10913ad5f69f2c75dfc94991c627d735f83ca3",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 209
   },
@@ -2513,7 +2675,8 @@
    "text_hash": "sha256:bac6d48c136aac01e6f6f6f30881c48db1d5c7bee2b31c921830af4d626602e2",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 393
   },
@@ -2530,7 +2693,8 @@
    "text_hash": "sha256:509eb1742307b6ba788c17646bee29fd881f743be7ea0af71549827089a434d7",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 64
   },
@@ -2547,7 +2711,8 @@
    "text_hash": "sha256:32958fc6a06c6024b1216656dd741c41e1f52567d28b7433c70e1f2dc133ed35",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 335
   },
@@ -2564,7 +2729,8 @@
    "text_hash": "sha256:bbbe9fee2f6254230abc27cb38686b48abe198cbb60f5ebcc4911d982182de69",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 41
   },
@@ -2581,7 +2747,8 @@
    "text_hash": "sha256:871a3532062cdb0510059fc260277929faac7796e0ced70683054ecab2ac3bc2",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -2598,7 +2765,8 @@
    "text_hash": "sha256:89ff24e03838af6e52198fa4f8918a1cc3ae93623655eadce53bf0b212753016",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -2615,7 +2783,8 @@
    "text_hash": "sha256:7421139aa560198d6df7c426509eb06ad3e6a7e1ec1c25a06ada580fa76e9072",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -2632,7 +2801,8 @@
    "text_hash": "sha256:20d05f0e809d39d49089889249717642a82801e972e6e7d5ddc28b4e45a81b63",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 485
   },
@@ -2649,7 +2819,8 @@
    "text_hash": "sha256:5371dea37c8ae306d8f4a4faeaa36c567ea8d4d649731e7bc952e4c884e42b5e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 81
   },
@@ -2666,7 +2837,8 @@
    "text_hash": "sha256:70b45b0696cd32962371825543fd3c55a6b46666c0ac6d8000f975510af55a40",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 66
   },
@@ -2683,7 +2855,8 @@
    "text_hash": "sha256:379030f3510374a06caec8ec90871009bdb8736c5af0497c475999dd849e7c4d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 9
   },
@@ -2700,7 +2873,8 @@
    "text_hash": "sha256:7587c12bb1182468e8f51058e0cd072a6090406e0790ce7b1f51ea2a3aed8035",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 178
   },
@@ -2717,7 +2891,8 @@
    "text_hash": "sha256:a50955300828b6247392528f91e00bd4a7de04e14d1a56111cf3bbb570dbec5b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -2734,7 +2909,8 @@
    "text_hash": "sha256:b23cffe6c335d1230398f8bec1ad65d87fcc1d22dc5afd6333e01f61bafaf48b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 437
   },
@@ -2751,7 +2927,8 @@
    "text_hash": "sha256:e567179c987b89a43a9c10326d37bd125c3554d5a757b6bda5f5e5c02db38394",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 134
   },
@@ -2768,7 +2945,8 @@
    "text_hash": "sha256:a5a3652cedc6726760ed4d52e8d9ebb8f64873904417a059b08e8833457239f4",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 163
   },
@@ -2785,7 +2963,8 @@
    "text_hash": "sha256:7f7af01aa2675cfcfcd7481ddc994c8c5bde2aea489071b6767f82084d215182",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 55
   },
@@ -2802,7 +2981,8 @@
    "text_hash": "sha256:dfaf96de8f607b6d31ef85e816cc309e59c9f08ed35f7228a8ffbc7f663017f0",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 378
   },
@@ -2819,7 +2999,8 @@
    "text_hash": "sha256:a188970d39202cf613b1e69cfdb3afb79a64bc0516d0ec7476316e92e4040e14",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -2836,7 +3017,8 @@
    "text_hash": "sha256:58db0f772472c0b374b34f0ec7aff2347a373dd0ca34aecce9b82bc76fa1ba17",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 80
   },
@@ -2853,7 +3035,8 @@
    "text_hash": "sha256:af508b9d7807e4ab0aa825c5c5dc59483161f5d87c87015e18129f26a09ecc5c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 15
   },
@@ -2870,7 +3053,8 @@
    "text_hash": "sha256:f0a13136908544c20e9071a837fc92a539335a32bf9f2142366e864ae32780d5",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 136
   },
@@ -2887,7 +3071,8 @@
    "text_hash": "sha256:69d616750f6c72bac2f27aff9f2b560a8300076fd722d5939f2d91d7f00bb4bd",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 444
   },
@@ -2904,7 +3089,8 @@
    "text_hash": "sha256:72288b1594676919d4ca0bb52a27b7d64dfdb9a9d7afabc6fc68de8531c2714d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 149
   },
@@ -2921,7 +3107,8 @@
    "text_hash": "sha256:df5285b91b4d61633a5f1e78a1573892641f230f49219b9b107493f2d31aff8d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 64
   },
@@ -2938,7 +3125,8 @@
    "text_hash": "sha256:47078bb58579a5996d40a22d9dfc01492756b1817eb07219f2c5cd8a2dc3fa1f",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 36
   },
@@ -2955,7 +3143,8 @@
    "text_hash": "sha256:bd1f7440e3b95588aa3a608565119639ec540841e159e1f1ebebab491d57733e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 429
   },
@@ -2972,7 +3161,8 @@
    "text_hash": "sha256:697ce57f6c4e8f5ad6e534177479d411eeed60ddfdd7f3b6776005b2ae6a8f77",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 53
   },
@@ -2989,7 +3179,8 @@
    "text_hash": "sha256:6e232537aaede2029521936df6ecfdac9848d55dd90a5dcaa49580bab7f51553",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 1118
   },
@@ -3006,7 +3197,8 @@
    "text_hash": "sha256:61cc5a383d69346042ed3e06ad26e9a482bd54f34866710d6ce005d315b531ee",
    "posture": {
     "state": "suspended_operations",
-    "sentence": "It also suspended operations at US Embassy Minsk."
+    "sentence": "It also suspended operations at US Embassy Minsk.",
+    "effective": null
    },
    "words": 565
   },
@@ -3023,7 +3215,8 @@
    "text_hash": "sha256:2827034ca46a87722338ee5b350c83e560ee1d6f8a4d912d72b64844f7f58c22",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 45
   },
@@ -3040,7 +3233,8 @@
    "text_hash": "sha256:2d8c71b5546fb332306c9a2ee94fddbe2be11ae9ae347047a77a3b54af6b10c6",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 23
   },
@@ -3057,7 +3251,8 @@
    "text_hash": "sha256:2af1481e63d0ab7d2ff248dbdb2bcbcf9ea46917e62c3c44aac0baa48c075b06",
    "posture": {
     "state": "no_post",
-    "sentence": "There is no US embassy or consulate in Guinea-Bissau."
+    "sentence": "There is no US embassy or consulate in Guinea-Bissau.",
+    "effective": null
    },
    "words": 168
   },
@@ -3074,7 +3269,8 @@
    "text_hash": "sha256:d1a8e743c7642461dc53f7030f188ebaeee22981d985cf3f4d247a59ed95393b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 230
   },
@@ -3091,7 +3287,8 @@
    "text_hash": "sha256:719c4e50e9467e1c43c8628b1f54a251fe11a9d45759a6fe3066c89767ffb56a",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 19
   },
@@ -3108,7 +3305,8 @@
    "text_hash": "sha256:bfa738a94cd081825903875eb2709705dd74c1874b4cf6e19b2e88a4df26f64a",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 78
   },
@@ -3125,7 +3323,8 @@
    "text_hash": "sha256:1fc7bd40dceaa63b5f711ddbd13cc5a4912b1d17d7f70477b7b9d2389c00be02",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 154
   },
@@ -3142,7 +3341,8 @@
    "text_hash": "sha256:155e7743a62cafacb6fb9cd11e5a10ecde4e9147b72bea0689bc5791bc79b37e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 14
   },
@@ -3159,7 +3359,8 @@
    "text_hash": "sha256:c0e99261fa10bc4a4d21399e54595dd2843eaac848e713ca9e83c68101f1b976",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 23
   },
@@ -3176,7 +3377,8 @@
    "text_hash": "sha256:e3a0649feb0f38b3e250452b2571e1f90c0d8baa2644db36afb2aab2ca027894",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 49
   },
@@ -3193,7 +3395,8 @@
    "text_hash": "sha256:3efc2a4bcc950a93ac212cc7d713c803dee437a8e7ae822a70b65c9e439596f4",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 27
   },
@@ -3210,7 +3413,8 @@
    "text_hash": "sha256:0b9f24d250e59952dea77e6678bf080069137bedcd7bb53438fcf8a5c16d147d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 239
   },
@@ -3227,7 +3431,8 @@
    "text_hash": "sha256:b04386610d0ac7f69c0daf6b8a53786bd05bb49ea684cef835be8e9eb74a755b",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 13
   },
@@ -3244,7 +3449,8 @@
    "text_hash": "sha256:24355b43819bfa735f02f12d11317f4edadb9c6b05dc1eb0241fcf442a09353e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 124
   },
@@ -3261,7 +3467,8 @@
    "text_hash": "sha256:cd6bce8f1ccc65ec79598ef7b690637ca44d831696acd297fac5a5b523f57a60",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 74
   },
@@ -3278,7 +3485,8 @@
    "text_hash": "sha256:7db4250fcee2833a9b42151ec30dd40f37b95fe3b965b8b8e74934d254ba63de",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 75
   },
@@ -3295,7 +3503,8 @@
    "text_hash": "sha256:fa8262c95ffb0bdac59c9425d2c0ffce6009f3267d6796d6f1172a54c324220c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 203
   },
@@ -3312,7 +3521,8 @@
    "text_hash": "sha256:ece1c6d2ec63436488ad7d3815227fa93399d73ec93c79a2316443937d6ff329",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 107
   },
@@ -3329,7 +3539,8 @@
    "text_hash": "sha256:a6b7d29f51fe7ed9e48773ad2b9f177c741fca8d85f9d3e5d8b9a3d541183d90",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 113
   },
@@ -3346,7 +3557,8 @@
    "text_hash": "sha256:7549356ae6fa4deab41dce25523770cc96ec5e61fa4ef90c8a09049273bf516d",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 43
   },
@@ -3363,7 +3575,8 @@
    "text_hash": "sha256:90603cd095a3d4f41669ca6b04b531eaace4c6ebedc3c4811797bfd55f5c2ec0",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 29
   },
@@ -3380,7 +3593,8 @@
    "text_hash": "sha256:b6aa91291e0d06946393e6e00d9988ab3923d7df58f1f7e67915fdc424ef16c8",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 94
   },
@@ -3397,7 +3611,8 @@
    "text_hash": "sha256:33fb9f86056c05abfe73f8ceaa5c234643d6dba22eb7091a50d17bf8f7ba3e60",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 170
   },
@@ -3414,7 +3629,8 @@
    "text_hash": "sha256:8a6dbec42dad84f131b279fdd7e074ac250104ad6d6236fd834ccd4ae7df3790",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 35
   },
@@ -3431,7 +3647,8 @@
    "text_hash": "sha256:50a01b08bdda1cd36a0f5635a73bf08ac08efbdab68a678a9ee9d2cd70f49735",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 80
   },
@@ -3448,7 +3665,8 @@
    "text_hash": "sha256:4c2b0d67dde07814c212ec4a4b9b23e87e1c936894c4cf43904d6db00e12bbb3",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 364
   },
@@ -3465,7 +3683,8 @@
    "text_hash": "sha256:66c8155f88f07e30b03d0a2d6a144b6e444f64221b60d6ec9327a11a31805a7a",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 307
   },
@@ -3482,7 +3701,8 @@
    "text_hash": "sha256:bf8020f831e7509e56c14421624ba25f7e91033a4240dabfe39e0e2821cbaecc",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 498
   },
@@ -3499,7 +3719,8 @@
    "text_hash": "sha256:17752389e081394dd00d3b48f2b1ab8345ecc0664b6b332decd3b2f146bbf2cc",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 224
   },
@@ -3516,7 +3737,8 @@
    "text_hash": "sha256:6834438b000c5b3d6a9a79157ef1e5c9eabe5b86ec219adfabb1df46e362c04d",
    "posture": {
     "state": "no_post",
-    "sentence": "Sweden serves as the US protecting power in North Korea through its Embassy in Pyongyang and provides limited consular services to US citizens."
+    "sentence": "Sweden serves as the US protecting power in North Korea through its Embassy in Pyongyang and provides limited consular services to US citizens.",
+    "effective": null
    },
    "words": 227
   },
@@ -3533,7 +3755,8 @@
    "text_hash": "sha256:b97de44f9a22b4ea80bb543ea5095aff60b184870b34060ec536236c6169bfbf",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 53
   },
@@ -3550,7 +3773,8 @@
    "text_hash": "sha256:c34e6d12f40771b1f99890aca9868aa68fc3596a2192a9fe2fdb93b15e0b8b80",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 107
   },
@@ -3567,7 +3791,8 @@
    "text_hash": "sha256:6e7252a676c6c7e3dd40d639ae61d0224d3ee2d3a82be328a117a5cc74b293ba",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 24
   },
@@ -3584,7 +3809,8 @@
    "text_hash": "sha256:5f6107e19b8f2a74cf188d03dd18086de23838a1ea239fa30a866991a4ebddb3",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 36
   },
@@ -3601,7 +3827,8 @@
    "text_hash": "sha256:41d386392d1ee05ad8951153050270b98b379d2cbed484e45826847f6a890623",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 55
   },
@@ -3618,7 +3845,8 @@
    "text_hash": "sha256:4f91caaf75732dbda730bfd0442c19ee16c57cedaa2fe7ac233e4381ebf4b37e",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 20
   },
@@ -3635,7 +3863,8 @@
    "text_hash": "sha256:114aa5acdb74f9c9598df1c4aebf91a75b17d7b0bfa0277d849f23528c32306c",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 18
   },
@@ -3652,7 +3881,8 @@
    "text_hash": "sha256:85176c836a2df69a12f83c02a50a8895a4066a757e190cf4726a852de4aa29c9",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 75
   },
@@ -3669,7 +3899,8 @@
    "text_hash": "sha256:e2ff93682fcc8b8f2e2c05805debac972839be672db8dd48e4af030e9573a4ed",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 119
   },
@@ -3686,7 +3917,8 @@
    "text_hash": "sha256:d526e6fd182901d6106a5ea2c6ace8152c95c6e29acd7601e721feede80b0432",
    "posture": {
     "state": "normal",
-    "sentence": null
+    "sentence": null,
+    "effective": null
    },
    "words": 23
   }

@@ -437,7 +437,7 @@ class NetherlandsFeed(unittest.TestCase):
         self.assertEqual((items["cordon:netherlands:UKR"]["title"], items["cordon:netherlands:UKR"]["tier"]),
                          ("The Netherlands' advice for Ukraine: Red: do not travel", "routine"))
         self.assertIn("other colours apply in some areas", items["cordon:netherlands:ZMB"]["title"])
-        self.assertEqual(items["cordon:netherlands:ZMB"]["signal"], {"name": "Netherlands colour code 1-4", "value": 3, "unit": "colour 1-4"})
+        self.assertEqual(items["cordon:netherlands:ZMB"]["signal"], {"name": "Netherlands colour code 1-4", "value": 3, "unit": "colour 1-4", "tail": "high"})
         ml = items["cordon:netherlands:MLI"]
         self.assertEqual((ml["tier"], ml["last_change"], ml["measures"]["from_colour"]), ("anomaly", "raised", "orange"))
         self.assertEqual(items["cordon:netherlands:BQ-SA"]["tier"], "anomaly")

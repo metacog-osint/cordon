@@ -8,12 +8,12 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from . import (airports, canada, cdc, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, rev21,
-               safetravel, tfr)
+               safetravel, tfr, tfrsig)
 from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
-from tic_doctrine import CONTRACT, CONTRACT_REV, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
+from tic_doctrine import CONTRACT, CONTRACT_REV, CONTRACT_REV_LATEST, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
 
 SITE = "https://cordon.theintelligence.company/"
-METHOD = "cordon-feed-1.2"
+METHOD = "cordon-feed-1.3"
 RECENT_DAYS = 30
 STALE_HOURS = 48  # a source with no good fetch for this long is stale, whatever it last said
 NEW_HOURS = 72  # a navigational warning issued within this long is new
@@ -172,6 +172,35 @@ def _base(fetched: str) -> dict:
 def recent_changes(now: datetime) -> list[dict]:
     cutoff = (now - timedelta(days=RECENT_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return [c for c in read_jsonl("changes.jsonl") if c.get("at", "") >= cutoff]
+
+
+def status_began(posture: dict, now: datetime) -> str | None:
+    """The day an embassy's status took effect, as midnight UTC, when State's sentence names a day in the last
+    RECENT_DAYS; None for an older, coarser, missing or future date."""
+    e = posture.get("effective") or {}
+    if e.get("precision") != "day":
+        return None
+    first = (now - timedelta(days=RECENT_DAYS)).strftime("%Y-%m-%d")
+    return rev21.day(e["date"]) if first <= e["date"] <= now.strftime("%Y-%m-%d") else None
+
+
+def czib_alerts(bulletins: list[dict], changes: list[dict], now: datetime) -> dict:
+    """{bulletin id: (why, when)} for bulletins new, reinstated or strengthened in the last RECENT_DAYS. A bulletin is
+    new by EASA's own issue date, so one Cordon first reads late counts and an old one listed again does not. A
+    renewal, a later validity date or a revised description is none of these."""
+    first = (now - timedelta(days=RECENT_DAYS)).strftime("%Y-%m-%d")
+    today = now.strftime("%Y-%m-%d")
+    out = {b["id"]: ("new", rev21.day(b["issued"])) for b in bulletins
+           if b.get("issued") and first <= b["issued"] <= today}
+    stance = {b["id"]: easa.stance(b.get("recommendation")) for b in bulletins}
+    for c in changes:
+        if c.get("lane") != "easa":
+            continue
+        if c.get("kind") == "status" and c.get("to") == "active":
+            out[c["id"]] = ("reinstated", c["at"])
+        elif c.get("kind") == "strengthened" and stance.get(c["id"]) == "do_not_operate":  # not since relaxed
+            out[c["id"]] = ("strengthened", c["at"])
+    return out
 
 
 def faa_items(nas: dict, state: str, now: datetime, counts_rows: list[dict]) -> list[dict]:
@@ -596,10 +625,13 @@ def tfr_items(data: dict, now: datetime) -> tuple[list[dict], dict]:
         is_new = bool(issued and issued >= new_from)
         imp = tfr.impact(r) if g else {}
         again = tfr.reissue(nid, r, data.get("tfrs") or {}, data.get("gone") or {}) if is_new and g else None
+        sig = tfrsig.assess(r, again)
         fresh = is_new and not (again and not again["enlarged"])
         # New, not a plain re-issue, not statutory, and of some impact (a high one for VIP TFRs); see tfr.impact.
         alert = (fresh and not d.get("statutory") and imp.get("impact") in ("moderate", "high")
                  and (r["type"] in tfr.NEW_ALERT or (r["type"] in tfr.IMPACT_ALERT and imp.get("impact") == "high")))
+        # Or newly issued for a hazard to the people nearby, whatever it does to air traffic; see tfrsig.stands_out.
+        alert = alert or tfrsig.stands_out(sig, fresh)
         page = tfr.PAGE_URL.format(id=tfr.file_id(nid))
         props = {**_base(fetched), "id": f"cordon:tfr:{nid.replace('/', '-')}", "title": title,
                  "tier": "anomaly" if alert else "routine", "data_as_of": issued or fetched,
@@ -612,7 +644,8 @@ def tfr_items(data: dict, now: datetime) -> tuple[list[dict], dict]:
                               **{k: r[k] for k in ("facility", "state", "description", "created") if r.get(k)},
                               **{k: d[k] for k in ("effective", "issued", "regulation", "purpose", "floor", "ceiling",
                                                    "statutory") if d.get(k)},
-                              **({"text": tfr.display_text(d["text"])} if d.get("text") else {}), **imp}}
+                              **({"text": tfr.display_text(d["text"])} if d.get("text") else {}), **imp,
+                              **({"significance": sig} if sig else {})}}
         if again:
             props["measures"]["reissue_of"] = again["of"]
             props["measures"]["enlarged"] = again["enlarged"]
@@ -714,53 +747,77 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
                                            "type": "fixed", "version": "1"},
                           "measures": {**props["measures"], "changed_at": ch["at"], "from_level": ch["from"]}})
             rev21.stamp(props, rev21.moved(ch["from"], r["level"]), ch["at"])
+            if r["level"] == 4 and (ch["from"] or 4) < 4:
+                props.update({"warning_problem_id": "CD-WP-1", "indicator_id": "CD-IND-2",
+                              "hypothesis_id": "CD-WP-1-H1", "direction": "neutral", "indicator_state": "present"})
         rev21.event(props, to_utc(r.get("updated")))  # the date the advisory took effect
         rev21.signal(props, "State Dept advisory level 1-4", r["level"], "level 1-4")
         feats.append(_place({"type": "Feature", "geometry": _pt(key, r["iso"]), "properties": props}, r["link"]))
         if r["posture"]["state"] not in ("normal", "no_post"):
             pc = last_posture.get(key)
+            began = status_began(r["posture"], now)  # State's own date: Cordon need not have seen the change
+            eff = r["posture"].get("effective")
             word = POSTURE_WORDS[r["posture"]["state"]]
             pp = {**_base(fetched), "id": f"cordon:posture:{key}", "title": f"{r['name']}: US embassy on {word}"
                   if r["posture"]["state"] != "suspended_operations" else f"{r['name']}: US embassy has suspended operations",
-                  "tier": "anomaly" if pc else "routine", "data_as_of": to_utc(r.get("updated")) or fetched,
+                  "tier": "anomaly" if (pc or began) else "routine", "data_as_of": to_utc(r.get("updated")) or fetched,
                   "countries": [r["iso"]] if r["iso"] else [],
                   "response_stage": f"state_post_posture:{r['posture']['state']}", "precision_class": "country",
                   "requirement_ids": ["CD-PIR-2"], "ie_aspect": ["informational"], "pmesii_pt": ["political"],
                   "ascope": ["organizations"], "sources": [{**STATE_SRC, "url": r["link"], "accessed_at": fetched}],
                   "link": r["link"], "measures": {"sentence": r["posture"]["sentence"],
                                                   "read_from_text": True, "needs_review": bool(pc)}}
-            if pc:
+            if eff:
+                pp["measures"].update({"effective_date": eff["date"], "effective_precision": eff["precision"]})
+            if pc or began:
                 pp["baseline_ref"] = {"id": "previous-post-posture", "window": "the post's previous status",
                                       "type": "fixed", "version": "1"}
                 pp["warning_problem_id"] = "CD-WP-1"
                 pp.update({"indicator_id": "CD-IND-1", "hypothesis_id": "CD-WP-1-H1", "direction": "neutral",
                            "indicator_state": "present"})
                 # normal < authorized departure < ordered departure < suspended operations
-                rev21.stamp(pp, rev21.moved(rev21.POSTURE_RANK.get(pc.get("from")),
-                                            rev21.POSTURE_RANK.get(r["posture"]["state"])), pc["at"])
-            rev21.event(pp, to_utc(r.get("updated")))
+                # (the status before a dated one that Cordon did not see begin is unknown: "changed")
+                rev21.stamp(pp, rev21.moved(rev21.POSTURE_RANK.get((pc or {}).get("from")),
+                                            rev21.POSTURE_RANK.get(r["posture"]["state"])), pc["at"] if pc else began)
+            # When the status took effect, where the sentence gives a day or a month. State's "updated" stamp is the
+            # advisory's (Yemen's 2015 suspension carries an October 2026 one), so it never stands in for it.
+            if eff and eff["precision"] in ("day", "month"):
+                rev21.event(pp, rev21.day(eff["date"] if eff["precision"] == "day" else f"{eff['date']}-01"),
+                            precision=eff["precision"])
             feats.append(_place({"type": "Feature", "geometry": _pt(key, r["iso"]), "properties": pp}, r["link"]))
 
     cz_fetched = czibs.get("fetched_at") or fetched
-    czib_revised = {c["id"]: c for c in changes if c.get("lane") == "easa" and c.get("kind") in ("new", "revised", "status")}
+    czib_revised = {c["id"]: c for c in changes if c.get("lane") == "easa" and c.get("kind") in ("new", "revised", "status", "strengthened")}
+    cz_alerts = czib_alerts(czibs.get("bulletins") or [], changes, now)
     for b in czibs.get("bulletins") or []:
         if not easa.in_force(b, now.strftime("%Y-%m-%d")):
             continue  # withdrawn, or past its own validity day with no renewal (the health detail counts those)
         pts = [p["coordinates"] for p in (point(c) for c in b["countries"]) if p]
         props = {**_base(cz_fetched), "id": f"cordon:czib:{b['id']}", "title": f"EASA {b['number']}: {b['subject']}",
-                 "tier": "routine", "data_as_of": f"{b['issued']}T00:00:00Z" if b.get("issued") else cz_fetched,
+                 "tier": "anomaly" if b["id"] in cz_alerts else "routine",
+                 "data_as_of": f"{b['issued']}T00:00:00Z" if b.get("issued") else cz_fetched,
                  "valid_until": f"{b['valid_until']}T23:59:00Z" if b.get("valid_until") else None,
                  "countries": b["countries"], "response_stage": "easa_czib:active", "precision_class": "country",
                  "ncf": ["transport_by_air"], "sector": vocab.derive_sectors(["transport_by_air"]),
                  "requirement_ids": ["CD-PIR-3"], "ie_aspect": ["physical"], "pmesii_pt": ["military", "infrastructure"],
                  "ascope": ["areas"], "sources": [{**EASA_SRC, "accessed_at": cz_fetched}],
-                 "measures": {"airspace": b["airspace"], "recommendation": b["recommendation"], "revision": b["revision"]}}
+                 "measures": {"airspace": b["airspace"], "recommendation": b["recommendation"], "revision": b["revision"],
+                              "stance": easa.stance(b["recommendation"])}}
         if not props["valid_until"]:
             props.pop("valid_until")
         rev21.event(props, rev21.day(b.get("issued")), rev21.day(b.get("valid_until")), "day")
         rv = czib_revised.get(b["id"])
         if rv:
             rev21.stamp(props, "new" if rv["kind"] == "new" else "changed", rv["at"])  # Cordon's record of it
+        if b["id"] in cz_alerts:
+            why, at = cz_alerts[b["id"]]
+            props["measures"]["alert_reason"] = why
+            props["baseline_ref"] = {"id": "easa-bulletins-before", "type": "fixed", "version": "1",
+                                     "window": f"EASA's bulletins {RECENT_DAYS} days earlier"}
+            props.update({"warning_problem_id": "CD-WP-1", "indicator_id": "CD-IND-3", "hypothesis_id": "CD-WP-1-H1",
+                          "direction": "supports", "indicator_state": "present"})
+            if why == "strengthened" or not rv:
+                rev21.stamp(props, {"new": "new", "strengthened": "raised"}.get(why, "changed"), at)
         geom = {"type": "MultiPoint", "coordinates": pts} if len(pts) > 1 else ({"type": "Point", "coordinates": pts[0]}
                                                                                 if pts else None)
         if geom is None:
@@ -818,8 +875,8 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
         if is_new:
             rev21.stamp(props, "new", issued)
         if w["category"] == "security":
-            # NGA relays an incident others report: one origin, corroboration left to COP (18 Nov 2026).
-            props["corroboration"] = rev21.corroboration("reported", None, None, issued or nv_fetched)
+            # NGA relays an incident others report: one origin, verification left to COP (18 Nov 2026).
+            props["corroboration"] = rev21.corroboration("lead", None, None, issued or nv_fetched)
         if w["id"] in leads:
             props["measures"]["rebroadcasts"] = [{**r, "id": f"cordon:navwarn:{r['id']}"} for r in leads[w["id"]]]
             props["title"] += " (also " + ", ".join(r["number"] for r in leads[w["id"]]) + ")"
@@ -864,7 +921,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
             rev21.stamp(props, "changed" if earlier else "new", pub)
             # The embassy speaks within its own remit: one official origin (D11).
             first = min([pub] + [e.get("published_at") for e in earlier if e.get("published_at")]) if pub else None
-            props["corroboration"] = rev21.corroboration("corroborated", "official", src["id"], first or al_fetched)
+            props["corroboration"] = rev21.corroboration("verified", "official", src["id"], first or al_fetched)
             feats.append({"type": "Feature", "geometry": point(iso), "properties": props})
 
     if nas is not None:
@@ -956,7 +1013,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
         from . import dropped as dropped_store
         dropped_store.append(dropped_log, dropped, {f["properties"]["id"]: f for f in feats},
                              now.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    return {"type": "FeatureCollection", "contract": CONTRACT, "contract_rev": CONTRACT_REV, "kit": KIT,
+    return {"type": "FeatureCollection", "contract": CONTRACT, "contract_rev": CONTRACT_REV_LATEST, "kit": KIT,
             "program": "cordon", "generated_at": stamp,
             "licence": "Cordon code GNU AGPL-3.0; State Department, NGA and FAA content US public domain; EASA content with "
                        "acknowledgement; UK FCDO content under the Open Government Licence v3.0; Government of Canada "

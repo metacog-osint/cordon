@@ -10,7 +10,8 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   places. State's dates do not move when the text changes, so a revision is found by hashing the text.
 - **Departure status** (authorized or ordered departure, suspended operations): there is no field, so Cordon reads it
   from the advisory text with a phrase set. "Suspended operations" counts only when the sentence names the embassy.
-  Every change is flagged for a person to review before it counts.
+  Every change is flagged for a person to review. The date the sentence gives for the status is kept as exactly as it
+  is given (`measures.effective_date`, with `effective_precision` day, month or year).
 - **US embassy alerts**, from each post's RSS feed, for every level 3 and 4 country plus a fixed list.
 - **EASA Conflict Zone Information Bulletins**: number, revision, status and validity date. A bulletin EASA still
   lists as active after its validity date, neither renewed nor withdrawn, is not shown as in force; the source's
@@ -85,7 +86,12 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
 
 ## Anomaly versus warning
 Everything Cordon publishes is a measurement of what an authority said (kind observation). A level change or a
-departure order in the last 30 days is an anomaly against the previous value. So is a navigational warning of a
+departure order in the last 30 days is an anomaly against the previous value; an embassy status also counts from the
+day State's own sentence gives, so an order issued before Cordon's first read of it is not missed. An EASA bulletin is
+an anomaly for 30 days when it is new by its issue date, when EASA reinstates it, or when its recommendation moves from
+caution to do not operate (`measures.alert_reason`). Renewals and reworded bulletins stay routine, and so does a ban
+widened to more airspace or more levels: Cordon reads only whether a bulletin says not to operate at all
+(`measures.stance`), so a widened ban shows as `changed`. A navigational warning is an anomaly too when it is of a
 security incident, mines, piracy, GNSS interference, a launch or a military exercise issued in the last 72 hours,
 against the warnings in force
 before it; every other warning is routine, and each says whether it is new. An FAA ground stop is an anomaly when
@@ -177,7 +183,7 @@ US state they are in (kit 0.5.7): the FAA's state field for a TFR, else the stat
 Natural Earth's 1:10m outlines (right to about 1 km at a state line). An item placed at a country's label point gets
 none, so a notice for the whole country is never read as one for Kansas.
 
-## Feed contract revision 2.1 (method `cordon-feed-1.2`, 18 Nov 2026)
+## Feed contract revision 2.1 (from method `cordon-feed-1.2`, 18 Nov 2026)
 The feed states `contract_rev: "2.1"` and the kit it was built with (0.6.2), and each item carries the revision's
 fields (`cordon/rev21.py`):
 
@@ -199,7 +205,12 @@ fields (`cordon/rev21.py`):
   advice page, its date of effect; a CDC notice, a New Zealand page and an EASA bulletin, the day only; a TFR, its
   effective and expiry times; an FAA program, its start and end; a navigational warning, the windows in its own words
   (the launch-window reader, used on every category), else from issue to NGA's cancel time; an alert, its post time.
-  The FAA's prohibitions page gives no dates, so those items have none.
+  The FAA's prohibitions page gives no dates, so those items have none. An embassy's status, the day or month State's
+  sentence gives for it (method 1.3); none when it gives only a year or no date, because the advisory's own update
+  stamp is not the status's.
+- **Indicators** (method 1.3): an embassy status change carries CD-IND-1, an advisory raised to level 4 CD-IND-2, and a
+  new, reinstated or strengthened EASA bulletin CD-IND-3. CD-IND-4 (military, launch or mine warnings to mariners) is
+  registered but not stated on items: NGA warnings name no country, and the warning problem is kept per country.
 - **Place basis**: `subject` for advisories and advice (about the country wherever you are), `location` for TFRs,
   FAA programs and prohibitions, CDC notices, EASA bulletins and embassy alerts. **Sea areas** from the geometry and
   the kit's gazetteer (Natural Earth names no Strait of Hormuz: those warnings fall in the Persian Gulf or the Gulf of
@@ -207,15 +218,34 @@ fields (`cordon/rev21.py`):
 - **Signal**: the level on its own ladder, named with the ladder ("State Dept advisory level 1-4", "Canada risk level
   0-3", "NZ SafeTravel level 1-4", "CDC travel notice level 1-4"), so the ladders never share one scale. NGA and TFR
   anomalies rest on a new warning of a category, not a number, and carry none.
-- **Corroboration** (kit D11): an embassy alert is its issuer speaking within its remit, `corroborated` on one
-  official origin; an NGA security warning relays an incident others report, `reported` on one origin, and its
-  corroboration is left to COP (18 Nov 2026). Advisories, levels and TFRs are notices, not event reports, and
+- **Corroboration** (kit D11): an embassy alert is its issuer speaking within its remit, `verified` on one
+  official origin; an NGA security warning relays an incident others report, a `lead` on one origin, and its
+  verification is left to COP (18 Nov 2026). Advisories, levels and TFRs are notices, not event reports, and
   carry none.
 - **Grades**: every source is A2, a reliable source that nothing else has confirmed (kit 0.6.2: credibility 1 needs a
   second independence group).
 - **Times**: every item's `published_at` and the feed's `generated_at` are the build time, and the history step runs at
   that time, so no change it records is later than publication. Each source keeps the time it was read
   (`accessed_at`); each health lane gives the newest item it holds (`data_as_of`; NGA, its newest warning).
+
+## Significance of FAA flight restrictions (`tic-significance-0.1`, first part)
+
+`impact` measures what a TFR does to air traffic. `measures.significance` is about the event behind it: its cause, from
+the regulation the FAA cites and then the notice's own words, and a tier. Code: `cordon/tfrsig.py`.
+
+- **Cause:** the legal basis sets the group (91.137(a)(1) a hazard to people, 91.137(a)(2) and (a)(3) disaster response,
+  99.7 security, 91.141 VIP, 91.145 public events). A word names the cause inside that group and never moves it to
+  another. Space operations are Launch's and carry no significance here.
+- **Tier:** `notable` when the notice names a hazard to people (a detonation, a toxic release, an eruption) or a re-issue
+  is larger than the one before it. The legal basis alone is not enough, and planned work (mine blasting, avalanche
+  control, gas venting) stays routine.
+- **Rarity is not measured yet.** The rule needs 90 days of history for a place; Cordon's TFR history starts 14 Nov 2026.
+  No TFR can read `significant` until then.
+- **In the feed:** a newly issued TFR that is notable for a hazard to people is an `anomaly`, whatever its impact on air
+  traffic. Plain re-issues are not.
+- **Replay, 14 Nov to 14 Dec 2026:** 8 of the 261 TFRs listed became anomalies on their cause, beside
+  55 on their impact. Two of the 8 are the controlled detonation at Middletown, Iowa (6/8596 and 6/9186), which
+  `impact` alone rated low.
 
 ## Significance of international NOTAMs (`tic-significance-0.1`, draft)
 Cordon ranks the international NOTAMs it reads through the FAA's NMS-API by the event behind them, not their shape,

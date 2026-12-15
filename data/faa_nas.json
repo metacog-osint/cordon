@@ -3,18 +3,33 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "MCO",
-   "airport_name": "Orlando International",
-   "start": "2026-12-14T13:22:00Z",
-   "end": "2026-12-15T00:59:00Z",
-   "updated": "2026-12-14T13:53:23Z",
+   "airport": "JFK",
+   "airport_name": "John F Kennedy International",
+   "start": "2026-12-14T23:33:00Z",
+   "end": "2026-12-15T05:59:00Z",
+   "updated": "2026-12-14T23:37:33Z",
    "reason": "thunderstorms",
-   "center": "ZMA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=38&adv_date=12142026&facId=MCO&title=ATCSCC ADVZY 038 MCO/ZJX 12/14/2026 CDM GROUND DELAY PROGRAM&titleDate=12/14/2026",
-   "included_facilities": 19,
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=107&adv_date=12142026&facId=JFK&title=ATCSCC ADVZY 107 JFK/ZNY 12/14/2026 CDM GROUND DELAY PROGRAM&titleDate=12/14/2026",
+   "included_facilities": 26,
    "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 110.0,
-   "max_delay_min": 212.0
+   "avg_delay_min": 102.0,
+   "max_delay_min": 203.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "LGA",
+   "airport_name": "La Guardia",
+   "start": "2026-12-14T23:16:00Z",
+   "end": "2026-12-15T05:59:00Z",
+   "updated": "2026-12-14T23:19:33Z",
+   "reason": "thunderstorms",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=104&adv_date=12142026&facId=LGA&title=ATCSCC ADVZY 104 LGA/ZNY 12/14/2026 CDM GROUND DELAY PROGRAM&titleDate=12/14/2026",
+   "included_facilities": 26,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 61.0,
+   "max_delay_min": 149.0
   }
  ],
  "airports": {

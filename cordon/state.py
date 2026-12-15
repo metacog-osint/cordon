@@ -8,6 +8,7 @@ wording varies (Saudi Arabia, 23 Oct 2026: staff were "ordered ... to leave", no
 import html
 import json
 import re
+from datetime import datetime
 
 from .common import digest, fetch_or_none, fips_to_iso, now_utc
 
@@ -44,13 +45,47 @@ POSTURE = [
 ]
 
 
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
+          "december"]
+_MONTH = "(?P<month>" + "|".join(MONTHS) + ")"
+# "October 23, 2026", "23 October 2026", "April 2023", "in 2021"
+DATE_RE = re.compile(
+    rf"\b(?:{_MONTH}\s+(?:(?P<day>\d{{1,2}})(?:st|nd|rd|th)?,?\s+)?(?P<year>(?:19|20)\d\d)"
+    rf"|(?P<day2>\d{{1,2}})\s+{_MONTH.replace('month', 'month2')},?\s+(?P<year2>(?:19|20)\d\d)"
+    r"|(?:in|since)\s+(?P<year3>(?:19|20)\d\d))\b", re.I)
+
+
 def plain(html_text: str) -> str:
     t = re.sub(r"<[^>]+>", " ", html_text or "")
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 
+def effective_of(sentence: str, at: int = 0) -> dict | None:
+    """{'date', 'precision'}: when the sentence says the status took effect, as exactly as it says ("2026-10-23" day,
+    "2023-04" month, "2021" year), or None. With several dates, the last one before the status wording (position `at`),
+    else the first after it: "Following the attack of March 3, 2026, on March 5, 2026, the Department ordered ..."."""
+    dates = []
+    for m in DATE_RE.finditer(sentence or ""):
+        g = m.groupdict()
+        year, month, day = g["year"] or g["year2"] or g["year3"], g["month"] or g["month2"], g["day"] or g["day2"]
+        if not month:
+            got = {"date": year, "precision": "year"}
+        elif not day:
+            got = {"date": f"{year}-{MONTHS.index(month.lower()) + 1:02d}", "precision": "month"}
+        else:
+            try:
+                got = {"date": datetime(int(year), MONTHS.index(month.lower()) + 1, int(day)).strftime("%Y-%m-%d"),
+                       "precision": "day"}
+            except ValueError:  # not a day of the calendar
+                continue
+        dates.append((m.start(), got))
+    before = [d for pos, d in dates if pos < at]
+    return before[-1] if before else (dates[0][1] if dates else None)
+
+
 def posture_of(text: str) -> dict:
-    """{'state', 'sentence'} from the advisory text; 'normal' when no departure phrase matches.
+    """{'state', 'sentence', 'effective'} from the advisory text; 'normal' when no departure phrase matches.
+    'effective' is the date that sentence gives for the status (effective_of), None when it gives none.
 
     "U.S." becomes "US" first so sentences split on real full stops. Suspended operations counts only when the
     sentence names the embassy (Russia's text says its consulates suspended operations; the embassy still runs).
@@ -63,8 +98,10 @@ def posture_of(text: str) -> dict:
             sentence = t[start:end + 1 if end > 0 else None].strip()
             if state == "suspended_operations" and not re.search(r"\bEmbassy\b", sentence):
                 continue
-            return {"state": state, "sentence": sentence[:400]}
-    return {"state": "normal", "sentence": None}
+            lead = len(t[start:]) - len(t[start:].lstrip())
+            return {"state": state, "sentence": sentence[:400],
+                    "effective": effective_of(sentence, m.start() - start - lead) if state != "no_post" else None}
+    return {"state": "normal", "sentence": None, "effective": None}
 
 
 def parse(items: list[dict]) -> dict:

@@ -27,6 +27,8 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><p class="wrap">This page needs JavaScript to draw its map and lists.</p></noscript>
 <header class="top">
   <div class="wrap top-row">
     <div class="brand"><strong>Cordon</strong><a class="tic-layer" href="https://theintelligence.company/#layers">Air layer</a><span class="muted">The Intelligence Company</span></div>
@@ -38,12 +40,11 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <section class="hero">
     <h1>Where governments and aviation and maritime authorities are warning people away.</h1>
-    <p class="lede" id="lede">US travel advisories and embassy departure status, the UK's, Canada's, New Zealand's, Japan's and the Netherlands' travel advice, CDC travel health notices, European
-      aviation conflict-zone bulletins, the FAA's flight prohibitions and advisories for foreign airspace, US navigational warnings to mariners, and the FAA's ground stops, ground delay
-      programs, airport closures and temporary flight restrictions, collected every hour from the issuing authorities.</p>
+    <p class="lede" id="lede">Travel advice, health notices, airspace restrictions and warnings to mariners, collected every hour
+      from the authorities that issue them. <a href="#health-h">All sources</a></p>
     <p class="caveat">Cordon repeats what authorities have published; it is not official travel, flight or sea safety advice. <a href="https://github.com/metacog-osint/cordon/blob/main/doctrine/method.md" rel="noopener">How Cordon reads them</a>.</p>
     <details class="terms">
       <summary>Terms on this page</summary>
@@ -63,6 +64,10 @@
       </dl>
     </details>
     <p class="tic-reading" id="reading" aria-live="polite"></p>
+    <div class="dest-pick">
+      <label for="dest-quick">Check a destination</label>
+      <select id="dest-quick"><option value="">Choose a destination</option></select>
+    </div>
     <div class="tiles tic-tiles" id="tiles"></div>
   </section>
 
@@ -79,7 +84,8 @@
       </fieldset>
       <div class="legend" id="legend"></div>
     </div>
-    <div id="map" role="region" aria-label="Map of advisories, bulletins and warnings"></div>
+    <div class="regions" id="regions" role="group" aria-label="Show on the map"></div>
+    <div id="map" data-sitecheck=".leaflet-container" role="region" aria-label="Map of advisories, bulletins and warnings"></div>
     <p id="area-note" class="muted small" aria-live="polite"></p>
   </section>
 
@@ -107,7 +113,7 @@
       <section class="card" id="dest-related" hidden></section>
       <section class="card" aria-labelledby="posture-h">
         <h2 id="posture-h">US embassy departure status</h2>
-        <p class="muted small">Read from each advisory's text (State publishes no field for it); every change is reviewed by a person.</p>
+        <p class="muted small">Newest first. Status and date are read from each advisory's text (State publishes no field for them); every change Cordon sees goes to a person for review.</p>
         <div id="posture"></div>
       </section>
       <details class="fold-lists" id="travel-lists">
