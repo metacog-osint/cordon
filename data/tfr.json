@@ -7481,6 +7481,7 @@
    "description": "ATIGUN PASS, AK, Tuesday, December 15, 2026 through Wednesday, December 16, 2026 UTC",
    "created": "12/15/2026",
    "first_seen": "2026-12-15T19:10:33Z",
+   "subject": "6/3372",
    "detail": {
     "name": "6/3372",
     "issued": "2026-12-15T18:40:13Z",
@@ -7648,8 +7649,185 @@
       ]
      ]
     }
+   }
+  },
+  "6/3373": {
+   "notam_id": "6/3373",
+   "type": "HAZARDS",
+   "facility": "ZMP",
+   "state": "MN",
+   "description": "HIBBING, MN, Wednesday, December 16, 2026 UTC",
+   "created": "12/15/2026",
+   "first_seen": "2026-12-15T19:40:43Z",
+   "detail": {
+    "name": "6/3373",
+    "issued": "2026-12-15T19:10:02Z",
+    "effective": "2026-12-16T16:00:00Z",
+    "expires": "2026-12-16T18:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "HIBBING",
+    "floor": "surface",
+    "ceiling": "4500 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/3373 ZMP MN..AIRSPACE HIBBING, MN..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) BLASTING WI AN AREA DEFINED AS 2NM RADIUS OF 472746N0925751W (HIB311014.3) SFC-4500FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF HIBBING TACONITE COMPANY ARE AUTH IN THE AIRSPACE. HIBBING TACONITE COMPANY, MINE DISPATCH TEL 218-262-5940 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. 2612161600-2612161800",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -92.96417,
+        47.49609
+       ],
+       [
+        -92.95563,
+        47.49559
+       ],
+       [
+        -92.94735,
+        47.49408
+       ],
+       [
+        -92.93959,
+        47.49163
+       ],
+       [
+        -92.93257,
+        47.48829
+       ],
+       [
+        -92.92652,
+        47.48419
+       ],
+       [
+        -92.92161,
+        47.47943
+       ],
+       [
+        -92.91799,
+        47.47416
+       ],
+       [
+        -92.91578,
+        47.46855
+       ],
+       [
+        -92.91504,
+        47.46277
+       ],
+       [
+        -92.91579,
+        47.45698
+       ],
+       [
+        -92.91801,
+        47.45137
+       ],
+       [
+        -92.92164,
+        47.44611
+       ],
+       [
+        -92.92655,
+        47.44136
+       ],
+       [
+        -92.9326,
+        47.43725
+       ],
+       [
+        -92.93962,
+        47.43392
+       ],
+       [
+        -92.94737,
+        47.43147
+       ],
+       [
+        -92.95564,
+        47.42997
+       ],
+       [
+        -92.96417,
+        47.42946
+       ],
+       [
+        -92.97269,
+        47.42997
+       ],
+       [
+        -92.98096,
+        47.43147
+       ],
+       [
+        -92.98872,
+        47.43392
+       ],
+       [
+        -92.99573,
+        47.43725
+       ],
+       [
+        -93.00178,
+        47.44136
+       ],
+       [
+        -93.0067,
+        47.44611
+       ],
+       [
+        -93.01032,
+        47.45137
+       ],
+       [
+        -93.01254,
+        47.45698
+       ],
+       [
+        -93.01329,
+        47.46277
+       ],
+       [
+        -93.01255,
+        47.46855
+       ],
+       [
+        -93.01034,
+        47.47416
+       ],
+       [
+        -93.00673,
+        47.47943
+       ],
+       [
+        -93.00182,
+        47.48419
+       ],
+       [
+        -92.99576,
+        47.48829
+       ],
+       [
+        -92.98874,
+        47.49163
+       ],
+       [
+        -92.98098,
+        47.49408
+       ],
+       [
+        -92.9727,
+        47.49559
+       ],
+       [
+        -92.96417,
+        47.49609
+       ]
+      ]
+     ]
+    }
    },
-   "subject": "6/3372"
+   "subject": "6/3373"
   },
   "6/4116": {
    "notam_id": "6/4116",
@@ -10645,21 +10823,6 @@
    "first_seen": "2026-11-27T19:10:30Z",
    "subject": "6/9880",
    "left_at": "2026-12-01T20:40:34Z"
-  },
-  "6/9929": {
-   "type": "VIP",
-   "state": "AL",
-   "bbox": [
-    -86.8921,
-    33.3798,
-    -86.6544,
-    33.646
-   ],
-   "area_km2": 800.7,
-   "ceiling_ft": 4999,
-   "first_seen": "2026-11-29T16:40:34Z",
-   "subject": "6/9929",
-   "left_at": "2026-12-01T19:10:34Z"
   },
   "6/9950": {
    "type": "SECURITY",
