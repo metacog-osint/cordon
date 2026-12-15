@@ -575,7 +575,7 @@
       return [{ td: h("span", { "class": "lvl lvl-" + a.level }, [a.level]) }, link(a.link, a.name), a.level_text]; })));
 
     var names = { "state-travel-advisories": "State Department travel advisories", "us-embassy-alerts": "US embassy alerts",
-      "easa-czib": "EASA conflict-zone bulletins", "nga-navwarnings": "NGA warnings to mariners",
+      "easa-czib": "EASA conflict-zone bulletins", "easa-sib": "EASA safety information bulletins", "nga-navwarnings": "NGA warnings to mariners",
       "faa-nas-status": "FAA airport status (ground stops, delay programs, closures)",
       "faa-tfr": "FAA temporary flight restrictions",
       "faa-prohibitions-notices": "FAA prohibitions and advisories for foreign airspace", "uk-fcdo-travel-advice": "UK FCDO foreign travel advice",
