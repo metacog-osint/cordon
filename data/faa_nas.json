@@ -3,21 +3,6 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "DCA",
-   "airport_name": "Ronald Reagan Washington National",
-   "start": "2026-12-15T00:45:00Z",
-   "end": "2026-12-15T05:59:00Z",
-   "updated": "2026-12-15T00:43:18Z",
-   "reason": "low ceilings",
-   "center": "ZDC",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=11&adv_date=12152026&facId=DCA&title=ATCSCC ADVZY 011 DCA/ZDC 12/15/2026 CDM GROUND DELAY PROGRAM&titleDate=12/15/2026",
-   "included_facilities": 26,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 112.0,
-   "max_delay_min": 302.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "JFK",
    "airport_name": "John F Kennedy International",
    "start": "2026-12-14T23:33:00Z",
