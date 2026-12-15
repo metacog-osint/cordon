@@ -3,16 +3,6 @@
  "programs": [
   {
    "kind": "closure",
-   "airport": "RDM",
-   "airport_name": "Roberts Field",
-   "start": "2026-12-15T12:48:00Z",
-   "end": "2026-12-15T20:00:00Z",
-   "updated": "2026-12-15T12:52:51Z",
-   "notam": "!RDM 12/050 RDM AD AP CLSD 2612151248-2612152000",
-   "issued": "2026-12-15T12:48:00Z"
-  },
-  {
-   "kind": "closure",
    "airport": "SNA",
    "airport_name": "John Wayne Airport-Orange County",
    "start": "2026-12-15T07:30:00Z",
@@ -20,6 +10,21 @@
    "updated": "2026-12-11T03:41:18Z",
    "notam": "!SNA 12/032 SNA AD AP CLSD DLY 0730-1415 2612150730-2612191415",
    "issued": "2026-12-11T03:38:00Z"
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "SFO",
+   "airport_name": "San Francisco International",
+   "start": "2026-12-15T16:00:00Z",
+   "end": "2026-12-15T21:59:00Z",
+   "updated": "2026-12-15T13:36:21Z",
+   "reason": "low ceilings",
+   "center": "ZOA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=45&adv_date=12152026&facId=SFO&title=ATCSCC ADVZY 045 SFO/ZOA 12/15/2026 CDM GROUND DELAY PROGRAM&titleDate=12/15/2026",
+   "included_facilities": 0,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 81.0,
+   "max_delay_min": 172.0
   }
  ],
  "airports": {
