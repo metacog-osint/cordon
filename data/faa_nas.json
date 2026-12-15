@@ -63,6 +63,20 @@
   },
   {
    "kind": "ground_stop",
+   "airport": "DCA",
+   "airport_name": "Ronald Reagan Washington National",
+   "start": "2026-12-14T23:47:00Z",
+   "end": "2026-12-15T01:00:00Z",
+   "updated": "2026-12-15T00:03:49Z",
+   "reason": "low ceilings",
+   "center": "ZDC",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=2&adv_date=12152026&facId=DCA&title=ATCSCC ADVZY 002 DCA/ZDC 12/15/2026 CDM GROUND STOP&titleDate=12/15/2026",
+   "included_facilities": 13,
+   "included_flights": null,
+   "probability_of_extension": "HIGH"
+  },
+  {
+   "kind": "ground_stop",
    "airport": "EWR",
    "airport_name": "Newark International",
    "start": "2026-12-14T23:00:00Z",
@@ -72,6 +86,20 @@
    "center": "ZNY",
    "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=99&adv_date=12142026&facId=EWR&title=ATCSCC ADVZY 099 EWR/ZNY 12/14/2026 CDM GROUND STOP&titleDate=12/14/2026",
    "included_facilities": 10,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "LGA",
+   "airport_name": "La Guardia",
+   "start": "2026-12-14T23:54:00Z",
+   "end": "2026-12-15T01:00:00Z",
+   "updated": "2026-12-15T00:05:45Z",
+   "reason": "wind",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=3&adv_date=12152026&facId=LGA&title=ATCSCC ADVZY 003 LGA/ZNY 12/15/2026 CDM GROUND STOP&titleDate=12/15/2026",
+   "included_facilities": 1,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
   }
