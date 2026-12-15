@@ -90,6 +90,13 @@ td.gov { font-weight: 600; }
 tr.outside { opacity: .45; }
 .card p { overflow-wrap: anywhere; } /* a long address in the Sources licence text must wrap, not widen the page on a phone */
 
+.caveat { margin: 6px 0 0; max-width: 780px; font-size: 13px; color: var(--muted); }
+.caveat a, .terms a { color: var(--link); }
+.terms { margin: 6px 0 0; max-width: 780px; font-size: 13px; }
+.terms summary { cursor: pointer; padding: 6px 0; min-height: 24px; color: var(--ink); }
+.terms dl { margin: 4px 0 0; }
+.terms dt { font-weight: 600; margin-top: 6px; color: var(--ink); }
+.terms dd { margin: 2px 0 0; color: var(--muted); }
 /* Skip link: off screen until it has the keyboard focus. */
 .skip { position: absolute; left: -999px; top: 0; z-index: 2000; background: var(--panel); color: var(--ink); padding: .4rem .8rem; }
 .skip:focus { left: .5rem; }
