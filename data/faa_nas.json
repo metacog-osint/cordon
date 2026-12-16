@@ -3,20 +3,6 @@
  "programs": [
   {
    "kind": "ground_stop",
-   "airport": "JFK",
-   "airport_name": "John F Kennedy International",
-   "start": "2026-12-16T01:54:00Z",
-   "end": "2026-12-16T03:30:00Z",
-   "updated": "2026-12-16T02:07:39Z",
-   "reason": "thunderstorms",
-   "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=36&adv_date=12162026&facId=JFK&title=ATCSCC ADVZY 036 JFK/ZNY 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
-   "included_facilities": 1,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
-  },
-  {
-   "kind": "ground_stop",
    "airport": "LGA",
    "airport_name": "La Guardia",
    "start": "2026-12-16T02:15:00Z",
