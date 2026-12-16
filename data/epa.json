@@ -1,0 +1,207 @@
+{
+ "source": "https://response.epa.gov/site/region_list.aspx?region=0",
+ "tried_at": "2026-12-16T08:04:32Z",
+ "max_id": 17518,
+ "sites": {
+  "17350": {
+   "id": 17350,
+   "name": "Yankee Stripper",
+   "city": "Rockport",
+   "state": "ME",
+   "updated": "2026-12-14",
+   "field_activity": "Yes",
+   "response_type": "Time-Critical",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "EPA response type: Time-Critical",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17379": {
+   "id": 17379,
+   "name": "Cosmo Specialty Fibers Time Critical Removal Action",
+   "city": "Cosmopolis",
+   "state": "WA",
+   "updated": "2026-12-15",
+   "field_activity": "Yes",
+   "response_type": "Time-Critical",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "EPA response type: Time-Critical",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17395": {
+   "id": 17395,
+   "name": "Old Hospital Asbestos",
+   "city": "Walsenburg",
+   "state": "CO",
+   "updated": "2026-12-14",
+   "field_activity": "Yes",
+   "response_type": "Emergency",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "EPA response type: Emergency",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17446": {
+   "id": 17446,
+   "name": "Friction Materials Site",
+   "city": "Huntington",
+   "state": "IN",
+   "updated": "2026-12-15",
+   "field_activity": "Yes",
+   "response_type": "Time-Critical",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "EPA response type: Time-Critical",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17468": {
+   "id": 17468,
+   "name": "Stout Battery Corporation",
+   "city": "Muncie",
+   "state": "IN",
+   "updated": "2026-12-15",
+   "field_activity": "Yes",
+   "response_type": "Time-Critical",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "EPA response type: Time-Critical",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17480": {
+   "id": 17480,
+   "name": "Gheens Oil Well Discharge - UCGPE27601",
+   "city": "Des Allemands",
+   "state": "LA",
+   "updated": "2026-12-15",
+   "field_activity": "Yes",
+   "response_type": "Emergency",
+   "authority": "OPA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "EPA response type: Emergency",
+     "authority: OPA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17483": {
+   "id": 17483,
+   "name": "Fansteel Supersack Removal",
+   "city": "Muskogee",
+   "state": "OK",
+   "updated": "2026-12-15",
+   "field_activity": "Yes",
+   "response_type": "Time-Critical",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "EPA response type: Time-Critical",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17518": {
+   "id": 17518,
+   "name": "Ottawa River Mystery Sheen",
+   "city": "Toledo",
+   "state": "OH",
+   "updated": "2026-12-15",
+   "field_activity": "Yes",
+   "response_type": "Emergency",
+   "authority": "OPA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "EPA response type: Emergency",
+     "authority: OPA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
+   },
+   "first_read": "2026-12-16T08:04:32Z"
+  }
+ }
+}
