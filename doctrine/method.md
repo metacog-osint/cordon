@@ -255,6 +255,26 @@ the regulation the FAA cites and then the notice's own words, and a tier. Code: 
   55 on their impact. Two of the 8 are the controlled detonation at Middletown, Iowa (6/8596 and 6/9186), which
   `impact` alone rated low.
 
+## Significance of NGA navigational warnings (`tic-significance-0.1`, first part)
+
+`measures.significance` on an NGA warning is about the event behind it, as for TFRs. Code: `cordon/ngasig.py`.
+
+- **Cause:** the warning's category (read from its wording, `navarea.CATEGORIES`) sets the cause group, as a TFR's legal
+  basis does: mines and attacks or security incidents at sea are a hazard to people, piracy is security, military
+  warnings are military operations, search and rescue is disaster response. A word names the cause inside that group
+  and never moves it to another. Restricted areas, pollution and other notices, which state no purpose of their own,
+  take their cause from the words; pollution that names a spill or leak is hazardous materials. The navigational
+  hazards (wrecks, shoals, cable work, ice, aids to navigation, radio notices) are their own cause, group unknown.
+  Email addresses and links are removed before the words are read. Launch warnings are Launch's and GNSS warnings
+  Noisefloor's: they carry no significance here.
+- **Tier:** `notable` for a hazard to people (mines, an attack on a vessel, a named spill); otherwise `routine`.
+- **Rarity is not measured yet.** Cordon has held NGA warnings since 14 Nov 2026, short of the 90 days the rule needs,
+  so no warning can read `significant`.
+- **In the feed:** the item's tier is unchanged (a new security, mines, piracy, GNSS, launch or military warning is
+  still an `anomaly` for 72 hours).
+- **On the list of 14 Dec 2026** (408 warnings): 3 mines and 3 security warnings read notable; 382 routine; 20 launch or
+  GNSS warnings carry none.
+
 ## Significance of international NOTAMs (`tic-significance-0.1`, draft)
 Cordon ranks the international NOTAMs it reads through the FAA's NMS-API by the event behind them, not their shape,
 following tic-doctrine's `docs/significance.md` (cause, rarity and dynamics, tier). Only what Cordon alone knows is
