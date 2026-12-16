@@ -5537,185 +5537,6 @@
     "geometry": null
    }
   },
-  "6/3206": {
-   "notam_id": "6/3206",
-   "type": "SECURITY",
-   "facility": "ZDC",
-   "state": "NJ",
-   "description": "Manahawkin, NJ, Wednesday, December 16, 2026 Local",
-   "created": "12/14/2026",
-   "first_seen": "2026-12-14T23:10:35Z",
-   "subject": "6/3206",
-   "slips": 0,
-   "detail": {
-    "name": "261216 Line of Duty Funeral UAS Only",
-    "issued": "2026-12-14T22:59:07Z",
-    "effective": "2026-12-16T13:00:00Z",
-    "expires": "2026-12-16T23:59:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Manahawkin",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/3206 ZDC NJ..AIRSPACE MANAHAWKIN, NJ..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 16, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 0.5NM RADIUS OF 394157N0741643W (CYN145010.0) SFC-400FT AGL EFFECTIVE 2612161300 UTC (0800 LOCAL 12/16/26) UNTIL 2612162359 UTC (1859 LOCAL 12/16/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA EMAIL AT HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612161300-2612162359",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -74.27861,
-        39.70751
-       ],
-       [
-        -74.27674,
-        39.70738
-       ],
-       [
-        -74.27492,
-        39.707
-       ],
-       [
-        -74.27321,
-        39.70639
-       ],
-       [
-        -74.27167,
-        39.70556
-       ],
-       [
-        -74.27034,
-        39.70453
-       ],
-       [
-        -74.26926,
-        39.70334
-       ],
-       [
-        -74.26847,
-        39.70202
-       ],
-       [
-        -74.26798,
-        39.70061
-       ],
-       [
-        -74.26781,
-        39.69917
-       ],
-       [
-        -74.26798,
-        39.69772
-       ],
-       [
-        -74.26847,
-        39.69631
-       ],
-       [
-        -74.26926,
-        39.695
-       ],
-       [
-        -74.27034,
-        39.69381
-       ],
-       [
-        -74.27167,
-        39.69278
-       ],
-       [
-        -74.27321,
-        39.69194
-       ],
-       [
-        -74.27492,
-        39.69133
-       ],
-       [
-        -74.27674,
-        39.69095
-       ],
-       [
-        -74.27861,
-        39.69083
-       ],
-       [
-        -74.28049,
-        39.69095
-       ],
-       [
-        -74.2823,
-        39.69133
-       ],
-       [
-        -74.28401,
-        39.69194
-       ],
-       [
-        -74.28555,
-        39.69278
-       ],
-       [
-        -74.28688,
-        39.69381
-       ],
-       [
-        -74.28796,
-        39.695
-       ],
-       [
-        -74.28876,
-        39.69631
-       ],
-       [
-        -74.28924,
-        39.69772
-       ],
-       [
-        -74.28941,
-        39.69917
-       ],
-       [
-        -74.28924,
-        39.70061
-       ],
-       [
-        -74.28876,
-        39.70202
-       ],
-       [
-        -74.28796,
-        39.70334
-       ],
-       [
-        -74.28688,
-        39.70453
-       ],
-       [
-        -74.28555,
-        39.70556
-       ],
-       [
-        -74.28401,
-        39.70639
-       ],
-       [
-        -74.2823,
-        39.707
-       ],
-       [
-        -74.28049,
-        39.70738
-       ],
-       [
-        -74.27861,
-        39.70751
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/3366": {
    "notam_id": "6/3366",
    "type": "SECURITY",
@@ -8298,6 +8119,189 @@
      ]
     }
    }
+  },
+  "6/3715": {
+   "notam_id": "6/3715",
+   "type": "SECURITY",
+   "facility": "ZAB",
+   "state": "AZ",
+   "description": "Libby AAF, AZ, Sunday, December 20, 2026 through Sunday, December 20, 2026 Local",
+   "created": "12/16/2026",
+   "first_seen": "2026-12-16T20:40:39Z",
+   "detail": {
+    "name": "261220-21 Libby AAF",
+    "issued": "2026-12-16T20:32:15Z",
+    "effective": "2026-12-20T13:00:00Z",
+    "expires": "2026-12-21T06:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "Libby AAF",
+    "floor": "9000 ft MSL",
+    "ceiling": "17999 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/3715 ZAB AZ..AIRSPACE LIBBY AAF, AZ..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 20, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 313405N1101136W (FHU086008.4) TO 313513N1103020W (FHU256007.7) THEN CLOCKWISE ON A 8NM ARC CENTERED ON 313439N1102058W (FHU146000.8) TO POINT OF ORIGIN 9000FT MSL-17999FT MSL EFFECTIVE 2612201300 UTC (0600 LOCAL 12/20/26) UNTIL 2612210600 UTC (2300 LOCAL 12/20/26). EXC AS SPECIFIED BLW AND/OR UNLESS AUTH BY ATC: 1. ALL AIRCRAFT ENTERING OR EXITING THE TFR MUST BE ON A DISCRETE CODE ASSIGNED BY AN AIR TRAFFIC CONTROL (ATC) FACILITY. 2. AIRCRAFT MUST BE SQUAWKING THE DISCRETE CODE AT ALL TIMES WHILE IN THE TFR. 3. ALL AIRCRAFT ENTERING OR EXITING THE TFR MUST REMAIN IN TWO-WAY RADIO COMMUNICATIONS WITH ATC. 4. ALBUQUERQUE ARTCC, TELEPHONE 505-856-4500, IS THE FAA COORDINATION FACILITY. ALBUQUERQUE /ZAB/ ARTCC, TEL 505-856-4500, IS THE FAA CDN FAC. 2612201300-2612210600",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -110.19333,
+        31.56806
+       ],
+       [
+        -110.50556,
+        31.58694
+       ],
+       [
+        -110.5036,
+        31.5985
+       ],
+       [
+        -110.50089,
+        31.60992
+       ],
+       [
+        -110.49702,
+        31.6211
+       ],
+       [
+        -110.49202,
+        31.63195
+       ],
+       [
+        -110.48594,
+        31.64238
+       ],
+       [
+        -110.47882,
+        31.65232
+       ],
+       [
+        -110.47071,
+        31.66168
+       ],
+       [
+        -110.46167,
+        31.67041
+       ],
+       [
+        -110.45178,
+        31.67843
+       ],
+       [
+        -110.44111,
+        31.68568
+       ],
+       [
+        -110.42974,
+        31.69211
+       ],
+       [
+        -110.41775,
+        31.69766
+       ],
+       [
+        -110.40524,
+        31.7023
+       ],
+       [
+        -110.39231,
+        31.70599
+       ],
+       [
+        -110.37905,
+        31.7087
+       ],
+       [
+        -110.36556,
+        31.71041
+       ],
+       [
+        -110.35195,
+        31.7111
+       ],
+       [
+        -110.33831,
+        31.71078
+       ],
+       [
+        -110.32477,
+        31.70944
+       ],
+       [
+        -110.31141,
+        31.7071
+       ],
+       [
+        -110.29835,
+        31.70377
+       ],
+       [
+        -110.28567,
+        31.69947
+       ],
+       [
+        -110.27348,
+        31.69425
+       ],
+       [
+        -110.26187,
+        31.68814
+       ],
+       [
+        -110.25093,
+        31.68118
+       ],
+       [
+        -110.24075,
+        31.67344
+       ],
+       [
+        -110.23139,
+        31.66496
+       ],
+       [
+        -110.22293,
+        31.65582
+       ],
+       [
+        -110.21544,
+        31.64608
+       ],
+       [
+        -110.20897,
+        31.63582
+       ],
+       [
+        -110.20357,
+        31.62512
+       ],
+       [
+        -110.19929,
+        31.61406
+       ],
+       [
+        -110.19614,
+        31.60271
+       ],
+       [
+        -110.19417,
+        31.59118
+       ],
+       [
+        -110.19338,
+        31.57954
+       ],
+       [
+        -110.19333,
+        31.56806
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/9128",
+   "slips": 0
   },
   "6/4116": {
    "notam_id": "6/4116",
@@ -11276,6 +11280,24 @@
    "first_seen": "2026-12-14T21:42:55Z",
    "subject": "6/3101",
    "left_at": "2026-12-14T22:40:31Z"
+  },
+  "6/3206": {
+   "type": "SECURITY",
+   "state": "NJ",
+   "bbox": [
+    -74.2894,
+    39.6908,
+    -74.2678,
+    39.7075
+   ],
+   "area_km2": 2.7,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-14T23:10:35Z",
+   "effective": "2026-12-16T13:00:00Z",
+   "expires": "2026-12-16T23:59:00Z",
+   "slips": 0,
+   "subject": "6/3206",
+   "left_at": "2026-12-16T20:40:39Z"
   },
   "6/3224": {
    "type": "VIP",

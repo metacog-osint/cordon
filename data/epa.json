@@ -1,6 +1,6 @@
 {
  "source": "https://response.epa.gov/site/region_list.aspx?region=0",
- "tried_at": "2026-12-16T14:10:56Z",
+ "tried_at": "2026-12-16T20:40:39Z",
  "max_id": 17518,
  "sites": {
   "17350": {
@@ -8,7 +8,7 @@
    "name": "Yankee Stripper",
    "city": "Rockport",
    "state": "ME",
-   "updated": "2026-12-14",
+   "updated": "2026-12-16",
    "field_activity": "Yes",
    "response_type": "Time-Critical",
    "authority": "CERCLA",
@@ -28,12 +28,37 @@
    },
    "first_read": "2026-12-16T08:04:32Z"
   },
+  "17358": {
+   "id": 17358,
+   "name": "Mayflower Mill Mercury",
+   "city": "Silverton",
+   "state": "CO",
+   "updated": "2026-12-16",
+   "field_activity": "Yes",
+   "response_type": "Emergency",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "EPA response type: Emergency",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
+   },
+   "first_read": "2026-12-16T20:40:39Z"
+  },
   "17379": {
    "id": 17379,
    "name": "Cosmo Specialty Fibers Time Critical Removal Action",
    "city": "Cosmopolis",
    "state": "WA",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "field_activity": "Yes",
    "response_type": "Time-Critical",
    "authority": "CERCLA",
@@ -108,7 +133,7 @@
    "name": "Stout Battery Corporation",
    "city": "Muncie",
    "state": "IN",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "field_activity": "Yes",
    "response_type": "Time-Critical",
    "authority": "CERCLA",
@@ -177,6 +202,31 @@
     "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
    },
    "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17490": {
+   "id": 17490,
+   "name": "Greeley Mercury Spill",
+   "city": "Greeley",
+   "state": "CO",
+   "updated": "2026-12-16",
+   "field_activity": "Yes",
+   "response_type": "Emergency",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "EPA response type: Emergency",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
+   },
+   "first_read": "2026-12-16T20:40:39Z"
   },
   "17518": {
    "id": 17518,
