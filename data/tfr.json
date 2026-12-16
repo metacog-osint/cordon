@@ -8143,6 +8143,8 @@
    "description": "Annapolis, MD, Friday, December 18, 2026 through Friday, December 18, 2026 Local",
    "created": "12/16/2026",
    "first_seen": "2026-12-16T14:40:36Z",
+   "subject": "6/3522",
+   "slips": 0,
    "detail": {
     "name": "261218 Annapolis Army VIP UAS Only",
     "issued": "2026-12-16T14:09:08Z",
@@ -8310,8 +8312,348 @@
       ]
      ]
     }
+   }
+  },
+  "6/3544": {
+   "notam_id": "6/3544",
+   "type": "HAZARDS",
+   "facility": "ZMP",
+   "state": "MN",
+   "description": "KEEWATIN, MN, Thursday, December 17, 2026 UTC",
+   "created": "12/16/2026",
+   "first_seen": "2026-12-16T15:10:34Z",
+   "detail": {
+    "name": "6/3544",
+    "issued": "2026-12-16T14:54:47Z",
+    "effective": "2026-12-17T17:30:00Z",
+    "expires": "2026-12-17T19:30:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "KEEWATIN",
+    "floor": "surface",
+    "ceiling": "4500 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/3544 ZMP MN..AIRSPACE KEEWATIN, MN..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) BLASTING WI AN AREA DEFINED AS 2NM RADIUS OF 472529N0930259W (HIB296015.9) SFC-4500FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF KEETAC MINE CONTROL ARE AUTH IN THE AIRSPACE. KEETAC MINE CONTROL TEL 218-778-8730 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACT. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. 2612171730-2612171930",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -93.04972,
+        47.45804
+       ],
+       [
+        -93.04119,
+        47.45753
+       ],
+       [
+        -93.03292,
+        47.45603
+       ],
+       [
+        -93.02516,
+        47.45357
+       ],
+       [
+        -93.01815,
+        47.45024
+       ],
+       [
+        -93.0121,
+        47.44613
+       ],
+       [
+        -93.00719,
+        47.44137
+       ],
+       [
+        -93.00358,
+        47.43611
+       ],
+       [
+        -93.00137,
+        47.4305
+       ],
+       [
+        -93.00063,
+        47.42471
+       ],
+       [
+        -93.00138,
+        47.41893
+       ],
+       [
+        -93.0036,
+        47.41332
+       ],
+       [
+        -93.00722,
+        47.40806
+       ],
+       [
+        -93.01213,
+        47.4033
+       ],
+       [
+        -93.01818,
+        47.3992
+       ],
+       [
+        -93.02519,
+        47.39587
+       ],
+       [
+        -93.03294,
+        47.39341
+       ],
+       [
+        -93.0412,
+        47.39191
+       ],
+       [
+        -93.04972,
+        47.39141
+       ],
+       [
+        -93.05824,
+        47.39191
+       ],
+       [
+        -93.0665,
+        47.39341
+       ],
+       [
+        -93.07425,
+        47.39587
+       ],
+       [
+        -93.08126,
+        47.3992
+       ],
+       [
+        -93.08731,
+        47.4033
+       ],
+       [
+        -93.09222,
+        47.40806
+       ],
+       [
+        -93.09584,
+        47.41332
+       ],
+       [
+        -93.09806,
+        47.41893
+       ],
+       [
+        -93.09881,
+        47.42471
+       ],
+       [
+        -93.09807,
+        47.4305
+       ],
+       [
+        -93.09586,
+        47.43611
+       ],
+       [
+        -93.09225,
+        47.44137
+       ],
+       [
+        -93.08734,
+        47.44613
+       ],
+       [
+        -93.08129,
+        47.45024
+       ],
+       [
+        -93.07428,
+        47.45357
+       ],
+       [
+        -93.06652,
+        47.45603
+       ],
+       [
+        -93.05825,
+        47.45753
+       ],
+       [
+        -93.04972,
+        47.45804
+       ]
+      ]
+     ]
+    }
    },
-   "subject": "6/3522",
+   "subject": "6/7462",
+   "slips": 0
+  },
+  "6/3547": {
+   "notam_id": "6/3547",
+   "type": "HAZARDS",
+   "facility": "ZMP",
+   "state": "MN",
+   "description": "BABBITT, MN, Thursday, December 17, 2026 UTC",
+   "created": "12/16/2026",
+   "first_seen": "2026-12-16T15:10:34Z",
+   "detail": {
+    "name": "6/3547",
+    "issued": "2026-12-16T15:06:33Z",
+    "effective": "2026-12-17T14:00:00Z",
+    "expires": "2026-12-17T18:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "BABBITT",
+    "floor": "surface",
+    "ceiling": "5500 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/3547 ZMP MN..AIRSPACE BABBITT, MN..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) BLASTING WI AN AREA DEFINED AS 2NM EITHER SIDE OF A LINE FM 474319N0914958W (HIB052043.4) TO 473946N0915408W (HIB054039.1) TO 473748N0920135W (HIB052033.8) SFC-5500FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF NORTHSHORE MINING ARE AUTH IN THE AIRSPACE. NORTHSHORE MINING, JOEY MYERS TEL 218-226-8186 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. 2612171400-2612171800",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -92.07493,
+        47.63577
+       ],
+       [
+        -92.07492,
+        47.6242
+       ],
+       [
+        -92.06906,
+        47.61333
+       ],
+       [
+        -92.05805,
+        47.60448
+       ],
+       [
+        -92.04323,
+        47.59869
+       ],
+       [
+        -92.02639,
+        47.59669
+       ],
+       [
+        -92.00954,
+        47.59869
+       ],
+       [
+        -92.00857,
+        47.59907
+       ],
+       [
+        -92.0085,
+        47.59896
+       ],
+       [
+        -91.88433,
+        47.63174
+       ],
+       [
+        -91.88439,
+        47.63185
+       ],
+       [
+        -91.87054,
+        47.63725
+       ],
+       [
+        -91.86417,
+        47.64238
+       ],
+       [
+        -91.8636,
+        47.64207
+       ],
+       [
+        -91.79411,
+        47.70124
+       ],
+       [
+        -91.79469,
+        47.70154
+       ],
+       [
+        -91.79004,
+        47.70528
+       ],
+       [
+        -91.78416,
+        47.71615
+       ],
+       [
+        -91.78415,
+        47.72772
+       ],
+       [
+        -91.79001,
+        47.73859
+       ],
+       [
+        -91.80103,
+        47.74746
+       ],
+       [
+        -91.81588,
+        47.75325
+       ],
+       [
+        -91.83278,
+        47.75526
+       ],
+       [
+        -91.84967,
+        47.75325
+       ],
+       [
+        -91.86453,
+        47.74746
+       ],
+       [
+        -91.8709,
+        47.74233
+       ],
+       [
+        -91.87147,
+        47.74264
+       ],
+       [
+        -91.9326,
+        47.69053
+       ],
+       [
+        -92.0443,
+        47.66104
+       ],
+       [
+        -92.04423,
+        47.66092
+       ],
+       [
+        -92.05808,
+        47.65552
+       ],
+       [
+        -92.06908,
+        47.64665
+       ],
+       [
+        -92.07493,
+        47.63577
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/3547",
    "slips": 0
   },
   "6/4116": {
