@@ -3,7 +3,7 @@ data/health.json; nothing here stops the others. Data files hold content only (f
 so the hourly workflow commits only when something changed."""
 from datetime import datetime, timedelta
 
-from . import (canada, cdc, dvids, easa, embassy, epa, faa, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
+from . import (canada, cdc, dvids, easa, embassy, epa, faa, fedreg, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
                sib, state, tfr)
 from . import common
 from .common import append_jsonl, health, load, now_utc, save
@@ -77,6 +77,18 @@ def run(when: str | None = None) -> dict:
         summary["epa"] = err or f"{read} sites, {len(state_['sites'])} held"
     else:
         summary["epa"] = "not due"
+
+    # Coast Guard temporary zones in the Federal Register (cordon/fedreg.py), read at most every fedreg.READ_HOURS;
+    # data/fedreg_zones.jsonl keeps every 33 CFR 165 rule read (the first read backfills fedreg.BACKFILL_DAYS).
+    old_fr = load("fedreg.json", {})
+    if fedreg.due(old_fr, when or now_utc()):
+        state_, read, err = fedreg.collect(old_fr, when)
+        save("fedreg.json", {"source": fedreg.API, **state_})
+        health("fedreg-33cfr165", not err, err or f"{read} rules read; {len(state_['zones'])} temporary zones held "
+               f"from the last {fedreg.HOLD_DAYS} days", when)
+        summary["fedreg"] = err or f"{read} rules, {len(state_['zones'])} held"
+    else:
+        summary["fedreg"] = "not due"
 
     nga_lists = {}
     warnings, err, source, held = navarea.collect(load("navarea.json", {}).get("warnings"), when, lists=nga_lists)

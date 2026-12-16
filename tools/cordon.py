@@ -24,7 +24,7 @@ from tic_doctrine import contract, geo, registers  # noqa: E402
 
 SRC, OUT = ROOT / "site_src", ROOT / "site"
 LANES = {"advisories.json": "state-travel-advisories", "alerts.json": "us-embassy-alerts",
-         "czibs.json": "easa-czib", "sibs.json": "easa-sib", "dvids.json": "dvids-news", "epa.json": "epa-response",
+         "czibs.json": "easa-czib", "sibs.json": "easa-sib", "dvids.json": "dvids-news", "epa.json": "epa-response", "fedreg.json": "fedreg-33cfr165",
          "navarea.json": "nga-navwarnings", "faa_nas.json": "faa-nas-status",
          "fcdo.json": "uk-fcdo-travel-advice", "tfr.json": "faa-tfr", "canada.json": "gac-travel-advisories",
          "cdc.json": "cdc-travel-notices", "safetravel.json": "nz-mfat-safetravel",
@@ -150,7 +150,7 @@ def build() -> dict:
                     datetime.now(timezone.utc), d["health"], d["faa_nas.json"], uk=d["fcdo.json"], tfrs=d["tfr.json"],
                     ca=d["canada.json"], health_notices=d["cdc.json"], nz=d["safetravel.json"],
                     prn=d["faa_prn.json"], jp=d["japan.json"], nl=d["netherlands.json"], dropped_log=ROOT / "data" / "history" / "dropped.jsonl",
-                    sibs=d["sibs.json"], releases=d["dvids.json"], sites=d["epa.json"])
+                    sibs=d["sibs.json"], releases=d["dvids.json"], sites=d["epa.json"], zones=d["fedreg.json"])
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
@@ -181,7 +181,8 @@ def check() -> list[str]:
     fc = feed.build(d["advisories.json"], d["alerts.json"], d["czibs.json"], d["navarea.json"], health=d["health"],
                     nas=d["faa_nas.json"], uk=d["fcdo.json"], tfrs=d["tfr.json"], ca=d["canada.json"],
                     health_notices=d["cdc.json"], nz=d["safetravel.json"], prn=d["faa_prn.json"], jp=d["japan.json"],
-                    nl=d["netherlands.json"], sibs=d["sibs.json"], releases=d["dvids.json"], sites=d["epa.json"])
+                    nl=d["netherlands.json"], sibs=d["sibs.json"], releases=d["dvids.json"], sites=d["epa.json"],
+                    zones=d["fedreg.json"])
     errs += [f"dropped {x['id']}: {x['errors']}" for x in fc["dropped"]]
     regs = registers.ids(ROOT / "doctrine")
     for f in fc["features"]:

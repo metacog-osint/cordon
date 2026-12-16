@@ -29,6 +29,8 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   with a public footprint (see "Defense Department releases" below).
 - **EPA response sites** (`response.epa.gov` site list, keyless): recently opened emergency and time-critical
   responses (see "EPA response sites" below).
+- **Coast Guard temporary zones** (Federal Register API, keyless; US Government works): temporary safety and
+  security zones under 33 CFR 165 (see "Coast Guard temporary zones" below).
 - **FAA temporary flight restrictions** (`tfr.faa.gov`, keyless): the list, and for each TFR its NOTAM text, UTC
   times, floor and ceiling, and the FAA's own outline. Each detail file is read once per NOTAM number.
 - **FAA Prohibitions, Restrictions and Notices** (`faa.gov/air_traffic/publications/us_restrictions`, one page,
@@ -318,6 +320,32 @@ Ammunition Plant site dates from 18 Nov 2026, before the 25 Nov detonation. Code
 - **Tier:** `routine` in the feed. `measures.significance` is `notable` for an Emergency response and `routine` for a
   Time-Critical one, which is mostly planned cleanup. Rarity is not measured.
 - Sites are held 14 days from their latest page update.
+
+## Coast Guard temporary zones (`tic-significance-0.1`, official-release line)
+
+A Coast Guard temporary safety or security zone is the waterborne footprint of an event. The Coast Guard often
+publishes the rule in the Federal Register after the zone took effect, so this lane records causes for COP to join
+with other lines at the same place, and gives a baseline for rarity; it is not an early notice. Code:
+`cordon/fedreg.py`; source id `fedreg-33cfr165`.
+
+- **Read:** the Federal Register API's rules citing 33 CFR part 165, at most every 6 hours, asking for the last 14
+  days of publications. The first read backfills 400 days. Every rule read is archived in `data/fedreg_zones.jsonl`
+  (append-only). The site's HTML pages answer scripts with a CAPTCHA page and are not read.
+- **Held:** temporary rules (temporary final or interim rules, and their extensions), for 14 days from publication.
+  Permanent zones, notices of enforcement of annual zones, and quarterly listings are archived only. Space-operations
+  zones are Launch's and are not held.
+- **Cause:** from the title and abstract, first match: public event or display (fireworks, drone shows, races, air
+  shows); casualty or accident (collision, sinking, grounding, downed aircraft or power line); pollution or hazardous
+  release; unexploded ordnance or explosion; fire; flood, storm or disaster; VIP movement; security zone; military
+  activity or test; planned work or vessel movement (construction, dredging, crane transfers, tows, cables). The
+  cause groups are the ones the NOTAM ranking uses.
+- **Rarity:** temporary rules of the same cause group in the same state in the 365 days before publication: rare
+  (none), uncommon (at most two), common. A zone with no state read is counted nationwide. The archive is classified
+  again on every read, so a change of cause words applies to the history too.
+- **Place:** the state or territory from the title (`admin1`), with the waterway and city named; never drawn.
+- **Tier:** `routine` in the feed. `measures.significance` follows the NOTAM rules: significant for a casualty,
+  release, ordnance or disaster cause that is rare in the state; notable for a hazard-to-people cause or a rare one.
+  On the 188 temporary rules published 11 Nov 2025 to 16 Dec 2026, 13 read notable and none significant.
 
 ## Significance of international NOTAMs (`tic-significance-0.1`, draft)
 Cordon ranks the international NOTAMs it reads through the FAA's NMS-API by the event behind them, not their shape,
