@@ -8,7 +8,10 @@ rule needs MIN_HISTORY_DAYS of history for a place, and Cordon has held TFRs sin
 
 14 CFR 91.137(a)(1) alone does not lift a TFR. Between 14 Nov and 14 Dec 2026 it covered 50 newly issued restrictions,
 most of them gas venting, mine blasting and avalanche control. Until rarity can tell those from an unusual one, a
-hazard counts only when the notice names it and it is not PLANNED_WORK. A tier is a measurement against published rules, never a warning or a prediction.
+hazard counts only when the notice names it and it is not PLANNED_WORK.
+
+Date slips come from tfr.stamp_slips (a re-issue that took over and moved the start later, not a renewal). Two or more
+make a TFR notable, as for NOTAMs; they never lift planned work or an unnamed hazard. A tier is a measurement against published rules, never a warning or a prediction.
 """
 import re
 
@@ -66,15 +69,17 @@ def assess(rec: dict, again: dict | None) -> dict | None:
     c = cause(rec)
     if c is None:
         return None
-    dyn = {"enlarged": bool(again and again["enlarged"])}
+    dyn = {"enlarged": bool(again and again["enlarged"]), "date_slips": rec.get("slips") or 0}
     label = "history_short"
     named = c.pop("named")
     level, reasons = significance.tier(c["cause_group"], label, dyn, None, "")
     if c["cause_group"] == "hazard_to_people" and not named and not dyn["enlarged"]:
         level, reasons = "routine", []
+    # One slip is reported but does not count toward the tier (significance.tier counts two or more).
+    slip_note = ["date moved once"] if dyn["date_slips"] == 1 else []
     return {"tier": level, "method": significance.METHOD, **c, "rarity": label,
             "rarity_basis": f"needs {significance.MIN_HISTORY_DAYS} days of TFR history; Cordon's starts {HISTORY_START}",
-            "dynamics": dyn, "basis": ", ".join([c["cause"], *reasons, "rarity not measured yet"])}
+            "dynamics": dyn, "basis": ", ".join([c["cause"], *reasons, *slip_note, "rarity not measured yet"])}
 
 
 def stands_out(sig: dict | None, fresh: bool) -> bool:

@@ -210,6 +210,9 @@ def collect(old: dict | None, when: str | None = None, fetch=fetch_or_none, paus
         rec["first_seen"] = prev.get("first_seen") or (prev.get("detail") or {}).get("issued") or when
         if prev.get("subject"):
             rec["subject"] = prev["subject"]  # stamped once by remember(), never changed (feed revision 2.1)
+        for k in ("slips", "slip_of"):        # likewise (stamp_slips)
+            if k in prev:
+                rec[k] = prev[k]
         if prev.get("detail") and prev.get("created") == rec["created"]:
             out[nid] = {**rec, "detail": prev["detail"]}
             continue
@@ -253,6 +256,14 @@ IMPACT_ALERT = {"VIP"}
 GONE_DAYS = 14
 REISSUE_IOU = 0.5
 ENLARGED_BY = 1.25
+# Date slips (15 Dec 2026): a re-issue that takes over from its predecessor and moves the start later is a
+# postponement when it came before the old start, or when it starts well after the old window ended (more than SLIP_GAP_H;
+# a renewal starts where the old window ended). A take-over means the predecessor left the FAA's list no more than
+# SLIP_HANDOVER_H before the re-issue was first seen, or no more than SLIP_OVERLAP_H after (the FAA often lists the
+# new TFR before it drops the old). A re-issue listed alongside its predecessor for longer is another closure.
+SLIP_HANDOVER_H = 6
+SLIP_OVERLAP_H = 2
+SLIP_GAP_H = 24
 
 
 def feet(height: str | None) -> int | None:
@@ -349,7 +360,8 @@ def memory_entry(rec: dict, first_seen: str) -> dict:
     """What Cordon keeps of a TFR to recognise its re-issue later, and the subject it carried (feed revision 2.1)."""
     d = rec.get("detail") or {}
     out = {"type": rec.get("type"), "state": rec.get("state"), "bbox": bbox(d.get("geometry")),
-           "area_km2": area_km2(d.get("geometry")), "ceiling_ft": feet(d.get("ceiling")), "first_seen": first_seen}
+           "area_km2": area_km2(d.get("geometry")), "ceiling_ft": feet(d.get("ceiling")), "first_seen": first_seen,
+           "effective": d.get("effective"), "expires": d.get("expires"), "slips": rec.get("slips") or 0}
     if rec.get("subject"):
         out["subject"] = rec["subject"]
     return out
@@ -394,6 +406,54 @@ def subjects(held: dict, gone: dict) -> dict:
     return {k: r["subject"] for k, r in copy.items()}
 
 
+def _t(s: str | None) -> datetime | None:
+    return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+
+
+def _hours(a: datetime, b: datetime) -> float:
+    return (a - b).total_seconds() / 3600
+
+
+def slipped(rec: dict, prev: dict, when: str) -> bool | None:
+    """Whether this re-issue moved its predecessor's date (see SLIP_HANDOVER_H). prev is the predecessor's memory_entry,
+    with left_at once it has left the FAA's list. None while it cannot be told yet: the predecessor is still listed and
+    the re-issue was first seen less than SLIP_OVERLAP_H ago."""
+    d = rec.get("detail") or {}
+    so, sn, issued, seen = _t(prev.get("effective")), _t(d.get("effective")), _t(d.get("issued")), _t(rec.get("first_seen"))
+    if not (so and sn and issued and seen) or sn <= so:
+        return False
+    left = _t(prev.get("left_at"))
+    if left is None:
+        return None if _hours(_t(when), seen) <= SLIP_OVERLAP_H else False
+    if _hours(left, seen) > SLIP_OVERLAP_H or _hours(seen, left) > SLIP_HANDOVER_H:
+        return False
+    if issued < so:
+        return True
+    end = _t(prev.get("expires"))
+    return bool(end and _hours(sn, end) > SLIP_GAP_H)
+
+
+def stamp_slips(new: dict, gone: dict, when: str) -> None:
+    """Give every listed TFR whose detail is read, not yet stamped, its chain's date slips (rec["slips"], kept in
+    data/tfr.json and never changed after), oldest first so a predecessor is stamped before its re-issue. rec["slip_of"]
+    names the predecessor whose date it moved."""
+    for nid in sorted((k for k, r in new.items() if "slips" not in r and (r.get("detail") or {}).get("geometry")),
+                      key=lambda k: (new[k].get("first_seen") or "", k)):
+        rec = new[nid]
+        again = reissue(nid, rec, new, gone)
+        if not again:
+            rec["slips"] = 0
+            continue
+        of = again["of"]
+        prev = gone[of] if of in gone and of not in new else memory_entry(new[of], new[of].get("first_seen") or "")
+        s = slipped(rec, prev, when)
+        if s is None:
+            continue
+        rec["slips"] = (prev.get("slips") or 0) + (1 if s else 0)
+        if s:
+            rec["slip_of"] = of
+
+
 def remember(old: dict, new: dict, gone: dict | None, when: str) -> dict:
     """The TFRs that left the FAA's list in the last GONE_DAYS, for re-issue checks: the earlier memory, pruned, plus
     any TFR held before this read and not listed now. Also stamps each listed TFR's subject (stamp_subjects), against
@@ -404,6 +464,7 @@ def remember(old: dict, new: dict, gone: dict | None, when: str) -> dict:
         if nid not in new and (rec.get("detail") or {}).get("geometry"):
             out[nid] = {**memory_entry(rec, rec.get("first_seen") or ""), "left_at": when}
     stamp_subjects(new, out)
+    stamp_slips(new, out, when)
     return dict(sorted(out.items()))
 
 

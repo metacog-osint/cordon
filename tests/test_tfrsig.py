@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cordon import feed, tfrsig  # noqa: E402
+from cordon import feed, tfr, tfrsig  # noqa: E402
 
 IOWA = json.loads((ROOT / "tests" / "fixtures" / "tfr_iowa_6-8596.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 11, 18, 18, 0, tzinfo=timezone.utc)
@@ -72,6 +72,78 @@ class Cause(unittest.TestCase):
     def test_an_enlarged_reissue_is_notable(self):
         s = tfrsig.assess(rec("91.137(a)(1)", "GAS VENTING"), {"of": "x", "enlarged": True})
         self.assertEqual(s["tier"], "notable")
+
+
+def reissued(nid, issued, effective, expires, seen):
+    r = copy.deepcopy(IOWA)
+    r.update({"notam_id": nid, "first_seen": seen})
+    r.pop("subject", None)
+    r["detail"].update({"name": nid, "issued": issued, "effective": effective, "expires": expires})
+    return r
+
+
+class DateSlips(unittest.TestCase):
+    def old(self):
+        r = copy.deepcopy(IOWA)
+        r.pop("subject", None)
+        return r
+
+    def test_the_iowa_postponement_is_a_slip(self):
+        # 6/8596 (20 Nov, 15:30-19:00Z) left the list; 6/9186, issued 19:16Z, set 23-25 Nov.
+        new = reissued("6/9186", "2026-11-20T19:16:18Z", "2026-11-23T15:30:00Z", "2026-11-25T22:00:00Z",
+                       "2026-11-20T19:47:52Z")
+        tfr.remember({"6/8596": self.old()}, {"6/9186": new}, {}, "2026-11-20T19:47:52Z")
+        self.assertEqual((new["slips"], new["slip_of"]), (1, "6/8596"))
+        s = tfrsig.assess(new, None)
+        self.assertEqual(s["dynamics"]["date_slips"], 1)
+        self.assertIn("date moved once", s["basis"])
+
+    def test_a_renewal_that_starts_where_the_old_window_ended_is_not_a_slip(self):
+        new = reissued("6/9186", "2026-11-20T19:16:18Z", "2026-11-20T19:00:00Z", "2026-11-21T19:00:00Z",
+                       "2026-11-20T19:47:52Z")
+        tfr.remember({"6/8596": self.old()}, {"6/9186": new}, {}, "2026-11-20T19:47:52Z")
+        self.assertEqual(new["slips"], 0)
+        self.assertNotIn("slip_of", new)
+
+    def test_a_later_closure_listed_alongside_is_not_a_slip(self):
+        old = self.old()
+        new = reissued("6/9186", "2026-11-19T12:00:00Z", "2026-11-23T15:30:00Z", "2026-11-23T19:00:00Z",
+                       "2026-11-19T12:10:00Z")
+        # Both listed: undecided within SLIP_OVERLAP_H of the first sighting, then not a slip.
+        tfr.remember({"6/8596": old}, {"6/8596": old, "6/9186": new}, {}, "2026-11-19T12:40:00Z")
+        self.assertNotIn("slips", new)
+        tfr.remember({"6/8596": old}, {"6/8596": old, "6/9186": new}, {}, "2026-11-19T15:10:00Z")
+        self.assertEqual(new["slips"], 0)
+
+    def test_moved_before_it_began_is_a_slip_even_when_listed_briefly_together(self):
+        old = self.old()
+        new = reissued("6/9186", "2026-11-19T12:00:00Z", "2026-11-21T15:30:00Z", "2026-11-21T19:00:00Z",
+                       "2026-11-19T12:10:00Z")
+        tfr.remember({"6/8596": old}, {"6/8596": old, "6/9186": new}, {}, "2026-11-19T12:40:00Z")
+        tfr.remember({"6/8596": old, "6/9186": new}, {"6/9186": new}, {}, "2026-11-19T13:10:00Z")
+        self.assertEqual(new["slips"], 1)
+
+    def test_slips_add_up_along_a_chain_and_two_make_it_notable(self):
+        a = self.old()
+        b = reissued("6/9186", "2026-11-20T19:16:18Z", "2026-11-23T15:30:00Z", "2026-11-23T19:00:00Z",
+                     "2026-11-20T19:47:52Z")
+        gone = tfr.remember({"6/8596": a}, {"6/9186": b}, {}, "2026-11-20T19:47:52Z")
+        c = reissued("6/9900", "2026-11-23T20:00:00Z", "2026-11-27T15:30:00Z", "2026-11-27T19:00:00Z",
+                     "2026-11-23T20:10:00Z")
+        tfr.remember({"6/9186": b}, {"6/9900": c}, gone, "2026-11-23T20:10:00Z")
+        self.assertEqual((c["slips"], c["slip_of"]), (2, "6/9186"))
+        sec = copy.deepcopy(c)
+        sec["detail"].update({"regulation": "99.7", "text": "SPECIAL SECURITY INSTRUCTIONS"})
+        s = tfrsig.assess(sec, None)
+        self.assertEqual((s["tier"], s["cause_group"]), ("notable", "security_and_law_enforcement"))
+        self.assertIn("date moved 2 times", s["basis"])
+        # Planned work stays routine however often its date moves.
+        work = copy.deepcopy(c)
+        work["detail"]["text"] = "PURSUANT TO 14 CFR SECTION 91.137(A)(1) MINE BLASTING"
+        self.assertEqual(tfrsig.assess(work, None)["tier"], "routine")
+
+    def test_the_stamp_survives_the_next_read_of_the_list(self):
+        self.assertEqual(tfr.memory_entry({"slips": 2}, "x")["slips"], 2)
 
 
 if __name__ == "__main__":
