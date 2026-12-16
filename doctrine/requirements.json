@@ -56,6 +56,9 @@
     {"id": "CD-PIR-14", "type": "pir", "parent": "CD-SQ-1",
      "question": "Where has the Defense Department announced an event with a public footprint (a detonation or explosion, a hazardous release, an evacuation, a fire, a disaster, a crash or a security incident)?",
      "series": ["DVIDS news RSS (title, lead, time, link; every story archived in dvids_releases.jsonl)"]},
+    {"id": "CD-PIR-15", "type": "pir", "parent": "CD-SQ-1",
+     "question": "Where has EPA newly opened an emergency or time-critical response to a release, with crews in the field?",
+     "series": ["EPA response site list (name, city, state, response type; every row archived in epa_sites.jsonl)"]},
     {"id": "CD-EEI-1", "type": "eei", "parent": "CD-PIR-2",
      "question": "Is each source answering (data/health.json)?",
      "series": ["source health"]}

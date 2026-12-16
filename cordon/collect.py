@@ -3,7 +3,7 @@ data/health.json; nothing here stops the others. Data files hold content only (f
 so the hourly workflow commits only when something changed."""
 from datetime import datetime, timedelta
 
-from . import (canada, cdc, dvids, easa, embassy, faa, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
+from . import (canada, cdc, dvids, easa, embassy, epa, faa, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
                sib, state, tfr)
 from . import common
 from .common import append_jsonl, health, load, now_utc, save
@@ -67,6 +67,16 @@ def run(when: str | None = None) -> dict:
         health("dvids-news", True, f"{read} stories read; {len(rel)} releases naming an event with a public footprint "
                f"held from the last {dvids.HOLD_DAYS} days", when)
     summary["dvids"] = err or f"{read} stories, {len(rel)} releases held"
+
+    # EPA response sites (cordon/epa.py), read at most every epa.READ_HOURS; data/epa_sites.jsonl keeps every row.
+    old_epa = load("epa.json", {})
+    if epa.due(old_epa, when or now_utc()):
+        state_, read, err = epa.collect(old_epa, when)
+        save("epa.json", {"source": epa.SOURCE_URL, **state_})
+        health("epa-response", not err, err or f"{read} sites listed; {len(state_['sites'])} new responses held", when)
+        summary["epa"] = err or f"{read} sites, {len(state_['sites'])} held"
+    else:
+        summary["epa"] = "not due"
 
     nga_lists = {}
     warnings, err, source, held = navarea.collect(load("navarea.json", {}).get("warnings"), when, lists=nga_lists)
