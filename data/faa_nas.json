@@ -15,6 +15,34 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 39.0,
    "max_delay_min": 150.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "DCA",
+   "airport_name": "Ronald Reagan Washington National",
+   "start": "2026-12-15T23:43:00Z",
+   "end": "2026-12-16T01:00:00Z",
+   "updated": "2026-12-15T23:55:09Z",
+   "reason": "thunderstorms",
+   "center": "ZDC",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=112&adv_date=12152026&facId=DCA&title=ATCSCC ADVZY 112 DCA/ZDC 12/15/2026 CDM GROUND STOP&titleDate=12/15/2026",
+   "included_facilities": 1,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "IAD",
+   "airport_name": "Washington Dulles International",
+   "start": "2026-12-15T23:44:00Z",
+   "end": "2026-12-16T01:00:00Z",
+   "updated": "2026-12-15T23:56:01Z",
+   "reason": "thunderstorms",
+   "center": "ZDC",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=113&adv_date=12152026&facId=IAD&title=ATCSCC ADVZY 113 IAD/ZDC 12/15/2026 CDM GROUND STOP&titleDate=12/15/2026",
+   "included_facilities": 1,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
