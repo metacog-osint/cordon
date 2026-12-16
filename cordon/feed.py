@@ -7,7 +7,7 @@ previous value. Each item is checked with the doctrine kit's linter; a failing i
 import re
 from datetime import datetime, timedelta, timezone
 
-from . import (airports, canada, cdc, dvids, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, ngasig,
+from . import (airports, canada, cdc, dvids, easa, epa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, ngasig,
                rev21, safetravel, sib, tfr, tfrsig)
 from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
 from tic_doctrine import CONTRACT, CONTRACT_REV, CONTRACT_REV_LATEST, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
@@ -38,6 +38,11 @@ DVIDS_SRC = {"id": "dvids-news", "publisher": "Defense Visual Information Distri
              "grade": "A2", "independence_group": "dod-public-affairs", "source_type": "official release",
              "descriptor": "Defense Department news release (DVIDS news RSS), kept when it names an event with a public "
                            "footprint"}
+EPA_SRC = {"id": "epa-response", "publisher": "US Environmental Protection Agency (EPA), On-Scene Coordinator response",
+           "url": epa.SOURCE_URL, "licence": "US federal government website; no reuse terms found", "grade": "A1",
+           "independence_group": "epa", "source_type": "official notice",
+           "descriptor": "EPA response site list: recently opened Emergency and Time-Critical responses with field "
+                         "activity"}
 NGA_SRC = {"id": "nga-navwarnings", "publisher": "US National Geospatial-Intelligence Agency (NGA)",
            "url": "https://msi.nga.mil/NavWarnings", "licence": "US public domain", "grade": "A1",
            "independence_group": "nga", "source_type": "official notice",
@@ -223,6 +228,30 @@ def dvids_items(data: dict, now: datetime) -> list[dict]:
             props["subdivisions"] = subs
         rev21.event(props, r.get("published"))
         rev21.stamp(props, "new", r.get("first_read") or r.get("published"))
+        out.append({"type": "Feature", "geometry": None, "properties": props})
+    return out
+
+
+def epa_items(data: dict, now: datetime) -> list[dict]:
+    """EPA's recently opened emergency and time-critical responses (cordon/epa.py), placed at the state and never
+    drawn. Routine in the feed; cause and tier are in measures.significance for COP to join with other lines."""
+    fetched = data.get("tried_at") or now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    out = []
+    for key, r in sorted((data.get("sites") or {}).items()):
+        url = epa.SITE_URL.format(r["id"])
+        sub_ = f"US-{r['state']}" if re.fullmatch(r"[A-Z]{2}", r.get("state") or "") else None
+        props = {**_base(fetched), "id": f"cordon:epa:{key}",
+                 "title": f"EPA response site: {r['name']} ({r['city']}, {r['state']})", "tier": "routine",
+                 "data_as_of": r["first_read"], "countries": ["US"], "precision_class": "admin1" if sub_ else "country",
+                 "visual": {"type": "page", "url": url}, "requirement_ids": ["CD-PIR-15"], "ie_aspect": ["physical"],
+                 "pmesii_pt": ["social"], "ascope": ["events"],
+                 "sources": [{**EPA_SRC, "url": url, "accessed_at": fetched}], "link": url,
+                 "measures": {"response_type": r["response_type"], "incident_category": r["category"],
+                              "city": r["city"], "page_updated": r["updated"], "significance": r["significance"]}}
+        if sub_:
+            props["subdivisions"] = [sub_]
+        rev21.event(props, None)
+        rev21.stamp(props, "new", r["first_read"])
         out.append({"type": "Feature", "geometry": None, "properties": props})
     return out
 
@@ -763,7 +792,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
           uk: dict | None = None, tfrs: dict | None = None, ca: dict | None = None,
           health_notices: dict | None = None, nz: dict | None = None, prn: dict | None = None,
           jp: dict | None = None, nl: dict | None = None, dropped_log=None, sibs: dict | None = None,
-          releases: dict | None = None) -> dict:
+          releases: dict | None = None, sites: dict | None = None) -> dict:
     """`dropped_log`: a path; the items the linter drops are appended there whole (cordon/dropped.py, C5)."""
     now = now or datetime.now(timezone.utc)
     src_health = source_health(health, nav, now)
@@ -891,6 +920,13 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
             dv["withheld"] = len(releases.get("releases") or {})
         else:
             feats += dvids_items(releases, now)
+
+    if sites is not None:
+        ep = src_health.setdefault(EPA_SRC["id"], {"state": "never"})
+        if ep["state"] in ("stale", "never"):
+            ep["withheld"] = len(sites.get("sites") or {})
+        else:
+            feats += epa_items(sites, now)
 
     nv_fetched = nav.get("fetched_at") or fetched
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1091,7 +1127,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
                        "content under the Open Government Licence - Canada; CDC content US public domain; New Zealand MFAT "
                        "content Crown copyright under CC BY 4.0; Japan Ministry of Foreign Affairs overseas safety open data under its "
                        "terms (Government Standard Terms 2.0, compatible with CC BY 4.0), edited and processed by Cordon; "
-                       "Netherlands travel advice from Nederland Wereldwijd, CC0 1.0; DVIDS releases public domain unless marked",
+                       "Netherlands travel advice from Nederland Wereldwijd, CC0 1.0; EPA response site list, US federal government website; DVIDS releases public domain unless marked",
             "attribution": "Cordon, The Intelligence Company. Sources: US Department of State, EASA, NGA, FAA, UK FCDO, "
                            "Global Affairs Canada. Contains public sector information licensed under the Open "
                            "Government Licence v3.0. Contains information licensed under the Open Government "
@@ -1101,6 +1137,6 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
                            "SafeTravel (safetravel.govt.nz), licensed under CC BY 4.0. Japan: 外務省 海外安全情報オープンデータ "
                            "(https://www.ezairyu.mofa.go.jp/html/opendata/index.html), edited and processed by Cordon; "
                            "not produced by the Government of Japan. Netherlands: Ministerie van Buitenlandse Zaken, "
-                           "Nederland Wereldwijd (CC0). Defense Department releases: DVIDS (dvidshub.net).",
+                           "Nederland Wereldwijd (CC0). Defense Department releases: DVIDS (dvidshub.net). Response sites: US EPA (response.epa.gov).",
             "language_key": "https://github.com/metacog-osint/tic-doctrine/blob/main/docs/language-key.md",
             "health": src_health, "dropped": dropped, "features": kept}

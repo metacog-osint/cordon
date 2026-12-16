@@ -1,8 +1,9 @@
 {
   "program": "cordon",
   "register": "this file",
-  "note": "Cordon's fifteen sources, all official. OSAC is excluded: its terms bar publishing or harvesting without authorization.",
+  "note": "Cordon's sixteen sources, all official. OSAC is excluded: its terms bar publishing or harvesting without authorization.",
   "sources": [
+    {"id": "epa-response", "name": "EPA On-Scene Coordinator response site list (response.epa.gov)", "licence": "US federal government website; no reuse terms found", "use": "ingest"},
     {"id": "dvids-news", "name": "DVIDS news RSS (Defense Department releases)", "licence": "Public domain unless marked (dvidshub.net copyright page); API terms allow commercial use with attribution", "use": "ingest"},
     {"id": "easa-sib", "name": "EASA Safety Information Bulletins (Safety Publications Tool list pages)", "licence": "EASA content, reusable with acknowledgement", "use": "ingest"},
     {"id": "state-travel-advisories", "name": "US Department of State travel advisories (JSON)", "licence": "US public domain (seals and logos restricted)", "use": "ingest"},
@@ -30,6 +31,8 @@
       "descriptor": "Bulletin table with number, revision, valid-until and status", "probe": {"url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/export?page=&_format=csv", "expect": "any"}},
     "dvids-news": {"grade": "A2", "independence_group": "dod-public-affairs", "ease_of_faking": "low", "cadence_s": 1800,
       "descriptor": "The 20 newest news stories: title, lead, time, link", "probe": {"url": "https://www.dvidshub.net/rss/news", "expect": "any"}},
+    "epa-response": {"grade": "A1", "independence_group": "epa", "ease_of_faking": "low", "cadence_s": 21600,
+      "descriptor": "The 25 response sites updated most recently: name, city, state, response type", "probe": {"url": "https://response.epa.gov/site/region_list.aspx?region=0", "expect": "any"}},
     "easa-sib": {"grade": "A1", "independence_group": "easa", "ease_of_faking": "low", "cadence_s": 86400,
       "descriptor": "Bulletin list with number, revision, issue date and subject", "probe": {"url": "https://ad.easa.europa.eu/sib-docs/page-1", "expect": "any"}},
     "nga-navwarnings": {"grade": "A1", "independence_group": "nga", "ease_of_faking": "low", "cadence_s": 3600,

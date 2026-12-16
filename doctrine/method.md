@@ -27,6 +27,8 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   country) and its own one-line note of each update. A country's page is read only when the FCDO updates it.
 - **Defense Department releases** (DVIDS news RSS, keyless; public domain unless marked): stories that name an event
   with a public footprint (see "Defense Department releases" below).
+- **EPA response sites** (`response.epa.gov` site list, keyless): recently opened emergency and time-critical
+  responses (see "EPA response sites" below).
 - **FAA temporary flight restrictions** (`tfr.faa.gov`, keyless): the list, and for each TFR its NOTAM text, UTC
   times, floor and ceiling, and the FAA's own outline. Each detail file is read once per NOTAM number.
 - **FAA Prohibitions, Restrictions and Notices** (`faa.gov/air_traffic/publications/us_restrictions`, one page,
@@ -298,6 +300,24 @@ detonation on DVIDS on 24 Nov 2026, about 11 hours before it. Code: `cordon/dvid
   carries the cause and its tier by the NOTAM rules: `notable` for a hazard to people, else `routine`; rarity is not
   measured for releases. COP joins it with other lines at the same place and time.
 - Releases are held 14 days from publication.
+
+## EPA response sites (`tic-significance-0.1`, official-release line)
+
+EPA's On-Scene Coordinators open a site page for a release they are responding to or assessing; the Iowa Army
+Ammunition Plant site dates from 18 Nov 2026, before the 25 Nov detonation. Code: `cordon/epa.py`; source id
+`epa-response`.
+
+- **Read:** the list of the 25 most recently updated sites across all regions, at most every 6 hours. EPA's
+  robots.txt disallows `/svc/` (the per-site RSS), so only the list page is read. Rows are archived in
+  `data/epa_sites.jsonl` (append-only). The contact column (an EPA employee) is not read, and a site named for a
+  home is carried as "residential site".
+- **Kept** when crews are in the field, the response type is Emergency or Time-Critical, and the site was recently
+  opened. The list gives no opening date; site numbers rise as sites open, so "recently" means within 200 of the
+  highest number seen.
+- **Place:** the state (`admin1`), with the city named; never drawn.
+- **Tier:** `routine` in the feed. `measures.significance` is `notable` for an Emergency response and `routine` for a
+  Time-Critical one, which is mostly planned cleanup. Rarity is not measured.
+- Sites are held 14 days from their latest page update.
 
 ## Significance of international NOTAMs (`tic-significance-0.1`, draft)
 Cordon ranks the international NOTAMs it reads through the FAA's NMS-API by the event behind them, not their shape,
