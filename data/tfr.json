@@ -8501,6 +8501,9 @@
    "description": "BABBITT, MN, Thursday, December 17, 2026 UTC",
    "created": "12/16/2026",
    "first_seen": "2026-12-16T15:40:50Z",
+   "subject": "6/3547",
+   "slips": 1,
+   "slip_of": "6/3547",
    "detail": {
     "name": "6/3549",
     "issued": "2026-12-16T15:30:49Z",
@@ -8652,10 +8655,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/3547",
-   "slips": 1,
-   "slip_of": "6/3547"
+   }
   },
   "6/4116": {
    "notam_id": "6/4116",
@@ -10311,21 +10311,6 @@
    "first_seen": "2026-11-30T19:40:32Z",
    "subject": "6/0062",
    "left_at": "2026-12-02T18:40:37Z"
-  },
-  "6/0067": {
-   "type": "HAZARDS",
-   "state": "FL",
-   "bbox": [
-    -82.346,
-    27.5033,
-    -82.3085,
-    27.5367
-   ],
-   "area_km2": 10.7,
-   "ceiling_ft": 2000,
-   "first_seen": "2026-11-30T20:10:38Z",
-   "subject": "6/0067",
-   "left_at": "2026-12-02T16:10:35Z"
   },
   "6/0073": {
    "type": "SECURITY",
