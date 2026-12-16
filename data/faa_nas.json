@@ -3,20 +3,6 @@
  "programs": [
   {
    "kind": "ground_stop",
-   "airport": "DCA",
-   "airport_name": "Ronald Reagan Washington National",
-   "start": "2026-12-16T01:21:00Z",
-   "end": "2026-12-16T02:45:00Z",
-   "updated": "2026-12-16T01:34:32Z",
-   "reason": "thunderstorms",
-   "center": "ZDC",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=30&adv_date=12162026&facId=DCA&title=ATCSCC ADVZY 030 DCA/ZDC 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
-   "included_facilities": 4,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
-  },
-  {
-   "kind": "ground_stop",
    "airport": "JFK",
    "airport_name": "John F Kennedy International",
    "start": "2026-12-16T01:54:00Z",
@@ -33,12 +19,12 @@
    "kind": "ground_stop",
    "airport": "LGA",
    "airport_name": "La Guardia",
-   "start": "2026-12-16T01:12:00Z",
-   "end": "2026-12-16T03:00:00Z",
-   "updated": "2026-12-16T01:33:17Z",
+   "start": "2026-12-16T02:15:00Z",
+   "end": "2026-12-16T04:00:00Z",
+   "updated": "2026-12-16T02:33:22Z",
    "reason": "thunderstorms",
    "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=29&adv_date=12162026&facId=LGA&title=ATCSCC ADVZY 029 LGA/ZNY 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=39&adv_date=12162026&facId=LGA&title=ATCSCC ADVZY 039 LGA/ZNY 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
    "included_facilities": 15,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
