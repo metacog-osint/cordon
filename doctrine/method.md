@@ -238,7 +238,15 @@ the regulation the FAA cites and then the notice's own words, and a tier. Code: 
   another. Space operations are Launch's and carry no significance here.
 - **Tier:** `notable` when the notice names a hazard to people (a detonation, a toxic release, an eruption) or a re-issue
   is larger than the one before it. The legal basis alone is not enough, and planned work (mine blasting, avalanche
-  control, gas venting) stays routine.
+  control, gas venting) stays routine. Two or more date slips along a re-issue chain also make a TFR notable (not
+  planned work or an unnamed hazard); one slip is reported in the basis and does not count.
+- **Date slips** (`dynamics.date_slips`, the count along the chain, stamped once when a re-issue is first read):
+  a re-issue that takes over from its predecessor and starts later. A take-over: the predecessor left the FAA's list at
+  most 6 hours before the re-issue was first seen, or at most 2 hours after. It is a slip when the re-issue came before
+  the old start, or starts more than 24 hours after the old window ended; a renewal starts where the old window ended
+  and is not a slip. A later closure listed alongside the earlier one is another closure. Replay, 14 Nov to 15 Dec 2026:
+  8 slips over 260 TFRs (the Iowa move from 20 to 23 Nov, a Miami security closure moved a day, VIP and special
+  closures), and no chain with two.
 - **Rarity is not measured yet.** The rule needs 90 days of history for a place; Cordon's TFR history starts 14 Nov 2026.
   No TFR can read `significant` until then.
 - **In the feed:** a newly issued TFR that is notable for a hazard to people is an `anomaly`, whatever its impact on air
