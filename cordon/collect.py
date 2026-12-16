@@ -3,7 +3,7 @@ data/health.json; nothing here stops the others. Data files hold content only (f
 so the hourly workflow commits only when something changed."""
 from datetime import datetime, timedelta
 
-from . import (canada, cdc, easa, embassy, faa, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
+from . import (canada, cdc, dvids, easa, embassy, faa, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
                sib, state, tfr)
 from . import common
 from .common import append_jsonl, health, load, now_utc, save
@@ -56,6 +56,17 @@ def run(when: str | None = None) -> dict:
         append_jsonl("changes.jsonl", [{**c, "lane": "easa_sib"} for c in sib_changes])
         health("easa-sib", True, f"{len(sibs)} airspace and GNSS bulletins held", when)
     summary["easa_sib"] = err or f"{len(sibs)} bulletins, {len(sib_changes)} changes"
+
+    # DVIDS: Defense Department releases that name an event with a public footprint (cordon/dvids.py). Every story
+    # read is archived (data/dvids_releases.jsonl, append-only) before the releases held are cut to dvids.HOLD_DAYS.
+    rel, read, err = dvids.collect(load("dvids.json", {}).get("releases"), when)
+    if err:
+        health("dvids-news", False, err, when)
+    else:
+        save("dvids.json", {"source": dvids.SOURCE_URL, "releases": rel})
+        health("dvids-news", True, f"{read} stories read; {len(rel)} releases naming an event with a public footprint "
+               f"held from the last {dvids.HOLD_DAYS} days", when)
+    summary["dvids"] = err or f"{read} stories, {len(rel)} releases held"
 
     nga_lists = {}
     warnings, err, source, held = navarea.collect(load("navarea.json", {}).get("warnings"), when, lists=nga_lists)

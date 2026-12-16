@@ -25,6 +25,8 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
 - **UK FCDO foreign travel advice** (GOV.UK Content API, keyless, Open Government Licence v3.0): for about 226
   countries, the FCDO's "advise against" statements (all travel or all but essential travel, to parts or the whole
   country) and its own one-line note of each update. A country's page is read only when the FCDO updates it.
+- **Defense Department releases** (DVIDS news RSS, keyless; public domain unless marked): stories that name an event
+  with a public footprint (see "Defense Department releases" below).
 - **FAA temporary flight restrictions** (`tfr.faa.gov`, keyless): the list, and for each TFR its NOTAM text, UTC
   times, floor and ceiling, and the FAA's own outline. Each detail file is read once per NOTAM number.
 - **FAA Prohibitions, Restrictions and Notices** (`faa.gov/air_traffic/publications/us_restrictions`, one page,
@@ -274,6 +276,28 @@ the regulation the FAA cites and then the notice's own words, and a tier. Code: 
   still an `anomaly` for 72 hours).
 - **On the list of 14 Dec 2026** (408 warnings): 3 mines and 3 security warnings read notable; 382 routine; 20 launch or
   GNSS warnings carry none.
+
+## Defense Department releases (DVIDS, `tic-significance-0.1`, official-release line)
+
+A release that names a place and a time is a footprint too: the Army announced the Iowa Army Ammunition Plant
+detonation on DVIDS on 24 Nov 2026, about 11 hours before it. Code: `cordon/dvids.py`; source id `dvids-news`.
+
+- **Read:** DVIDS's news RSS (`dvidshub.net/rss/news`, keyless), the 20 newest stories (about ten hours), every
+  30 minutes. Every story read is archived once in `data/dvids_releases.jsonl` (append-only, never pruned) with its
+  headline, lead paragraph, time and link; the author's name is not kept.
+- **Kept as a release** when the story's words name a cause (a detonation or explosion, a hazardous release, an
+  evacuation, a crash, a fire, a disaster, a rescue, a security incident) and, as a second word, a footprint on the
+  public (residents, neighbors, the public, an announcement, a closure, an evacuation or exclusion zone, responders,
+  people advised to avoid the area), and neither the title nor the lead's first sentence calls it training, an
+  exercise, a ceremony, history, a court case or a digest. A medical or casualty evacuation is not an evacuation.
+  On the feeds of 16 Dec 2026 (432 stories) no story was kept; the Iowa headline is.
+- **Place:** the dateline's state or country, else US state names in the title, then the lead (Georgia and
+  Washington only from a dateline). Releases give no outline: an item is placed at state (`admin1`) or country level
+  and never drawn.
+- **Tier:** the item is `routine` in the feed (a release is a footprint, not a warning). `measures.significance`
+  carries the cause and its tier by the NOTAM rules: `notable` for a hazard to people, else `routine`; rarity is not
+  measured for releases. COP joins it with other lines at the same place and time.
+- Releases are held 14 days from publication.
 
 ## Significance of international NOTAMs (`tic-significance-0.1`, draft)
 Cordon ranks the international NOTAMs it reads through the FAA's NMS-API by the event behind them, not their shape,
