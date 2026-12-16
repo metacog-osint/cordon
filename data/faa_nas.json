@@ -32,6 +32,20 @@
   },
   {
    "kind": "ground_stop",
+   "airport": "EWR",
+   "airport_name": "Newark International",
+   "start": "2026-12-16T00:00:00Z",
+   "end": "2026-12-16T01:30:00Z",
+   "updated": "2026-12-16T00:34:28Z",
+   "reason": "thunderstorms",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=15&adv_date=12162026&facId=EWR&title=ATCSCC ADVZY 015 EWR/ZNY 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
+   "included_facilities": 2,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
    "airport": "IAD",
    "airport_name": "Washington Dulles International",
    "start": "2026-12-15T23:44:00Z",
@@ -41,6 +55,34 @@
    "center": "ZDC",
    "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=113&adv_date=12152026&facId=IAD&title=ATCSCC ADVZY 113 IAD/ZDC 12/15/2026 CDM GROUND STOP&titleDate=12/15/2026",
    "included_facilities": 1,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "JFK",
+   "airport_name": "John F Kennedy International",
+   "start": "2026-12-16T00:07:00Z",
+   "end": "2026-12-16T01:30:00Z",
+   "updated": "2026-12-16T00:39:15Z",
+   "reason": "thunderstorms",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=18&adv_date=12162026&facId=JFK&title=ATCSCC ADVZY 018 JFK/ZNY 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
+   "included_facilities": 2,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "LGA",
+   "airport_name": "La Guardia",
+   "start": "2026-12-15T23:57:00Z",
+   "end": "2026-12-16T01:30:00Z",
+   "updated": "2026-12-16T00:38:06Z",
+   "reason": "thunderstorms",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=17&adv_date=12162026&facId=LGA&title=ATCSCC ADVZY 017 LGA/ZNY 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
+   "included_facilities": 2,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
   }
