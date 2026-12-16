@@ -1,63 +1,63 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-16T08:05:28Z",
- "pulled_to": "2026-12-16T20:41:27Z",
+ "pulled_to": "2026-12-16T21:12:27Z",
  "mode": "delta",
- "delta_from": "2026-12-16T20:11:28Z",
+ "delta_from": "2026-12-16T20:41:27Z",
  "counts": {
-  "features": 552,
-  "added": 58,
-  "removed": 3,
-  "held": 15277
+  "features": 585,
+  "added": 50,
+  "removed": 10,
+  "held": 15293
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-16T20:41:27Z",
+ "checked_at": "2026-12-16T21:12:27Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-16",
-  "added": 522,
+  "added": 573,
   "uploaded": [
    "nms-2026-12-16.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-16T20:41:27Z",
-  "day_bytes": 33463024,
-  "seen": 143133,
+  "archived_to": "2026-12-16T21:12:27Z",
+  "day_bytes": 34643766,
+  "seen": 143706,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-16T20:41:27Z",
+ "archived_to": "2026-12-16T21:12:27Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 9,
-   "new": 7,
-   "replaced": 0,
-   "cancelled": 1,
-   "repeat": 2,
+   "seen": 13,
+   "new": 3,
+   "replaced": 3,
+   "cancelled": 4,
+   "repeat": 7,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 6,
-   "chains": 24302
+   "chains_dropped": 64,
+   "chains": 24244
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-16T20:41:27Z",
-  "chains": 24302,
+  "updated_at": "2026-12-16T21:12:27Z",
+  "chains": 24244,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 8253,
+   "routine": 8245,
    "excluded": 33
   }
  },
  "subsets": {
-  "launch-areas": 4028,
-  "gnss": 4082
+  "launch-areas": 4040,
+  "gnss": 4084
  }
 }
