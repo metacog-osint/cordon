@@ -8322,6 +8322,8 @@
    "description": "KEEWATIN, MN, Thursday, December 17, 2026 UTC",
    "created": "12/16/2026",
    "first_seen": "2026-12-16T15:10:34Z",
+   "subject": "6/7462",
+   "slips": 0,
    "detail": {
     "name": "6/3544",
     "issued": "2026-12-16T14:54:47Z",
@@ -8489,22 +8491,20 @@
       ]
      ]
     }
-   },
-   "subject": "6/7462",
-   "slips": 0
+   }
   },
-  "6/3547": {
-   "notam_id": "6/3547",
+  "6/3549": {
+   "notam_id": "6/3549",
    "type": "HAZARDS",
    "facility": "ZMP",
    "state": "MN",
    "description": "BABBITT, MN, Thursday, December 17, 2026 UTC",
    "created": "12/16/2026",
-   "first_seen": "2026-12-16T15:10:34Z",
+   "first_seen": "2026-12-16T15:40:50Z",
    "detail": {
-    "name": "6/3547",
-    "issued": "2026-12-16T15:06:33Z",
-    "effective": "2026-12-17T14:00:00Z",
+    "name": "6/3549",
+    "issued": "2026-12-16T15:30:49Z",
+    "effective": "2026-12-17T15:00:00Z",
     "expires": "2026-12-17T18:00:00Z",
     "regulation": "91.137(a)(1)",
     "purpose": null,
@@ -8512,7 +8512,7 @@
     "floor": "surface",
     "ceiling": "5500 ft MSL",
     "statutory": false,
-    "text": "!FDC 6/3547 ZMP MN..AIRSPACE BABBITT, MN..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) BLASTING WI AN AREA DEFINED AS 2NM EITHER SIDE OF A LINE FM 474319N0914958W (HIB052043.4) TO 473946N0915408W (HIB054039.1) TO 473748N0920135W (HIB052033.8) SFC-5500FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF NORTHSHORE MINING ARE AUTH IN THE AIRSPACE. NORTHSHORE MINING, JOEY MYERS TEL 218-226-8186 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. 2612171400-2612171800",
+    "text": "!FDC 6/3549 ZMP MN..AIRSPACE BABBITT, MN..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) BLASTING WI AN AREA DEFINED AS 2NM EITHER SIDE OF A LINE FM 474319N0914958W (HIB052043.4) TO 473946N0915408W (HIB054039.1) TO 473748N0920135W (HIB052033.8) SFC-5500FT ONLY RELIEF ACFT OPS UNDER DIRECTION OF NORTHSHORE MINING ARE AUTH IN THE AIRSPACE. NORTHSHORE MINING, JOEY MYERS TEL 218-226-8186 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACT. MINNEAPOLIS/ZMP/ARTCC TEL 651-463-5580 IS THE FAA CDN FAC. 2612171500-2612171800",
     "geometry": {
      "type": "Polygon",
      "coordinates": [
@@ -8654,7 +8654,8 @@
     }
    },
    "subject": "6/3547",
-   "slips": 0
+   "slips": 1,
+   "slip_of": "6/3547"
   },
   "6/4116": {
    "notam_id": "6/4116",
@@ -11708,6 +11709,24 @@
    "slips": 0,
    "subject": "6/3101",
    "left_at": "2026-12-16T02:40:32Z"
+  },
+  "6/3547": {
+   "type": "HAZARDS",
+   "state": "MN",
+   "bbox": [
+    -92.0749,
+    47.5967,
+    -91.7841,
+    47.7553
+   ],
+   "area_km2": 177.1,
+   "ceiling_ft": 5500,
+   "first_seen": "2026-12-16T15:10:34Z",
+   "effective": "2026-12-17T14:00:00Z",
+   "expires": "2026-12-17T18:00:00Z",
+   "slips": 0,
+   "subject": "6/3547",
+   "left_at": "2026-12-16T15:40:50Z"
   },
   "6/9950": {
    "type": "SECURITY",
