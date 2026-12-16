@@ -1,0 +1,207 @@
+{
+ "source": "https://www.federalregister.gov/api/v1/documents.json",
+ "tried_at": "2026-12-16T08:19:07Z",
+ "history_start": "2025-11-11",
+ "zones": {
+  "2026-24486": {
+   "document_number": "2026-24486",
+   "title": "Safety Zone; Missouri River, Mile Marker 377.5-378, Parkville, MO",
+   "action": "Temporary final rule.",
+   "publication_date": "2026-12-03",
+   "effective_on": "2026-12-04",
+   "dates": "This rule is effective on December 04, 2026, from 8:15 p.m. through 10:15 p.m.",
+   "abstract": "The Coast Guard is establishing a temporary safety zone for navigable waters within a 300-foot radius the fireworks launch zone between mile markers 377.5 to 378 in the main channel of the Missouri River. The safety zone is to protect personnel, vessels, and the marine environment from potential hazards created by the fireworks display. Entry of vessels or persons into the zone is prohibited unless specifically authorized by the Captain of the Port Sector Upper Mississippi River or a designated representative.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/03/2026-24486/safety-zone-missouri-river-mile-marker-3775-378-parkville-mo",
+   "state": "MO",
+   "place": "Missouri River, Mile Marker 377.5-378, Parkville, MO",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "public event or display",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "text: FIREWORKS"
+    ],
+    "rarity": "uncommon",
+    "rarity_basis": "1 temporary zones of this cause group in MO in the 365 days before",
+    "basis": "public event or display (Coast Guard temporary zone), uncommon here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  },
+  "2026-24735": {
+   "document_number": "2026-24735",
+   "title": "Safety Zone; Downed Aircraft, San Juan Harbor; San Juan, PR",
+   "action": "Temporary final rule.",
+   "publication_date": "2026-12-07",
+   "effective_on": "2026-12-07",
+   "dates": "This rule is effective without actual notice from December 7, 2026 through January 31, 2027. For the purposes of enforcement, actual notice will be used from December 2, 2026, until December 7, 2026.",
+   "abstract": "The Coast Guard is establishing a temporary safety zone for navigable waters of the San Juan Harbor in San Juan, Puerto Rico. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with a downed aircraft that sank in navigable waters west of the federal channel. Entry of vessels or persons into this zone is prohibited unless specifically authorized by the Captain of the Port, Sector San Juan, or their designated representative.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/07/2026-24735/safety-zone-downed-aircraft-san-juan-harbor-san-juan-pr",
+   "state": "PR",
+   "place": "San Juan, PR",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "casualty or accident",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "text: DOWNED AIRCRAFT"
+    ],
+    "rarity": "common",
+    "rarity_basis": "3 temporary zones of this cause group in PR in the 365 days before",
+    "basis": "casualty or accident (Coast Guard temporary zone), hazard to people, common here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  },
+  "2026-25174": {
+   "document_number": "2026-25174",
+   "title": "Safety Zone; Sandusky Bay, Sandusky, OH",
+   "action": "Temporary final rule.",
+   "publication_date": "2026-12-11",
+   "effective_on": "2026-12-19",
+   "dates": "This rule is effective from 6:00 p.m. through 6:30 p.m. on December 19, 2026.",
+   "abstract": "The Coast Guard is establishing a temporary safety zone for navigable waters of the Sandusky Bay within a 100-yard radius of 41[deg]27'33.1\" N, 82[deg]42'51.9\" W in Sandusky, OH. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards created by an over water fireworks display. Entry of vessels or persons into this zone is prohibited unless specifically authorized by the Captain of the Port, Sector Detroit, or their designated representative.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25174/safety-zone-sandusky-bay-sandusky-oh",
+   "state": "OH",
+   "place": "Sandusky Bay, Sandusky, OH",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "public event or display",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "text: FIREWORKS"
+    ],
+    "rarity": "common",
+    "rarity_basis": "20 temporary zones of this cause group in OH in the 365 days before",
+    "basis": "public event or display (Coast Guard temporary zone), common here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  },
+  "2026-25351": {
+   "document_number": "2026-25351",
+   "title": "Security Zone; VIP Visit to Vizcaya Museum, Miami, FL",
+   "action": "Temporary final rule.",
+   "publication_date": "2026-12-14",
+   "effective_on": "2026-12-14",
+   "dates": "This rule is effective from 9 a.m. through 5 p.m. on December 14, 2026.",
+   "abstract": "The Coast Guard is establishing a temporary security zone for navigable waters of Biscayne Bay in connection with a VIP visit to Vizcaya Museum and Gardens event in Miami, Florida. The security zone is needed to protect a dignitary, official party, accompanying personnel, the public, and surrounding waterways from potential terrorists' acts, sabotage, or subversive acts. Entry of vessels or persons into this zone is prohibited unless specifically authorized by the Captain of the Port (COTP) Sector Miami.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25351/security-zone-vip-visit-to-vizcaya-museum-miami-fl",
+   "state": "FL",
+   "place": "VIP Visit to Vizcaya Museum, Miami, FL",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "VIP movement",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "text: VIP"
+    ],
+    "rarity": "common",
+    "rarity_basis": "10 temporary zones of this cause group in FL in the 365 days before",
+    "basis": "VIP movement (Coast Guard temporary zone), common here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  },
+  "2026-25352": {
+   "document_number": "2026-25352",
+   "title": "Temporary Modification of Enforcement; Security Zone; West Zone, Palm Beach, FL",
+   "action": "Temporary final rule.",
+   "publication_date": "2026-12-14",
+   "effective_on": "2026-12-14",
+   "dates": "This rule is effective from 5 p.m. to 11 p.m. on December 14, 2026.",
+   "abstract": "The Coast Guard is temporarily modifying the enforcement of the West Zone of the established security zone for navigable waters that encompass all waters of Lake Worth Lagoon and certain waters of the Intracoastal Waterway and the Atlantic Ocean surrounding the Mar-A- Lago Club and the Southern Boulevard Bridge in Palm Beach, Florida (FL). This temporary modification is needed to protect the attendees of the 2026 G20 Leaders' Summit from terrorist acts, sabotage, or other subversive acts. Entry of vessels or persons into the West Zone is prohibited unless specifically authorized by the Captain of the Port, Sector Miami.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25352/temporary-modification-of-enforcement-security-zone-west-zone-palm-beach-fl",
+   "state": "FL",
+   "place": "West Zone, Palm Beach, FL",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "VIP movement",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "text: SUMMIT"
+    ],
+    "rarity": "common",
+    "rarity_basis": "10 temporary zones of this cause group in FL in the 365 days before",
+    "basis": "VIP movement (Coast Guard temporary zone), common here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  },
+  "2026-25449": {
+   "document_number": "2026-25449",
+   "title": "Safety Zone; Mississippi River, New Orleans, LA",
+   "action": "Temporary final rule; effective date extension.",
+   "publication_date": "2026-12-15",
+   "effective_on": "2027-01-11",
+   "dates": "The effective period of 33 CFR 165.T08-0466, published at 91 FR 74109 on November 18, 2026, is set to expire on December 11, 2026. This rule extends the TFR from December 15, 2026 through January 11, 2027. For the purposes of enforcement, actual notice will be used from December 11, 2026 until December 15, 2026.",
+   "abstract": "The Coast Guard is extending the duration of a temporary safety zone for navigable waters on the Mississippi River near New Orleans, LA. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with the response to a vessel collision and sinking. Entry of vessels or persons into this zone is prohibited unless specifically authorized by the Captain of the Port, Sector New Orleans, or their designated representative.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25449/safety-zone-mississippi-river-new-orleans-la",
+   "state": "LA",
+   "place": "Mississippi River, New Orleans, LA",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "casualty or accident",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "text: COLLISION"
+    ],
+    "rarity": "uncommon",
+    "rarity_basis": "2 temporary zones of this cause group in LA in the 365 days before",
+    "basis": "casualty or accident (Coast Guard temporary zone), hazard to people, uncommon here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  },
+  "2026-25451": {
+   "document_number": "2026-25451",
+   "title": "Safety Zone; Gulf Intracoastal Waterway, Gulf Shores, AL",
+   "action": "Temporary final rule.",
+   "publication_date": "2026-12-15",
+   "effective_on": "2026-12-14",
+   "dates": "This rule is effective from December 14, 2026, through February 14, 2027. The safety zone will enforced intermittently during this period, depending on the bridge construction activities occurring in the area.",
+   "abstract": "The Coast Guard is establishing a temporary safety zone for navigable waters on the Gulf Intracoastal Waterway. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with the construction of a pedestrian bridge. Entry of vessels or persons into this zone is prohibited unless specifically authorized by the Captain of the Port, Sector Mobile, or their designated representative.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25451/safety-zone-gulf-intracoastal-waterway-gulf-shores-al",
+   "state": "AL",
+   "place": "Gulf Intracoastal Waterway, Gulf Shores, AL",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "planned work or vessel movement",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "text: CONSTRUCTION"
+    ],
+    "rarity": "uncommon",
+    "rarity_basis": "2 temporary zones of this cause group in AL in the 365 days before",
+    "basis": "planned work or vessel movement (Coast Guard temporary zone), uncommon here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  },
+  "2026-25477": {
+   "document_number": "2026-25477",
+   "title": "Safety Zone; Pasquotank River Harbor, Elizabeth City, NC",
+   "action": "Temporary final rule.",
+   "publication_date": "2026-12-15",
+   "effective_on": "2026-12-31",
+   "dates": "This rule is effective from 7 p.m. to 8 p.m. on December 31, 2026.",
+   "abstract": "The Coast Guard is establishing a temporary safety zone for certain navigable waters on the Pasquotank River, at Elizabeth City, NC. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with an over-the- water drone display. The entry of vessels or persons into this zone is prohibited unless specifically authorized by the Captain of the Port, Sector North Carolina, or their designated representative.",
+   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25477/safety-zone-pasquotank-river-harbor-elizabeth-city-nc",
+   "state": "NC",
+   "place": "Pasquotank River Harbor, Elizabeth City, NC",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "public event or display",
+    "cause_group": "scheduled_and_routine",
+    "cause_basis": [
+     "text: DRONE DISPLAY"
+    ],
+    "rarity": "uncommon",
+    "rarity_basis": "2 temporary zones of this cause group in NC in the 365 days before",
+    "basis": "public event or display (Coast Guard temporary zone), uncommon here"
+   },
+   "first_read": "2026-12-16T08:19:07Z"
+  }
+ }
+}
