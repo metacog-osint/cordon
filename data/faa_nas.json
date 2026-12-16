@@ -73,15 +73,43 @@
   },
   {
    "kind": "ground_stop",
-   "airport": "DAL",
-   "airport_name": "Dallas Love Field",
-   "start": "2026-12-16T20:58:00Z",
-   "end": "2026-12-16T22:15:00Z",
-   "updated": "2026-12-16T21:10:32Z",
+   "airport": "BOS",
+   "airport_name": "General Edward Lawrence Logan International",
+   "start": "2026-12-16T20:57:00Z",
+   "end": "2026-12-16T22:30:00Z",
+   "updated": "2026-12-16T21:11:39Z",
    "reason": "wind",
-   "center": "ZFW",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=105&adv_date=12162026&facId=DAL&title=ATCSCC ADVZY 105 DAL/ZFW 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
-   "included_facilities": 1,
+   "center": "ZBW",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=106&adv_date=12162026&facId=BOS&title=ATCSCC ADVZY 106 BOS/ZBW 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
+   "included_facilities": 10,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "EWR",
+   "airport_name": "Newark International",
+   "start": "2026-12-16T21:13:00Z",
+   "end": "2026-12-16T22:45:00Z",
+   "updated": "2026-12-16T21:27:16Z",
+   "reason": "wind",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=108&adv_date=12162026&facId=EWR&title=ATCSCC ADVZY 108 EWR/ZNY 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
+   "included_facilities": 10,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "IAD",
+   "airport_name": "Washington Dulles International",
+   "start": "2026-12-16T21:24:00Z",
+   "end": "2026-12-16T23:00:00Z",
+   "updated": "2026-12-16T21:37:36Z",
+   "reason": "wind",
+   "center": "ZDC",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=109&adv_date=12162026&facId=IAD&title=ATCSCC ADVZY 109 IAD/ZDC 12/16/2026 CDM GROUND STOP&titleDate=12/16/2026",
+   "included_facilities": 7,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
   }
@@ -131,6 +159,11 @@
    -71.0096,
    42.3656,
    "General Edward Lawrence Logan International"
+  ],
+  "BTV": [
+   -73.1516,
+   44.4706,
+   "Burlington International"
   ],
   "BWI": [
    -76.6684,
