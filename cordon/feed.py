@@ -7,8 +7,8 @@ previous value. Each item is checked with the doctrine kit's linter; a failing i
 import re
 from datetime import datetime, timedelta, timezone
 
-from . import (airports, canada, cdc, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, rev21,
-               safetravel, sib, tfr, tfrsig)
+from . import (airports, canada, cdc, easa, faa, faaprn, fcdo, japan, launchwarn, navarea, netherlands, ngasig,
+               rev21, safetravel, sib, tfr, tfrsig)
 from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
 from tic_doctrine import CONTRACT, CONTRACT_REV, CONTRACT_REV_LATEST, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
 
@@ -890,6 +890,9 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
                  "measures": {"category": w["category"], "sea": w.get("sea"), "place": w.get("place"),
                               "authority": w.get("authority"), "text": navarea.display_text(w["text"]), "new": is_new,
                               **{k: w[k] for k in ("radius_m", "corridor_half_width_m") if w.get(k)}}}
+        sig = ngasig.assess(w)        # the cause behind the warning and its tier (cordon/ngasig.py); the item's tier is unchanged
+        if sig:
+            props["measures"]["significance"] = sig
         if w["category"] == "launch":  # windows, hazard and cancels in the warning's own words (cordon/launchwarn.py)
             props["measures"].update(launchwarn.measures(navarea.display_text(w["text"]), issued, w.get("area")))
         if w.get("cancel_at"):
