@@ -14,6 +14,9 @@
 <link rel="stylesheet" href="tic-shell.css">
 <link rel="stylesheet" href="tic-time.css">
 <link rel="alternate" type="application/geo+json" title="Cordon feed (GeoJSON)" href="data/feed.geojson">
+<link rel="alternate" type="application/atom+xml" title="Cordon: new items and level changes" href="feeds/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Cordon: new items and level changes" href="feeds/feed.json">
+<link rel="alternate" type="application/atom+xml" title="Cordon: advisory levels, embassy postures and EASA bulletins" href="feeds/levels.xml">
 <link rel="stylesheet" href="tic-tabs.css">
 <link rel="stylesheet" href="tic-fold.css">
 <link rel="stylesheet" href="tic-related.css">
@@ -240,8 +243,15 @@
 <footer class="wrap foot small muted">
   <p>A project of The Intelligence Company. Collected <time id="asof" data-tic="datetime"></time>. Cordon reports what each
     authority published; it adds no judgment of its own. Places are drawn at a point inside each country, not at the capital.</p>
+  <p class="subscribe">Subscribe: <a href="feeds/feed.xml">every new item and level change</a> (Atom;
+    <a href="feeds/feed.json">JSON Feed</a>), <a href="feeds/levels.xml">advisory levels, embassy postures and EASA
+    bulletins</a>, one source such as <a href="feeds/kind/advisory.xml">State Department advisories</a> or
+    <a href="feeds/kind/navwarn.xml">navigation warnings</a>, or one country: <code>feeds/country/&lt;code&gt;.xml</code>,
+    the two-letter ISO code in lower case, such as <a href="feeds/country/ua.xml">ua.xml</a> for Ukraine. Every file is
+    listed in <a href="feeds/index.json">feeds/index.json</a>.</p>
   <nav class="tic-data" aria-label="Data and downloads"><span class="tic-data-k">Data and downloads</span>
     <a href="data/feed.geojson">Feed (GeoJSON)</a>
+    <a href="feeds/feed.xml">Feed (Atom)</a>
     <a href="https://github.com/metacog-osint/cordon">Source code</a></nav>
 </footer>
 <script src="app.js"></script>

@@ -159,6 +159,11 @@ jobs:
           done
           echo "::error::history not committed this run (all pushes failed); data/ is uploaded as an artifact"
           echo "unpushed=yes" >> "$GITHUB_OUTPUT"
+      # Subscribable feeds (Atom and JSON Feed) under site/feeds/, from the feed as the history step left it (with
+      # last_change). A failure leaves the feeds out of this deploy and never stops it.
+      - name: Feeds (site/feeds/)
+        continue-on-error: true
+        run: python tools/cordon.py feeds
       - name: Keep this run's data and history when a push failed
         if: steps.commit.outputs.unpushed == 'yes' || steps.history.outputs.unpushed == 'yes'
         uses: actions/upload-artifact@v4

@@ -3,6 +3,7 @@
     python tools/cordon.py collect          fetch every source; update data/ (a failing source keeps its last data)
     python tools/cordon.py build            write site/ (the map page, feed.geojson, map.json) from data/
     python tools/cordon.py check            lint the feed with the doctrine kit; check the registers
+    python tools/cordon.py feeds            write site/feeds/ (Atom and JSON Feed) from site/data/feed.geojson
     python tools/cordon.py reviews <dir>    write one file per departure-status change to review (title, then body)
     python tools/cordon.py significance-backfill <dir>
                                             one-off: rebuild data/nms_significance.json (and the chains' working
@@ -21,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 from cordon import collect, easa, events, feed, navarea, nms  # noqa: E402
 from cordon.common import load, read_jsonl  # noqa: E402
 from tic_doctrine import contract, geo, registers  # noqa: E402
+from tic_doctrine import feeds as tic_feeds  # noqa: E402
 
 SRC, OUT = ROOT / "site_src", ROOT / "site"
 LANES = {"advisories.json": "state-travel-advisories", "alerts.json": "us-embassy-alerts",
@@ -175,6 +177,28 @@ def build() -> dict:
     return fc
 
 
+SITE_URL = "https://cordon.theintelligence.company"
+# The kinds of item (the second part of a subject_id) that get a feed of their own even when none is in the feed this
+# run, so a subscription never breaks. tests/test_feeds.py fails if cordon/ writes a kind missing here.
+FEED_KINDS = ("advisory", "alert", "canada", "cdc", "czib", "dvids", "epa", "faa", "faaprn", "fcdo", "fedreg", "japan",
+              "japannotice", "navwarn", "netherlands", "posture", "safetravel", "sib", "tfr")
+# The "levels" feed: the items whose level is their status (the State Department's advisory level, an embassy's
+# posture, an EASA conflict-zone bulletin), so a reader sees each level change.
+LEVEL_KINDS = ("advisory", "posture", "czib")
+
+
+def build_feeds(site: Path = OUT) -> dict:
+    """Atom and JSON Feed files under site/feeds/ from site/data/feed.geojson (the doctrine kit's feed builder): every
+    item, the level changes, one pair per kind and one per country (every country in the kit's outlines, items or
+    not). Run after the history step, so each item carries last_change."""
+    fc = json.loads((site / "data" / "feed.geojson").read_text(encoding="utf-8"))
+    ccs = sorted({c["cc"] for c in geo._countries() if c.get("cc")})
+    return tic_feeds.build(fc, site / "feeds", site=SITE_URL, title="Cordon",
+                           by=[("kind", "id:2"), ("country", "countries")],
+                           views=[("levels", "id:2", list(LEVEL_KINDS)), ("anomalies", "tier", ["anomaly", "warning"])],
+                           known={"kind": list(FEED_KINDS), "country": ccs})
+
+
 def check() -> list[str]:
     errs = [f"registers: {e}" for e in registers.check(ROOT / "doctrine")]
     d = data()
@@ -222,6 +246,11 @@ def main(argv=None) -> int:
         fc = build()
         print(f"site/ written: {len(fc['features'])} feed items, {len(fc['dropped'])} dropped")
         return 0
+    if cmd == "feeds":
+        idx = build_feeds()
+        errs = tic_feeds.check_dir(OUT / "feeds")
+        print(f"site/feeds/ written: {len(idx['feeds'])} files" + (f"; problems: {errs[:5]}" if errs else ""))
+        return 1 if errs else 0
     if cmd == "reviews":
         from cordon import review
         out = Path((argv or sys.argv[1:])[1] if len(argv or sys.argv[1:]) > 1 else "reviews")
