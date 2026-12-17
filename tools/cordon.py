@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cordon import collect, easa, events, feed, navarea, nms  # noqa: E402
+from cordon import collect, easa, events, feed, gnss, navarea, nms  # noqa: E402
 from cordon.common import load, read_jsonl  # noqa: E402
 from tic_doctrine import contract, geo, registers  # noqa: E402
 from tic_doctrine import feeds as tic_feeds  # noqa: E402
@@ -174,6 +174,14 @@ def build() -> dict:
     # NOTAM subsets from the NMS lane (cordon/nms.py), written by collect into the cached cache/nms/out/.
     if (nms.OUT / "index.json").exists():
         shutil.copytree(nms.OUT, OUT / "data" / "notams")
+    # GPS/GNSS NOTAMs for Noisefloor (cordon/gnss.py), written by collect into the cached cache/nms/archive/gnss/.
+    # With no local copy and the published one unreadable, stop before the deploy: never publish less than the site holds.
+    g = (load(nms.STATE, {}) or {}).get("gnss") or {}
+    if g.get("status") == "unreachable":
+        raise RuntimeError(f"GNSS NOTAM files not written ({g.get('error')}): not deploying a site without them")
+    for rel, body in gnss.site_files(nms.gnss_dir()).items():
+        (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / rel).write_text(body, encoding="utf-8", newline="\n")
     return fc
 
 

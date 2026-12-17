@@ -55,7 +55,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import common, nmsarchive, significance
+from . import common, gnss as gnss_lane, nmsarchive, significance
 from .common import DATA, ROOT, describe, load, save
 
 HOSTS = {"staging": "https://api-staging.cgifederal-aim.com", "prod": "https://api-nms.aim.faa.gov"}
@@ -244,8 +244,8 @@ def launch_area(f: dict) -> bool:
 
 def gnss(f: dict) -> bool:
     """gnss: a Q-code of subject G (GNSS services), in NMS's selectionCode or the ICAO text's Q) line, or a GNSS
-    word anywhere in the text; cancellations included, so a reader sees them. Launch's gnss-1.0 rule (signal words,
-    procedure names taken out) chooses the GNSS NOTAMs from these."""
+    word anywhere in the text; cancellations included, so a reader sees them. The gnss-1.0 rule (cordon/gnss.py:
+    signal words, procedure names taken out) chooses the GNSS NOTAMs from these, published at /data/gnss-notams/."""
     m, text = meta(f), icao_text(f) or ""
     hit = QLINE.search(text)
     return ((m.get("selectionCode") or "")[1:2] == "G" or bool(hit and hit.group(1)[1:2] == "G")
@@ -390,7 +390,7 @@ def write_out(store: dict, state: dict, now: datetime) -> dict:
              "terms": TERMS, "env": state.get("env"), "lane_status": state.get("status"),
              "lane_note": state.get("note") or state.get("error"), "mode": state.get("mode"),
              "bulk_at": state.get("bulk_at"), "pulled_to": state.get("pulled_to"), "generated_at": iso(now),
-             "held": len(store), "subsets": subsets, "significance": write_significant(store, state, now),
+             "held": len(store), "subsets": subsets, "gnss_notams": gnss_lane.PUBLISHED + "index.json", "significance": write_significant(store, state, now),
              "archive": {**nmsarchive.about(), **{
                  k: (state.get("archive") or {}).get(k) for k in ("status", "archived_to", "pending")}},
              "about": "The active set at the last pull. Read these files, never the FAA: Cordon holds the suite's "
@@ -398,6 +398,42 @@ def write_out(store: dict, state: dict, now: datetime) -> dict:
     (OUT / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8",
                                     newline="\n")
     return index
+
+
+# ---------- GPS/GNSS NOTAMs for Noisefloor (cordon/gnss.py) ----------
+
+GNSS_GET = None   # the published files' reader (None: gnss.get); tests set an offline one
+
+
+def gnss_dir() -> Path:
+    """Inside the archive's cached directory, so the cache's path list is unchanged."""
+    return CACHE / "archive" / "gnss"
+
+
+def _bytes_getter(fetch):
+    """collect's JSON reader (tests pass one) as the bytes reader gnss.restore takes; None means gnss.get."""
+    return None if fetch is None else (lambda url, timeout=60: json.dumps(fetch(url)).encode("utf-8"))
+
+
+def run_gnss(store: dict | None, state: dict, now: datetime, getter=None) -> dict:
+    """The GNSS NOTAM files (cordon/gnss.py, rule gnss-1.0, moved from Launch): the store's gnss subset after a good
+    run, read as the whole active set (a kept NOTAM missing from it has left it), then this run logged and the files
+    written under gnss_dir() for build. Never raises: "unreachable" (no local copy and the published one unreadable)
+    makes build stop before the deploy, so the site never holds less than it did."""
+    get = getter or GNSS_GET or gnss_lane.get
+    gdir = gnss_dir()
+    try:
+        if store is not None and state.get("status") == "ok":
+            gnss_lane.restore(gdir, get)    # the published store and days first: nothing lost
+            feats = [f for _, f in sorted(store.items()) if "gnss" in wanted(f)]
+            g = gnss_lane.update(gnss_lane.load(gdir / "store.json"), feats, "bulk", now, state.get("env"))
+            g["bulk_at"], g["pulled_to"] = state.get("bulk_at"), state.get("pulled_to") or g.get("pulled_to")
+            gnss_lane._write(gdir / "store.json", g)
+        return {"status": "ok", **gnss_lane.publish(gdir, now, state, SOURCE_NOTE, get)}
+    except gnss_lane.Unreachable as e:
+        return {"status": "unreachable", "error": describe(e)}
+    except Exception as e:  # noqa: BLE001 - the GNSS files never fail the lane
+        return {"status": "failing", "error": describe(e)}
 
 
 # ---------- significance (cordon/significance.py) ----------
@@ -593,6 +629,8 @@ def collect(now: datetime | None = None, env: dict | None = None, opener=None, f
         held = load_store()
         if held is not None:                # keys gone after a good run: the last set stays published, marked
             write_out(held, state, now)
+        state["gnss"] = run_gnss(None, state, now, _bytes_getter(fetch))
+        save(STATE, state)
         return state, False
     store = load_store()
     rebuilt, since = False, None
@@ -615,6 +653,8 @@ def collect(now: datetime | None = None, env: dict | None = None, opener=None, f
         save(STATE, state)
         if store is not None:               # the last good set stays published, marked failing
             write_out(store, state, now)
+        state["gnss"] = run_gnss(None, state, now, _bytes_getter(fetch))
+        save(STATE, state)
         return state, True
     state = {**res, "status": "window" if res["mode"] == "window" else "ok", "checked_at": iso(now),
              "rebuilt_from_published": rebuilt}
@@ -630,5 +670,6 @@ def collect(now: datetime | None = None, env: dict | None = None, opener=None, f
         index = write_out(store, state, now)
         state["subsets"] = {s["name"]: s["n"] for s in index["subsets"]}
         state["significance"]["tiers"] = index["significance"].get("tiers")
+    state["gnss"] = run_gnss(store, state, now, _bytes_getter(fetch))
     save(STATE, state)
     return state, client.requests > 0
