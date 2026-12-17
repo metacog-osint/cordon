@@ -1,30 +1,30 @@
 {
  "state-travel-advisories": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-10T14:10:32Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "217 advisories"
  },
  "us-embassy-alerts": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-16T11:40:31Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
-  "detail": "23 of 56 posts answered (23 only through Google News search); e.g. HTTP 403; Google News: no alert in the last 30 days"
+  "checked_at": "2026-12-17T13:40:47Z",
+  "detail": "24 of 56 posts answered (24 only through Google News search); e.g. HTTP 403; Google News: no alert in the last 30 days"
  },
  "easa-czib": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-15T06:10:31Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "16 active"
  },
  "nga-navwarnings": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-04T21:10:47Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "410 warnings held, 392 of them in force with a position, drawn on the map; 7 in force with no shape; NGA's lists are dated 2026-12-16T19:05:00Z",
   "newest_item": "2026-12-16T18:36:00Z",
   "held_areas": {},
@@ -38,87 +38,87 @@
   }
  },
  "faa-nas-status": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-13T16:40:31Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "0 ground stops, 0 ground delay programs, 1 closures"
  },
  "uk-fcdo-travel-advice": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": null,
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "226 countries, 70 with advice against some travel; 0 country pages re-read this run"
  },
  "faa-tfr": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-11-15T10:10:31Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "60 TFRs listed, 44 with an area; 7 space operations TFRs left to Launch; 0 detail files re-read this run"
  },
  "gac-travel-advisories": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-16T23:10:42Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "230 places: 22 avoid all travel, 13 avoid non-essential travel, 91 high degree of caution, 63 with regional advisories; index generated 2026-12-09T17:40:17Z"
  },
  "cdc-travel-notices": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": null,
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "28 notices: 1 level 4, 1 level 3, 15 level 2, 11 level 1"
  },
  "nz-mfat-safetravel": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-15T06:10:31Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "222 destinations: 23 do not travel, 11 avoid non-essential travel, 81 increased caution, 57 with other levels in some areas; 0 country pages re-read this run"
  },
  "faa-prohibitions-notices": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": null,
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "20 of 24 sections with an SFAR or KICZ NOTAM: 8 SFARs, 22 KICZ NOTAMs; 12 prohibitions, 10 advisories, 8 pointers"
  },
  "faa-nms": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-17T09:02:54Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
-  "detail": "delta; 14751 held; subsets {'launch-areas': 3574, 'gnss': 4020}"
+  "checked_at": "2026-12-17T13:40:47Z",
+  "detail": "delta; 14786 held; subsets {'launch-areas': 3589, 'gnss': 4022}"
  },
  "jp-mofa-overseas-safety": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": "2026-12-13T23:10:30Z",
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
-  "detail": "156 notices held (33 in the last 72 hours, 2 naming no country); danger levels for 183 of 183 countries: 34 at level 4, 29 at level 3, 24 at level 2; 8 country files re-read this run"
+  "checked_at": "2026-12-17T13:40:47Z",
+  "detail": "156 notices held (32 in the last 72 hours, 2 naming no country); danger levels for 183 of 183 countries: 34 at level 4, 29 at level 3, 24 at level 2; 8 country files re-read this run"
  },
  "nl-minbuza-travel-advice": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": null,
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "226 destinations: 61 red, 24 orange, 60 yellow, 81 green; 72 with more than one colour"
  },
  "easa-sib": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": null,
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "3 airspace and GNSS bulletins held"
  },
  "dvids-news": {
-  "last_ok": "2026-12-17T13:10:54Z",
+  "last_ok": "2026-12-17T13:40:47Z",
   "last_error": null,
   "failures": 0,
-  "checked_at": "2026-12-17T13:10:54Z",
+  "checked_at": "2026-12-17T13:40:47Z",
   "detail": "20 stories read; 0 releases naming an event with a public footprint held from the last 14 days"
  },
  "epa-response": {
