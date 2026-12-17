@@ -10,9 +10,9 @@
   "removed": 11,
   "held": 14786
  },
- "requests": 2,
- "status": "ok",
- "checked_at": "2026-12-17T13:41:46Z",
+ "requests": 1,
+ "status": "failing",
+ "checked_at": "2026-12-17T14:12:02Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
@@ -70,5 +70,6 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- }
+ },
+ "error": "HTTP 403"
 }
