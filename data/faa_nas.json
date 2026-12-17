@@ -13,21 +13,6 @@
   },
   {
    "kind": "ground_delay",
-   "airport": "LGA",
-   "airport_name": "La Guardia",
-   "start": "2026-12-16T23:38:00Z",
-   "end": "2026-12-17T04:59:00Z",
-   "updated": "2026-12-16T23:50:15Z",
-   "reason": "wind",
-   "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=124&adv_date=12162026&facId=LGA&title=ATCSCC ADVZY 124 LGA/ZNY 12/16/2026 CDM GROUND DELAY PROGRAM&titleDate=12/16/2026",
-   "included_facilities": 26,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 158.0,
-   "max_delay_min": 281.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "MEM",
    "airport_name": "Memphis International",
    "start": "2026-12-17T04:30:00Z",
