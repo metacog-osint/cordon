@@ -58,12 +58,17 @@ class Lane(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         t = Path(self.tmp.name)
-        self.saved = (common.DATA, nms.CACHE, nms.STORE, nms.OUT, nms.PAUSE_S)
+        self.saved = (common.DATA, nms.CACHE, nms.STORE, nms.OUT, nms.PAUSE_S, nms.GNSS_GET)
         common.DATA = t / "data"
         nms.CACHE, nms.STORE, nms.OUT = t / "cache", t / "cache" / "store.json.gz", t / "cache" / "out"
+        nms.GNSS_GET = self.no_site    # the GNSS files' published copies: nothing published, offline
+
+    @staticmethod
+    def no_site(url, timeout=0):
+        raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
 
     def tearDown(self):
-        common.DATA, nms.CACHE, nms.STORE, nms.OUT, nms.PAUSE_S = self.saved
+        common.DATA, nms.CACHE, nms.STORE, nms.OUT, nms.PAUSE_S, nms.GNSS_GET = self.saved
         self.tmp.cleanup()
 
     def no_site(self, url):
