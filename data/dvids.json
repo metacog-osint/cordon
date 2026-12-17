@@ -1,4 +1,33 @@
 {
  "source": "https://www.dvidshub.net/rss/news",
- "releases": {}
+ "releases": {
+  "581724": {
+   "id": "581724",
+   "title": "Answering the call: New England District Team rallies for holiday toy and food drives",
+   "lead": "CONCORD, Mass. - Whether deploying to respond to a national disaster or supporting neighbors in need, the U.S. Army Corps of Engineers New England District team is renowned for answering the call. This holiday season, district team members channeled that signature dedication into two of their largest annual charity events. Partnering with the U.S. Marine Corps and the Lowell Veterans Center in Lowell, Massachusetts, the team rallied to support the Toys for Tots toy drive and the annual Army-Navy football game food drive.",
+   "published": "2026-12-17T19:26:45Z",
+   "link": "https://www.dvidshub.net/news/581724/answering-call-new-england-district-team-rallies-holiday-toy-and-food-drives",
+   "countries": [
+    "US"
+   ],
+   "subdivisions": [
+    "US-MA"
+   ],
+   "place_basis": "dateline: CONCORD, Mass.",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "disaster or relief",
+    "cause_group": "disaster_response",
+    "cause_basis": [
+     "text: DISASTER",
+     "public: NEIGHBORS"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for releases; Cordon reads DVIDS from 2026-12-16",
+    "basis": "disaster or relief (Defense Department release), rarity not measured"
+   },
+   "first_read": "2026-12-17T19:40:41Z"
+  }
+ }
 }
