@@ -193,6 +193,37 @@ class Rules(unittest.TestCase):
         self.assertFalse(nms.launch_area(feat("A1/26", typ="C")))
         self.assertFalse(nms.launch_area(feat("A1/26", end="2027-03-01T00:00:00.000Z")))   # over 62 days
 
+    def test_cancellations_of_launch_areas_are_held(self):
+        now = datetime(2026, 11, 20, tzinfo=timezone.utc)
+        store = {}
+        nms.apply(store, [feat("A0001/26"), feat("A0002/26", q="QFALC", text="E) AD CLSD")], now)
+        c1 = feat("A0003/26", typ="C", refers="A0001/26", lu="2026-11-20T01:00:00.000Z")
+        c2 = feat("A0004/26", typ="C", refers="A0002/26", text="E) AD OPEN")     # cancels a notice no subset holds
+        c9 = feat("A0005/26", typ="C", refers="A0009/26")                         # cancels a notice not held
+        counts = nms.apply(store, [c1, c2, c9], now)
+        self.assertEqual(counts["cancels"], 1)
+        self.assertEqual(sorted(store), ["A0003/26|ZPKM|"])
+        held = store["A0003/26|ZPKM|"]
+        self.assertEqual(nms.cancels(held), "A0001/26|ZPKM|")
+        self.assertIsNone(held["geometry"])
+        self.assertTrue(nms.launch_area(held))
+        self.assertEqual(nms.wanted(held), ["launch-areas"])
+        self.assertFalse(nms.launch_area(c1))                               # not marked: not passed
+        # A bulk pull keeps it; it goes CANCEL_KEEP_DAYS after its issue time.
+        nms.apply(store, [feat("B0001/26")], now + timedelta(days=1), replace_all=True)
+        self.assertIn("A0003/26|ZPKM|", store)
+        nms.apply(store, [], now + timedelta(days=nms.CANCEL_KEEP_DAYS, hours=2))
+        self.assertNotIn("A0003/26|ZPKM|", store)
+
+    def test_a_gnss_cancellation_of_a_launch_area_keeps_its_shape(self):
+        now = datetime(2026, 11, 20, tzinfo=timezone.utc)
+        store = {}
+        nms.apply(store, [feat("A0001/26", text="E) ROCKET LAUNCH GPS")], now)
+        nms.apply(store, [feat("A0003/26", typ="C", refers="A0001/26", text="E) GPS")], now)
+        held = store["A0003/26|ZPKM|"]
+        self.assertEqual(sorted(nms.wanted(held)), ["gnss", "launch-areas"])
+        self.assertIsNotNone(held["geometry"])
+
     def test_gnss_rule(self):
         self.assertTrue(nms.gnss(feat("A1/26", q="QGWXX", text="E) NIL")))
         self.assertTrue(nms.gnss(feat("A1/26", q="QXXXX", text="E) GPS JAMMING")))

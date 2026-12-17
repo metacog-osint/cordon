@@ -78,6 +78,7 @@ ENDED_KEEP_DAYS = 16     # an ended notice stays this long (the FAA lists some w
                          # history keeps 14 days plus 2); readers apply their own end rules
 MAX_DAYS = 62            # launch-areas: a window over 62 days is a standing notice, not a closure
 MIN_UPPER_FL = 100       # launch-areas: a launch closure reaches at least FL100
+CANCEL_KEEP_DAYS = 7     # launch-areas: a cancellation of one of its notices stays this long from its issue time
 GNSS_WORDS = re.compile(r"\b(?:GPS|GNSS|GLONASS|GALILEO|BEIDOU|RAIM|WAAS|EGNOS|SBAS|GBAS|MSAS|GAGAN|SDCM|NAVSTAR|"
                         r"SATELLITE NAV\w*)\b", re.I)
 REFERS = re.compile(r"\bNOTAM[RC]\s+([A-Z]\d{4}/\d{2})\b")
@@ -225,14 +226,23 @@ LAUNCH_WORDS = re.compile(
 QLINE = re.compile(r"Q\)\s*[A-Z0-9]{3,4}/(Q[A-Z]{4})/[^/\n]*/[^/\n]*/[^/\n]*/(\d{3})/(\d{3})")
 
 
+def cancels(f: dict) -> str | None:
+    """The store key of the launch-areas notice a held cancellation cancels (set by apply()), else None."""
+    return (f.get("properties") or {}).get("cancels")
+
+
 def launch_area(f: dict) -> bool:
     """launch-areas: a restricted, danger or prohibited area, a warning, an "other" notice (Q-code subject R, W or X)
-    or one whose ICAO text has no Q) line; not a cancellation or a permanent notice; open at most MAX_DAYS; with a
-    Q) line, reaching at least MIN_UPPER_FL. The Q-code and limits are read from the ICAO text, as Launch reads them
+    or one whose ICAO text has no Q) line; not a permanent notice; open at most MAX_DAYS; with a Q) line, reaching
+    at least MIN_UPPER_FL. A cancellation (NOTAMC) only when it cancels a notice this rule passed: kept
+    CANCEL_KEEP_DAYS from its issue time, with no geometry, and `cancels` naming the notice's number, FIR and
+    location. The Q-code and limits are read from the ICAO text, as Launch reads them
     (NMS's selectionCode can carry a code the text does not); Launch's own rules (launch/nms.py keep()) then choose
     the closures. Measured 19 Nov 2026 on the staging bulk: none of Launch's closures lost this way."""
     m, text = meta(f), icao_text(f)
-    if not text or m.get("type") == "C" or _permanent(m):
+    if m.get("type") == "C":
+        return bool(text and cancels(f))
+    if not text or _permanent(m):
         return False
     hit = QLINE.search(text)
     if hit and (hit.group(1)[1:2] not in ("R", "W", "X") or int(hit.group(3)) < MIN_UPPER_FL) \
@@ -264,17 +274,30 @@ def wanted(f: dict) -> list[str]:
 def apply(store: dict, feats: list[dict], now: datetime, replace_all: bool = False) -> dict:
     """Bulk (replace_all) or delta features -> the store. Returns counts."""
     if replace_all:
+        # A bulk pull lists the active set: the cancellations held for launch-areas are carried over.
+        held = {k: v for k, v in store.items() if cancels(v)}
         store.clear()
-    counts = {"features": len(feats), "added": 0, "removed": 0}
+        store.update(held)
+    counts = {"features": len(feats), "added": 0, "removed": 0, "cancels": 0}
     for f in feats:
         ref = refers(f)
-        if ref and store.pop(ref, None) is not None:
+        old = store.pop(ref, None) if ref else None
+        if old is not None:
             counts["removed"] += 1
-        if wanted(f) or significance.candidate(f):
-            store[key(f)] = trim(f)
+        t = trim(f)
+        if meta(f).get("type") == "C" and old is not None and launch_area(old):
+            t["properties"]["cancels"] = ref
+            counts["cancels"] += 1
+        if wanted(t) or significance.candidate(f):
+            if cancels(t) and not wanted(trim(f)) and not significance.candidate(f):
+                t["geometry"] = None    # held for launch-areas only (pruned by issue time below): Launch reads its number, refers and issue time
+            store[key(f)] = t
             counts["added"] += 1
     cut = now - timedelta(days=ENDED_KEEP_DAYS)
-    for k in [k for k, v in store.items() if (_dt(meta(v).get("effectiveEnd")) or now) < cut]:
+    ccut = now - timedelta(days=CANCEL_KEEP_DAYS)
+    for k in [k for k, v in store.items()
+              if (_dt(meta(v).get("effectiveEnd")) or now) < cut
+              or (cancels(v) and v.get("geometry") is None and (_dt(meta(v).get("issued")) or _dt(meta(v).get("lastUpdated")) or now) < ccut)]:
         del store[k]
         counts["removed"] += 1
     counts["held"] = len(store)
