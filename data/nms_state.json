@@ -1,76 +1,82 @@
 {
  "env": "prod",
- "bulk_at": "2026-12-17T08:41:26Z",
- "pulled_to": "2026-12-18T07:41:24Z",
- "mode": "delta",
- "delta_from": "2026-12-18T07:11:22Z",
+ "bulk_at": "2026-12-18T08:42:02Z",
+ "pulled_to": "2026-12-18T08:42:02Z",
+ "mode": "bulk",
  "counts": {
-  "features": 309,
-  "added": 77,
-  "removed": 16,
-  "cancels": 1,
-  "held": 16074
+  "features": 80857,
+  "added": 14097,
+  "removed": 51,
+  "cancels": 0,
+  "held": 14045,
+  "by_class": {
+   "INTERNATIONAL": 46111,
+   "FDC": 4636,
+   "MILITARY": 6122,
+   "DOMESTIC": 23988
+  }
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-18T08:12:02Z",
+ "requests": 9,
+ "status": "ok",
+ "checked_at": "2026-12-18T08:42:02Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-18",
-  "added": 300,
+  "added": 492,
   "uploaded": [
    "nms-2026-12-18.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-18T07:41:24Z",
-  "day_bytes": 12303202,
-  "seen": 161950,
+  "archived_to": "2026-12-18T08:42:02Z",
+  "day_bytes": 12872266,
+  "seen": 136890,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-18T07:41:24Z",
+ "archived_to": "2026-12-18T08:42:02Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 66,
-   "new": 37,
-   "replaced": 1,
-   "cancelled": 15,
-   "repeat": 19,
+   "seen": 8437,
+   "new": 65,
+   "replaced": 0,
+   "cancelled": 12,
+   "repeat": 8341,
    "rechained": 0,
-   "other_location": 9,
-   "excluded": 0
+   "other_location": 0,
+   "excluded": 31
   },
   "pruned": {
-   "chains_dropped": 31,
-   "chains": 24269
+   "chains_dropped": 53,
+   "chains": 24281
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-18T07:41:24Z",
-  "chains": 24269,
+  "updated_at": "2026-12-18T08:42:02Z",
+  "chains": 24281,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 8274,
+   "routine": 8283,
    "excluded": 31
   }
  },
  "subsets": {
-  "launch-areas": 4293,
-  "gnss": 4286
+  "launch-areas": 3129,
+  "gnss": 3914
  },
  "gnss": {
   "status": "ok",
-  "active": 246,
+  "active": 237,
   "kept": 649,
   "days": 30,
   "written": [],
-  "revised": [],
+  "revised": [
+   "2026-12-17"
+  ],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
