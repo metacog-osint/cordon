@@ -1,65 +1,65 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-18T08:42:02Z",
- "pulled_to": "2026-12-18T15:11:41Z",
+ "pulled_to": "2026-12-18T16:11:21Z",
  "mode": "delta",
- "delta_from": "2026-12-18T14:41:36Z",
+ "delta_from": "2026-12-18T15:11:41Z",
  "counts": {
-  "features": 904,
-  "added": 96,
-  "removed": 13,
-  "cancels": 4,
-  "held": 14745
+  "features": 1605,
+  "added": 114,
+  "removed": 18,
+  "cancels": 7,
+  "held": 14812
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-18T15:41:37Z",
+ "requests": 2,
+ "status": "ok",
+ "checked_at": "2026-12-18T16:11:21Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-18",
-  "added": 885,
+  "added": 1584,
   "uploaded": [
    "nms-2026-12-18.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-18T15:11:41Z",
-  "day_bytes": 23284603,
-  "seen": 144973,
+  "archived_to": "2026-12-18T16:11:21Z",
+  "day_bytes": 25084062,
+  "seen": 146557,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-18T15:11:41Z",
+ "archived_to": "2026-12-18T16:11:21Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 41,
-   "new": 25,
-   "replaced": 0,
-   "cancelled": 11,
-   "repeat": 12,
+   "seen": 29,
+   "new": 21,
+   "replaced": 1,
+   "cancelled": 5,
+   "repeat": 6,
    "rechained": 0,
-   "other_location": 0,
-   "excluded": 4
+   "other_location": 1,
+   "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 68,
-   "chains": 24378
+   "chains_dropped": 78,
+   "chains": 24323
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-18T15:11:41Z",
-  "chains": 24378,
+  "updated_at": "2026-12-18T16:11:21Z",
+  "chains": 24323,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 8317,
+   "routine": 8267,
    "excluded": 39
   }
  },
  "subsets": {
-  "launch-areas": 3559,
-  "gnss": 3944
+  "launch-areas": 3608,
+  "gnss": 3955
  },
  "gnss": {
   "status": "ok",
@@ -71,6 +71,5 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
