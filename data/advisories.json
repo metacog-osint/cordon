@@ -1,6 +1,24 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "TT": {
+   "key": "TT",
+   "iso": "TT",
+   "fips": "TD",
+   "name": "Trinidad and Tobago",
+   "title": "Trinidad and Tobago - Level 2: Exercise Increased Caution",
+   "level": 2,
+   "level_text": "Exercise Increased Caution",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html",
+   "updated": "2026-12-17T19:00:00-05:00",
+   "text_hash": "sha256:cdb02d0d40d34854adc470801c7d33cf5aded439596b59d6aedc4c787c98c2d4",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 268
+  },
   "OM": {
    "key": "OM",
    "iso": "OM",
@@ -2697,24 +2715,6 @@
     "effective": null
    },
    "words": 64
-  },
-  "TT": {
-   "key": "TT",
-   "iso": "TT",
-   "fips": "TD",
-   "name": "Trinidad and Tobago",
-   "title": "Trinidad and Tobago - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.tto.html",
-   "updated": "2026-04-12T20:00:00-04:00",
-   "text_hash": "sha256:32958fc6a06c6024b1216656dd741c41e1f52567d28b7433c70e1f2dc133ed35",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 335
   },
   "LU": {
    "key": "LU",
