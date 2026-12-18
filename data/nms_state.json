@@ -1,64 +1,64 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-18T08:42:02Z",
- "pulled_to": "2026-12-18T11:41:30Z",
+ "pulled_to": "2026-12-18T12:41:34Z",
  "mode": "delta",
- "delta_from": "2026-12-18T11:11:41Z",
+ "delta_from": "2026-12-18T11:41:30Z",
  "counts": {
-  "features": 610,
-  "added": 108,
-  "removed": 16,
-  "cancels": 4,
-  "held": 14335
+  "features": 1341,
+  "added": 247,
+  "removed": 40,
+  "cancels": 6,
+  "held": 14495
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-18T12:12:32Z",
+ "requests": 2,
+ "status": "ok",
+ "checked_at": "2026-12-18T12:41:34Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-18",
-  "added": 586,
+  "added": 1317,
   "uploaded": [
    "nms-2026-12-18.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-18T11:41:30Z",
-  "day_bytes": 17105136,
-  "seen": 139916,
+  "archived_to": "2026-12-18T12:41:34Z",
+  "day_bytes": 19153437,
+  "seen": 141233,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-18T11:41:30Z",
+ "archived_to": "2026-12-18T12:41:34Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 73,
-   "new": 52,
-   "replaced": 0,
-   "cancelled": 14,
-   "repeat": 17,
+   "seen": 175,
+   "new": 128,
+   "replaced": 1,
+   "cancelled": 33,
+   "repeat": 43,
    "rechained": 0,
-   "other_location": 1,
-   "excluded": 3
+   "other_location": 3,
+   "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 15,
-   "chains": 24353
+   "chains_dropped": 45,
+   "chains": 24440
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-18T11:41:30Z",
-  "chains": 24353,
+  "updated_at": "2026-12-18T12:41:34Z",
+  "chains": 24440,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 8331,
+   "routine": 8374,
    "excluded": 36
   }
  },
  "subsets": {
-  "launch-areas": 3310,
+  "launch-areas": 3423,
   "gnss": 3914
  },
  "gnss": {
@@ -71,6 +71,5 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
