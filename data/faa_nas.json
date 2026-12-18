@@ -40,6 +40,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 39.0,
    "max_delay_min": 100.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "FLL",
+   "airport_name": "Fort Lauderdale/Hollywood International",
+   "start": "2026-12-18T00:00:00Z",
+   "end": "2026-12-18T01:15:00Z",
+   "updated": "2026-12-18T00:14:01Z",
+   "reason": "thunderstorms",
+   "center": "ZMA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=9&adv_date=12182026&facId=FLL&title=ATCSCC ADVZY 009 FLL/ZMA 12/18/2026 CDM GROUND STOP&titleDate=12/18/2026",
+   "included_facilities": 6,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
