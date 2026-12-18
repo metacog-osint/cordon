@@ -4035,185 +4035,6 @@
     }
    }
   },
-  "6/2698": {
-   "notam_id": "6/2698",
-   "type": "HAZARDS",
-   "facility": "ZSU",
-   "state": "PR",
-   "description": "VIEQUES, PR, Monday, January 19, 2026 through Friday, December 18, 2026 UTC",
-   "created": "01/13/2026",
-   "first_seen": "2026-01-13T14:45:00Z",
-   "subject": "6/2698",
-   "slips": 0,
-   "detail": {
-    "name": "6/2698",
-    "issued": "2026-01-13T14:45:00Z",
-    "effective": "2026-01-19T09:00:00Z",
-    "expires": "2026-12-18T21:00:00Z",
-    "regulation": "91.137(a)(2)",
-    "purpose": "TO PROVIDE A SAFE ENVIRONMENT FOR ORDINANCE DISPOSAL OPS",
-    "city": "VIEQUES",
-    "floor": "surface",
-    "ceiling": "5000 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/2698 ZSU PR..AIRSPACE VIEQUES, PR..TEMPORARY FLIGHT RESTRICTIONS WI AN AREA DEFINED AS 4.1NM RADIUS OF 180818N0652012W (STT244022.1) SFC-5000FT TO PROVIDE A SAFE ENVIRONMENT FOR ORDINANCE DISPOSAL OPS. PURSUANT TO 14 CFR SECTION 91.137(A)(2) TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT. NAVFAC ATLANTIC, MARIA DANOIS, TEL 787-232-3801, OR JACOBS/CH2M, DENNIS BALLAM, TEL 757-672-8001 IS IN CHARGE OF THE OPS. SAN JUAN/ZSU/CERAP TEL 787-253-8664 IS THE FAA CDN FACILITY. MON-FRI 2601190900-2612182100.",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -65.33667,
-        18.20694
-       ],
-       [
-        -65.3242,
-        18.20589
-       ],
-       [
-        -65.31212,
-        18.2028
-       ],
-       [
-        -65.30078,
-        18.19774
-       ],
-       [
-        -65.29053,
-        18.19088
-       ],
-       [
-        -65.28169,
-        18.18242
-       ],
-       [
-        -65.27451,
-        18.17263
-       ],
-       [
-        -65.26923,
-        18.16179
-       ],
-       [
-        -65.266,
-        18.15023
-       ],
-       [
-        -65.26491,
-        18.13832
-       ],
-       [
-        -65.26601,
-        18.12641
-       ],
-       [
-        -65.26925,
-        18.11486
-       ],
-       [
-        -65.27454,
-        18.10402
-       ],
-       [
-        -65.28171,
-        18.09423
-       ],
-       [
-        -65.29056,
-        18.08577
-       ],
-       [
-        -65.3008,
-        18.07892
-       ],
-       [
-        -65.31213,
-        18.07387
-       ],
-       [
-        -65.32421,
-        18.07077
-       ],
-       [
-        -65.33667,
-        18.06973
-       ],
-       [
-        -65.34912,
-        18.07077
-       ],
-       [
-        -65.3612,
-        18.07387
-       ],
-       [
-        -65.37253,
-        18.07892
-       ],
-       [
-        -65.38278,
-        18.08577
-       ],
-       [
-        -65.39162,
-        18.09423
-       ],
-       [
-        -65.3988,
-        18.10402
-       ],
-       [
-        -65.40408,
-        18.11486
-       ],
-       [
-        -65.40733,
-        18.12641
-       ],
-       [
-        -65.40842,
-        18.13832
-       ],
-       [
-        -65.40734,
-        18.15023
-       ],
-       [
-        -65.4041,
-        18.16179
-       ],
-       [
-        -65.39882,
-        18.17263
-       ],
-       [
-        -65.39165,
-        18.18242
-       ],
-       [
-        -65.3828,
-        18.19088
-       ],
-       [
-        -65.37256,
-        18.19774
-       ],
-       [
-        -65.36122,
-        18.2028
-       ],
-       [
-        -65.34913,
-        18.20589
-       ],
-       [
-        -65.33667,
-        18.20694
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/3083": {
    "notam_id": "6/3083",
    "type": "SPECIAL",
@@ -9490,6 +9311,24 @@
    "slips": 0,
    "subject": "6/2667",
    "left_at": "2026-12-16T21:40:50Z"
+  },
+  "6/2698": {
+   "type": "HAZARDS",
+   "state": "PR",
+   "bbox": [
+    -65.4084,
+    18.0697,
+    -65.2649,
+    18.2069
+   ],
+   "area_km2": 180.0,
+   "ceiling_ft": 5000,
+   "first_seen": "2026-01-13T14:45:00Z",
+   "effective": "2026-01-19T09:00:00Z",
+   "expires": "2026-12-18T21:00:00Z",
+   "slips": 0,
+   "subject": "6/2698",
+   "left_at": "2026-12-18T21:10:41Z"
   },
   "6/2761": {
    "type": "SECURITY",
