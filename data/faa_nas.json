@@ -10,6 +10,21 @@
    "updated": "2026-12-15T23:15:40Z",
    "notam": "!SNA 12/044 SNA AD AP CLSD DLY 0730-1415 2612160730-2612181415",
    "issued": "2026-12-15T23:14:00Z"
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "ASE",
+   "airport_name": "Aspen-Pitkin Co/Sardy Field",
+   "start": "2026-12-18T16:30:00Z",
+   "end": "2026-12-19T02:59:00Z",
+   "updated": "2026-12-18T13:14:01Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=63&adv_date=12182026&facId=ASE&title=ATCSCC ADVZY 063 ASE/ZDV 12/18/2026 CDM GROUND DELAY PROGRAM&titleDate=12/18/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 87.0,
+   "max_delay_min": 185.0
   }
  ],
  "airports": {
