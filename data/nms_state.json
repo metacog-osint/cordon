@@ -1,73 +1,75 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-18T08:42:02Z",
- "pulled_to": "2026-12-18T10:12:00Z",
+ "pulled_to": "2026-12-18T10:41:30Z",
  "mode": "delta",
- "delta_from": "2026-12-18T09:41:44Z",
+ "delta_from": "2026-12-18T10:12:00Z",
  "counts": {
-  "features": 480,
-  "added": 58,
-  "removed": 15,
-  "cancels": 2,
-  "held": 14152
+  "features": 522,
+  "added": 68,
+  "removed": 8,
+  "cancels": 4,
+  "held": 14204
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-18T10:12:00Z",
+ "checked_at": "2026-12-18T10:41:30Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-18",
-  "added": 467,
+  "added": 503,
   "uploaded": [
    "nms-2026-12-18.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-18T10:12:00Z",
-  "day_bytes": 14694325,
-  "seen": 138220,
+  "archived_to": "2026-12-18T10:41:30Z",
+  "day_bytes": 15436057,
+  "seen": 138723,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-18T10:12:00Z",
+ "archived_to": "2026-12-18T10:41:30Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 43,
-   "new": 29,
+   "seen": 45,
+   "new": 38,
    "replaced": 0,
-   "cancelled": 14,
-   "repeat": 14,
+   "cancelled": 4,
+   "repeat": 7,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 35,
-   "chains": 24292
+   "chains_dropped": 15,
+   "chains": 24315
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-18T10:12:00Z",
-  "chains": 24292,
+  "updated_at": "2026-12-18T10:41:30Z",
+  "chains": 24315,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 8276,
+   "routine": 8304,
    "excluded": 31
   }
  },
  "subsets": {
-  "launch-areas": 3190,
+  "launch-areas": 3217,
   "gnss": 3914
  },
  "gnss": {
   "status": "ok",
   "active": 237,
-  "kept": 649,
+  "kept": 650,
   "days": 30,
   "written": [],
-  "revised": [],
+  "revised": [
+   "2026-12-17"
+  ],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
