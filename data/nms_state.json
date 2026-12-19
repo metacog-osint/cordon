@@ -1,70 +1,65 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-19T09:41:47Z",
- "pulled_to": "2026-12-19T09:41:47Z",
- "mode": "bulk",
+ "pulled_to": "2026-12-19T10:11:44Z",
+ "mode": "delta",
+ "delta_from": "2026-12-19T09:41:47Z",
  "counts": {
-  "features": 75650,
-  "added": 13532,
-  "removed": 51,
+  "features": 284,
+  "added": 23,
+  "removed": 5,
   "cancels": 0,
-  "held": 13480,
-  "by_class": {
-   "INTERNATIONAL": 44681,
-   "FDC": 4543,
-   "MILITARY": 5933,
-   "DOMESTIC": 20493
-  }
+  "held": 13491
  },
- "requests": 9,
+ "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-19T09:41:47Z",
+ "checked_at": "2026-12-19T10:11:44Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-19",
-  "added": 258,
+  "added": 284,
   "uploaded": [
    "nms-2026-12-19.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-19T09:41:47Z",
-  "day_bytes": 8376621,
-  "seen": 136039,
+  "archived_to": "2026-12-19T10:11:44Z",
+  "day_bytes": 8804037,
+  "seen": 136323,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-19T09:41:47Z",
+ "archived_to": "2026-12-19T10:11:44Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 8155,
-   "new": 37,
+   "seen": 9,
+   "new": 4,
    "replaced": 0,
-   "cancelled": 9,
-   "repeat": 8072,
+   "cancelled": 5,
+   "repeat": 5,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 46
+   "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 54,
-   "chains": 23993
+   "chains_dropped": 36,
+   "chains": 23961
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-19T09:41:47Z",
-  "chains": 23993,
+  "updated_at": "2026-12-19T10:11:44Z",
+  "chains": 23961,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 7989,
+   "routine": 7965,
    "excluded": 45
   }
  },
  "subsets": {
-  "launch-areas": 2936,
-  "gnss": 3793
+  "launch-areas": 2948,
+  "gnss": 3796
  },
  "gnss": {
   "status": "ok",
@@ -72,10 +67,7 @@
   "kept": 656,
   "days": 31,
   "written": [],
-  "revised": [
-   "2026-12-17",
-   "2026-12-18"
-  ],
+  "revised": [],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
