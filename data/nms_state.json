@@ -1,65 +1,65 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-19T09:41:47Z",
- "pulled_to": "2026-12-19T16:11:21Z",
+ "pulled_to": "2026-12-19T17:11:37Z",
  "mode": "delta",
- "delta_from": "2026-12-19T15:11:23Z",
+ "delta_from": "2026-12-19T16:11:21Z",
  "counts": {
-  "features": 621,
-  "added": 65,
-  "removed": 15,
-  "cancels": 4,
-  "held": 13778
+  "features": 826,
+  "added": 69,
+  "removed": 6,
+  "cancels": 1,
+  "held": 13831
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-19T16:41:47Z",
+ "requests": 2,
+ "status": "ok",
+ "checked_at": "2026-12-19T17:11:37Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-19",
-  "added": 605,
+  "added": 804,
   "uploaded": [
    "nms-2026-12-19.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-19T16:11:21Z",
-  "day_bytes": 14948303,
-  "seen": 139993,
+  "archived_to": "2026-12-19T17:11:37Z",
+  "day_bytes": 16329685,
+  "seen": 140797,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-19T16:11:21Z",
+ "archived_to": "2026-12-19T17:11:37Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 33,
-   "new": 20,
+   "seen": 30,
+   "new": 19,
    "replaced": 0,
-   "cancelled": 13,
-   "repeat": 13,
+   "cancelled": 4,
+   "repeat": 7,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 0
+   "excluded": 4
   },
   "pruned": {
-   "chains_dropped": 87,
-   "chains": 23697
+   "chains_dropped": 54,
+   "chains": 23662
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-19T16:11:21Z",
-  "chains": 23697,
+  "updated_at": "2026-12-19T17:11:37Z",
+  "chains": 23662,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 7942,
-   "excluded": 32
+   "routine": 7911,
+   "excluded": 36
   }
  },
  "subsets": {
-  "launch-areas": 3171,
-  "gnss": 3802
+  "launch-areas": 3214,
+  "gnss": 3806
  },
  "gnss": {
   "status": "ok",
@@ -71,6 +71,5 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
