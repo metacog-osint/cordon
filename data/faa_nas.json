@@ -15,6 +15,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 130.0,
    "max_delay_min": 279.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "RIL",
+   "airport_name": "Rifle Garfield County",
+   "start": "2026-12-19T17:26:00Z",
+   "end": "2026-12-19T18:45:00Z",
+   "updated": "2026-12-19T17:43:10Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=105&adv_date=12192026&facId=RIL&title=ATCSCC ADVZY 105 RIL/ZDV 12/19/2026 CDM GROUND STOP&titleDate=12/19/2026",
+   "included_facilities": 7,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
@@ -302,6 +316,11 @@
    -121.1608,
    44.2532,
    "Roberts Field"
+  ],
+  "RIL": [
+   -107.728,
+   39.52661,
+   "Rifle Garfield County"
   ],
   "RSW": [
    -81.7553,
