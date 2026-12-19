@@ -1,72 +1,74 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-18T08:42:02Z",
- "pulled_to": "2026-12-18T23:41:28Z",
+ "pulled_to": "2026-12-19T00:12:17Z",
  "mode": "delta",
- "delta_from": "2026-12-18T23:12:00Z",
+ "delta_from": "2026-12-18T23:41:28Z",
  "counts": {
-  "features": 357,
-  "added": 58,
-  "removed": 6,
+  "features": 340,
+  "added": 33,
+  "removed": 5,
   "cancels": 0,
-  "held": 15147
+  "held": 15159
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-18T23:41:28Z",
+ "checked_at": "2026-12-19T00:12:17Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
-  "day": "2026-12-18",
-  "added": 346,
+  "day": "2026-12-19",
+  "added": 323,
   "uploaded": [
-   "nms-2026-12-18.jsonl.gz"
+   "nms-2026-12-19.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-18T23:41:28Z",
-  "day_bytes": 36230364,
-  "seen": 155713,
+  "archived_to": "2026-12-19T00:12:17Z",
+  "day_bytes": 580508,
+  "seen": 156036,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-18T23:41:28Z",
+ "archived_to": "2026-12-19T00:12:17Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 8,
-   "new": 7,
-   "replaced": 0,
-   "cancelled": 1,
+   "seen": 4,
+   "new": 2,
+   "replaced": 1,
+   "cancelled": 0,
    "repeat": 1,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 11,
-   "chains": 24150
+   "chains_dropped": 81,
+   "chains": 24072
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-18T23:41:28Z",
-  "chains": 24150,
+  "updated_at": "2026-12-19T00:12:17Z",
+  "chains": 24072,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 8030,
+   "routine": 7945,
    "excluded": 45
   }
  },
  "subsets": {
-  "launch-areas": 3854,
-  "gnss": 4012
+  "launch-areas": 3864,
+  "gnss": 4013
  },
  "gnss": {
   "status": "ok",
   "active": 242,
   "kept": 656,
-  "days": 30,
-  "written": [],
+  "days": 31,
+  "written": [
+   "2026-12-18"
+  ],
   "revised": [],
   "held": [],
   "restored": 0,
