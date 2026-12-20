@@ -1,72 +1,74 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-19T09:41:47Z",
- "pulled_to": "2026-12-19T23:41:28Z",
+ "pulled_to": "2026-12-20T00:11:38Z",
  "mode": "delta",
- "delta_from": "2026-12-19T23:11:34Z",
+ "delta_from": "2026-12-19T23:41:28Z",
  "counts": {
-  "features": 310,
-  "added": 32,
-  "removed": 9,
-  "cancels": 2,
-  "held": 14038
+  "features": 193,
+  "added": 14,
+  "removed": 4,
+  "cancels": 1,
+  "held": 14043
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-19T23:41:28Z",
+ "checked_at": "2026-12-20T00:11:38Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
-  "day": "2026-12-19",
-  "added": 306,
+  "day": "2026-12-20",
+  "added": 190,
   "uploaded": [
-   "nms-2026-12-19.jsonl.gz"
+   "nms-2026-12-20.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-19T23:41:28Z",
-  "day_bytes": 22384454,
-  "seen": 144171,
+  "archived_to": "2026-12-20T00:11:38Z",
+  "day_bytes": 241051,
+  "seen": 144361,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-19T23:41:28Z",
+ "archived_to": "2026-12-20T00:11:38Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 11,
+   "seen": 1,
    "new": 0,
-   "replaced": 1,
-   "cancelled": 7,
-   "repeat": 8,
+   "replaced": 0,
+   "cancelled": 1,
+   "repeat": 1,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 2
+   "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 4,
-   "chains": 23443
+   "chains_dropped": 74,
+   "chains": 23369
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-19T23:41:28Z",
-  "chains": 23443,
+  "updated_at": "2026-12-20T00:11:38Z",
+  "chains": 23369,
   "tiers": {
    "significant": 0,
    "notable": 9,
-   "routine": 7810,
+   "routine": 7715,
    "excluded": 47
   }
  },
  "subsets": {
-  "launch-areas": 3372,
-  "gnss": 3856
+  "launch-areas": 3378,
+  "gnss": 3855
  },
  "gnss": {
   "status": "ok",
   "active": 241,
   "kept": 661,
-  "days": 31,
-  "written": [],
+  "days": 32,
+  "written": [
+   "2026-12-19"
+  ],
   "revised": [],
   "held": [],
   "restored": 0,
