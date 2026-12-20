@@ -2,16 +2,6 @@
  "source": "https://nasstatus.faa.gov/api/airport-events",
  "programs": [
   {
-   "kind": "closure",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2026-12-20T09:00:00Z",
-   "end": "2026-12-20T14:00:00Z",
-   "updated": "2026-12-14T18:57:17Z",
-   "notam": "!SAN 12/065 SAN AD AP CLSD 2612200900-2612201400",
-   "issued": "2026-12-14T18:51:00Z"
-  },
-  {
    "kind": "ground_delay",
    "airport": "ASE",
    "airport_name": "Aspen-Pitkin Co/Sardy Field",
