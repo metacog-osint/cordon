@@ -6866,6 +6866,122 @@
     }
    }
   },
+  "6/4612": {
+   "notam_id": "6/4612",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZHU",
+   "state": "TX",
+   "description": "Starbase, TX, Wednesday, December 23, 2026 Local",
+   "created": "12/20/2026",
+   "first_seen": "2026-12-20T22:10:43Z",
+   "detail": {
+    "name": "261223 SpaceX Starship 16 Reentry",
+    "issued": "2026-12-20T21:51:36Z",
+    "effective": "2026-12-23T19:08:00Z",
+    "expires": "2026-12-23T22:29:00Z",
+    "regulation": "91.143",
+    "purpose": null,
+    "city": "Starbase",
+    "floor": "surface",
+    "ceiling": "FL999",
+    "statutory": false,
+    "text": "!FDC 6/4612 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO POINT OF ORIGIN SFC-UNL EFFECTIVE 2612231908 UTC (1308 LOCAL 12/23/26) UNTIL 2612232229 UTC (1629 LOCAL 12/23/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612231908-2612232229",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -97.16667,
+        25.93333
+       ],
+       [
+        -97.2,
+        26.01667
+       ],
+       [
+        -97.11667,
+        26.06667
+       ],
+       [
+        -96.91667,
+        26.1
+       ],
+       [
+        -96.91667,
+        26.0
+       ],
+       [
+        -97.0,
+        26.0
+       ],
+       [
+        -97.16667,
+        25.93333
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/4612"
+  },
+  "6/4613": {
+   "notam_id": "6/4613",
+   "type": "SPACE OPERATIONS",
+   "facility": "ZHU",
+   "state": "TX",
+   "description": "Starbase, TX, Tuesday, December 22, 2026 Local",
+   "created": "12/20/2026",
+   "first_seen": "2026-12-20T22:10:43Z",
+   "detail": {
+    "name": "261222 SpaceX Starship 16 Launch",
+    "issued": "2026-12-20T21:54:12Z",
+    "effective": "2026-12-22T20:45:00Z",
+    "expires": "2026-12-22T22:55:00Z",
+    "regulation": "91.143",
+    "purpose": null,
+    "city": "Starbase",
+    "floor": "surface",
+    "ceiling": "FL999",
+    "statutory": false,
+    "text": "!FDC 6/4613 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO POINT OF ORIGIN SFC-UNL EFFECTIVE 2612222045 UTC (1445 LOCAL 12/22/26) UNTIL 2612222255 UTC (1655 LOCAL 12/22/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE FAA CDN FAC. 2612222045-2612222255",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -97.16667,
+        25.93333
+       ],
+       [
+        -97.2,
+        26.01667
+       ],
+       [
+        -97.11667,
+        26.06667
+       ],
+       [
+        -96.91667,
+        26.1
+       ],
+       [
+        -96.91667,
+        26.0
+       ],
+       [
+        -97.0,
+        26.0
+       ],
+       [
+        -97.16667,
+        25.93333
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/4613"
+  },
   "6/4812": {
    "notam_id": "6/4812",
    "type": "SECURITY",
