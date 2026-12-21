@@ -3,28 +3,14 @@
  "programs": [
   {
    "kind": "ground_stop",
-   "airport": "EWR",
-   "airport_name": "Newark International",
-   "start": "2026-12-20T23:15:00Z",
-   "end": "2026-12-21T00:15:00Z",
-   "updated": "2026-12-20T23:31:14Z",
-   "reason": "airspace volume",
-   "center": "ZNY",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=98&adv_date=12202026&facId=EWR&title=ATCSCC ADVZY 098 EWR/ZNY 12/20/2026 CDM GROUND STOP&titleDate=12/20/2026",
-   "included_facilities": 1,
-   "included_flights": null,
-   "probability_of_extension": "LOW"
-  },
-  {
-   "kind": "ground_stop",
    "airport": "SEA",
    "airport_name": "Seattle-Tacoma International",
-   "start": "2026-12-20T22:12:00Z",
-   "end": "2026-12-21T01:00:00Z",
-   "updated": "2026-12-20T23:07:46Z",
+   "start": "2026-12-20T23:47:00Z",
+   "end": "2026-12-21T02:00:00Z",
+   "updated": "2026-12-21T00:08:00Z",
    "reason": "snow or ice",
    "center": "ZSE",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=96&adv_date=12202026&facId=SEA&title=ATCSCC ADVZY 096 SEA/ZSE 12/20/2026 CDM GROUND STOP&titleDate=12/20/2026",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=2&adv_date=12212026&facId=SEA&title=ATCSCC ADVZY 002 SEA/ZSE 12/21/2026 CDM GROUND STOP&titleDate=12/21/2026",
    "included_facilities": 11,
    "included_flights": null,
    "probability_of_extension": "MEDIUM"
