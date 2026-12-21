@@ -1,22 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "ground_delay",
-   "airport": "RIL",
-   "airport_name": "Rifle Garfield County",
-   "start": "2026-12-21T17:00:00Z",
-   "end": "2026-12-22T01:59:00Z",
-   "updated": "2026-12-21T15:09:24Z",
-   "reason": "airport volume",
-   "center": "ZDV",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=67&adv_date=12212026&facId=RIL&title=ATCSCC ADVZY 067 RIL/ZDV 12/21/2026 CDM GROUND DELAY PROGRAM&titleDate=12/21/2026",
-   "included_facilities": 20,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 49.0,
-   "max_delay_min": 101.0
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,

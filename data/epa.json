@@ -1,6 +1,6 @@
 {
  "source": "https://response.epa.gov/site/region_list.aspx?region=0",
- "tried_at": "2026-12-21T14:40:41Z",
+ "tried_at": "2026-12-21T20:40:43Z",
  "max_id": 17531,
  "sites": {
   "17350": {
@@ -83,7 +83,7 @@
    "name": "Old Hospital Asbestos",
    "city": "Walsenburg",
    "state": "CO",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "field_activity": "Yes",
    "response_type": "Emergency",
    "authority": "CERCLA",
@@ -102,6 +102,31 @@
     "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
    },
    "first_read": "2026-12-16T08:04:32Z"
+  },
+  "17419": {
+   "id": 17419,
+   "name": "West Jordan UT Mercury Spill",
+   "city": "West Jordan",
+   "state": "UT",
+   "updated": "2026-12-21",
+   "field_activity": "Yes",
+   "response_type": "Emergency",
+   "authority": "CERCLA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "EPA response type: Emergency",
+     "authority: CERCLA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
+   },
+   "first_read": "2026-12-21T20:40:43Z"
   },
   "17446": {
    "id": 17446,
