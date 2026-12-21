@@ -1,6 +1,21 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [],
+ "programs": [
+  {
+   "kind": "ground_stop",
+   "airport": "SEA",
+   "airport_name": "Seattle-Tacoma International",
+   "start": "2026-12-21T23:06:00Z",
+   "end": "2026-12-22T00:15:00Z",
+   "updated": "2026-12-21T23:21:35Z",
+   "reason": "snow or ice",
+   "center": "ZSE",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=90&adv_date=12212026&facId=SEA&title=ATCSCC ADVZY 090 SEA/ZSE 12/21/2026 CDM GROUND STOP&titleDate=12/21/2026",
+   "included_facilities": 11,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  }
+ ],
  "airports": {
   "ABQ": [
    -106.6129,
