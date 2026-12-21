@@ -1,6 +1,24 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "AE": {
+   "key": "AE",
+   "iso": "AE",
+   "fips": "AE",
+   "name": "United Arab Emirates",
+   "title": "United Arab Emirates - Level 3: Reconsider Travel",
+   "level": 3,
+   "level_text": "Reconsider Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
+   "updated": "2026-12-20T19:00:00-05:00",
+   "text_hash": "sha256:5f2af56044e2ccb3de29120369752c5a499605fb644d505ec19d95062a57682a",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 425
+  },
   "TT": {
    "key": "TT",
    "iso": "TT",
@@ -444,24 +462,6 @@
     "effective": null
    },
    "words": 399
-  },
-  "AE": {
-   "key": "AE",
-   "iso": "AE",
-   "fips": "AE",
-   "name": "United Arab Emirates",
-   "title": "United Arab Emirates - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
-   "updated": "2026-10-22T20:00:00-04:00",
-   "text_hash": "sha256:fecdbd4006be69d3e942326038c9fcc910dfab9fc110410c7f1671fb32aeeb5c",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 316
   },
   "QA": {
    "key": "QA",
