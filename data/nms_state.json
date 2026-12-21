@@ -1,64 +1,64 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-21T10:11:27Z",
- "pulled_to": "2026-12-21T21:11:55Z",
+ "pulled_to": "2026-12-21T21:41:34Z",
  "mode": "delta",
- "delta_from": "2026-12-21T20:41:44Z",
+ "delta_from": "2026-12-21T21:11:55Z",
  "counts": {
-  "features": 427,
-  "added": 48,
+  "features": 466,
+  "added": 40,
   "removed": 10,
-  "cancels": 0,
-  "held": 14326
+  "cancels": 8,
+  "held": 14337
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-21T21:11:55Z",
+ "checked_at": "2026-12-21T21:41:34Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-21",
-  "added": 418,
+  "added": 456,
   "uploaded": [
    "nms-2026-12-21.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-21T21:11:55Z",
-  "day_bytes": 33185412,
-  "seen": 119525,
+  "archived_to": "2026-12-21T21:41:34Z",
+  "day_bytes": 34054475,
+  "seen": 119981,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-21T21:11:55Z",
+ "archived_to": "2026-12-21T21:41:34Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 3,
-   "new": 2,
+   "seen": 10,
+   "new": 1,
    "replaced": 0,
-   "cancelled": 1,
-   "repeat": 1,
+   "cancelled": 7,
+   "repeat": 7,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 0
+   "excluded": 2
   },
   "pruned": {
-   "chains_dropped": 11,
-   "chains": 22985
+   "chains_dropped": 3,
+   "chains": 22983
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-21T21:11:55Z",
-  "chains": 22985,
+  "updated_at": "2026-12-21T21:41:34Z",
+  "chains": 22983,
   "tiers": {
    "significant": 0,
    "notable": 10,
-   "routine": 7849,
-   "excluded": 51
+   "routine": 7841,
+   "excluded": 49
   }
  },
  "subsets": {
-  "launch-areas": 3565,
+  "launch-areas": 3576,
   "gnss": 4022
  },
  "gnss": {
@@ -67,10 +67,7 @@
   "kept": 670,
   "days": 33,
   "written": [],
-  "revised": [
-   "2026-12-19",
-   "2026-12-20"
-  ],
+  "revised": [],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
