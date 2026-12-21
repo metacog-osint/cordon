@@ -3,21 +3,6 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "ASE",
-   "airport_name": "Aspen-Pitkin Co/Sardy Field",
-   "start": "2026-12-21T16:45:00Z",
-   "end": "2026-12-22T01:59:00Z",
-   "updated": "2026-12-21T15:05:35Z",
-   "reason": "wind",
-   "center": "ZDV",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=65&adv_date=12212026&facId=ASE&title=ATCSCC ADVZY 065 ASE/ZDV 12/21/2026 CDM GROUND DELAY PROGRAM&titleDate=12/21/2026",
-   "included_facilities": 20,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 107.0,
-   "max_delay_min": 341.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "RIL",
    "airport_name": "Rifle Garfield County",
    "start": "2026-12-21T17:00:00Z",
