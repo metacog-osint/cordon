@@ -62,6 +62,9 @@
     {"id": "CD-PIR-16", "type": "pir", "parent": "CD-SQ-1",
      "question": "Where has the Coast Guard closed waters for an event (a casualty, a release, a flood, a VIP visit, a display), and how rare is that cause there?",
      "series": ["Federal Register 33 CFR 165 temporary rules (title, abstract, dates, link; every rule archived in fedreg_zones.jsonl)"]},
+    {"id": "CD-PIR-17", "type": "pir", "parent": "CD-SQ-1",
+     "question": "What space weather notices has an authority issued: which ICAO centre advisories for aviation are in force or just ended, and which NOAA watches, warnings and alerts stand?",
+     "series": ["ICAO space weather advisories and NOAA SWPC messages, as issued (read from Noisefloor's nf-swx/1 file)"]},
     {"id": "CD-EEI-1", "type": "eei", "parent": "CD-PIR-2",
      "question": "Is each source answering (data/health.json)?",
      "series": ["source health"]}

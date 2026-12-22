@@ -26,7 +26,7 @@ from tic_doctrine import feeds as tic_feeds  # noqa: E402
 
 SRC, OUT = ROOT / "site_src", ROOT / "site"
 LANES = {"advisories.json": "state-travel-advisories", "alerts.json": "us-embassy-alerts",
-         "czibs.json": "easa-czib", "sibs.json": "easa-sib", "dvids.json": "dvids-news", "epa.json": "epa-response", "fedreg.json": "fedreg-33cfr165",
+         "czibs.json": "easa-czib", "sibs.json": "easa-sib", "dvids.json": "dvids-news", "epa.json": "epa-response", "swx.json": "icao-swx-advisories", "fedreg.json": "fedreg-33cfr165",
          "navarea.json": "nga-navwarnings", "faa_nas.json": "faa-nas-status",
          "fcdo.json": "uk-fcdo-travel-advice", "tfr.json": "faa-tfr", "canada.json": "gac-travel-advisories",
          "cdc.json": "cdc-travel-notices", "safetravel.json": "nz-mfat-safetravel",
@@ -123,6 +123,10 @@ def map_data(d: dict, fc: dict) -> dict:
                                                                             "unread_since")}}
                         for f in fc["features"] if f["properties"]["id"].startswith("cordon:netherlands:")],
         # The FAA's prohibitions and advisories as published in the feed (withheld there when stale).
+        "swx": [{"id": f["properties"]["id"], "title": f["properties"]["title"], "link": f["properties"]["link"],
+                 "issuer": f["properties"]["sources"][0]["publisher"],
+                 "until": f["properties"].get("valid_until"), **f["properties"]["measures"]}
+                for f in fc["features"] if f["properties"]["id"].startswith(("cordon:swxadvisory:", "cordon:swxalert:"))],
         "faaprn": [{"id": f["properties"]["id"], "tier": f["properties"]["tier"], "title": f["properties"]["title"],
                     "link": f["properties"]["link"], "countries": f["properties"]["countries"],
                     **{k: f["properties"]["measures"].get(k) for k in ("strongest", "entries", "firs", "new", "added",
@@ -152,7 +156,7 @@ def build() -> dict:
                     datetime.now(timezone.utc), d["health"], d["faa_nas.json"], uk=d["fcdo.json"], tfrs=d["tfr.json"],
                     ca=d["canada.json"], health_notices=d["cdc.json"], nz=d["safetravel.json"],
                     prn=d["faa_prn.json"], jp=d["japan.json"], nl=d["netherlands.json"], dropped_log=ROOT / "data" / "history" / "dropped.jsonl",
-                    sibs=d["sibs.json"], releases=d["dvids.json"], sites=d["epa.json"], zones=d["fedreg.json"])
+                    sibs=d["sibs.json"], releases=d["dvids.json"], sites=d["epa.json"], zones=d["fedreg.json"], swx_notices=d["swx.json"])
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
@@ -189,7 +193,7 @@ SITE_URL = "https://cordon.theintelligence.company"
 # The kinds of item (the second part of a subject_id) that get a feed of their own even when none is in the feed this
 # run, so a subscription never breaks. tests/test_feeds.py fails if cordon/ writes a kind missing here.
 FEED_KINDS = ("advisory", "alert", "canada", "cdc", "czib", "dvids", "epa", "faa", "faaprn", "fcdo", "fedreg", "japan",
-              "japannotice", "navwarn", "netherlands", "posture", "safetravel", "sib", "tfr")
+              "japannotice", "navwarn", "netherlands", "posture", "safetravel", "sib", "swxadvisory", "swxalert", "tfr")
 # The "levels" feed: the items whose level is their status (the State Department's advisory level, an embassy's
 # posture, an EASA conflict-zone bulletin), so a reader sees each level change.
 LEVEL_KINDS = ("advisory", "posture", "czib")
@@ -214,7 +218,7 @@ def check() -> list[str]:
                     nas=d["faa_nas.json"], uk=d["fcdo.json"], tfrs=d["tfr.json"], ca=d["canada.json"],
                     health_notices=d["cdc.json"], nz=d["safetravel.json"], prn=d["faa_prn.json"], jp=d["japan.json"],
                     nl=d["netherlands.json"], sibs=d["sibs.json"], releases=d["dvids.json"], sites=d["epa.json"],
-                    zones=d["fedreg.json"])
+                    zones=d["fedreg.json"], swx_notices=d["swx.json"])
     errs += [f"dropped {x['id']}: {x['errors']}" for x in fc["dropped"]]
     regs = registers.ids(ROOT / "doctrine")
     for f in fc["features"]:

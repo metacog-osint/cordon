@@ -541,6 +541,25 @@
       : h("p", { "class": "empty" }, [fresh(d, "nl-minbuza-travel-advice")
           ? "The Netherlands advises against travel nowhere and lists no change." : "No current Dutch data: see Sources below."]));
 
+    var SWX_RANK = { "in force": 0, upcoming: 1, issued: 2, cancellation: 3, ended: 4 };
+    var sw = (d.swx || []).slice().sort(function (x, y) {
+      return (SWX_RANK[x.status] || 0) - (SWX_RANK[y.status] || 0) || (y.issued || "").localeCompare(x.issued || ""); });
+    function swxRead(key) { var st = (d.health[key] || {}).state; return st === "fresh" || st === "failing"; }
+    var swIcao = swxRead("icao-swx-advisories"), swNoaa = swxRead("noaa-swpc-alerts");
+    var swNote = swIcao && swNoaa ? null : h("p", { "class": "empty" }, [
+      (!swIcao && !swNoaa ? "No current reading of space weather notices"
+        : !swIcao ? "No current reading of the ICAO advisories" : "No current reading of NOAA's messages")
+      + ": see Sources below. This does not mean none is in force."]);
+    var swBody = sw.length ? table(["Issued by", "Notice", "Status", "Valid"], sw.map(function (s) {
+        var valid = s.valid_from || s.valid_to
+          ? (s.valid_from ? when(s.valid_from) : "\u2014") + " to " + (s.valid_to ? when(s.valid_to) : "no end stated")
+          : "Issued " + when(s.issued);
+        return [s.issuer, link(s.link, s.title.replace(/ \([^()]*\)$/, "")), s.status, valid]; }))
+      : swIcao && swNoaa ? h("p", { "class": "empty" }, ["No ICAO space weather advisory is in force or ended in the "
+          + "last 72 hours, and NOAA has issued no watch, warning or alert in the last 72 hours."]) : null;
+    document.getElementById("swx").replaceChildren.apply(document.getElementById("swx"),
+      [swBody, swNote].filter(Boolean));
+
     var PRN_RANK = { prohibition: 0, advisory: 1, pointer: 2, notice: 3 };
     var pr = (d.faaprn || []).slice().sort(function (x, y) {
       return (y.tier === "anomaly") - (x.tier === "anomaly") || PRN_RANK[x.strongest] - PRN_RANK[y.strongest]
@@ -575,7 +594,7 @@
       return [{ td: h("span", { "class": "lvl lvl-" + a.level }, [a.level]) }, link(a.link, a.name), a.level_text]; })));
 
     var names = { "state-travel-advisories": "State Department travel advisories", "us-embassy-alerts": "US embassy alerts",
-      "easa-czib": "EASA conflict-zone bulletins", "easa-sib": "EASA safety information bulletins", "dvids-news": "Defense Department releases (DVIDS)", "epa-response": "EPA response sites", "fedreg-33cfr165": "Coast Guard temporary zones (Federal Register)", "nga-navwarnings": "NGA warnings to mariners",
+      "easa-czib": "EASA conflict-zone bulletins", "easa-sib": "EASA safety information bulletins", "dvids-news": "Defense Department releases (DVIDS)", "epa-response": "EPA response sites", "icao-swx-advisories": "ICAO space weather advisories (through Noisefloor)", "noaa-swpc-alerts": "NOAA space weather watches, warnings and alerts (through Noisefloor)", "fedreg-33cfr165": "Coast Guard temporary zones (Federal Register)", "nga-navwarnings": "NGA warnings to mariners",
       "faa-nas-status": "FAA airport status (ground stops, delay programs, closures)",
       "faa-tfr": "FAA temporary flight restrictions",
       "faa-prohibitions-notices": "FAA prohibitions and advisories for foreign airspace", "uk-fcdo-travel-advice": "UK FCDO foreign travel advice",
