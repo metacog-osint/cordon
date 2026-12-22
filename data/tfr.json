@@ -5075,65 +5075,6 @@
     }
    }
   },
-  "6/4158": {
-   "notam_id": "6/4158",
-   "type": "SPACE OPERATIONS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "Starbase, TX, Tuesday, December 22, 2026 Local",
-   "created": "12/18/2026",
-   "first_seen": "2026-12-18T12:10:56Z",
-   "subject": "6/4158",
-   "slips": 0,
-   "detail": {
-    "name": "261222 Starbase TX Reentry Backup",
-    "issued": "2026-12-18T11:57:19Z",
-    "effective": "2026-12-22T19:08:00Z",
-    "expires": "2026-12-22T22:29:00Z",
-    "regulation": "91.143",
-    "purpose": null,
-    "city": "Starbase",
-    "floor": "surface",
-    "ceiling": "FL999",
-    "statutory": false,
-    "text": "!FDC 6/4158 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO POINT OF ORIGIN SFC-UNL EFFECTIVE 2612221908 UTC (1308 LOCAL 12/22/26) UNTIL 2612222229 UTC (1629 LOCAL 12/22/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612221908-2612222229",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.16667,
-        25.93333
-       ],
-       [
-        -97.2,
-        26.01667
-       ],
-       [
-        -97.11667,
-        26.06667
-       ],
-       [
-        -96.91667,
-        26.1
-       ],
-       [
-        -96.91667,
-        26.0
-       ],
-       [
-        -97.0,
-        26.0
-       ],
-       [
-        -97.16667,
-        25.93333
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/4313": {
    "notam_id": "6/4313",
    "type": "VIP",
@@ -6445,124 +6386,6 @@
     }
    }
   },
-  "6/4612": {
-   "notam_id": "6/4612",
-   "type": "SPACE OPERATIONS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "Starbase, TX, Wednesday, December 23, 2026 Local",
-   "created": "12/20/2026",
-   "first_seen": "2026-12-20T22:10:43Z",
-   "subject": "6/4612",
-   "slips": 0,
-   "detail": {
-    "name": "261223 SpaceX Starship 16 Reentry",
-    "issued": "2026-12-20T21:51:36Z",
-    "effective": "2026-12-23T19:08:00Z",
-    "expires": "2026-12-23T22:29:00Z",
-    "regulation": "91.143",
-    "purpose": null,
-    "city": "Starbase",
-    "floor": "surface",
-    "ceiling": "FL999",
-    "statutory": false,
-    "text": "!FDC 6/4612 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO POINT OF ORIGIN SFC-UNL EFFECTIVE 2612231908 UTC (1308 LOCAL 12/23/26) UNTIL 2612232229 UTC (1629 LOCAL 12/23/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE CDN FAC. 2612231908-2612232229",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.16667,
-        25.93333
-       ],
-       [
-        -97.2,
-        26.01667
-       ],
-       [
-        -97.11667,
-        26.06667
-       ],
-       [
-        -96.91667,
-        26.1
-       ],
-       [
-        -96.91667,
-        26.0
-       ],
-       [
-        -97.0,
-        26.0
-       ],
-       [
-        -97.16667,
-        25.93333
-       ]
-      ]
-     ]
-    }
-   }
-  },
-  "6/4613": {
-   "notam_id": "6/4613",
-   "type": "SPACE OPERATIONS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "Starbase, TX, Tuesday, December 22, 2026 Local",
-   "created": "12/20/2026",
-   "first_seen": "2026-12-20T22:10:43Z",
-   "subject": "6/4613",
-   "slips": 0,
-   "detail": {
-    "name": "261222 SpaceX Starship 16 Launch",
-    "issued": "2026-12-20T21:54:12Z",
-    "effective": "2026-12-22T20:45:00Z",
-    "expires": "2026-12-22T22:55:00Z",
-    "regulation": "91.143",
-    "purpose": null,
-    "city": "Starbase",
-    "floor": "surface",
-    "ceiling": "FL999",
-    "statutory": false,
-    "text": "!FDC 6/4613 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO POINT OF ORIGIN SFC-UNL EFFECTIVE 2612222045 UTC (1445 LOCAL 12/22/26) UNTIL 2612222255 UTC (1655 LOCAL 12/22/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE FAA CDN FAC. 2612222045-2612222255",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.16667,
-        25.93333
-       ],
-       [
-        -97.2,
-        26.01667
-       ],
-       [
-        -97.11667,
-        26.06667
-       ],
-       [
-        -96.91667,
-        26.1
-       ],
-       [
-        -96.91667,
-        26.0
-       ],
-       [
-        -97.0,
-        26.0
-       ],
-       [
-        -97.16667,
-        25.93333
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/4812": {
    "notam_id": "6/4812",
    "type": "SECURITY",
@@ -6979,6 +6802,8 @@
    "description": "Starbase, TX, Tuesday, December 22, 2026 Local",
    "created": "12/22/2026",
    "first_seen": "2026-12-22T00:40:45Z",
+   "subject": "6/4851",
+   "slips": 0,
    "detail": {
     "name": "261222 SpaceX Primary Reentry",
     "issued": "2026-12-22T00:31:46Z",
@@ -7026,9 +6851,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/4851",
-   "slips": 0
+   }
   },
   "6/5945": {
    "notam_id": "6/5945",
@@ -8136,21 +7959,6 @@
    "first_seen": "2026-12-07T15:10:36Z",
    "subject": "6/1448",
    "left_at": "2026-12-12T16:40:31Z"
-  },
-  "6/1455": {
-   "type": "HAZARDS",
-   "state": "CA",
-   "bbox": [
-    -119.527,
-    38.4014,
-    -119.5058,
-    38.4181
-   ],
-   "area_km2": 2.7,
-   "ceiling_ft": 12000,
-   "first_seen": "2026-12-07T15:28:49Z",
-   "subject": "6/1455",
-   "left_at": "2026-12-08T01:10:34Z"
   },
   "6/1488": {
    "type": "SECURITY",
@@ -9424,6 +9232,24 @@
    "subject": "6/4157",
    "left_at": "2026-12-21T23:11:00Z"
   },
+  "6/4158": {
+   "type": "SPACE OPERATIONS",
+   "state": "TX",
+   "bbox": [
+    -97.2,
+    25.9333,
+    -96.9167,
+    26.1
+   ],
+   "area_km2": 293.5,
+   "ceiling_ft": 99900,
+   "first_seen": "2026-12-18T12:10:56Z",
+   "effective": "2026-12-22T19:08:00Z",
+   "expires": "2026-12-22T22:29:00Z",
+   "slips": 0,
+   "subject": "6/4158",
+   "left_at": "2026-12-22T01:10:43Z"
+  },
   "6/4159": {
    "type": "SPACE OPERATIONS",
    "state": "TX",
@@ -9477,6 +9303,42 @@
    "slips": 0,
    "subject": "6/4537",
    "left_at": "2026-12-20T21:10:44Z"
+  },
+  "6/4612": {
+   "type": "SPACE OPERATIONS",
+   "state": "TX",
+   "bbox": [
+    -97.2,
+    25.9333,
+    -96.9167,
+    26.1
+   ],
+   "area_km2": 293.5,
+   "ceiling_ft": 99900,
+   "first_seen": "2026-12-20T22:10:43Z",
+   "effective": "2026-12-23T19:08:00Z",
+   "expires": "2026-12-23T22:29:00Z",
+   "slips": 0,
+   "subject": "6/4612",
+   "left_at": "2026-12-22T01:10:43Z"
+  },
+  "6/4613": {
+   "type": "SPACE OPERATIONS",
+   "state": "TX",
+   "bbox": [
+    -97.2,
+    25.9333,
+    -96.9167,
+    26.1
+   ],
+   "area_km2": 293.5,
+   "ceiling_ft": 99900,
+   "first_seen": "2026-12-20T22:10:43Z",
+   "effective": "2026-12-22T20:45:00Z",
+   "expires": "2026-12-22T22:55:00Z",
+   "slips": 0,
+   "subject": "6/4613",
+   "left_at": "2026-12-22T01:10:43Z"
   },
   "6/9873": {
    "type": "SECURITY",
