@@ -1,65 +1,65 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-22T10:11:30Z",
- "pulled_to": "2026-12-22T16:11:43Z",
+ "pulled_to": "2026-12-22T17:41:47Z",
  "mode": "delta",
- "delta_from": "2026-12-22T15:11:27Z",
+ "delta_from": "2026-12-22T16:11:43Z",
  "counts": {
-  "features": 1247,
-  "added": 90,
-  "removed": 9,
-  "cancels": 0,
-  "held": 13976
+  "features": 2020,
+  "added": 145,
+  "removed": 26,
+  "cancels": 6,
+  "held": 14040
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-22T17:18:24Z",
+ "requests": 2,
+ "status": "ok",
+ "checked_at": "2026-12-22T17:41:47Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-22",
-  "added": 1222,
+  "added": 1990,
   "uploaded": [
    "nms-2026-12-22.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-22T16:11:43Z",
-  "day_bytes": 21037102,
-  "seen": 119614,
+  "archived_to": "2026-12-22T17:41:47Z",
+  "day_bytes": 23769265,
+  "seen": 121604,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-22T16:11:43Z",
+ "archived_to": "2026-12-22T17:41:47Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 27,
-   "new": 19,
-   "replaced": 1,
-   "cancelled": 5,
-   "repeat": 6,
+   "seen": 44,
+   "new": 28,
+   "replaced": 0,
+   "cancelled": 17,
+   "repeat": 16,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 1
+   "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 37,
-   "chains": 23404
+   "chains_dropped": 55,
+   "chains": 23377
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-22T16:11:43Z",
-  "chains": 23404,
+  "updated_at": "2026-12-22T17:41:47Z",
+  "chains": 23377,
   "tiers": {
    "significant": 0,
    "notable": 11,
-   "routine": 7970,
+   "routine": 7957,
    "excluded": 42
   }
  },
  "subsets": {
-  "launch-areas": 3293,
-  "gnss": 3897
+  "launch-areas": 3340,
+  "gnss": 3907
  },
  "gnss": {
   "status": "ok",
@@ -71,6 +71,5 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
