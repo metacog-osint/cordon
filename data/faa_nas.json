@@ -10,6 +10,20 @@
    "updated": "2026-12-16T06:22:23Z",
    "notam": "!SNA 12/050 SNA AD AP CLSD DLY 0700-1415 2612220700-2612241415",
    "issued": "2026-12-16T06:11:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "IAH",
+   "airport_name": "George Bush Intercontinental/Houston",
+   "start": "2026-12-22T20:55:00Z",
+   "end": "2026-12-22T22:15:00Z",
+   "updated": "2026-12-22T21:07:51Z",
+   "reason": "thunderstorms",
+   "center": "ZHU",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=79&adv_date=12222026&facId=IAH&title=ATCSCC ADVZY 079 IAH/ZHU 12/22/2026 CDM GROUND STOP&titleDate=12/22/2026",
+   "included_facilities": 5,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
