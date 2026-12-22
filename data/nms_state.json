@@ -1,65 +1,65 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-22T10:11:30Z",
- "pulled_to": "2026-12-22T18:41:22Z",
+ "pulled_to": "2026-12-22T19:41:30Z",
  "mode": "delta",
- "delta_from": "2026-12-22T18:11:45Z",
+ "delta_from": "2026-12-22T18:41:22Z",
  "counts": {
-  "features": 543,
-  "added": 56,
-  "removed": 10,
-  "cancels": 6,
-  "held": 14124
+  "features": 1417,
+  "added": 107,
+  "removed": 17,
+  "cancels": 9,
+  "held": 14176
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-22T19:12:00Z",
+ "requests": 2,
+ "status": "ok",
+ "checked_at": "2026-12-22T19:41:30Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-22",
-  "added": 517,
+  "added": 1398,
   "uploaded": [
    "nms-2026-12-22.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-22T18:41:22Z",
-  "day_bytes": 26261973,
-  "seen": 122900,
+  "archived_to": "2026-12-22T19:41:30Z",
+  "day_bytes": 28845388,
+  "seen": 124298,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-22T18:41:22Z",
+ "archived_to": "2026-12-22T19:41:30Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 11,
-   "new": 2,
-   "replaced": 1,
-   "cancelled": 7,
-   "repeat": 8,
+   "seen": 20,
+   "new": 11,
+   "replaced": 0,
+   "cancelled": 4,
+   "repeat": 2,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 0
+   "excluded": 7
   },
   "pruned": {
-   "chains_dropped": 8,
-   "chains": 23323
+   "chains_dropped": 12,
+   "chains": 23322
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-22T18:41:22Z",
-  "chains": 23323,
+  "updated_at": "2026-12-22T19:41:30Z",
+  "chains": 23322,
   "tiers": {
    "significant": 0,
    "notable": 11,
-   "routine": 7928,
-   "excluded": 40
+   "routine": 7913,
+   "excluded": 35
   }
  },
  "subsets": {
-  "launch-areas": 3397,
-  "gnss": 3926
+  "launch-areas": 3432,
+  "gnss": 3936
  },
  "gnss": {
   "status": "ok",
@@ -71,6 +71,5 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
