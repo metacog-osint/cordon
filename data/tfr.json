@@ -6190,6 +6190,8 @@
    "description": "Belgrade, MT, Tuesday, December 22, 2026 through Sunday, December 27, 2026 Local",
    "created": "12/22/2026",
    "first_seen": "2026-12-22T21:10:51Z",
+   "subject": "6/4853",
+   "slips": 0,
    "detail": {
     "name": "261222-27 Bozeman, MT VIP Reissue",
     "issued": "2026-12-22T20:52:25Z",
@@ -6663,9 +6665,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/4853",
-   "slips": 0
+   }
   },
   "6/5945": {
    "notam_id": "6/5945",
@@ -7773,21 +7773,6 @@
    "first_seen": "2026-12-07T19:40:30Z",
    "subject": "6/1611",
    "left_at": "2026-12-10T23:12:23Z"
-  },
-  "6/1652": {
-   "type": "HAZARDS",
-   "state": "ND",
-   "bbox": [
-    -97.3157,
-    46.3167,
-    -97.2676,
-    46.35
-   ],
-   "area_km2": 10.6,
-   "ceiling_ft": 2000,
-   "first_seen": "2026-12-07T21:10:31Z",
-   "subject": "6/1652",
-   "left_at": "2026-12-08T21:40:35Z"
   },
   "6/1653": {
    "type": "HAZARDS",
