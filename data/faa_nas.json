@@ -30,6 +30,20 @@
    "included_flights": "ALL CNDN AND CONTIGUOUS US DEP",
    "avg_delay_min": 31.0,
    "max_delay_min": 125.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "SEA",
+   "airport_name": "Seattle-Tacoma International",
+   "start": "2026-12-22T04:30:00Z",
+   "end": "2026-12-22T05:45:00Z",
+   "updated": "2026-12-22T04:36:38Z",
+   "reason": "snow or ice",
+   "center": "ZSE",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=20&adv_date=12222026&facId=SEA&title=ATCSCC ADVZY 020 SEA/ZSE 12/22/2026 CDM GROUND STOP&titleDate=12/22/2026",
+   "included_facilities": 8,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
