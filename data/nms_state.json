@@ -1,81 +1,78 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-22T10:11:30Z",
- "pulled_to": "2026-12-22T10:11:30Z",
- "mode": "bulk",
+ "pulled_to": "2026-12-22T11:11:39Z",
+ "mode": "delta",
+ "delta_from": "2026-12-22T10:11:30Z",
  "counts": {
-  "features": 72218,
-  "added": 13458,
-  "removed": 53,
+  "features": 881,
+  "added": 143,
+  "removed": 23,
   "cancels": 0,
-  "held": 13404,
-  "by_class": {
-   "INTERNATIONAL": 41283,
-   "FDC": 4632,
-   "MILITARY": 5665,
-   "DOMESTIC": 20638
-  }
+  "held": 13494
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-22T10:42:14Z",
+ "requests": 2,
+ "status": "ok",
+ "checked_at": "2026-12-22T11:11:39Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-22",
-  "added": 198,
+  "added": 881,
   "uploaded": [
    "nms-2026-12-22.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-22T10:11:30Z",
-  "day_bytes": 9120409,
-  "seen": 112771,
+  "archived_to": "2026-12-22T11:11:39Z",
+  "day_bytes": 10703293,
+  "seen": 113652,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-22T10:11:30Z",
+ "archived_to": "2026-12-22T11:11:39Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 8025,
-   "new": 23,
+   "seen": 108,
+   "new": 86,
    "replaced": 1,
-   "cancelled": 6,
-   "repeat": 7959,
+   "cancelled": 20,
+   "repeat": 21,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 42
+   "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 29,
-   "chains": 23096
+   "chains_dropped": 24,
+   "chains": 23159
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-22T10:11:30Z",
-  "chains": 23096,
+  "updated_at": "2026-12-22T11:11:39Z",
+  "chains": 23159,
   "tiers": {
    "significant": 0,
    "notable": 10,
-   "routine": 7855,
+   "routine": 7885,
    "excluded": 41
   }
  },
  "subsets": {
-  "launch-areas": 2945,
+  "launch-areas": 2990,
   "gnss": 3879
  },
  "gnss": {
   "status": "ok",
   "active": 236,
-  "kept": 678,
+  "kept": 679,
   "days": 34,
   "written": [],
-  "revised": [],
+  "revised": [
+   "2026-12-20",
+   "2026-12-21"
+  ],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
