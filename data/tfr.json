@@ -6309,65 +6309,6 @@
     }
    }
   },
-  "6/4851": {
-   "notam_id": "6/4851",
-   "type": "SPACE OPERATIONS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "Starbase, TX, Tuesday, December 22, 2026 Local",
-   "created": "12/22/2026",
-   "first_seen": "2026-12-22T00:40:45Z",
-   "subject": "6/4851",
-   "slips": 0,
-   "detail": {
-    "name": "261222 SpaceX Primary Reentry",
-    "issued": "2026-12-22T00:31:46Z",
-    "effective": "2026-12-22T19:21:00Z",
-    "expires": "2026-12-22T21:28:00Z",
-    "regulation": "91.143",
-    "purpose": null,
-    "city": "Starbase",
-    "floor": "surface",
-    "ceiling": "FL999",
-    "statutory": false,
-    "text": "!FDC 6/4851 ZHU TX..AIRSPACE STARBASE, TX..TEMPORARY FLIGHT RESTRICTIONS. THIS NOTAM REPLACES NOTAM 6/4158 TO UPDATE A CHANGE IN TIMES. PURSUANT TO 14 CFR SECTION 91.143, SPACE OPS AREA, ACFT OPS ARE PROHIBITED WI AN AREA DEFINED AS 255600N0971000W (BRO078011.3) TO 260100N0971200W (BRO051011) TO 260400N0970700W (BRO050016.4) TO 260600N0965500W (BRO058026.9) TO 260000N0965500W (BRO071025.2) TO 260000N0970000W (BRO068020.8) TO POINT OF ORIGIN SFC-UNL EFFECTIVE 2612221921 UTC (1321 LOCAL 12/22/26) UNTIL 2612222128 UTC (1528 LOCAL 12/22/26). SPACE OPS AREA: ACFT OPS ARE PROHIBITIED. EXCLUDING AIRSPACE OVER INTERNATIONAL WATERS. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C. SECTION 130I AND 6 U.S.C. SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. HOUSTON /ZHU/ ARTCC, TEL 281-230-5560, IS THE FAA CDN FAC. 2612221921-2612222128",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.16667,
-        25.93333
-       ],
-       [
-        -97.2,
-        26.01667
-       ],
-       [
-        -97.11667,
-        26.06667
-       ],
-       [
-        -96.91667,
-        26.1
-       ],
-       [
-        -96.91667,
-        26.0
-       ],
-       [
-        -97.0,
-        26.0
-       ],
-       [
-        -97.16667,
-        25.93333
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/4879": {
    "notam_id": "6/4879",
    "type": "HAZARDS",
@@ -6435,6 +6376,8 @@
    "description": "BROWNSVILLE, TX, Monday, December 28, 2026 through Thursday, January 7, 2027 UTC",
    "created": "12/22/2026",
    "first_seen": "2026-12-22T19:40:43Z",
+   "subject": "6/4917",
+   "slips": 0,
    "detail": {
     "name": "6/4917",
     "issued": "2026-12-22T19:15:36Z",
@@ -6602,9 +6545,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/4917",
-   "slips": 0
+   }
   },
   "6/4918": {
    "notam_id": "6/4918",
@@ -6614,6 +6555,8 @@
    "description": "KEEWATIN, MN, Wednesday, December 23, 2026 UTC",
    "created": "12/22/2026",
    "first_seen": "2026-12-22T19:40:43Z",
+   "subject": "6/4918",
+   "slips": 0,
    "detail": {
     "name": "6/4918",
     "issued": "2026-12-22T19:20:15Z",
@@ -6781,9 +6724,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/4918",
-   "slips": 0
+   }
   },
   "6/5945": {
    "notam_id": "6/5945",
@@ -9229,6 +9170,24 @@
    "slips": 0,
    "subject": "6/4613",
    "left_at": "2026-12-22T01:10:43Z"
+  },
+  "6/4851": {
+   "type": "SPACE OPERATIONS",
+   "state": "TX",
+   "bbox": [
+    -97.2,
+    25.9333,
+    -96.9167,
+    26.1
+   ],
+   "area_km2": 293.5,
+   "ceiling_ft": 99900,
+   "first_seen": "2026-12-22T00:40:45Z",
+   "effective": "2026-12-22T19:21:00Z",
+   "expires": "2026-12-22T21:28:00Z",
+   "slips": 0,
+   "subject": "6/4851",
+   "left_at": "2026-12-22T20:10:40Z"
   },
   "6/4853": {
    "type": "VIP",
