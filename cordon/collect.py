@@ -4,7 +4,7 @@ so the hourly workflow commits only when something changed."""
 from datetime import datetime, timedelta
 
 from . import (canada, cdc, dvids, easa, embassy, epa, faa, fedreg, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
-               sib, state, tfr)
+               sib, state, swx, tfr)
 from . import common
 from .common import append_jsonl, health, load, now_utc, save
 
@@ -77,6 +77,14 @@ def run(when: str | None = None) -> dict:
         summary["epa"] = err or f"{read} sites, {len(state_['sites'])} held"
     else:
         summary["epa"] = "not due"
+
+    # Official space weather notices (cordon/swx.py): the ICAO centres' advisories and NOAA SWPC's watches, warnings
+    # and alerts, read from Noisefloor's published file every run. One health line per issuer.
+    swx_state, swx_errs, swx_detail = swx.collect(load("swx.json", {}), when)
+    save("swx.json", {"source": swx.SOURCE_URL, **swx_state})
+    for sid in (swx.ICAO_ID, swx.NOAA_ID):
+        health(sid, not swx_errs.get(sid), swx_errs.get(sid) or swx_detail.get(sid, ""), when)
+    summary["swx"] = "; ".join(f"{sid}: {swx_errs.get(sid) or swx_detail.get(sid)}" for sid in (swx.ICAO_ID, swx.NOAA_ID))
 
     # Coast Guard temporary zones in the Federal Register (cordon/fedreg.py), read at most every fedreg.READ_HOURS;
     # data/fedreg_zones.jsonl keeps every 33 CFR 165 rule read (the first read backfills fedreg.BACKFILL_DAYS).

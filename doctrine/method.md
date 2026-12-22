@@ -27,6 +27,9 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   country) and its own one-line note of each update. A country's page is read only when the FCDO updates it.
 - **Defense Department releases** (DVIDS news RSS, keyless; public domain unless marked): stories that name an event
   with a public footprint (see "Defense Department releases" below).
+- **Official space weather notices**: the ICAO space weather centres' advisories for aviation and NOAA SWPC's
+  watches, warnings and alerts, read from Noisefloor's published file (see "Official space weather notices"
+  below).
 - **EPA response sites** (`response.epa.gov` site list, keyless): recently opened emergency and time-critical
   responses (see "EPA response sites" below).
 - **Coast Guard temporary zones** (Federal Register API, keyless; US Government works): temporary safety and
@@ -389,6 +392,44 @@ is ranked on them. Code: `cordon/significance.py`.
   region; scheduled and unknown causes never above notable; the rest `routine`. Each item says why, in `basis`.
 - **Published** as `/data/notams/significant.json` (notable and significant, active or still to come), listed in
   `index.json` under `significance`. No feed items yet.
+
+## Official space weather notices
+
+Cordon lists what an authority issued about space weather, beside its other official notices:
+
+- **ICAO space weather advisories.** Four centres issue them for aviation: SWPC (the United States), PECASUS (a
+  European consortium), ACFJ (Australia, Canada, France and Japan) and CRC (China and Russia). An advisory names an
+  effect (GNSS: satellite navigation; HF COM: high-frequency radio; SATCOM: satellite communications; RADIATION:
+  radiation at flight levels), a level (MOD, moderate, or SEV, severe), an area and a time. Cordon shows the level
+  the centre observed; a level the centre only forecast is called a forecast and never shown as observed.
+- **NOAA SWPC watches, warnings and alerts** of the last 72 hours, with their extensions and cancellations. A watch
+  is NOAA's forecast that conditions are possible; a warning says they are expected soon or occurring; an alert says
+  a threshold was reached. A G, R or S level on a message is NOAA's own scale level. Summaries are left out.
+
+**One collector.** Cordon does not fetch the centres or NOAA. Noisefloor collects them once and publishes one file
+(contract `nf-swx/1`, about hourly); Cordon reads that file each run (`cordon/swx.py`). Noisefloor reads the
+advisories from NOAA's bulletin server, which keeps only the latest bulletin per office, so an advisory replaced
+between two of its runs is missing. It leaves the centres' tests out and keeps a copy of each bulletin, which the
+notice links to.
+
+**Scope: the notice here, the storm elsewhere.** Cordon carries what an authority issued: the advisory or message,
+who issued it, the area and time it gave, and its ending. The storm itself, as a natural hazard with its measured
+levels, is Elements' subject, and the measurements are Noisefloor's. No item appears in both: Cordon publishes no
+level of its own and no storm item, and Elements does not republish the notices.
+
+**Tier.** Every notice is routine: a level is the issuer's classification, quoted as the issuer's. Cordon holds no
+baseline for these notices, so none is marked unusual.
+
+**Area.** The area is given in the centre's words and as the bands it stated (`measures.area_box`), nothing finer.
+The feed item has no geometry and the notices are not drawn on the map.
+
+**Endings.** An advisory ends when its centre says so; it stays listed for 72 hours after its end, marked ended. A
+NOAA message past the end of its window is marked ended. Noisefloor's file does not say which message a NOAA
+cancellation cancels, so Cordon lists the cancellation as its own notice and links it to nothing.
+
+**No current reading.** A read counts only when the file is `nf-swx/1`, was generated within 6 hours and does not
+mark the source stale. Otherwise the notices held are kept and the source shows as failing; after 6 hours without a
+good read they are withheld. An empty list from a good read means none on file; a failed read never means that.
 
 ## Gaps and no data
 A source that fails keeps its last good data and is marked in `data/health.json`; the page shows its age. NGA
