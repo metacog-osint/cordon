@@ -1,76 +1,73 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-21T10:11:27Z",
- "pulled_to": "2026-12-22T09:11:32Z",
+ "pulled_to": "2026-12-22T09:41:34Z",
  "mode": "delta",
- "delta_from": "2026-12-22T07:11:30Z",
+ "delta_from": "2026-12-22T09:11:32Z",
  "counts": {
-  "features": 1187,
-  "added": 225,
-  "removed": 40,
-  "cancels": 15,
-  "held": 14881
+  "features": 299,
+  "added": 82,
+  "removed": 14,
+  "cancels": 0,
+  "held": 14934
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-22T09:11:32Z",
+ "checked_at": "2026-12-22T09:41:34Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-22",
-  "added": 1175,
+  "added": 297,
   "uploaded": [
    "nms-2026-12-22.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-22T09:11:32Z",
-  "day_bytes": 8353908,
-  "seen": 127414,
+  "archived_to": "2026-12-22T09:41:34Z",
+  "day_bytes": 8687695,
+  "seen": 127711,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-22T09:11:32Z",
+ "archived_to": "2026-12-22T09:41:34Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 155,
-   "new": 109,
-   "replaced": 4,
-   "cancelled": 29,
-   "repeat": 33,
+   "seen": 73,
+   "new": 52,
+   "replaced": 0,
+   "cancelled": 14,
+   "repeat": 15,
    "rechained": 0,
-   "other_location": 7,
-   "excluded": 2
+   "other_location": 5,
+   "excluded": 1
   },
   "pruned": {
-   "chains_dropped": 45,
-   "chains": 23051
+   "chains_dropped": 7,
+   "chains": 23101
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-22T09:11:32Z",
-  "chains": 23051,
+  "updated_at": "2026-12-22T09:41:34Z",
+  "chains": 23101,
   "tiers": {
    "significant": 0,
    "notable": 10,
-   "routine": 7823,
-   "excluded": 40
+   "routine": 7859,
+   "excluded": 41
   }
  },
  "subsets": {
-  "launch-areas": 3902,
-  "gnss": 4066
+  "launch-areas": 3932,
+  "gnss": 4067
  },
  "gnss": {
   "status": "ok",
-  "active": 240,
-  "kept": 677,
+  "active": 241,
+  "kept": 678,
   "days": 34,
   "written": [],
-  "revised": [
-   "2026-12-20",
-   "2026-12-21"
-  ],
+  "revised": [],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
