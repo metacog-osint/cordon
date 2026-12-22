@@ -17,21 +17,6 @@
    "max_delay_min": 256.0
   },
   {
-   "kind": "ground_delay",
-   "airport": "YYC",
-   "airport_name": "Calgary International Airport",
-   "start": "2026-12-22T03:00:00Z",
-   "end": "2026-12-22T05:59:00Z",
-   "updated": "2026-12-21T23:58:21Z",
-   "reason": "snow or ice",
-   "center": "CZE",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6010&adv_date=12212026&facId=YYC&title=ATCSCC ADVZY 010 CYYC/CZE 12/21/2026 CDM GROUND DELAY PROGRAM&titleDate=12/21/2026",
-   "included_facilities": 8,
-   "included_flights": "ALL CNDN AND CONTIGUOUS US DEP",
-   "avg_delay_min": 31.0,
-   "max_delay_min": 125.0
-  },
-  {
    "kind": "ground_stop",
    "airport": "SEA",
    "airport_name": "Seattle-Tacoma International",
