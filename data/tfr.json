@@ -6853,6 +6853,65 @@
     }
    }
   },
+  "6/4879": {
+   "notam_id": "6/4879",
+   "type": "HAZARDS",
+   "facility": "ZAN",
+   "state": "AK",
+   "description": "ANCHORAGE, AK, Tuesday, December 22, 2026 UTC",
+   "created": "12/22/2026",
+   "first_seen": "2026-12-22T16:10:46Z",
+   "detail": {
+    "name": "6/4879",
+    "issued": "2026-12-22T16:04:38Z",
+    "effective": "2026-12-22T18:00:00Z",
+    "expires": "2026-12-22T21:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "ANCHORAGE",
+    "floor": "surface",
+    "ceiling": "10000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 6/4879 ZAN AK..AIRSPACE ANCHORAGE, AK..TEMPORARY FLIGHT RESTRICTIONS PURSUANT TO 14 CFR SECTION 91.137(A)(1), AVALANCHE CONTROL, WI AN AREA DEFINED AS 604230N1490330W (TED118038) TO 603860N1490000W (TED120042) TO 603627N1490047W (TED122044) TO 603443N1490558W (TED126044) TO 603604N1490702W (TED126042) TO 604140N1490645W (TED121038) TO POINT OF ORIGIN SFC-10000FT. TURNAGAIN ARM BLOCK 04, ONLY RELIEF ACFT OPS UNDER DIRECTION OF ANCHORAGE CENTER ARE AUTH IN THE AIRSPACE. AK DEPARTMENT OF TRANSPORTATION TEL 907-306-0111 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. KENAI /ENA/ AFSS TEL 907-283-8469 IS THE FAA CDN FAC. 2612221800-2612222100",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -149.05833,
+        60.70833
+       ],
+       [
+        -149.01306,
+        60.6075
+       ],
+       [
+        -149.09944,
+        60.57861
+       ],
+       [
+        -149.11722,
+        60.60111
+       ],
+       [
+        -149.1125,
+        60.69444
+       ],
+       [
+        -149.11508,
+        60.68853
+       ],
+       [
+        -149.05833,
+        60.70833
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/4879",
+   "slips": 0
+  },
   "6/5945": {
    "notam_id": "6/5945",
    "type": "SECURITY",
@@ -7854,21 +7913,6 @@
    "first_seen": "2026-12-04T18:40:35Z",
    "subject": "6/1219",
    "left_at": "2026-12-11T05:10:32Z"
-  },
-  "6/1222": {
-   "type": "HAZARDS",
-   "state": "MI",
-   "bbox": [
-    -86.9844,
-    45.9233,
-    -86.9367,
-    45.9567
-   ],
-   "area_km2": 10.6,
-   "ceiling_ft": 6000,
-   "first_seen": "2026-12-04T19:10:36Z",
-   "subject": "6/1222",
-   "left_at": "2026-12-08T16:10:38Z"
   },
   "6/1227": {
    "type": "HAZARDS",
