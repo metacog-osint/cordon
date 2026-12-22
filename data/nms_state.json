@@ -1,72 +1,74 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-21T10:11:27Z",
- "pulled_to": "2026-12-21T23:41:43Z",
+ "pulled_to": "2026-12-22T00:11:22Z",
  "mode": "delta",
- "delta_from": "2026-12-21T22:41:29Z",
+ "delta_from": "2026-12-21T23:41:43Z",
  "counts": {
-  "features": 737,
-  "added": 109,
-  "removed": 21,
-  "cancels": 10,
-  "held": 14423
+  "features": 449,
+  "added": 68,
+  "removed": 3,
+  "cancels": 3,
+  "held": 14478
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-21T23:41:43Z",
+ "checked_at": "2026-12-22T00:11:22Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
-  "day": "2026-12-21",
-  "added": 714,
+  "day": "2026-12-22",
+  "added": 438,
   "uploaded": [
-   "nms-2026-12-21.jsonl.gz"
+   "nms-2026-12-22.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-21T23:41:43Z",
-  "day_bytes": 36665643,
-  "seen": 121668,
+  "archived_to": "2026-12-22T00:11:22Z",
+  "day_bytes": 549677,
+  "seen": 122106,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-21T23:41:43Z",
+ "archived_to": "2026-12-22T00:11:22Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 28,
-   "new": 4,
-   "replaced": 1,
-   "cancelled": 2,
-   "repeat": 3,
+   "seen": 11,
+   "new": 7,
+   "replaced": 0,
+   "cancelled": 0,
+   "repeat": 0,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 20
+   "excluded": 4
   },
   "pruned": {
-   "chains_dropped": 15,
-   "chains": 22959
+   "chains_dropped": 77,
+   "chains": 22889
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-21T23:41:43Z",
-  "chains": 22959,
+  "updated_at": "2026-12-22T00:11:22Z",
+  "chains": 22889,
   "tiers": {
    "significant": 0,
    "notable": 10,
-   "routine": 7807,
+   "routine": 7740,
    "excluded": 38
   }
  },
  "subsets": {
-  "launch-areas": 3631,
-  "gnss": 4044
+  "launch-areas": 3668,
+  "gnss": 4058
  },
  "gnss": {
   "status": "ok",
   "active": 240,
   "kept": 675,
-  "days": 33,
-  "written": [],
+  "days": 34,
+  "written": [
+   "2026-12-21"
+  ],
   "revised": [],
   "held": [],
   "restored": 0,
