@@ -10,6 +10,21 @@
    "updated": "2026-12-16T06:22:23Z",
    "notam": "!SNA 12/050 SNA AD AP CLSD DLY 0700-1415 2612220700-2612241415",
    "issued": "2026-12-16T06:11:00Z"
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "MEM",
+   "airport_name": "Memphis International",
+   "start": "2026-12-23T05:00:00Z",
+   "end": "2026-12-23T06:59:00Z",
+   "updated": "2026-12-23T00:40:16Z",
+   "reason": "wind",
+   "center": "ZME",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=21&adv_date=12232026&facId=MEM&title=ATCSCC ADVZY 021 MEM/ZME 12/23/2026 CDM GROUND DELAY PROGRAM&titleDate=12/23/2026",
+   "included_facilities": 9,
+   "included_flights": "CONTIGUOUS US DEP CARRIER FDX ONLY",
+   "avg_delay_min": 79.0,
+   "max_delay_min": 103.0
   }
  ],
  "airports": {
