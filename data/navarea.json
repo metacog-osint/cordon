@@ -4829,71 +4829,67 @@
    "cancel_at": null
   },
   {
-   "id": "A-2572-2026",
+   "id": "A-2577-2026",
    "area": "HYDROLANT",
    "subregion": null,
-   "number": "HYDROLANT 2572/2026",
-   "issued": "221445Z DEC 2026",
+   "number": "HYDROLANT 2577/2026",
+   "issued": "231441Z DEC 2026",
    "authority": "",
    "category": "ice",
    "sea": "South Atlantic",
    "place": "Antarctica",
    "headline": "ICEBERGS REPORTED IN",
-   "text": "SOUTH ATLANTIC.\nSCOTIA SEA.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A81, 53-05.00S 037-10.00W.\n   B. D33B, 55-21.00S 035-42.00W.\n   C. D33A, 64-13.00S 054-03.00W.\n   D. D35, 60-25.00S 043-14.00W.\n   E. D33D, 63-41.00S 055-20.00W.\n   F. A83, 58-46.00S 047-56.00W.\n   G. D32, 56-27.00S 038-33.00W.\n   H. A85, 53-05.00S 045-03.00W.\n   I. 61-50.00S 053-45.00W.\n   J. 60-04.00S 042-28.00W.\n   K. 61-44.00S 053-41.00W.\n   L. 62-54.00S 053-21.00W.\n   M. 63-36.00S 065-04.00W.\n   N. 55-16.00S 035-11.00W.\n   O. 62-49.00S 053-21.00W.\n   P. 55-22.00S 035-29.00W.\n2. CANCEL THIS MSG 231445Z DEC 26.",
+   "text": "SOUTH ATLANTIC.\nSCOTIA SEA.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A81, 53-07.00S 037-06.00W.\n   B. D33B, 55-22.00S 035-41.00W.\n   C. D35, 60-25.00S 043-19.00W.\n   D. D33D, 63-42.00S 055-18.00W.\n   E. A83, 58-58.00S 047-42.00W.\n   F. D32, 56-22.00S 038-40.00W.\n   G. A85, 53-03.00S 044-55.00W.\n   H. 61-48.00S 053-37.00W.\n   I. 60-05.00S 042-33.00W.\n   J. 61-46.00S 053-39.00W.\n   K. 62-47.00S 053-46.00W.\n   L. 63-34.00S 065-00.00W.\n   M. 55-16.00S 035-11.00W.\n   N. 62-49.00S 053-21.00W.\n   O. 55-22.00S 035-29.00W.\n2. CANCEL THIS MSG 241441Z DEC 26.",
    "geometry": {
     "type": "MultiPoint",
     "coordinates": [
      [
-      -37.167,
-      -53.083
+      -37.1,
+      -53.117
      ],
      [
-      -35.7,
-      -55.35
+      -35.683,
+      -55.367
      ],
      [
-      -54.05,
-      -64.217
-     ],
-     [
-      -43.233,
+      -43.317,
       -60.417
      ],
      [
-      -55.333,
-      -63.683
+      -55.3,
+      -63.7
      ],
      [
-      -47.933,
-      -58.767
+      -47.7,
+      -58.967
      ],
      [
-      -38.55,
-      -56.45
+      -38.667,
+      -56.367
      ],
      [
-      -45.05,
-      -53.083
+      -44.917,
+      -53.05
      ],
      [
-      -53.75,
-      -61.833
+      -53.617,
+      -61.8
      ],
      [
-      -42.467,
-      -60.067
+      -42.55,
+      -60.083
      ],
      [
-      -53.683,
-      -61.733
+      -53.65,
+      -61.767
      ],
      [
-      -53.35,
-      -62.9
+      -53.767,
+      -62.783
      ],
      [
-      -65.067,
-      -63.6
+      -65.0,
+      -63.567
      ],
      [
       -35.183,
@@ -4909,7 +4905,95 @@
      ]
     ]
    },
-   "cancel_at": "2026-12-23T14:45:00Z"
+   "cancel_at": "2026-12-24T14:41:00Z"
+  },
+  {
+   "id": "A-2576-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2576/2026",
+   "issued": "230958Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS 0800Z TO 1800Z DAILY 24 DEC THRU 07 JAN 27 BY M/V COMANDO B, M/V ARARA III AND M/V STAR BIANCA IN 20-23.77S 040-09.70W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS 0800Z TO 1800Z\n   DAILY 24 DEC THRU 07 JAN 27 BY\n   M/V COMANDO B, M/V ARARA III AND\n   M/V STAR BIANCA IN 20-23.77S 040-09.70W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 071900Z JAN 27.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.162,
+     -20.396
+    ]
+   },
+   "cancel_at": "2027-01-07T19:00:00Z"
+  },
+  {
+   "id": "A-2575-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2575/2026",
+   "issued": "230950Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS 0800Z TO 1800Z DAILY 24 DEC THRU 07 JAN 27 BY M/V COMANDO B, M/V ARARA III AND M/V ASIA CONFIDENCE IN 20-23.83S 040-09.58W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS 0800Z TO 1800Z\n   DAILY 24 DEC THRU 07 JAN 27 BY\n   M/V COMANDO B, M/V ARARA III AND\n   M/V ASIA CONFIDENCE IN 20-23.83S 040-09.58W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 071900Z JAN 27.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -40.16,
+     -20.397
+    ]
+   },
+   "cancel_at": "2027-01-07T19:00:00Z"
+  },
+  {
+   "id": "A-2574-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2574/2026",
+   "issued": "230354Z DEC 2026",
+   "authority": "",
+   "category": "ice",
+   "sea": "South Atlantic",
+   "place": "Antarctica",
+   "headline": "ICEBERGS REPORTED IN",
+   "text": "SOUTH ATLANTIC.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A84, 68-04.20S 085-45.60W.\n   B. D33A, 64-34.20S 054-43.20W.\n   C. D33D, 63-39.00S 055-24.00W.\n2. CANCEL THIS MSG 240352Z DEC 26.",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      -85.76,
+      -68.07
+     ],
+     [
+      -54.72,
+      -64.57
+     ],
+     [
+      -55.4,
+      -63.65
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-24T03:52:00Z"
+  },
+  {
+   "id": "A-2573-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2573/2026",
+   "issued": "221646Z DEC 2026",
+   "authority": "",
+   "category": "radio_service",
+   "sea": null,
+   "place": null,
+   "headline": "NGA MARITIME DISSEMINATION ADVISORY",
+   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. ESYNC AND MSI CAC ENABLED WEBSITES ARE NOW FULLY\n   OPERATIONAL WHEN ACCESSING ON THE NIPR NETWORK.\n   MCDP FAILOVER SITE (HTTPS://MARITIME.GEO.NGA.MIL)\n   IS OPERATIONAL ON NIPR WITH LIMITED CAPABILITIES.\n   CORRESPONDING WWW FAILOVER SITES ARE ACCESSIBLE WITH\n   LIMITED CAPABILITIES. ALTERNATIVELY, USE INTELDOCS\n   (HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-\n   E070-4770-868A-71E0D4E410C1) OR SIPR WEBSITES:\n   SIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\n   SIPR MSI (HTTPS://MSI.NGA.SMIL.MIL)\n   SIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\n   FIRST TIME INTELDOC USERS MUST REGISTER\n   USING HTTPS://PASSPORT.INTELINK.GOV.\n   IF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\n   REQUESTS FOR DIRECT DOWNLOADS VIA DOD SAFE, PLEASE\n   CONTACT MARHELP@NGA.MIL OR NAVSAFETY@NGA.MIL\n   OR 571 557 5455.\n2. CANCEL HYDROLANT 2481/26.",
+   "geometry": null,
+   "cancel_at": null
   },
   {
    "id": "A-2571-2026",
@@ -4931,37 +5015,6 @@
     ]
    },
    "cancel_at": "2026-12-27T15:00:00Z"
-  },
-  {
-   "id": "A-2570-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2570/2026",
-   "issued": "220404Z DEC 2026",
-   "authority": "",
-   "category": "ice",
-   "sea": "South Atlantic",
-   "place": "Antarctica",
-   "headline": "ICEBERGS REPORTED IN",
-   "text": "SOUTH ATLANTIC.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A84, 68-04.20S 085-45.60W.\n   B. D33A, 64-34.20S 054-43.20W.\n   C. D33D, 63-39.00S 055-24.00W.\n2. CANCEL THIS MSG 230402Z DEC 26.",
-   "geometry": {
-    "type": "MultiPoint",
-    "coordinates": [
-     [
-      -85.76,
-      -68.07
-     ],
-     [
-      -54.72,
-      -64.57
-     ],
-     [
-      -55.4,
-      -63.65
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-23T04:02:00Z"
   },
   {
    "id": "A-2569-2026",
@@ -5190,27 +5243,6 @@
     ]
    },
    "cancel_at": "2027-01-04T22:00:00Z"
-  },
-  {
-   "id": "A-2561-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2561/2026",
-   "issued": "191808Z DEC 2026",
-   "authority": "",
-   "category": "radio_service",
-   "sea": "English Channel",
-   "place": "England",
-   "headline": "LIGHT AT GREENWICH LIGHT VESSEL 50-24.50N 000-00.10W UNRELIABLE.",
-   "text": "ENGLISH CHANNEL.\nENGLAND.\nLIGHT AT GREENWICH LIGHT VESSEL\n50-24.50N 000-00.10W UNRELIABLE.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -0.002,
-     50.408
-    ]
-   },
-   "cancel_at": null
   },
   {
    "id": "A-2559-2026",
@@ -5995,21 +6027,6 @@
     ]
    },
    "cancel_at": "2026-12-24T22:00:00Z"
-  },
-  {
-   "id": "A-2481-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2481/2026",
-   "issued": "081727Z DEC 2026",
-   "authority": "",
-   "category": "radio_service",
-   "sea": null,
-   "place": null,
-   "headline": "NGA MARITIME DISSEMINATION ADVISORY",
-   "text": "NGA MARITIME DISSEMINATION ADVISORY\n1. NGA IS EXPERIENCING WEBSITE OUTAGES FOR WWW\n   AND NIPR SITES. THIS AFFECTS DNC, ENC, CPENC,\n   NAVIGATIONAL WARNINGS, PUBLICATIONS, AND\n   NAUTICAL PRODUCTS. WEBSITES IMPACTED ARE DNC,\n   MSI, MCDP, AND ESYNC.\n   TO DOWNLOAD AFFECTED PRODUCTS, USE NIPR INTELDOCS\n   (HTTPS://INTELDOCS.INTELINK.GOV/FOLDERS/LIST/30805A99-\n   E070-4770-868A-71E0D4E410C1). FIRST TIME USERS REGISTER\n   USING HTTPS://PASSPORT.INTELINK.GOV, OR SIPR WEBSITES:\n   SIPR MCDP (HTTPS://MARITIME.NGA.SMIL.MIL)\n   SIPR MSI (HTTPS://MSI.NGA.SMIL.MIL)\n   SIPR ESYNC (HTTPS://ESYNC.NGA.SMIL.MIL)\n   IF YOU REQUIRE FURTHER ASSISTANCE, INCLUDING\n   REQUESTS FOR DIRECT DOWNLOADS VIA DOD SAFE, PLEASE\n   CONTACT MARHELP@NGA.MIL OR NAVSAFETY@NGA.MIL\n   OR 571 557 5455.\n2. CANCEL HYDROLANT 2438/26.",
-   "geometry": null,
-   "cancel_at": null
   },
   {
    "id": "A-2441-2026",
