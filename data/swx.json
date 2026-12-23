@@ -119,5 +119,23 @@
    "valid_to": "2026-12-25T00:00:00Z",
    "first_read": "2026-12-22T06:10:53Z"
   }
+ },
+ "notices": {
+  "SIDC-presto-20261223T1329Z": {
+   "id": "SIDC-presto-20261223T1329Z",
+   "issuer": "SIDC",
+   "issuer_name": "Solar Influences Data analysis Center (SIDC), Royal Observatory of Belgium, RWC Belgium",
+   "product": "presto",
+   "product_name": "Fast warning 'PRESTO' message",
+   "issued": "2026-12-23T13:29:00Z",
+   "source_url": "https://www.sidc.be/spaceweatherservices/managed/services/archive/product/presto/2026/12/23",
+   "credit": "Source: SIDC, Royal Observatory of Belgium (RWC Belgium), https://www.sidc.be/ (each notice gives its own address)",
+   "file": "https://github.com/metacog-osint/noise-floor/releases/download/swx-notices-2026-12/sidc-presto_20261223T1329Z.txt",
+   "newest": true,
+   "superseded_by": null,
+   "type": "fast warning",
+   "text": "A fast partial halo coronal mass ejection (SIDC CME 758) with a projected velocity\naround 950 km/s was observed by LASCO/C2 coronagraph to lift-off the north-east limb\naround 21:24 UTC on Dec 22. The eruption was accompanied by a white-light shock. A\nslower partial halo CME (SIDC CME 759) was observed to lift-off the north-east limb\naround 06:24 UTC on Dec 23. Both eruptions are deemed back-sided with no expected\nimpact on Earth.",
+   "first_read": "2026-12-23T23:10:43Z"
+  }
  }
 }
