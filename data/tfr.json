@@ -6310,57 +6310,6 @@
     }
    }
   },
-  "6/4997": {
-   "notam_id": "6/4997",
-   "type": "HAZARDS",
-   "facility": "ZAN",
-   "state": "AK",
-   "description": "ANCHORAGE, AK, Wednesday, December 23, 2026 UTC",
-   "created": "12/23/2026",
-   "first_seen": "2026-12-23T17:10:41Z",
-   "subject": "6/4997",
-   "slips": 0,
-   "detail": {
-    "name": "6/4997",
-    "issued": "2026-12-23T16:41:28Z",
-    "effective": "2026-12-23T18:00:00Z",
-    "expires": "2026-12-23T21:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "ANCHORAGE",
-    "floor": "surface",
-    "ceiling": "10000 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/4997 ZAN AK..AIRSPACE ANCHORAGE, AK..TEMPORARY FLIGHT RESTRICTIONS PURSUANT TO 14 CFR SECTION 91.137(A)(1), AVALANCHE CONTROL WI AN AREA DEFINED AS 605550N1490950W (TED103027) TO 605630N1490515W (TED100029) TO 605300N1485850W (TED102033) TO 605150N1490150W (TED106033) TO POINT OF ORIGIN SFC-10000FT. TURNAGAIN ARM BLOCK 02, ONLY RELIEF ACFT OPS UNDER DIRECTION OF ANCHORAGE /ZAN/ ARTCC ARE AUTH IN THE AIRSPACE. AK DEPARTMENT OF TRANSPORTATION TEL 907-306-0111 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. KENAI /ENA/ AFSS TEL 907-283-8469 IS THE FAA CDN FAC. 2612231800-2612232100",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -149.16389,
-        60.93056
-       ],
-       [
-        -149.0875,
-        60.94167
-       ],
-       [
-        -148.98056,
-        60.88333
-       ],
-       [
-        -149.03056,
-        60.86389
-       ],
-       [
-        -149.16389,
-        60.93056
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5945": {
    "notam_id": "6/5945",
    "type": "SECURITY",
@@ -8859,6 +8808,24 @@
    "slips": 0,
    "subject": "6/2036",
    "left_at": "2026-12-23T19:10:45Z"
+  },
+  "6/4997": {
+   "type": "HAZARDS",
+   "state": "AK",
+   "bbox": [
+    -149.1639,
+    60.8639,
+    -148.9806,
+    60.9417
+   ],
+   "area_km2": 34.6,
+   "ceiling_ft": 10000,
+   "first_seen": "2026-12-23T17:10:41Z",
+   "effective": "2026-12-23T18:00:00Z",
+   "expires": "2026-12-23T21:00:00Z",
+   "slips": 0,
+   "subject": "6/4997",
+   "left_at": "2026-12-23T21:11:00Z"
   },
   "6/9873": {
    "type": "SECURITY",
