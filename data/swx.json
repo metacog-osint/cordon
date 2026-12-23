@@ -2,6 +2,19 @@
  "source": "https://noisefloor.theintelligence.company/data/swx/current.json",
  "advisories": {},
  "alerts": {
+  "ALTK04-2702": {
+   "id": "ALTK04-2702",
+   "kind": "alert",
+   "code": "ALTK04",
+   "issued": "2026-12-23T17:13:25Z",
+   "headline": "ALERT: Geomagnetic K-index of 4",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-23T17:11:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-23T18:10:58Z"
+  },
   "WARK04-5466": {
    "id": "WARK04-5466",
    "kind": "warning",
@@ -53,6 +66,19 @@
    "valid_from": "2026-12-23T13:32:00Z",
    "valid_to": "2026-12-23T21:00:00Z",
    "first_read": "2026-12-23T14:10:39Z"
+  },
+  "WARK05-2278": {
+   "id": "WARK05-2278",
+   "kind": "warning",
+   "code": "WARK05",
+   "issued": "2026-12-23T17:14:39Z",
+   "headline": "WARNING: Geomagnetic K-index of 5 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-23T17:13:00Z",
+   "valid_to": "2026-12-24T03:00:00Z",
+   "first_read": "2026-12-23T18:10:58Z"
   },
   "WATA20-1146": {
    "id": "WATA20-1146",
