@@ -6361,6 +6361,185 @@
     }
    }
   },
+  "6/4990": {
+   "notam_id": "6/4990",
+   "type": "UAS PUBLIC GATHERING",
+   "facility": "ZFW",
+   "state": "TX",
+   "description": "Arlington, TX, Tuesday, December 29, 2026 through Thursday, December 31, 2026 UTC",
+   "created": "12/23/2026",
+   "first_seen": "2026-12-23T14:40:57Z",
+   "detail": {
+    "name": "2026-44812-CSA-0123 GPM Passion Conference",
+    "issued": "2026-12-23T14:38:19Z",
+    "effective": "2026-12-29T22:00:00Z",
+    "expires": "2026-12-31T20:00:00Z",
+    "regulation": "44812",
+    "purpose": "the Passion Conference at Globe Life Field under Sec 44812 c(1)",
+    "city": "Arlington",
+    "floor": "surface",
+    "ceiling": "400 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/4990 ZFW TX..AIRSPACE ARLINGTON, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 1NM RADIUS OF 324451N0970503W (TTT191007.6) SFC-400FT AGL EFFECTIVE 2612292200 UTC UNTIL 2612300500 UTC, 2612302200 UTC UNTIL 2612310500 UTC, AND 2612311300 UTC UNTIL 2612312000 UTC. DUE TO THE PASSION CONFERENCE AT GLOBE LIFE FIELD UNDER SEC 44812 C(1). UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC POINT OF CONTACT. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE ARLINGTON TX POLICE DEPT, LT NEAL LANDFIELD, TEL 817-823-9172, IS THE POINT OF CONTACT. 2612292200-2612312000",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -97.08417,
+        32.7642
+       ],
+       [
+        -97.08073,
+        32.76395
+       ],
+       [
+        -97.07741,
+        32.76319
+       ],
+       [
+        -97.07428,
+        32.76196
+       ],
+       [
+        -97.07146,
+        32.76029
+       ],
+       [
+        -97.06903,
+        32.75823
+       ],
+       [
+        -97.06705,
+        32.75585
+       ],
+       [
+        -97.0656,
+        32.75321
+       ],
+       [
+        -97.0647,
+        32.7504
+       ],
+       [
+        -97.06441,
+        32.7475
+       ],
+       [
+        -97.06471,
+        32.7446
+       ],
+       [
+        -97.0656,
+        32.74179
+       ],
+       [
+        -97.06705,
+        32.73915
+       ],
+       [
+        -97.06903,
+        32.73676
+       ],
+       [
+        -97.07147,
+        32.73471
+       ],
+       [
+        -97.07429,
+        32.73304
+       ],
+       [
+        -97.07741,
+        32.73181
+       ],
+       [
+        -97.08074,
+        32.73105
+       ],
+       [
+        -97.08417,
+        32.7308
+       ],
+       [
+        -97.0876,
+        32.73105
+       ],
+       [
+        -97.09092,
+        32.73181
+       ],
+       [
+        -97.09405,
+        32.73304
+       ],
+       [
+        -97.09687,
+        32.73471
+       ],
+       [
+        -97.0993,
+        32.73676
+       ],
+       [
+        -97.10128,
+        32.73915
+       ],
+       [
+        -97.10274,
+        32.74179
+       ],
+       [
+        -97.10363,
+        32.7446
+       ],
+       [
+        -97.10393,
+        32.7475
+       ],
+       [
+        -97.10363,
+        32.7504
+       ],
+       [
+        -97.10274,
+        32.75321
+       ],
+       [
+        -97.10128,
+        32.75585
+       ],
+       [
+        -97.09931,
+        32.75823
+       ],
+       [
+        -97.09687,
+        32.76029
+       ],
+       [
+        -97.09405,
+        32.76196
+       ],
+       [
+        -97.09093,
+        32.76319
+       ],
+       [
+        -97.0876,
+        32.76395
+       ],
+       [
+        -97.08417,
+        32.7642
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/4990",
+   "slips": 0
+  },
   "6/5945": {
    "notam_id": "6/5945",
    "type": "SECURITY",
@@ -7468,21 +7647,6 @@
    "subject": "6/1653",
    "left_at": "2026-12-10T01:10:34Z"
   },
-  "6/1655": {
-   "type": "VIP",
-   "state": "FL",
-   "bbox": [
-    -80.8786,
-    25.2945,
-    -79.6964,
-    26.3644
-   ],
-   "area_km2": 12536.7,
-   "ceiling_ft": 17999,
-   "first_seen": "2026-12-07T21:10:31Z",
-   "subject": "6/1655",
-   "left_at": "2026-12-09T14:40:35Z"
-  },
   "6/1671": {
    "type": "SECURITY",
    "state": "FL",
@@ -7515,21 +7679,6 @@
    "first_seen": "2026-12-08T03:10:43Z",
    "subject": "6/1752",
    "left_at": "2026-12-10T17:17:37Z"
-  },
-  "6/1756": {
-   "type": "VIP",
-   "state": "FL",
-   "bbox": [
-    -80.8786,
-    25.2945,
-    -79.6964,
-    26.3644
-   ],
-   "area_km2": 12536.7,
-   "ceiling_ft": 17999,
-   "first_seen": "2026-12-08T03:40:35Z",
-   "subject": "6/1756",
-   "left_at": "2026-12-09T14:40:35Z"
   },
   "6/1898": {
    "type": "HAZARDS",
