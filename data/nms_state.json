@@ -1,73 +1,76 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-23T10:11:30Z",
- "pulled_to": "2026-12-23T10:41:22Z",
+ "pulled_to": "2026-12-23T11:11:43Z",
  "mode": "delta",
- "delta_from": "2026-12-23T10:11:30Z",
+ "delta_from": "2026-12-23T10:41:22Z",
  "counts": {
-  "features": 432,
-  "added": 42,
-  "removed": 5,
-  "cancels": 0,
-  "held": 13278
+  "features": 509,
+  "added": 51,
+  "removed": 6,
+  "cancels": 2,
+  "held": 13316
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-23T10:41:22Z",
+ "checked_at": "2026-12-23T11:11:43Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-23",
-  "added": 432,
+  "added": 489,
   "uploaded": [
    "nms-2026-12-23.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-23T10:41:22Z",
-  "day_bytes": 18432960,
-  "seen": 120869,
+  "archived_to": "2026-12-23T11:11:43Z",
+  "day_bytes": 19544738,
+  "seen": 121358,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-23T10:41:22Z",
+ "archived_to": "2026-12-23T11:11:43Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 33,
-   "new": 28,
+   "seen": 31,
+   "new": 27,
    "replaced": 0,
-   "cancelled": 5,
-   "repeat": 5,
+   "cancelled": 4,
+   "repeat": 4,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 23,
-   "chains": 23316
+   "chains_dropped": 7,
+   "chains": 23336
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-23T10:41:22Z",
-  "chains": 23316,
+  "updated_at": "2026-12-23T11:11:43Z",
+  "chains": 23336,
   "tiers": {
    "significant": 0,
    "notable": 12,
-   "routine": 7828,
+   "routine": 7832,
    "excluded": 26
   }
  },
  "subsets": {
-  "launch-areas": 2905,
+  "launch-areas": 2926,
   "gnss": 3826
  },
  "gnss": {
   "status": "ok",
   "active": 235,
-  "kept": 690,
+  "kept": 691,
   "days": 35,
   "written": [],
-  "revised": [],
+  "revised": [
+   "2026-12-21",
+   "2026-12-22"
+  ],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
