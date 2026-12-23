@@ -3,7 +3,7 @@ data/health.json; nothing here stops the others. Data files hold content only (f
 so the hourly workflow commits only when something changed."""
 from datetime import datetime, timedelta
 
-from . import (canada, cdc, dvids, easa, embassy, epa, faa, fedreg, faaprn, fcdo, japan, navarea, netherlands, nms, safetravel,
+from . import (canada, cdc, dvids, easa, embassy, epa, faa, fedreg, faaprn, fcdo, japan, navarea, navhistory, netherlands, nms, safetravel,
                sib, state, swx, tfr)
 from . import common
 from .common import append_jsonl, health, load, now_utc, save
@@ -105,6 +105,8 @@ def run(when: str | None = None) -> dict:
         health("nga-navwarnings", False, err, when, newest_item=newest)
     else:
         save("navarea.json", {"source": source, "warnings": warnings})
+        # Append-only history (data/navarea_history.jsonl): a warning NGA drops from its lists is kept here.
+        navhistory.archive_warnings(common.DATA / navhistory.ARCHIVE, warnings, when or now_utc())
         # An area whose file failed keeps its earlier warnings; `since` is when its file last answered.
         before = (load("health.json", {}).get("nga-navwarnings") or {}).get("held_areas") or {}
         held_areas = {a: {"error": e, "since": (before.get(a) or {}).get("since") or when} for a, e in held.items()}
