@@ -1,6 +1,30 @@
 {
  "source": "https://www.ezairyu.mofa.go.jp/opendata/area/newarrival.xml",
  "notices": {
+  "169699": {
+   "key": "169699",
+   "type": "R10",
+   "at": "2026-12-23T08:36:03Z",
+   "code": "0034",
+   "iso": "ES",
+   "name_ja": "スペイン",
+   "title_ja": "窃盗被害の注意喚起",
+   "lead_ja": "●最近の日本人の被害事例として、エル・プラット空港（バルセロナ）でのクレジットカードすり替え被害が立て続けに発生しています。\n●日本人であることで目立つことも念頭に、常に狙われているという危機意識を持ち、安全対策を講じてください。何らかの事件に巻き込まれた場合には、絶対に抵抗せず、安全確保を最優先にしてください。\n●バルセロナの他、バレンシア、マジョルカ、イビサ島などの観光地においても、邦人の被害は発生していますので、被害予防措置を講じた上で渡航することを推奨します。",
+   "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169699",
+   "mission_ja": "在バルセロナ日本国総領事館"
+  },
+  "169698": {
+   "key": "169698",
+   "type": "R10",
+   "at": "2026-12-23T08:31:12Z",
+   "code": "0062",
+   "iso": "ID",
+   "name_ja": "インドネシア",
+   "title_ja": "クリスマス・年末年始期間における注意喚起",
+   "lead_ja": "【１２月１１日に配信したお知らせを再送します。】\n\nクリスマス・年末年始期間は日本を含む多くの外国人旅行者がバリを含むインドネシアを訪れます。\n安全な渡航のため、当館ホームページトップに掲載されている「当地へ来訪予定の皆様に特に注意いただきたい点」（https://www.denpasar.id.emb-japan.go.jp ）、海外安全ホームページ（https://www.anzen.mofa.go.jp/ ）、「安全の手引き」（https://www.denpasar.id.emb-japan.go.jp/files/100628602.pdf ）を読んでいただくと共に、短期渡航者の方は「たびレジ」の登録を行ってください。",
+   "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169698",
+   "mission_ja": "在デンパサール日本国総領事館"
+  },
   "169697": {
    "key": "169697",
    "type": "R10",
@@ -1872,30 +1896,6 @@
    "lead_ja": "当地の在留邦人がビザ及び就労許可証（ワークパーミット）の更新手続きを行う際、所属企業の担当者とメッセージアプリ「テレグラム（Telegram）」で連絡を取り合っていたところ、同担当者のアカウントが乗っ取られ、手数料をだまし取られる詐欺被害が発生しました。\n皆様におかれましては、同様の被害に遭わないよう、以下の点に十分ご注意ください。",
    "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169462",
    "mission_ja": "在シェムリアップ領事事務所"
-  },
-  "169461": {
-   "key": "169461",
-   "type": "R10",
-   "at": "2026-12-09T09:01:17Z",
-   "code": "0082",
-   "iso": "KR",
-   "name_ja": "大韓民国／韓国",
-   "title_ja": "北朝鮮による弾道ミサイルの可能性があるものの発射について(第2報)",
-   "lead_ja": "本９日の北朝鮮による弾道ミサイルの可能性があるものの発射に関し、関連情報等が首相官邸ホームページに掲載されました。\n引き続き、最新の情報に留意して下さい。\n【参考】首相官邸ホームページ：北朝鮮からの弾道ミサイルの可能性があるものの発射に関する総理指示\nhttps://www.kantei.go.jp/jp/105/discourse/20261209shiji.html",
-   "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169461",
-   "mission_ja": "在大韓民国日本国大使館"
-  },
-  "169460": {
-   "key": "169460",
-   "type": "R10",
-   "at": "2026-12-09T08:41:06Z",
-   "code": "0082",
-   "iso": "KR",
-   "name_ja": "大韓民国／韓国",
-   "title_ja": "北朝鮮による弾道ミサイルの可能性があるものの発射（第２報）",
-   "lead_ja": "本９日午後に発射された北朝鮮からの弾道ミサイルの可能性があるものについて、我が国政府の対応状況が掲載されました。\n引き続き、我が国政府や韓国当局が発表する情報や報道等、最新の情報に留意してください。",
-   "link": "https://www.anzen.mofa.go.jp/od/ryojiMailDetail.html?keyCd=169460",
-   "mission_ja": "在釜山日本国総領事館"
   }
  },
  "countries": {
@@ -4407,7 +4407,7 @@
    "risk_at": null,
    "link": "https://www.anzen.mofa.go.jp/od/ryojiMail.html?countryCd=008",
    "iso": "TW",
-   "name_ja": null
+   "name_ja": "台湾"
   },
   "TZ": {
    "code": "0255",
