@@ -1,5 +1,6 @@
-"""Official space weather notices: the ICAO space weather centres' advisories for aviation and NOAA SWPC's watches,
-warnings and alerts.
+"""Official space weather notices: the ICAO space weather centres' advisories for aviation, NOAA SWPC's watches,
+warnings and alerts, Space Weather Canada's watches and warnings, and the fast warning messages of SIDC (the Royal
+Observatory of Belgium's regional warning centre).
 
 Cordon does not fetch the centres or NOAA. Noisefloor collects them once for the suite and publishes one file
 (contract nf-swx/1): https://noisefloor.theintelligence.company/data/swx/current.json. Cordon reads that file each
@@ -13,6 +14,11 @@ Read from the file:
               each bulletin. Noisefloor leaves the centres' tests out.
   alerts      NOAA SWPC's messages of the last 72 hours. Watches, warnings and alerts are kept, with their extensions
               and cancellations; summaries are not notices and are left out.
+  notices     what two more authorities issued. Space Weather Canada (Natural Resources Canada): one notice per
+              watch or warning statement, with the zone and window it gave; its notes of solar flares are left out.
+              SIDC: each fast warning "PRESTO" message, which has no validity window; its "ALL QUIET" alert is
+              information, not a watch or warning, and is left out. Neither authority says what a notice replaces,
+              so "replaced" here means only that the authority has issued a later notice.
 
 A read counts only when the file says it is nf-swx/1, is no older than MAX_AGE_H, and does not mark the source stale.
 Otherwise the notices held are kept and the source is recorded as failing; after STALE_HOURS without a good read the
@@ -32,9 +38,15 @@ PAGE_URL = "https://noisefloor.theintelligence.company/#space"
 CONTRACT = re.compile(r"^nf-swx/1(\.|$)")
 NOAA_ID, ICAO_ID = "noaa-swpc-alerts", "icao-swx-advisories"
 NOAA_UPSTREAM, ICAO_UPSTREAM = "noaa-swpc", "icao-swx-advisories"   # the file's own source ids
+NRCAN_ID, SIDC_ID = "nrcan-swx-alerts", "sidc-presto"
+NRCAN_UPSTREAM, SIDC_UPSTREAM = "nrcan-swx-atom", "sidc-rwc-products"
+OTHER = {"NRCAN": (NRCAN_ID, NRCAN_UPSTREAM), "SIDC": (SIDC_ID, SIDC_UPSTREAM)}   # the file's issuer: ids
+SOURCE_IDS = (ICAO_ID, NOAA_ID, NRCAN_ID, SIDC_ID)
 MAX_AGE_H = 6        # the file is rebuilt about hourly; an older one is not a current list of notices
 STALE_HOURS = 6      # no good read for this long: the notices are withheld
-ENDED_HOLD_H = 72    # an ended advisory stays listed this long after its end
+ENDED_HOLD_H = 72    # an ended advisory or notice stays listed this long after its end
+PRESTO_HOLD_H = 72   # a SIDC fast warning has no window: it is listed this long after its issue
+STATEMENT_KINDS = ("watch", "warning")   # the statements of another authority that are notices
 NOTICE_KINDS = ("watch", "warning", "alert")
 LEVELS = {"MOD": "moderate", "SEV": "severe"}
 _T = "%Y-%m-%dT%H:%M:%SZ"
@@ -114,18 +126,85 @@ def alerts(d: dict, held: dict, when: str) -> dict:
     return dict(sorted(out.items()))
 
 
+def notices_error(d: dict, upstream: str, when: str) -> str | None:
+    """Why the file's notices of one authority are not a current reading, or None. The file gives the time of each
+    authority's last good read, and marks an authority it could not read this run stale in its source row."""
+    n = d.get("notices")
+    if not isinstance(n, dict):
+        return "the file carries no notices of other authorities"
+    read = _time((n.get("read") or {}).get(upstream))
+    if not read:
+        return f"the file gives no read time for {upstream}"
+    if _time(when) - read > timedelta(hours=MAX_AGE_H):
+        return f"Noisefloor last read {upstream} at {n['read'][upstream]}, over {MAX_AGE_H} h ago"
+    return source_error(d, upstream)
+
+
+def other_notices(d: dict, issuer: str, held: dict, when: str) -> dict:
+    """{key: notice} for one authority (NRCAN or SIDC). Space Weather Canada: one per watch or warning statement, in
+    force, upcoming, or ended or replaced within ENDED_HOLD_H. SIDC: its fast warning messages of the last
+    PRESTO_HOLD_H hours."""
+    now = _time(when)
+    out = {}
+    for it in (d.get("notices") or {}).get("items") or []:
+        if not isinstance(it, dict) or it.get("issuer") != issuer or not it.get("id") or not _time(it.get("issued")):
+            continue
+        base = {"issuer": issuer, "issuer_name": it.get("issuer_name"), "product": it.get("product"),
+                "product_name": it.get("product_name"), "issued": it["issued"], "source_url": it.get("source_url"),
+                "credit": it.get("credit"), "file": it.get("file"), "newest": bool(it.get("newest")),
+                "superseded_by": it.get("superseded_by")}
+        if issuer == "SIDC":
+            if it.get("product") != "presto" or now - _time(it["issued"]) > timedelta(hours=PRESTO_HOLD_H):
+                continue
+            k = key(it["id"])
+            out[k] = {"id": it["id"], **base, "type": "fast warning", "text": it.get("text"),
+                      "first_read": (held.get(k) or {}).get("first_read", when)}
+            continue
+        for i, s in enumerate(it.get("statements") or [], 1):
+            if not isinstance(s, dict) or s.get("type") not in STATEMENT_KINDS:
+                continue
+            row = {"id": f"{it['id']}-{i}", **base, "type": s["type"], "phenomenon": s.get("phenomenon"),
+                   "stated": s.get("stated"), "zone": s.get("zone"), "valid_from": s.get("valid_from"),
+                   "valid_to": s.get("valid_to"), "times_as_issued": s.get("times_as_issued"),
+                   "times_unread": s.get("times_unread"), "text": s.get("text") or it.get("text")}
+            if notice_status(row, when) in ("ended", "replaced"):
+                last = _time(row["valid_to"]) or _time(it["issued"])
+                if now - last > timedelta(hours=ENDED_HOLD_H):
+                    continue
+            k = key(row["id"])
+            out[k] = {**row, "first_read": (held.get(k) or {}).get("first_read", when)}
+    return dict(sorted(out.items()))
+
+
+def notice_status(n: dict, when: str) -> str:
+    """A notice of another authority at a time: issued (a message with no window), in force, upcoming, ended (its
+    window has passed, or the authority words it as past), or replaced (the authority has issued a later notice;
+    each of Space Weather Canada's notices states what was in effect when it was issued)."""
+    if n.get("issuer") == "SIDC":
+        return "issued"
+    end = n.get("valid_to")
+    if (end and end < when) or (n.get("stated") and n["stated"] != "is in effect"):
+        return "ended"
+    if not n.get("newest"):
+        return "replaced"
+    if n.get("valid_from") and n["valid_from"] > when:
+        return "upcoming"
+    return "in force"
+
+
 def collect(old: dict | None, when: str | None = None, fetch=fetch_or_none):
-    """(state {advisories, alerts}, {source id: error or None}, {source id: detail}). A source that could not be read
-    keeps what was held."""
+    """(state {advisories, alerts, notices}, {source id: error or None}, {source id: detail}). A source that could
+    not be read keeps what was held."""
     when = when or now_utc()
     old = old or {}
-    state = {"advisories": old.get("advisories") or {}, "alerts": old.get("alerts") or {}}
+    state = {"advisories": old.get("advisories") or {}, "alerts": old.get("alerts") or {},
+             "notices": old.get("notices") or {}}
     body, err = fetch(SOURCE_URL, 40)
     d = None
     if body is not None:
         d, err = parse(body, when)
     if d is None:
-        return state, {ICAO_ID: err, NOAA_ID: err}, {}
+        return state, {sid: err for sid in SOURCE_IDS}, {}
     errs, detail = {}, {}
     errs[ICAO_ID] = source_error(d, ICAO_UPSTREAM)
     if not errs[ICAO_ID]:
@@ -136,6 +215,16 @@ def collect(old: dict | None, when: str | None = None, fetch=fetch_or_none):
     if not errs[NOAA_ID]:
         state["alerts"] = alerts(d, state["alerts"], when)
         detail[NOAA_ID] = f"{len(state['alerts'])} watches, warnings and alerts; file of {d['generated']}"
+    kept = {}
+    for issuer, (sid, upstream) in OTHER.items():
+        mine = {k: n for k, n in state["notices"].items() if n.get("issuer") == issuer}
+        errs[sid] = notices_error(d, upstream, when)
+        if not errs[sid]:
+            mine = other_notices(d, issuer, mine, when)
+            what = "fast warning messages" if issuer == "SIDC" else "watch and warning statements"
+            detail[sid] = f"{what}: {len(mine)}; read {d['notices']['read'][upstream]}"
+        kept.update(mine)
+    state["notices"] = dict(sorted(kept.items()))
     return state, errs, detail
 
 

@@ -55,6 +55,21 @@ SWX_NOAA_SRC = {"id": swx.NOAA_ID, "publisher": "NOAA Space Weather Prediction C
                 "source_type": "official notice",
                 "descriptor": "NOAA SWPC watch, warning or alert message, read from Noisefloor's space weather file "
                               "(nf-swx/1)"}
+SWX_NRCAN_SRC = {"id": swx.NRCAN_ID, "publisher": "Space Weather Canada, Natural Resources Canada (Canadian Space "
+                 "Weather Forecast Centre)", "url": swx.SOURCE_URL,
+                 "licence": "Canada.ca terms and conditions: reproduction for non-commercial purposes, with the title, "
+                 "the author and a statement that it is a copy of the version at its address", "grade": "A1",
+                 "independence_group": "nrcan-swx", "source_type": "official notice",
+                 "descriptor": "Space Weather Canada watch or warning statement from its Space Weather Alerts feed, "
+                               "read from Noisefloor's space weather file (nf-swx/1), which keeps a copy of each notice"}
+SWX_SIDC_SRC = {"id": swx.SIDC_ID, "publisher": "Solar Influences Data analysis Center (SIDC), Royal Observatory of "
+                "Belgium, RWC Belgium", "url": swx.SOURCE_URL,
+                "licence": "Royal Observatory of Belgium data policy: private, educational or scientific purposes, with "
+                "the source address and the name of the project; commercial use only with written consent",
+                "grade": "A1", "independence_group": "sidc", "source_type": "official notice",
+                "descriptor": "SIDC fast warning 'PRESTO' message, read from Noisefloor's space weather file "
+                              "(nf-swx/1), which keeps a copy of each message"}
+SWX_OTHER_SRC = {"NRCAN": SWX_NRCAN_SRC, "SIDC": SWX_SIDC_SRC}
 FEDREG_SRC = {"id": "fedreg-33cfr165", "publisher": "US Coast Guard, published in the Federal Register (Office of the "
               "Federal Register)", "url": fedreg.PAGE_URL, "licence": "US Government work (17 U.S.C. 105)",
               "grade": "A1", "independence_group": "uscg", "source_type": "official notice",
@@ -107,7 +122,7 @@ FAAPRN_SRC = {"id": "faa-prohibitions-notices", "publisher": "US Federal Aviatio
                             "NOTAMs (KICZ) for foreign airspace"}
 STALE_BY_SOURCE = {FAA_SRC["id"]: faa.STALE_HOURS, TFR_SRC["id"]: tfr.STALE_HOURS,
                    JAPAN_SRC["id"]: japan.STALE_HOURS}
-STALE_BY_SOURCE.update({swx.ICAO_ID: swx.STALE_HOURS, swx.NOAA_ID: swx.STALE_HOURS})
+STALE_BY_SOURCE.update({sid: swx.STALE_HOURS for sid in swx.SOURCE_IDS})
 # Lines are tracklines as published; a GeometryCollection is areas or circles with tracklines; MultiPoint is a set of
 # positions with no shape given, so its extent is approximate.
 PRECISION = {"Point": "point", "LineString": "point", "MultiLineString": "point", "Polygon": "area",
@@ -304,6 +319,44 @@ def swx_advisory_items(data: dict, now: datetime, fetched: str) -> list[dict]:
             props["valid_until"] = a["valid_to"]
         rev21.event(props, a.get("valid_from"), a.get("valid_to"))
         rev21.stamp(props, "new", a["first_read"])
+        out.append({"type": "Feature", "geometry": None, "properties": props})
+    return out
+
+
+def swx_notice_items(data: dict, now: datetime, fetched: str, issuer: str) -> list[dict]:
+    """One authority's notices beyond the ICAO centres and NOAA (cordon/swx.py): Space Weather Canada's watch and
+    warning statements, or SIDC's fast warning messages. Routine, in the authority's own words, with its credit line.
+    Not drawn: a zone is the authority's name for it and Cordon holds no outline."""
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    src = SWX_OTHER_SRC[issuer]
+    out = []
+    for key, n in sorted((data.get("notices") or {}).items()):
+        if n.get("issuer") != issuer:
+            continue
+        url = n.get("source_url") or swx.PAGE_URL
+        status = swx.notice_status(n, stamp)
+        if issuer == "SIDC":
+            title = f"SIDC fast warning (PRESTO) message of {n['issued'][:16].replace('T', ' ')} UTC"
+        else:
+            zone = f"{n['zone']} zone" if n.get("zone") else "no zone named"
+            title = f"Space Weather Canada {n.get('phenomenon') or 'space weather'} {n['type']}, {zone}"
+        props = {**_base(fetched), "id": f"cordon:swxnotice:{key}", "title": f"{title} ({status})",
+                 "tier": "routine", "data_as_of": n["issued"], "countries": [], "precision_class": "none",
+                 "visual": {"type": "page", "url": url}, "requirement_ids": ["CD-PIR-17"], "ie_aspect": ["physical"],
+                 "pmesii_pt": ["infrastructure"], "ascope": ["events"], "link": url,
+                 "sources": [{**src, "publisher": n.get("issuer_name") or src["publisher"], "url": url,
+                              "accessed_at": fetched}],
+                 "measures": {"issuer": issuer, "type": n["type"], "phenomenon": n.get("phenomenon"),
+                              "status": status, "stated": n.get("stated"), "zone": n.get("zone"),
+                              "issued": n["issued"], "valid_from": n.get("valid_from"),
+                              "valid_to": n.get("valid_to"), "times_as_issued": n.get("times_as_issued"),
+                              "times_unread": n.get("times_unread"), "statement": n.get("text"),
+                              "credit": n.get("credit"), "kept_copy": n.get("file"),
+                              "later_notice": n.get("superseded_by")}}
+        if n.get("valid_to"):
+            props["valid_until"] = n["valid_to"]
+        rev21.event(props, n.get("valid_from"), n.get("valid_to"))
+        rev21.stamp(props, "new", n["first_read"])
         out.append({"type": "Feature", "geometry": None, "properties": props})
     return out
 
@@ -559,7 +612,8 @@ def safetravel_items(data: dict, now: datetime, changes: list[dict]) -> list[dic
             title += " (other levels apply in some areas)"
         props = {**_base(fetched), "id": f"cordon:safetravel:{key}", "title": title,
                  "tier": "anomaly" if (lc or rc) else "routine",
-                 "data_as_of": f"{r['updated']}T00:00:00Z" if r.get("updated") else fetched,
+                 # MFAT's day is a New Zealand day, up to 13 hours ahead of UTC: never later than the read itself
+                 "data_as_of": min(f"{r['updated']}T00:00:00Z", fetched) if r.get("updated") else fetched,
                  "countries": [r["iso"]], "precision_class": "country", "requirement_ids": ["CD-PIR-10"],
                  "ie_aspect": ["informational"], "pmesii_pt": ["political"], "ascope": ["areas"],
                  "sources": [{**SAFETRAVEL_SRC, "url": r["link"], "accessed_at": fetched}], "link": r["link"],
@@ -1045,6 +1099,14 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
                 sh["withheld"] = len(swx_notices.get(part) or {})
             else:
                 feats += make(swx_notices, now, sh.get("last_ok") or now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        for issuer, src in SWX_OTHER_SRC.items():
+            sh = src_health.setdefault(src["id"], {"state": "never"})
+            if sh["state"] in ("stale", "never"):
+                sh["withheld"] = sum(1 for n in (swx_notices.get("notices") or {}).values()
+                                     if n.get("issuer") == issuer)
+            else:
+                feats += swx_notice_items(swx_notices, now,
+                                          sh.get("last_ok") or now.strftime("%Y-%m-%dT%H:%M:%SZ"), issuer)
 
     nv_fetched = nav.get("fetched_at") or fetched
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -1245,7 +1307,7 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
                        "content under the Open Government Licence - Canada; CDC content US public domain; New Zealand MFAT "
                        "content Crown copyright under CC BY 4.0; Japan Ministry of Foreign Affairs overseas safety open data under its "
                        "terms (Government Standard Terms 2.0, compatible with CC BY 4.0), edited and processed by Cordon; "
-                       "Netherlands travel advice from Nederland Wereldwijd, CC0 1.0; EPA response site list, US federal government website; ICAO space weather advisories and NOAA SWPC messages through Noisefloor's nf-swx/1 file (SWPC: US public domain; the other centres state no terms); Federal Register documents, US Government works; DVIDS releases public domain unless marked",
+                       "Netherlands travel advice from Nederland Wereldwijd, CC0 1.0; EPA response site list, US federal government website; ICAO space weather advisories and NOAA SWPC messages through Noisefloor's nf-swx/1 file (SWPC: US public domain; the other centres state no terms); Space Weather Canada notices under the Canada.ca terms (reproduction for non-commercial purposes with title, author and source address); SIDC messages under the Royal Observatory of Belgium data policy (private, educational or scientific purposes with the source address; commercial use only with written consent); Federal Register documents, US Government works; DVIDS releases public domain unless marked",
             "attribution": "Cordon, The Intelligence Company. Sources: US Department of State, EASA, NGA, FAA, UK FCDO, "
                            "Global Affairs Canada. Contains public sector information licensed under the Open "
                            "Government Licence v3.0. Contains information licensed under the Open Government "
@@ -1255,6 +1317,6 @@ def build(adv: dict, alerts: dict, czibs: dict, nav: dict, now: datetime | None 
                            "SafeTravel (safetravel.govt.nz), licensed under CC BY 4.0. Japan: 外務省 海外安全情報オープンデータ "
                            "(https://www.ezairyu.mofa.go.jp/html/opendata/index.html), edited and processed by Cordon; "
                            "not produced by the Government of Japan. Netherlands: Ministerie van Buitenlandse Zaken, "
-                           "Nederland Wereldwijd (CC0). Defense Department releases: DVIDS (dvidshub.net). Response sites: US EPA (response.epa.gov). Space weather notices: the ICAO space weather centres and NOAA SWPC, collected by Noisefloor (noisefloor.theintelligence.company). Coast Guard zones: Federal Register (federalregister.gov).",
+                           "Nederland Wereldwijd (CC0). Defense Department releases: DVIDS (dvidshub.net). Response sites: US EPA (response.epa.gov). Space weather notices: the ICAO space weather centres and NOAA SWPC, collected by Noisefloor (noisefloor.theintelligence.company). Space Weather Alerts, Space Weather Canada, Natural Resources Canada: a copy of the version available at https://www.spaceweather.gc.ca/atom/feed-en.xml. Source: SIDC, Royal Observatory of Belgium (RWC Belgium), https://www.sidc.be/ (each notice gives its own address). Coast Guard zones: Federal Register (federalregister.gov).",
             "language_key": "https://github.com/metacog-osint/tic-doctrine/blob/main/docs/language-key.md",
             "health": src_health, "dropped": dropped, "features": kept}

@@ -2144,5 +2144,18 @@ class Site(unittest.TestCase):
         self.assertIn("Not updated by the source: ", js)
 
 
+class NewZealandDayTests(unittest.TestCase):
+    def test_a_new_zealand_day_ahead_of_utc_is_not_dated_after_the_read(self):
+        # MFAT gives a New Zealand day; on the morning of 24 Dec there it is still 23 Dec in UTC
+        row = {"key": "IN", "iso": "IN", "name": "India", "level": "medium", "advice": "Exercise increased caution",
+               "updated": "2026-12-24", "link": "https://www.safetravel.govt.nz/destinations/india"}
+        now = datetime(2026, 12, 23, 23, 0, tzinfo=timezone.utc)
+        got = feed.safetravel_items({"fetched_at": "2026-12-23T22:40:39Z", "countries": {"IN": row}}, now, [])
+        self.assertEqual(got[0]["properties"]["data_as_of"], "2026-12-23T22:40:39Z")
+        row["updated"] = "2026-12-22"
+        got = feed.safetravel_items({"fetched_at": "2026-12-23T22:40:39Z", "countries": {"IN": row}}, now, [])
+        self.assertEqual(got[0]["properties"]["data_as_of"], "2026-12-22T00:00:00Z")
+
+
 if __name__ == "__main__":
     unittest.main()
