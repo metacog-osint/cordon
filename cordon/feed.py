@@ -346,7 +346,8 @@ def swx_notice_items(data: dict, now: datetime, fetched: str, issuer: str) -> li
                  "pmesii_pt": ["infrastructure"], "ascope": ["events"], "link": url,
                  "sources": [{**src, "publisher": n.get("issuer_name") or src["publisher"], "url": url,
                               "accessed_at": fetched}],
-                 "measures": {"issuer": issuer, "type": n["type"], "phenomenon": n.get("phenomenon"),
+                 # "issuer_code", not "issuer": the page's row takes its issuer from the source's publisher
+                 "measures": {"issuer_code": issuer, "type": n["type"], "phenomenon": n.get("phenomenon"),
                               "status": status, "stated": n.get("stated"), "zone": n.get("zone"),
                               "issued": n["issued"], "valid_from": n.get("valid_from"),
                               "valid_to": n.get("valid_to"), "times_as_issued": n.get("times_as_issued"),

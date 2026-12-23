@@ -174,6 +174,9 @@ class SwxTests(unittest.TestCase):
         self.assertEqual((w["tier"], w["valid_until"], w["measures"]["zone"]), ("routine", "2026-12-11T15:00:00Z", "auroral"))
         self.assertEqual((w["measures"]["credit"], w["sources"][0]["id"]), ("a copy of the version at X", swx.NRCAN_ID))
         self.assertIn("non-commercial", w["sources"][0]["licence"])
+        self.assertEqual((w["measures"]["issuer_code"], w["sources"][0]["publisher"]),
+                         ("NRCAN", "Space Weather Canada, Natural Resources Canada"))
+        self.assertNotIn("issuer", w["measures"])   # the page's row spreads measures over its own issuer
         self.assertEqual(by["cordon:swxnotice:NRCAN-20261210T1200Z-2"]["measures"]["later_notice"], "NRCAN-later")
         p = by["cordon:swxnotice:SIDC-presto-20261210T1329Z"]
         self.assertEqual(p["title"], "SIDC fast warning (PRESTO) message of 2026-12-10 13:29 UTC (issued)")
