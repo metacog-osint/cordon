@@ -25,6 +25,34 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 134.0,
    "max_delay_min": 257.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "ASE",
+   "airport_name": "Aspen-Pitkin Co/Sardy Field",
+   "start": "2026-12-23T18:55:00Z",
+   "end": "2026-12-23T20:15:00Z",
+   "updated": "2026-12-23T19:11:17Z",
+   "reason": "wind",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=90&adv_date=12232026&facId=ASE&title=ATCSCC ADVZY 090 ASE/ZDV 12/23/2026 CDM GROUND STOP&titleDate=12/23/2026",
+   "included_facilities": 14,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "RIL",
+   "airport_name": "Rifle Garfield County",
+   "start": "2026-12-23T18:54:00Z",
+   "end": "2026-12-23T20:15:00Z",
+   "updated": "2026-12-23T19:12:03Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=91&adv_date=12232026&facId=RIL&title=ATCSCC ADVZY 091 RIL/ZDV 12/23/2026 CDM GROUND STOP&titleDate=12/23/2026",
+   "included_facilities": 6,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
