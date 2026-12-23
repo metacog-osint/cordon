@@ -27,9 +27,9 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   country) and its own one-line note of each update. A country's page is read only when the FCDO updates it.
 - **Defense Department releases** (DVIDS news RSS, keyless; public domain unless marked): stories that name an event
   with a public footprint (see "Defense Department releases" below).
-- **Official space weather notices**: the ICAO space weather centres' advisories for aviation and NOAA SWPC's
-  watches, warnings and alerts, read from Noisefloor's published file (see "Official space weather notices"
-  below).
+- **Official space weather notices**: the ICAO space weather centres' advisories for aviation, NOAA SWPC's
+  watches, warnings and alerts, Space Weather Canada's watches and warnings and SIDC's fast warning messages, read
+  from Noisefloor's published file (see "Official space weather notices" below).
 - **EPA response sites** (`response.epa.gov` site list, keyless): recently opened emergency and time-critical
   responses (see "EPA response sites" below).
 - **Coast Guard temporary zones** (Federal Register API, keyless; US Government works): temporary safety and
@@ -405,8 +405,17 @@ Cordon lists what an authority issued about space weather, beside its other offi
 - **NOAA SWPC watches, warnings and alerts** of the last 72 hours, with their extensions and cancellations. A watch
   is NOAA's forecast that conditions are possible; a warning says they are expected soon or occurring; an alert says
   a threshold was reached. A G, R or S level on a message is NOAA's own scale level. Summaries are left out.
+- **Space Weather Canada watches and warnings** (Natural Resources Canada, the Canadian Space Weather Forecast
+  Centre), from its Space Weather Alerts feed: one notice per watch or warning statement, with the phenomenon as it
+  names it (for example "major geomagnetic storm"), the zone it names (for example the auroral zone; some name
+  none) and the window it gave. A watch is its forecast; a warning says the activity is occurring or imminent. Its
+  notes of solar flares are left out.
+- **SIDC fast warning "PRESTO" messages**, from the Solar Influences Data analysis Center of the Royal Observatory
+  of Belgium (the regional warning centre for Belgium), in its own words. A message carries no validity window, so
+  it is listed for 72 hours from its issue with the status "issued". SIDC's "ALL QUIET" alert and its daily
+  bulletin are information, not a watch or warning, and are left out; Noisefloor shows them.
 
-**One collector.** Cordon does not fetch the centres or NOAA. Noisefloor collects them once and publishes one file
+**One collector.** Cordon does not fetch the centres, NOAA, Space Weather Canada or SIDC. Noisefloor collects them once and publishes one file
 (contract `nf-swx/1`, about hourly); Cordon reads that file each run (`cordon/swx.py`). Noisefloor reads the
 advisories from NOAA's bulletin server, which keeps only the latest bulletin per office, so an advisory replaced
 between two of its runs is missing. It leaves the centres' tests out and keeps a copy of each bulletin, which the
@@ -421,14 +430,27 @@ level of its own and no storm item, and Elements does not republish the notices.
 baseline for these notices, so none is marked unusual.
 
 **Area.** The area is given in the centre's words and as the bands it stated (`measures.area_box`), nothing finer.
-The feed item has no geometry and the notices are not drawn on the map.
+The feed item has no geometry and the notices are not drawn on the map. A Space Weather Canada zone is given by the
+name the notice uses (`measures.zone`); Cordon holds no outline for it.
 
 **Endings.** An advisory ends when its centre says so; it stays listed for 72 hours after its end, marked ended. A
 NOAA message past the end of its window is marked ended. Noisefloor's file does not say which message a NOAA
-cancellation cancels, so Cordon lists the cancellation as its own notice and links it to nothing.
+cancellation cancels, so Cordon lists the cancellation as its own notice and links it to nothing. A Space Weather
+Canada statement is ended when its window has passed or when the notice words it as past ("was in effect"), and
+stays listed for 72 hours after. Each of its notices states what was in effect when it was issued and neither it nor
+SIDC says what a notice replaces, so a statement in a notice that is no longer the authority's newest is marked
+"replaced": that means only that a later notice exists (`measures.later_notice`), which is Noisefloor's reading of
+the order of issue.
+
+**Credit and terms.** Space Weather Canada's notices are reproduced under the Canada.ca terms (non-commercial
+purposes, with the title, the author and a statement that it is a copy of the version at its address); SIDC's under
+the Royal Observatory of Belgium's data policy (private, educational or scientific purposes, with the source address
+and the name of the project; commercial use only with written consent). Each item carries the authority's credit
+line (`measures.credit`), links to the authority's own page and names Noisefloor's kept copy (`measures.kept_copy`).
 
 **No current reading.** A read counts only when the file is `nf-swx/1`, was generated within 6 hours and does not
-mark the source stale. Otherwise the notices held are kept and the source shows as failing; after 6 hours without a
+mark the source stale; for Space Weather Canada and SIDC the file must also give a read of that authority within 6
+hours. Each of the four issuers has its own health line. Otherwise the notices held are kept and the source shows as failing; after 6 hours without a
 good read they are withheld. An empty list from a good read means none on file; a failed read never means that.
 
 ## Gaps and no data

@@ -126,7 +126,7 @@ def map_data(d: dict, fc: dict) -> dict:
         "swx": [{"id": f["properties"]["id"], "title": f["properties"]["title"], "link": f["properties"]["link"],
                  "issuer": f["properties"]["sources"][0]["publisher"],
                  "until": f["properties"].get("valid_until"), **f["properties"]["measures"]}
-                for f in fc["features"] if f["properties"]["id"].startswith(("cordon:swxadvisory:", "cordon:swxalert:"))],
+                for f in fc["features"] if f["properties"]["id"].startswith(("cordon:swxadvisory:", "cordon:swxalert:", "cordon:swxnotice:"))],
         "faaprn": [{"id": f["properties"]["id"], "tier": f["properties"]["tier"], "title": f["properties"]["title"],
                     "link": f["properties"]["link"], "countries": f["properties"]["countries"],
                     **{k: f["properties"]["measures"].get(k) for k in ("strongest", "entries", "firs", "new", "added",
@@ -193,7 +193,8 @@ SITE_URL = "https://cordon.theintelligence.company"
 # The kinds of item (the second part of a subject_id) that get a feed of their own even when none is in the feed this
 # run, so a subscription never breaks. tests/test_feeds.py fails if cordon/ writes a kind missing here.
 FEED_KINDS = ("advisory", "alert", "canada", "cdc", "czib", "dvids", "epa", "faa", "faaprn", "fcdo", "fedreg", "japan",
-              "japannotice", "navwarn", "netherlands", "posture", "safetravel", "sib", "swxadvisory", "swxalert", "tfr")
+              "japannotice", "navwarn", "netherlands", "posture", "safetravel", "sib", "swxadvisory", "swxalert", "swxnotice",
+              "tfr")
 # The "levels" feed: the items whose level is their status (the State Department's advisory level, an embassy's
 # posture, an EASA conflict-zone bulletin), so a reader sees each level change.
 LEVEL_KINDS = ("advisory", "posture", "czib")

@@ -78,13 +78,14 @@ def run(when: str | None = None) -> dict:
     else:
         summary["epa"] = "not due"
 
-    # Official space weather notices (cordon/swx.py): the ICAO centres' advisories and NOAA SWPC's watches, warnings
-    # and alerts, read from Noisefloor's published file every run. One health line per issuer.
+    # Official space weather notices (cordon/swx.py): the ICAO centres' advisories, NOAA SWPC's watches, warnings and
+    # alerts, Space Weather Canada's watches and warnings and SIDC's fast warning messages, read from Noisefloor's
+    # published file every run. One health line per issuer.
     swx_state, swx_errs, swx_detail = swx.collect(load("swx.json", {}), when)
     save("swx.json", {"source": swx.SOURCE_URL, **swx_state})
-    for sid in (swx.ICAO_ID, swx.NOAA_ID):
+    for sid in swx.SOURCE_IDS:
         health(sid, not swx_errs.get(sid), swx_errs.get(sid) or swx_detail.get(sid, ""), when)
-    summary["swx"] = "; ".join(f"{sid}: {swx_errs.get(sid) or swx_detail.get(sid)}" for sid in (swx.ICAO_ID, swx.NOAA_ID))
+    summary["swx"] = "; ".join(f"{sid}: {swx_errs.get(sid) or swx_detail.get(sid)}" for sid in swx.SOURCE_IDS)
 
     # Coast Guard temporary zones in the Federal Register (cordon/fedreg.py), read at most every fedreg.READ_HOURS;
     # data/fedreg_zones.jsonl keeps every 33 CFR 165 rule read (the first read backfills fedreg.BACKFILL_DAYS).

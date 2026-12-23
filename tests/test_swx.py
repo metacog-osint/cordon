@@ -26,6 +26,47 @@ def alert(serial, kind="warning", code="WARK04", **kw):
             "scale": None, "level": None, "valid_from": "2026-12-11T00:05:00Z", "valid_to": "2026-12-11T12:00:00Z", **kw}
 
 
+def nrcan(stamp, issued, newest=True, **kw):
+    s = {"type": "watch", "phenomenon": "major geomagnetic storm", "stated": "is in effect", "zone": "auroral",
+         "valid_from": "2026-12-11T01:00:00Z", "valid_to": "2026-12-11T15:00:00Z",
+         "times_as_issued": "10 DEC 2026 20:00 EST to 11 DEC 2026 10:00 EST", "times_unread": None,
+         "text": "A major geomagnetic storm WATCH is in effect for the auroral zone.", "in_force": newest,
+         "upcoming": False, **kw}
+    flare = {"type": "solar flare", "phenomenon": "solar flare", "stated": "erupted", "zone": None,
+             "valid_from": None, "valid_to": None, "text": "A solar flare erupted."}
+    return {"id": f"NRCAN-{stamp}", "issuer": "NRCAN", "issuer_name": "Space Weather Canada, Natural Resources Canada",
+            "product": "alert", "product_name": "Space Weather Alerts", "issued": issued, "text": s["text"],
+            "statements": [flare, s], "source": "nrcan-swx-atom",
+            "source_url": "https://www.spaceweather.gc.ca/atom/feed-en.xml", "credit": "a copy of the version at X",
+            "file": f"https://example.org/kept/nrcan-{stamp}.xml", "superseded_by": None if newest else "NRCAN-later",
+            "newest": newest}
+
+
+def sidc(product, stamp, issued, statements=()):
+    return {"id": f"SIDC-{product}-{stamp}", "issuer": "SIDC", "issuer_name": "SIDC, Royal Observatory of Belgium",
+            "product": product, "product_name": product, "issued": issued, "text": "A fast halo CME was observed.",
+            "statements": list(statements), "source": "sidc-rwc-products",
+            "source_url": f"https://www.sidc.be/archive/{product}/{stamp}", "credit": "Source: SIDC",
+            "file": f"https://example.org/kept/sidc-{stamp}.txt", "superseded_by": None, "newest": True}
+
+
+def notices_block(**kw):
+    return {"read": {"nrcan-swx-atom": "2026-12-11T01:55:00Z", "sidc-rwc-products": "2026-12-11T01:55:00Z"},
+            "items": [nrcan("20261211T0030Z", "2026-12-11T00:30:00Z"),
+                      nrcan("20261210T1200Z", "2026-12-10T12:00:00Z", newest=False, type="warning",
+                            valid_from="2026-12-10T12:00:00Z", valid_to="2026-12-11T06:00:00Z"),
+                      nrcan("20261201T0000Z", "2026-12-01T00:00:00Z", newest=False,
+                            valid_from="2026-12-01T00:00:00Z", valid_to="2026-12-01T12:00:00Z"),
+                      sidc("presto", "20261210T1329Z", "2026-12-10T13:29:00Z"),
+                      sidc("presto", "20261101T0810Z", "2026-11-01T08:10:00Z"),
+                      sidc("quieta", "20261210T0934Z", "2026-12-10T09:34:00Z",
+                           [{"type": "all quiet", "stated": "start", "text": "START OF ALL QUIET ALERT"}])], **kw}
+
+
+OTHER_ROWS = [{"id": "nrcan-swx-atom", "stale": False, "fetched": NOW},
+              {"id": "sidc-rwc-products", "stale": False, "fetched": NOW}]
+
+
 def doc(**kw):
     d = {"contract": "nf-swx/1", "generated": "2026-12-11T01:55:00Z", "valid_for_s": 10800,
          "advisories": [advisory(41),
@@ -37,7 +78,8 @@ def doc(**kw):
                     alert(9, "summary", "SUMX01"), alert(12, "watch", "WATA20", valid_from="2026-12-12T00:00:00Z",
                                                          valid_to="2026-12-12T23:59:00Z")],
          "sources": [{"id": "noaa-swpc", "stale": False, "fetched": NOW},
-                     {"id": "icao-swx-advisories", "stale": False, "fetched": NOW}]}
+                     {"id": "icao-swx-advisories", "stale": False, "fetched": NOW}] + OTHER_ROWS,
+         "notices": notices_block()}
     d.update(kw)
     return d
 
@@ -49,7 +91,7 @@ def fetcher(d):
 class SwxTests(unittest.TestCase):
     def test_reads_notices_once_each_and_leaves_summaries_and_old_endings_out(self):
         state, errs, detail = swx.collect(None, NOW, fetch=fetcher(doc()))
-        self.assertEqual(errs, {swx.ICAO_ID: None, swx.NOAA_ID: None})
+        self.assertEqual(errs, dict.fromkeys(swx.SOURCE_IDS))
         self.assertEqual(sorted(state["advisories"]), ["ACFJ-2026-7", "CRC-2026-55", "SWPC-2026-41"])
         self.assertEqual(sorted(state["alerts"]), ["WARK04-5466", "WARK04-5467", "WATA20-12"])
         self.assertIn("2 in force, 1 ended", detail[swx.ICAO_ID])
@@ -72,7 +114,7 @@ class SwxTests(unittest.TestCase):
     def test_a_stale_source_in_the_file_is_not_read_as_none_in_force(self):
         held, _, _ = swx.collect(None, NOW, fetch=fetcher(doc()))
         stale = doc(advisories=[], sources=[{"id": "noaa-swpc", "stale": False},
-                                            {"id": "icao-swx-advisories", "stale": True, "fetched": "x"}])
+                                            {"id": "icao-swx-advisories", "stale": True, "fetched": "x"}] + OTHER_ROWS)
         state, errs, _ = swx.collect(held, "2026-12-11T03:00:00Z", fetch=fetcher(stale))
         self.assertEqual(state["advisories"], held["advisories"])
         self.assertIn("stale", errs[swx.ICAO_ID])
@@ -84,7 +126,7 @@ class SwxTests(unittest.TestCase):
 
     def test_feed_items_pass_the_linter_and_are_withheld_when_stale(self):
         state, _, _ = swx.collect(None, NOW, fetch=fetcher(doc()))
-        health = {swx.ICAO_ID: {"last_ok": NOW, "checked_at": NOW}, swx.NOAA_ID: {"last_ok": NOW, "checked_at": NOW}}
+        health = {sid: {"last_ok": NOW, "checked_at": NOW} for sid in swx.SOURCE_IDS}
         now = datetime(2026, 12, 11, 2, 30, tzinfo=timezone.utc)
         fc = feed.build({}, {}, {}, {}, now, health=health, swx_notices=state)
         self.assertEqual([x for x in fc["dropped"] if "swx" in x["id"]], [])
@@ -108,6 +150,58 @@ class SwxTests(unittest.TestCase):
         self.assertEqual(fc["health"][swx.ICAO_ID]["withheld"], 3)
         self.assertEqual(fc["health"][swx.NOAA_ID]["withheld"], 3)
         self.assertFalse([f for f in fc["features"] if ":swx" in f["properties"]["id"]])
+        self.assertEqual((fc["health"][swx.NRCAN_ID]["withheld"], fc["health"][swx.SIDC_ID]["withheld"]), (2, 1))
+
+    def test_other_authorities_watches_warnings_and_fast_warnings(self):
+        state, errs, detail = swx.collect(None, NOW, fetch=fetcher(doc()))
+        n = state["notices"]
+        # flare notes, the all-quiet alert, a fast warning past 72 h and a statement ended over 72 h ago are left out
+        self.assertEqual(sorted(n), ["NRCAN-20261210T1200Z-2", "NRCAN-20261211T0030Z-2", "SIDC-presto-20261210T1329Z"])
+        self.assertIn("watch and warning statements: 2;", detail[swx.NRCAN_ID])
+        self.assertEqual(swx.notice_status(n["NRCAN-20261211T0030Z-2"], NOW), "in force")
+        self.assertEqual(swx.notice_status(n["NRCAN-20261211T0030Z-2"], "2026-12-11T00:45:00Z"), "upcoming")
+        self.assertEqual(swx.notice_status(n["NRCAN-20261211T0030Z-2"], "2026-12-11T16:00:00Z"), "ended")
+        self.assertEqual(swx.notice_status({**n["NRCAN-20261211T0030Z-2"], "stated": "was in effect"}, NOW), "ended")
+        self.assertEqual(swx.notice_status(n["NRCAN-20261210T1200Z-2"], NOW), "replaced")
+        self.assertEqual(swx.notice_status(n["SIDC-presto-20261210T1329Z"], NOW), "issued")
+        health = {sid: {"last_ok": NOW, "checked_at": NOW} for sid in swx.SOURCE_IDS}
+        fc = feed.build({}, {}, {}, {}, datetime(2026, 12, 11, 2, 30, tzinfo=timezone.utc), health=health,
+                        swx_notices=state)
+        self.assertEqual([x for x in fc["dropped"] if "swx" in x["id"]], [])
+        by = {f["properties"]["id"]: f["properties"] for f in fc["features"]}
+        w = by["cordon:swxnotice:NRCAN-20261211T0030Z-2"]
+        self.assertEqual(w["title"], "Space Weather Canada major geomagnetic storm watch, auroral zone (in force)")
+        self.assertEqual((w["tier"], w["valid_until"], w["measures"]["zone"]), ("routine", "2026-12-11T15:00:00Z", "auroral"))
+        self.assertEqual((w["measures"]["credit"], w["sources"][0]["id"]), ("a copy of the version at X", swx.NRCAN_ID))
+        self.assertIn("non-commercial", w["sources"][0]["licence"])
+        self.assertEqual(by["cordon:swxnotice:NRCAN-20261210T1200Z-2"]["measures"]["later_notice"], "NRCAN-later")
+        p = by["cordon:swxnotice:SIDC-presto-20261210T1329Z"]
+        self.assertEqual(p["title"], "SIDC fast warning (PRESTO) message of 2026-12-10 13:29 UTC (issued)")
+        self.assertEqual((p["measures"]["statement"], p["link"]),
+                         ("A fast halo CME was observed.", "https://www.sidc.be/archive/presto/20261210T1329Z"))
+        self.assertNotIn("valid_until", p)
+
+    def test_one_authority_not_read_keeps_its_notices_and_the_other_is_read(self):
+        held, _, _ = swx.collect(None, NOW, fetch=fetcher(doc()))
+        rows = [{"id": "noaa-swpc", "stale": False}, {"id": "icao-swx-advisories", "stale": False},
+                {"id": "nrcan-swx-atom", "stale": True, "fetched": "x"}, OTHER_ROWS[1]]
+        gone = notices_block(items=[], state="Space Weather Canada's feed not read this run")
+        state, errs, _ = swx.collect(held, "2026-12-11T03:00:00Z",
+                                     fetch=fetcher(doc(sources=rows, notices=gone, generated="2026-12-11T02:50:00Z")))
+        self.assertIn("stale", errs[swx.NRCAN_ID])
+        self.assertIsNone(errs[swx.SIDC_ID])
+        self.assertEqual(sorted(state["notices"]), ["NRCAN-20261210T1200Z-2", "NRCAN-20261211T0030Z-2"])
+        # a read time over MAX_AGE_H old, or no notices block at all, is no current reading either
+        old = notices_block(items=[], read={"nrcan-swx-atom": "2026-12-10T10:00:00Z", "sidc-rwc-products": "2026-12-11T02:50:00Z"})
+        state, errs, _ = swx.collect(held, "2026-12-11T03:00:00Z",
+                                     fetch=fetcher(doc(notices=old, generated="2026-12-11T02:50:00Z")))
+        self.assertIn("over 6 h ago", errs[swx.NRCAN_ID])
+        self.assertEqual(len(state["notices"]), 2)
+        d = doc(generated="2026-12-11T02:50:00Z")
+        del d["notices"]
+        state, errs, _ = swx.collect(held, "2026-12-11T03:00:00Z", fetch=fetcher(d))
+        self.assertTrue(errs[swx.NRCAN_ID] and errs[swx.SIDC_ID])
+        self.assertEqual(state["notices"], held["notices"])
 
 
 if __name__ == "__main__":
