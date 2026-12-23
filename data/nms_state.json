@@ -1,72 +1,74 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-22T10:11:30Z",
- "pulled_to": "2026-12-22T23:41:43Z",
+ "pulled_to": "2026-12-23T00:11:18Z",
  "mode": "delta",
- "delta_from": "2026-12-22T21:42:16Z",
+ "delta_from": "2026-12-22T23:41:43Z",
  "counts": {
-  "features": 2278,
-  "added": 165,
-  "removed": 17,
-  "cancels": 7,
-  "held": 14370
+  "features": 362,
+  "added": 32,
+  "removed": 6,
+  "cancels": 0,
+  "held": 14386
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-22T23:41:43Z",
+ "checked_at": "2026-12-23T00:11:18Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
-  "day": "2026-12-22",
-  "added": 2272,
+  "day": "2026-12-23",
+  "added": 350,
   "uploaded": [
-   "nms-2026-12-22.jsonl.gz"
+   "nms-2026-12-23.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-22T23:41:43Z",
-  "day_bytes": 35888828,
-  "seen": 128579,
+  "archived_to": "2026-12-23T00:11:18Z",
+  "day_bytes": 765208,
+  "seen": 128929,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-22T23:41:43Z",
+ "archived_to": "2026-12-23T00:11:18Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 15,
-   "new": 10,
+   "seen": 3,
+   "new": 2,
    "replaced": 0,
-   "cancelled": 5,
-   "repeat": 5,
+   "cancelled": 1,
+   "repeat": 1,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 36,
-   "chains": 23278
+   "chains_dropped": 80,
+   "chains": 23200
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-22T23:41:43Z",
-  "chains": 23278,
+  "updated_at": "2026-12-23T00:11:18Z",
+  "chains": 23200,
   "tiers": {
    "significant": 0,
    "notable": 11,
-   "routine": 7834,
+   "routine": 7743,
    "excluded": 32
   }
  },
  "subsets": {
-  "launch-areas": 3565,
-  "gnss": 3983
+  "launch-areas": 3572,
+  "gnss": 3991
  },
  "gnss": {
   "status": "ok",
   "active": 241,
   "kept": 686,
-  "days": 34,
-  "written": [],
+  "days": 35,
+  "written": [
+   "2026-12-22"
+  ],
   "revised": [],
   "held": [],
   "restored": 0,
