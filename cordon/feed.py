@@ -612,7 +612,8 @@ def safetravel_items(data: dict, now: datetime, changes: list[dict]) -> list[dic
             title += " (other levels apply in some areas)"
         props = {**_base(fetched), "id": f"cordon:safetravel:{key}", "title": title,
                  "tier": "anomaly" if (lc or rc) else "routine",
-                 "data_as_of": f"{r['updated']}T00:00:00Z" if r.get("updated") else fetched,
+                 # MFAT's day is a New Zealand day, up to 13 hours ahead of UTC: never later than the read itself
+                 "data_as_of": min(f"{r['updated']}T00:00:00Z", fetched) if r.get("updated") else fetched,
                  "countries": [r["iso"]], "precision_class": "country", "requirement_ids": ["CD-PIR-10"],
                  "ie_aspect": ["informational"], "pmesii_pt": ["political"], "ascope": ["areas"],
                  "sources": [{**SAFETRAVEL_SRC, "url": r["link"], "accessed_at": fetched}], "link": r["link"],
