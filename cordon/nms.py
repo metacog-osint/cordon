@@ -25,7 +25,7 @@ cancelling (NOTAMC) notice removes the one it names; a
 notice ended over ENDED_KEEP_DAYS ago is dropped. Lost cache: the store is rebuilt from Cordon's own published subset files,
 then a delta from the time those files were pulled to (the ranked NOTAMs come back with the next bulk).
 
-Significance (method tic-significance-0.1, cordon/significance.py): each pull's features update the baseline
+Significance (method tic-significance-0.2, cordon/significance.py): each pull's features update the baseline
 (data/nms_significance.json, committed, never pruned: daily counts of new NOTAMs per FIR, Q-code subject and
 cause group, and size histograms; built by the lane from the archive's release day files when missing)
 and the chains (one entry per ranked NOTAM held, for dedupe and dynamics: working state, in the Actions cache beside
@@ -621,7 +621,7 @@ def write_significant(store: dict, state: dict, now: datetime) -> dict:
     """significant.json into cache/nms/out/: the active international NOTAMs ranked notable or significant. Returns
     its index entry."""
     entry = {"name": "significant", "file": SIG_FILE, "url": PUBLISHED + SIG_FILE, "method": significance.METHOD,
-             "rule": "International NOTAMs ranked by tic-significance-0.1 (cause, rarity, dynamics; no coincidence or "
+             "rule": "International NOTAMs ranked by tic-significance-0.2 (cause, rarity, dynamics; no coincidence or "
                      "consequence yet): notable and significant only, active or still to come."}
     try:
         b, chains = load_significance()

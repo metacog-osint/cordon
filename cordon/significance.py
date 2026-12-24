@@ -1,4 +1,4 @@
-"""Significance of international NOTAMs (method tic-significance-0.1, Cordon's part: cause, rarity, dynamics, tier).
+"""Significance of international NOTAMs (method tic-significance-0.2, Cordon's part: cause, rarity, dynamics, tier).
 
 The method is tic-doctrine's docs/significance.md: a closure or warning is the footprint of an event, so it is ranked
 by the event (what caused it, how rare that is here, how the chain behaves), not by its shape. This module does the
@@ -33,12 +33,16 @@ Steps, each writing its reasons:
     MIN_HISTORY_DAYS of history; before that, history_short with the count and the days held.
   - dynamics along a chain: a replacing NOTAM (type R, naming the one it replaces) or a cancel (type C): date_slips
     (start moved later before the earlier start was reached: a postponement, not a day-by-day re-activation),
-    extended (end moved later), enlarged (radius grew or ceiling rose), cancelled_early.
+    extended (end moved later), enlarged (area at least ENLARGE_AREA times, not from a 000 radius, or ceiling at
+    least ENLARGE_FL higher), cancelled_early.
   - large(): area (the Q) line circle) above the (region, subject)'s 95th percentile, once the region has
     MIN_HISTORY_DAYS of history and MIN_SIZE_N are held.
-  - tier(): significant only for a hazard-to-people or disaster cause that is rare; notable for rare, a hazard-to-
-    people cause, two or more date slips or enlarged, or large for region on an RT, RP or RD area; scheduled and
-    unknown causes never above notable; the rest routine.
+  - tier(): significant only for a rare hazard-to-people cause, or a rare disaster response of at least
+    SIG_DISASTER_RADIUS_NM; notable for rare, a hazard-to-people cause, two or more date slips, or (for a known cause
+    that is not scheduled) enlarged (not WU) or large for region on an RT, RP or RD area; scheduled and unknown
+    causes never above notable; the rest routine.
+  - exemptions (unexempt()): clauses naming flights a NOTAM does not stop are set aside before the cause words are
+    read; RA takes a search-and-rescue or weather-modification cause from its words (method 0.2, 24 Dec 2026).
 
 Rarity and size are judged once, when a NOTAM is first seen, against the history before it, and kept on its chain,
 so a later burst of the same kind does not make the first one common after the fact.
@@ -54,13 +58,16 @@ from datetime import datetime, timedelta
 
 from . import nms
 
-METHOD = "tic-significance-0.1"
+METHOD = "tic-significance-0.2"
 FORMAT = "cordon-significance-baseline/2"
 MIN_HISTORY_DAYS = 90      # a scope's rarity label needs this much history (the note's rule)
 WINDOW_DAYS = 365          # rarity counts over the year before (or the whole history, if shorter)
 MIN_SIZE_N = 30            # "large for region" needs this many NOTAMs of the subject held in the region (and the
                            # region MIN_HISTORY_DAYS of history)
 LARGE_PCT = 0.95           # ... and means an area above their 95th percentile
+ENLARGE_AREA = 1.5         # "enlarged": the area grew to at least 1.5 times (the radius by about a fifth) ...
+ENLARGE_FL = 20            # ... or the ceiling rose by at least 20 flight levels (2,000 ft)
+SIG_DISASTER_RADIUS_NM = 5  # a disaster-response NOTAM is significant only over at least this Q) radius
 CHAIN_KEEP_DAYS = 16     # an ended chain is kept as long as the store keeps an ended NOTAM (nms.ENDED_KEEP_DAYS)
 NM_KM = 1.852
 
@@ -87,10 +94,13 @@ WORDS = [
      "hazard_to_people"),
     (re.compile(r"\b(?:EVACUAT\w*|SHELTER IN PLACE)\b"), "evacuation", "hazard_to_people"),
     (re.compile(r"\b(?:FIRE ?FIGHT\w*|FOREST FIRES?|WILD ?FIRES?|BUSH ?FIRES?)\b"), "fire", "disaster_response"),
-    (re.compile(r"\b(?:SEARCH AND RESCUE|SAR OPS?|RESCUE OPS?|RESCUE OPERATIONS?)\b"), "search and rescue",
+    (re.compile(r"\b(?:SEARCH AND RESCUE|SEARCH & RESCUE|SAR OPS?|SAR ACT\w*|RESCUE OPS?|RESCUE OPERATIONS?|"
+                r"MISSING PERSONS?|PERSONS? IN THE WATER)\b"), "search and rescue",
      "disaster_response"),
     (re.compile(r"\b(?:DISASTER|RELIEF|HUMANITARIAN|FLOOD\w*|EARTHQUAKE)\b"), "relief operations",
      "disaster_response"),
+    (re.compile(r"\b(?:WEATHER MODIFICATION|CLOUD SEEDING|RAIN ENHANCEMENT|RAINMAKING)\b"), "weather modification",
+     "scheduled_and_routine"),
     (re.compile(r"\b(?:VIP|VVIP|HEAD OF STATE|PRESIDENT\w*|PRIME MINISTER|STATE VISIT|ROYAL|SUMMIT)\b"),
      "VIP movement", "scheduled_and_routine"),
     (re.compile(r"\b(?:AIR ?SHOWS?|AIR DISPLAY|AEROBATIC\w*|SPORTS?|FOOTBALL|STADIUM|MARATHON|FESTIVAL|PARADE|"
@@ -128,6 +138,34 @@ MED_EVAC = re.compile(r"\b(?:MEDICAL|AEROMEDICAL|AERO-MEDICAL|MED|CASUALTY|CASUA
 # hazard word is something done inside it ("ACT DUE MIL FLYING ... FOR SAR, ... FLOOD OR FIRE RELIEF"; "THIS NOTAM
 # APPLIES ONLY TO THE MIL ACFT EQUIPPED WITH EED (ELECTRO EXPLOSIVE DEVICE)", E4739/26, RKRR).
 MILITARY_FIRST = ("RT", "RR", "RA")
+# Exemptions and permissions name flights the NOTAM does not stop, not its cause: "FLW FLT NOT AFFECTED: VIP SPECIAL
+# FLT ..." (Q2065/26, ULLL), "EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR ... FLT" (D4489/26, LRBB), "RESTRICTION DOES NOT
+# APPLY TO SAR, HOSP, ESTONIAN POLICE ..." (A3370/26, EETT), "EXC SKED CIV ACFT ..., EMERG ACFT(FIRE FIGHTING, ...)"
+# (D2840/26, RKRR). In Cordon's archive to 15 Dec 2026, 23 of 25 disaster-response causes came from such lists. The
+# clause is set aside before the cause words are read: from the phrase to the end of its sentence (a full stop, a
+# blank line, or the end of the text), and for "... NOT AFFECTED" and "... EXEMPT(ED)" also back to the start of its
+# line or the last comma, colon or full stop. Words before the phrase still count ("DUE TO VIP MOVEMENT EXCEPT SKED
+# FLT" is a VIP closure).
+EXEMPT_FWD = re.compile(r"\b(?:EXCEPT(?:ION OF|ING)?|EXC|EXCL(?:UDING)?|EXEMPT(?:ED|ION)?|"
+                        r"(?:DOES|DO|SHALL|WILL) NOT APPLY|NOT APPLICABLE|NOT AFFECTED|NOT RESTRICTED|OTHER THAN)\b")
+EXEMPT_BACK = re.compile(r"\b(?:NOT AFFECTED|EXEMPT(?:ED)?|NOT RESTRICTED)\b")
+SENTENCE_END = re.compile(r"\.(?:\s|$)|\n\s*\n")
+
+
+def unexempt(text: str) -> str:
+    """The text with its exemption and permission clauses blanked (see EXEMPT_FWD), same length."""
+    out = list(text)
+    for m in EXEMPT_FWD.finditer(text):
+        a = m.start()
+        if EXEMPT_BACK.fullmatch(m.group(0)):
+            cut = max(text.rfind(ch, 0, a) for ch in "\n,:.")
+            a = cut + 1
+        end = SENTENCE_END.search(text, m.end())
+        b = end.start() if end else len(text)
+        for i in range(a, b):
+            if out[i] != "\n":
+                out[i] = " "
+    return "".join(out)
 CODE_DEFAULT = {"WH": ("blasting, no hazard words", "scheduled_and_routine"),
                 "WD": ("demolition of explosives, no hazard words", "military_and_test"),
                 "WR": ("radioactive or toxic materials, no hazard words", "unknown")}
@@ -186,7 +224,7 @@ def cause(f: dict) -> dict:
     if sp:
         return {"cause": "space operations", "cause_group": "space_operations",
                 "cause_basis": [code, "text: " + sp], "excluded": "launch"}
-    text = MED_EVAC.sub(" MEDEVAC ", text)
+    text = unexempt(MED_EVAC.sub(" MEDEVAC ", text))
     words = None
     for pat, c, g in WORDS:
         hit = pat.search(text)
@@ -205,6 +243,10 @@ def cause(f: dict) -> dict:
                     "excluded": None}
         if subj in CODE_DEFAULT:
             return dict(_hazard_code(subj, c, code, text), excluded=None)
+        if subj == "RA" and words and (words[1] == "disaster_response" or words[0] == "weather modification"):
+            # an airspace reservation is held for many uses: a search for a missing person (A4391/26, LGGG;
+            # M5322/26, EHXX) or weather-modification flights (A4429/26, WIIF) are not military
+            return {"cause": words[0], "cause_group": words[1], "cause_basis": [code, words[2]], "excluded": None}
         basis = [code] + ([words[2]] if words and words[1] == g else [])   # words never override the code's group
         return {"cause": c, "cause_group": g, "cause_basis": basis, "excluded": None}
     if words:
@@ -487,19 +529,18 @@ def update(b: dict, chains: dict, feats: list[dict], now: datetime, counted_befo
         if c["excluded"]:
             out["excluded"] += 1
             continue
-        a, h = area_km2(f), hours(m)
+        a, h, rq = area_km2(f), hours(m), radius_nm(f)
         s, e, fl = _min(m.get("effectiveStart")), _min(m.get("effectiveEnd")), _fl(m)
         old = chains.get(ref) if typ == "R" and ref else None
         if old is not None:
             issued = _min(m.get("issued")) or int(now.timestamp() // 60)
             slip = bool(s is not None and old.get("s") is not None and s > old["s"] and issued < old["s"])
             ch = {**old, "id": m.get("id"), "o": old.get("o") or ref.split("|", 1)[0],
-                  "s": s, "e": e, "a": a, "fl": fl, "n": old.get("n", 1) + 1,
+                  "s": s, "e": e, "a": a, "fl": fl, "rq": rq, "n": old.get("n", 1) + 1,
                   "sl": old.get("sl", 0) + (1 if slip else 0),
                   "ex": bool(old.get("ex") or (e is not None and old.get("e") is not None and e > old["e"])
                              or (_permanent(m) and old.get("e") is not None)),
-                  "en": bool(old.get("en") or (a is not None and old.get("a") is not None and a > old["a"])
-                             or (fl is not None and old.get("fl") is not None and fl > old["fl"]))}
+                  "eg": bool(old.get("eg") or enlarged(old, a, fl, rq))}
             ch.pop("x", None)
             ch.pop("ce", None)
             if old.get("x") is None:
@@ -518,7 +559,7 @@ def update(b: dict, chains: dict, feats: list[dict], now: datetime, counted_befo
             lab, rn = rarity(b, reg, subj, g, day, own_day=own_day(b, m, counted_before))
             big, ln = large(b, reg, subj, a, day)
         chains[k] = {"id": m.get("id"), "o": m.get("number"), "r": reg, "q": subj, "g": g, "d": day, "s": s, "e": e, "a": a, "fl": fl,
-                     "n": 1, "sl": 0, "ex": False, "en": False, "ra": lab, "rn": rn, "lg": big, "ln": ln}
+                     "rq": rq, "n": 1, "sl": 0, "ex": False, "eg": False, "ra": lab, "rn": rn, "lg": big, "ln": ln}
         if nf in held:
             out["other_location"] += 1                  # counted under its first location
             continue
@@ -530,6 +571,17 @@ def update(b: dict, chains: dict, feats: list[dict], now: datetime, counted_befo
         out["new"] += 1
     b["updated_at"] = nms.iso(now)
     return out
+
+
+def enlarged(old: dict, area: float | None, fl: int | None, rq: int | None) -> bool:
+    """Whether a replacing NOTAM really grew: its Q) area at least ENLARGE_AREA times the one it replaces, or its
+    ceiling at least ENLARGE_FL higher. A radius given as 000 before is no size (a Q) line corrected from 000 to 010,
+    with the E) text's 10 NM unchanged, is not growth: B5387/26, MMFR). Kept on the chain as "eg" (method 0.2);
+    the "en" flag of 0.1 chains is not read, since it was set by the older rule."""
+    if area is not None and old.get("a") is not None and old.get("rq", 1) != 0 and rq != 0 \
+            and area >= ENLARGE_AREA * old["a"]:
+        return True
+    return bool(fl is not None and old.get("fl") is not None and fl >= old["fl"] + ENLARGE_FL)
 
 
 def prune(chains: dict, now: datetime) -> dict:
@@ -570,25 +622,34 @@ def replay(pulls, b: dict | None = None, chains: dict | None = None, deadline: f
 def dynamics(ch: dict | None) -> dict:
     """date_slips, extended, enlarged, cancelled_early, and how many NOTAMs the chain has had."""
     ch = ch or {}
-    return {"date_slips": ch.get("sl", 0), "extended": bool(ch.get("ex")), "enlarged": bool(ch.get("en")),
+    return {"date_slips": ch.get("sl", 0), "extended": bool(ch.get("ex")), "enlarged": bool(ch.get("eg")),
             "cancelled_early": bool(ch.get("ce")), "notams": ch.get("n", 1)}
 
 
-def tier(group: str, rarity_label: str, dyn: dict, large_flag: bool | None, subj: str) -> tuple[str, list[str]]:
-    """(tier, reasons) from what Cordon alone knows (no coincidence or consequence; those come from COP)."""
+SIZE_ONLY_NOT = ("unknown", "scheduled_and_routine")   # causes that growth or size alone never lift
+
+
+def tier(group: str, rarity_label: str, dyn: dict, large_flag: bool | None, subj: str,
+         radius: int | None = None) -> tuple[str, list[str]]:
+    """(tier, reasons) from what Cordon alone knows (no coincidence or consequence; those come from COP). Growth
+    ("enlarged") and size ("large for the region") lift a NOTAM to notable only when its cause is known and not
+    scheduled, and growth never lifts an unmanned-aircraft (WU) notice. A disaster response is significant only
+    when rare and at least SIG_DISASTER_RADIUS_NM in Q) radius, so a small fire block is notable, not significant."""
     reasons = []
+    sized = group not in SIZE_ONLY_NOT
     if rarity_label == "rare":
         reasons.append("rare here")
     if group == "hazard_to_people":
         reasons.append("hazard to people")
     if dyn.get("date_slips", 0) >= 2:
         reasons.append(f"date moved {dyn['date_slips']} times")
-    if dyn.get("enlarged"):
+    if dyn.get("enlarged") and sized and subj != "WU":
         reasons.append("enlarged")
-    if large_flag and subj in AREA_SUBJECTS:
+    if large_flag and subj in AREA_SUBJECTS and sized:
         reasons.append("large for the region")
     t = "notable" if reasons else "routine"
-    if group in ("hazard_to_people", "disaster_response") and rarity_label == "rare":
+    if rarity_label == "rare" and (group == "hazard_to_people" or (
+            group == "disaster_response" and radius is not None and radius >= SIG_DISASTER_RADIUS_NM)):
         t = "significant"
     if group in ("scheduled_and_routine", "unknown") and t == "significant":
         t = "notable"                                # the caps (unreachable by these rules; kept for COP's)
@@ -655,7 +716,7 @@ def assess(f: dict, b: dict, chains: dict, now: datetime, country=country_of) ->
         ch = {"ra": lab, "rn": rn, "lg": big, "ln": ln}
     dyn = dynamics(ch)
     first = ch.get("o") or (nms.refers(f) or "").split("|", 1)[0] or m.get("number")
-    t, reasons = tier(c["cause_group"], ch["ra"], dyn, ch.get("lg"), subj)
+    t, reasons = tier(c["cause_group"], ch["ra"], dyn, ch.get("lg"), subj, radius_nm(f))
     return {"tier": t, "method": METHOD, "cause": c["cause"], "cause_group": c["cause_group"],
             "cause_basis": c["cause_basis"], "rarity": ch["ra"],
             "rarity_basis": rarity_text(ch["ra"], ch["rn"], subj, reg, ch.get("g") or c["cause_group"]),

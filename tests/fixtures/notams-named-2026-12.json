@@ -1,0 +1,1575 @@
+{
+ "about": "International NOTAMs read through the FAA NMS-API (the last version of each in Cordon's archive, 19 Nov to 10 Dec 2026), used to test how causes, footprints and growth are read.",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         90.23333333333333,
+         40.45349559616497
+        ],
+        [
+         93.95928843795227,
+         40.15486685334978
+        ],
+        [
+         97.49338611197497,
+         39.275665004137515
+        ],
+        [
+         100.66999339885274,
+         37.86319910035021
+        ],
+        [
+         103.36690218006964,
+         35.988280531716015
+        ],
+        [
+         105.50982386103061,
+         33.736306546152065
+        ],
+        [
+         107.06661054297365,
+         31.199082326703653
+        ],
+        [
+         108.0365164972418,
+         28.46881074252239
+        ],
+        [
+         108.43919923071036,
+         25.634478245359215
+        ],
+        [
+         108.30605365152306,
+         22.7801366999921
+        ],
+        [
+         107.67460304953278,
+         19.984357797909865
+        ],
+        [
+         106.58561682231407,
+         17.320210786250577
+        ],
+        [
+         105.08223881103349,
+         14.855291048418762
+        ],
+        [
+         103.21037322144387,
+         12.651505480901289
+        ],
+        [
+         101.01965908646753,
+         10.764472057941894
+        ],
+        [
+         98.56446844552265,
+         9.242519123886439
+        ],
+        [
+         95.90447390786484,
+         8.12538198119163
+        ],
+        [
+         93.10447138110669,
+         7.442786993290272
+        ],
+        [
+         90.23333333333333,
+         7.213171070501682
+        ],
+        [
+         87.36219528555998,
+         7.442786993290272
+        ],
+        [
+         84.56219275880184,
+         8.125381981191628
+        ],
+        [
+         81.902198221144,
+         9.242519123886437
+        ],
+        [
+         79.44700758019913,
+         10.76447205794189
+        ],
+        [
+         77.25629344522281,
+         12.651505480901282
+        ],
+        [
+         75.3844278556332,
+         14.85529104841875
+        ],
+        [
+         73.88104984435262,
+         17.320210786250573
+        ],
+        [
+         72.79206361713389,
+         19.984357797909865
+        ],
+        [
+         72.16061301514361,
+         22.780136699992095
+        ],
+        [
+         72.02746743595632,
+         25.634478245359215
+        ],
+        [
+         72.43015016942485,
+         28.468810742522386
+        ],
+        [
+         73.40005612369302,
+         31.199082326703653
+        ],
+        [
+         74.95684280563606,
+         33.73630654615206
+        ],
+        [
+         77.09976448659702,
+         35.988280531716015
+        ],
+        [
+         79.79667326781392,
+         37.863199100350194
+        ],
+        [
+         82.9732805546917,
+         39.27566500413751
+        ],
+        [
+         86.50737822871442,
+         40.15486685334978
+        ],
+        [
+         90.23333333333333,
+         40.45349559616497
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1796213271139000",
+      "series": "A",
+      "number": "A0442/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-12-02T12:07:00.000Z",
+      "affectedFir": "VGFR",
+      "selectionCode": "QWDLW",
+      "traffic": "IV",
+      "purpose": "M",
+      "scope": "W",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "VGFR",
+      "effectiveStart": "2026-12-06T01:00:00.000Z",
+      "effectiveEnd": "2027-02-04T12:00:00.000Z",
+      "text": "BANGLADESH ARMY WILL CARRY OUT DEMOLITION/BURNING OF USELESS\r\nAMMUNITION AT CENTRAL AMMUNITION DEPO (CAD),DEMOLITION GROUND,\r\nSREEPUR,GAZIPUR WI THE CIRCULAR AREA OF RADIUS 4KM AND\r\nCENTERED AT (241132.5N 0902035.4E)",
+      "classification": "INTL",
+      "accountId": "VGHSYNYX",
+      "lastUpdated": "2026-12-02T12:07:00.000Z",
+      "icaoLocation": "VGFR",
+      "schedule": "BTN 0100-1200 DAILY FROM 06 TO 17 DEC 2026 AND 31 JAN TO 04 FEB\r\n2027",
+      "lowerLimit": "GND",
+      "upperLimit": "FL033",
+      "coordinates": "2350N09014E",
+      "radius": "999"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "A0442/26 NOTAMN \r\nQ)VGFR/QWDLW/IV/M/W/000/033/2350N09014E999\r\nA)VGFR B)2612060100 C)2702041200\r\nD)BTN 0100-1200 DAILY FROM 06 TO 17 DEC 2026 AND 31 JAN TO 04 FEB\r\n2027\r\nE)BANGLADESH ARMY WILL CARRY OUT DEMOLITION/BURNING OF USELESS\r\nAMMUNITION AT CENTRAL AMMUNITION DEPO (CAD),DEMOLITION GROUND,\r\nSREEPUR,GAZIPUR WI THE CIRCULAR AREA OF RADIUS 4KM AND\r\nCENTERED AT (241132.5N 0902035.4E)\r\nF)GND G)FL033"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       27.266667,
+       57.75
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1795102501426000",
+      "series": "A",
+      "number": "A3370/26",
+      "year": "2026",
+      "type": "R",
+      "issued": "2026-11-19T15:34:00.000Z",
+      "affectedFir": "EETT",
+      "selectionCode": "QRRCA",
+      "traffic": "IV",
+      "purpose": "BO ",
+      "scope": "W ",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "EETT",
+      "effectiveStart": "2026-11-19T15:34:00.000Z",
+      "effectiveEnd": "2026-11-27T21:59:00.000Z",
+      "text": "TEMPORARY RESTRICTED AREA EER2552 ESTABLISHED FOR UNMANNED\r\nAIRCRAFT SYSTEM ACTIVITIES WITHIN: 575523N 0271752E - 575444N\r\n0272910E - 573311N 0271110E - 573343N 0270702E - 573504N 0270150E -\r\n573617N 0270046E - 575523N 0271752E EXCLUDING RIGA FIR. ALL AIRCRAFT\r\n(INCLUDING UNMANNED AIRCRAFT) ARE PROHIBITED TO FLY INTO OR IN THE\r\nAREA WITHOUT AUTHORISATION. PERMISSION FOR ENTERING THE AREA SHALL BE\r\nOBTAINED FROM TEL +372 53094264. RESTRICTION DOES NOT APPLY TO SAR,\r\nHOSP, ESTONIAN POLICE AND BORDER GUARD BOARD FLIGHTS.",
+      "classification": "INTL",
+      "cancelationDate": "2026-11-27T06:47:00.000Z",
+      "accountId": "EETNYNYX",
+      "lastUpdated": "2026-11-27T06:47:00.000Z",
+      "icaoLocation": "EETT",
+      "lowerLimit": "SFC",
+      "upperLimit": "8000FT AMSL",
+      "coordinates": "5745N02716E"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "A3370/26 NOTAMR A3334/26\r\nQ) EETT/QRRCA/IV/BO /W /000/080/5745N02716E013\r\nA) EETT B) 2611191534 C) 2611272159\r\nE) TEMPORARY RESTRICTED AREA EER2552 ESTABLISHED FOR UNMANNED\r\nAIRCRAFT SYSTEM ACTIVITIES WITHIN: 575523N 0271752E - 575444N\r\n0272910E - 573311N 0271110E - 573343N 0270702E - 573504N 0270150E -\r\n573617N 0270046E - 575523N 0271752E EXCLUDING RIGA FIR. ALL AIRCRAFT\r\n(INCLUDING UNMANNED AIRCRAFT) ARE PROHIBITED TO FLY INTO OR IN THE\r\nAREA WITHOUT AUTHORISATION. PERMISSION FOR ENTERING THE AREA SHALL BE\r\nOBTAINED FROM TEL +372 53094264. RESTRICTION DOES NOT APPLY TO SAR,\r\nHOSP, ESTONIAN POLICE AND BORDER GUARD BOARD FLIGHTS.\r\nF) SFC G) 8000FT AMSL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       21.4,
+       37.433333
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1795781358532000",
+      "series": "A",
+      "number": "A4391/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-11-27T12:08:00.000Z",
+      "affectedFir": "LGGG",
+      "selectionCode": "QRACA",
+      "traffic": "IV",
+      "purpose": "NBO",
+      "scope": "W ",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "LGGG",
+      "effectiveStart": "2026-11-27T12:08:00.000Z",
+      "effectiveEnd": "2026-11-30T12:00:00.000Z",
+      "text": "DUE TO MISSING PERSON SEARCH AND RESCUE ACTIVITIES WILL TAKE\r\nPLACE WITHIN THE AREA RADIUS 15NM CENTERED ON 372523N 0212402E\r\nDUE TO POTENTIAL HIGH RISKS FOR AIR TRAFFIC,INDIVIDUAL UNITS ARE\r\nREQUESTED TO ESTABLISH COORDINATION WITH THE PIRAEUS JRCC BEFORE\r\nENTERING THE ABOVE DESCRIBED AREA SITUATED WITHIN THE ATHINAI FIR\r\nWHICH FALLS IN ITS COMPETENCE.",
+      "classification": "INTL",
+      "cancelationDate": "2026-11-27T13:25:00.000Z",
+      "accountId": "LGGGYNYX",
+      "lastUpdated": "2026-11-27T13:25:00.000Z",
+      "icaoLocation": "LGGG",
+      "lowerLimit": "SFC",
+      "upperLimit": "3000FT AMSL",
+      "coordinates": "3726N02124E"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "A4391/26 NOTAMN\r\nQ) LGGG/QRACA/IV/NBO/W /000/030/3726N02124E015\r\nA) LGGG B) 2611271208 C) 2611301200\r\nE) DUE TO MISSING PERSON SEARCH AND RESCUE ACTIVITIES WILL TAKE\r\nPLACE WITHIN THE AREA RADIUS 15NM CENTERED ON 372523N 0212402E\r\nDUE TO POTENTIAL HIGH RISKS FOR AIR TRAFFIC,INDIVIDUAL UNITS ARE\r\nREQUESTED TO ESTABLISH COORDINATION WITH THE PIRAEUS JRCC BEFORE\r\nENTERING THE ABOVE DESCRIBED AREA SITUATED WITHIN THE ATHINAI FIR\r\nWHICH FALLS IN ITS COMPETENCE.\r\nF) SFC G) 3000FT AMSL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       96.18333333333334,
+       3.8166666666666664
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1795155869392000",
+      "series": "A",
+      "number": "A4429/26",
+      "year": "2026",
+      "type": "R",
+      "issued": "2026-11-20T06:16:00.000Z",
+      "affectedFir": "WIIF",
+      "selectionCode": "QRALW",
+      "traffic": "IV",
+      "purpose": "NBO",
+      "scope": "W ",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "WIIF",
+      "effectiveStart": "2026-11-20T06:15:00.000Z",
+      "effectiveEnd": "2026-12-31T23:59:00.000Z",
+      "text": "AIRSPACE RESERVATION FOR WEATHER MODIFICATION TECHNOLOGY FLT\r\nWILL TAKE PLACE WI COORD AS FLW :\r\n054954N0941526E - 055019N0964903E - 045354N0983033E - \r\n034217N0974801E - 024509N0980601E - 014718N0980732E - \r\n032028N0960500E - 044156N0942618E - 054954N0941526E\r\nRMK: ALL TFC SUBJ ATC CLR",
+      "classification": "INTL",
+      "accountId": "WRRRYNYX",
+      "lastUpdated": "2026-11-20T06:24:00.000Z",
+      "icaoLocation": "WIIF",
+      "lowerLimit": "5000FT AMSL",
+      "upperLimit": "12000FT AMSL",
+      "coordinates": "0349N09611E",
+      "radius": "169"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "A4429/26 NOTAMR A4427/26\r\nQ) WIIF/QRALW/IV/NBO/W /050/120/0349N09611E169\r\nA) WIIF B) 2611200615 C) 2612312359\r\nE) AIRSPACE RESERVATION FOR WEATHER MODIFICATION TECHNOLOGY FLT\r\nWILL TAKE PLACE WI COORD AS FLW :\r\n054954N0941526E - 055019N0964903E - 045354N0983033E - \r\n034217N0974801E - 024509N0980601E - 014718N0980732E - \r\n032028N0960500E - 044156N0942618E - 054954N0941526E\r\nRMK: ALL TFC SUBJ ATC CLR\r\nF) 5000FT AMSL G) 12000FT AMSL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       -2.849722,
+       53.333611
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1794489691099000",
+      "series": "A",
+      "number": "A4551/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-11-12T13:21:00.000Z",
+      "affectedFir": "EGTT",
+      "selectionCode": "QWULW",
+      "traffic": "IV",
+      "purpose": "BO ",
+      "scope": "AW",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "EGGP",
+      "effectiveStart": "2027-02-06T07:00:00.000Z",
+      "effectiveEnd": "2027-02-28T18:00:00.000Z",
+      "text": "UAS OPR WI 1.5NM RADIUS OF 532210N 0024107W (FIDDLERS FERRY,\r\nWIDNES). MAX HGT 705FT AGL. UAS OPERATIONS IN SUPPORT OF\r\nEXPLOSIVE DEMOLITION AT FIDDLERS FERRY. NON-PARTICIPATING ACFT\r\nAND UAS ARE REQUESTED TO AVOID THE AREA OR CONTACT OPR. FOR INFO\r\n07389 859047 / 01778 560929. AR-2026-10825/02.",
+      "classification": "INTL",
+      "accountId": "EGGNYNYX",
+      "lastUpdated": "2026-11-12T13:21:00.000Z",
+      "icaoLocation": "EGGP",
+      "schedule": "06-07 12-14 19-21 26-28 0700-1800",
+      "lowerLimit": "SFC",
+      "upperLimit": "900FT AMSL",
+      "coordinates": "5322N00241W",
+      "radius": "2"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "A4551/26 NOTAMN\r\nQ) EGTT/QWULW/IV/BO /AW/000/009/5322N00241W002\r\nA) EGGP B) 2702060700 C) 2702281800\r\nD) 06-07 12-14 19-21 26-28 0700-1800\r\nE) UAS OPR WI 1.5NM RADIUS OF 532210N 0024107W (FIDDLERS FERRY,\r\nWIDNES). MAX HGT 705FT AGL. UAS OPERATIONS IN SUPPORT OF\r\nEXPLOSIVE DEMOLITION AT FIDDLERS FERRY. NON-PARTICIPATING ACFT\r\nAND UAS ARE REQUESTED TO AVOID THE AREA OR CONTACT OPR. FOR INFO\r\n07389 859047 / 01778 560929. AR-2026-10825/02.\r\nF) SFC G) 900FT AMSL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         5.3,
+         6.182198364351954
+        ],
+        [
+         5.410418079867541,
+         6.172583238674582
+        ],
+        [
+         5.517469856350451,
+         6.1440310398403355
+        ],
+        [
+         5.617892791262754,
+         6.097412254832057
+        ],
+        [
+         5.7086285133654515,
+         6.034147832537074
+        ],
+        [
+         5.786916629462225,
+         5.956165412777204
+        ],
+        [
+         5.850378979517035,
+         5.865840048776143
+        ],
+        [
+         5.8970917385026125,
+         5.7659213250661265
+        ],
+        [
+         5.925643216673859,
+         5.659449183149342
+        ],
+        [
+         5.935175712689238,
+         5.549661092457492
+        ],
+        [
+         5.925410304800769,
+         5.4398934385529
+        ],
+        [
+         5.896654002651391,
+         5.333480142658156
+        ],
+        [
+         5.849789209868566,
+         5.233651578122809
+        ],
+        [
+         5.786245954587887,
+         5.143436813760402
+        ],
+        [
+         5.707957824043972,
+         5.065572095354563
+        ],
+        [
+         5.617302985032838,
+         5.002418279608788
+        ],
+        [
+         5.517032078900341,
+         4.955889664362766
+        ],
+        [
+         5.410185140842703,
+         4.927396320861126
+        ],
+        [
+         5.3,
+         4.917801635648046
+        ],
+        [
+         5.189814859157296,
+         4.927396320861126
+        ],
+        [
+         5.082967921099659,
+         4.955889664362766
+        ],
+        [
+         4.982697014967161,
+         5.002418279608788
+        ],
+        [
+         4.8920421759560275,
+         5.065572095354563
+        ],
+        [
+         4.813754045412111,
+         5.1434368137604
+        ],
+        [
+         4.750210790131433,
+         5.233651578122808
+        ],
+        [
+         4.703345997348608,
+         5.333480142658155
+        ],
+        [
+         4.674589695199231,
+         5.4398934385529
+        ],
+        [
+         4.66482428731076,
+         5.549661092457492
+        ],
+        [
+         4.6743567833261395,
+         5.659449183149342
+        ],
+        [
+         4.702908261497387,
+         5.7659213250661265
+        ],
+        [
+         4.749621020482965,
+         5.865840048776143
+        ],
+        [
+         4.8130833705377745,
+         5.956165412777203
+        ],
+        [
+         4.891371486634548,
+         6.034147832537074
+        ],
+        [
+         4.982107208737244,
+         6.097412254832057
+        ],
+        [
+         5.082530143649548,
+         6.1440310398403355
+        ],
+        [
+         5.189581920132458,
+         6.172583238674582
+        ],
+        [
+         5.3,
+         6.182198364351954
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1796825851187000",
+      "series": "B",
+      "number": "B0170/26",
+      "year": "2026",
+      "type": "R",
+      "issued": "2026-12-09T14:17:00.000Z",
+      "affectedFir": "DNKK",
+      "selectionCode": "QWULW",
+      "traffic": "IV",
+      "purpose": "BO",
+      "scope": "AW",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "DNWI",
+      "effectiveStart": "2026-12-09T14:00:00.000Z",
+      "effectiveEnd": "2027-01-12T03:00:00.000Z",
+      "text": "UA (MFE FIGHTER VTOL, SKYWHALE VTOL AND CW-25E) FLT OPS WILL TAKE\nPLACE WI 70KM RADIUS CENTRED ON 053304.81N 0051824.62E OPERATED BY\nFLYBIRD AIRCRAFT MANAGEMENT SERVICES LTD",
+      "classification": "INTL",
+      "accountId": "DNMMYOYX",
+      "lastUpdated": "2026-12-09T14:17:00.000Z",
+      "icaoLocation": "DNWI",
+      "schedule": "DEC 09 1400-1500, DEC 10-JAN 12 0700-1500 1900-0300",
+      "lowerLimit": "GND",
+      "upperLimit": "800M AGL",
+      "coordinates": "0533N00518E",
+      "radius": "38"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "B0170/26 NOTAMR B0145/26\nQ)DNKK/QWULW/IV/BO/AW/000/003/0533N00518E038\nA)DNWI  B)2612091400  C)2701120300\nD)DEC 09 1400-1500, DEC 10-JAN 12 0700-1500 1900-0300\nE)UA (MFE FIGHTER VTOL, SKYWHALE VTOL AND CW-25E) FLT OPS WILL TAKE\nPLACE WI 70KM RADIUS CENTRED ON 053304.81N 0051824.62E OPERATED BY\nFLYBIRD AIRCRAFT MANAGEMENT SERVICES LTD\nF)GND\nG)800M AGL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         -90.500306,
+         19.983164990618942
+        ],
+        [
+         -90.46956625942384,
+         19.980634852794164
+        ],
+        [
+         -90.43976340796932,
+         19.973121555684983
+        ],
+        [
+         -90.41180551743994,
+         19.960854075985186
+        ],
+        [
+         -90.38654394376469,
+         19.94420620922906
+        ],
+        [
+         -90.3647472326,
+         19.923685083600585
+        ],
+        [
+         -90.34707764949532,
+         19.899915593938328
+        ],
+        [
+         -90.3340710617226,
+         19.87362124824033
+        ],
+        [
+         -90.32612078185574,
+         19.8456020289852
+        ],
+        [
+         -90.3234658479562,
+         19.816709960767316
+        ],
+        [
+         -90.32618406774222,
+         19.787823141618272
+        ],
+        [
+         -90.33419000039338,
+         19.759819036468137
+        ],
+        [
+         -90.34723789535933,
+         19.733547846961578
+        ],
+        [
+         -90.36492945778888,
+         19.70980676263793
+        ],
+        [
+         -90.38672616928966,
+         19.689315865417743
+        ],
+        [
+         -90.41196576415498,
+         19.672696404147413
+        ],
+        [
+         -90.43988234760778,
+         19.660452080864555
+        ],
+        [
+         -90.46962954594197,
+         19.652953898058676
+        ],
+        [
+         -90.500306,
+         19.650429009381064
+        ],
+        [
+         -90.53098245405803,
+         19.652953898058676
+        ],
+        [
+         -90.5607296523922,
+         19.660452080864555
+        ],
+        [
+         -90.58864623584502,
+         19.672696404147413
+        ],
+        [
+         -90.61388583071034,
+         19.689315865417743
+        ],
+        [
+         -90.63568254221111,
+         19.70980676263793
+        ],
+        [
+         -90.65337410464066,
+         19.733547846961578
+        ],
+        [
+         -90.66642199960663,
+         19.759819036468137
+        ],
+        [
+         -90.67442793225776,
+         19.787823141618272
+        ],
+        [
+         -90.67714615204379,
+         19.816709960767316
+        ],
+        [
+         -90.67449121814425,
+         19.8456020289852
+        ],
+        [
+         -90.66654093827738,
+         19.87362124824033
+        ],
+        [
+         -90.65353435050469,
+         19.899915593938328
+        ],
+        [
+         -90.6358647674,
+         19.923685083600585
+        ],
+        [
+         -90.61406805623531,
+         19.944206209229055
+        ],
+        [
+         -90.58880648256005,
+         19.960854075985186
+        ],
+        [
+         -90.56084859203067,
+         19.973121555684983
+        ],
+        [
+         -90.53104574057616,
+         19.980634852794164
+        ],
+        [
+         -90.500306,
+         19.983164990618942
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1796408458145000",
+      "series": "B",
+      "number": "B5387/26",
+      "year": "2026",
+      "type": "R",
+      "issued": "2026-12-04T18:20:00.000Z",
+      "affectedFir": "MMFR",
+      "selectionCode": "QRRCA",
+      "traffic": "IV",
+      "purpose": "BO",
+      "scope": "W",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "MMCP",
+      "effectiveStart": "2026-12-04T18:19:00.000Z",
+      "effectiveEnd": "2027-03-04T23:59:00.000Z",
+      "text": "RESTRICTED AREA FOR DRONE FLT\r\r\n   LATERAL LIMIT CIRCLE 10NM OF RADIUS WITH CENTER IN VOR/DME/CPE",
+      "classification": "INTL",
+      "accountId": "MMMXYNYX",
+      "lastUpdated": "2026-12-04T18:20:00.000Z",
+      "icaoLocation": "MMCP",
+      "lowerLimit": "GND",
+      "upperLimit": "3500FT AMSL",
+      "coordinates": "1949N09030W",
+      "radius": "10"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "B5387/26 NOTAMR B1769/26\r\r\nQ) MMFR/QRRCA/IV/BO/W/000/035/1949N09030W010\r\r\nA) MMCP\r\r\nB) 2612041819\r\r\nC) 2703042359\r\r\nE) RESTRICTED AREA FOR DRONE FLT\r\r\n   LATERAL LIMIT CIRCLE 10NM OF RADIUS WITH CENTER IN VOR/DME/CPE \r\r\nF) GND\r\r\nG) 3500FT AMSL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       126.983333,
+       37.583333
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1789966814716000",
+      "series": "D",
+      "number": "D2840/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-09-21T05:00:00.000Z",
+      "affectedFir": "RKRR",
+      "selectionCode": "QRPCA",
+      "traffic": "IV",
+      "purpose": "BO",
+      "scope": "W",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "RKRR",
+      "effectiveStart": "2026-09-26T15:00:00.000Z",
+      "effectiveEnd": "2026-12-26T14:59:00.000Z",
+      "text": "TEMPO PROHIBITED AREA ACT AS FLW\r\nA CIRCLE RADIUS 2NM CENTERED ON 373523N1265832E\r\n\r\nRMK : \r\nEXC SKED CIV ACFT AND INFO ASSET FLT, EMERG ACFT(FIRE FIGHTING, LIFE\r\nGUARD, ETC) OPERATION NEED PRIOR PERMISSION FROM CDC(02-524-0315)",
+      "classification": "INTL",
+      "cancelationDate": "2026-12-01T11:14:00.000Z",
+      "accountId": "RKRRYNYX",
+      "lastUpdated": "2026-12-01T11:14:00.000Z",
+      "icaoLocation": "RKRR",
+      "lowerLimit": "SFC",
+      "upperLimit": "FL600",
+      "coordinates": "3735N12659E"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "D2840/26 NOTAMN  \r\nQ)RKRR/QRPCA/IV/BO/W/000/600/3735N12659E003\r\nA)RKRR B)2609261500 C)2612261459\r\nE)TEMPO PROHIBITED AREA ACT AS FLW\r\nA CIRCLE RADIUS 2NM CENTERED ON 373523N1265832E\r\n\r\nRMK : \r\nEXC SKED CIV ACFT AND INFO ASSET FLT, EMERG ACFT(FIRE FIGHTING, LIFE\r\nGUARD, ETC) OPERATION NEED PRIOR PERMISSION FROM CDC(02-524-0315)\r\nF)SFC G)FL600"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         29.35,
+         45.54916370706636
+        ],
+        [
+         29.465493132784445,
+         45.54202881124507
+        ],
+        [
+         29.57739184998034,
+         45.520846248439284
+        ],
+        [
+         29.682221561609733,
+         45.486274974740965
+        ],
+        [
+         29.776742316251994,
+         45.439388837101006
+        ],
+        [
+         29.85805393240737,
+         45.38164102719112
+        ],
+        [
+         29.923687425700564,
+         45.3148163874127
+        ],
+        [
+         29.971679583313634,
+         45.24097347028447
+        ],
+        [
+         30.000628542706597,
+         45.162378576730134
+        ],
+        [
+         30.009729267664987,
+         45.08143419465143
+        ],
+        [
+         29.998788788909575,
+         45.000604329912335
+        ],
+        [
+         29.96822191742316,
+         44.922339181012795
+        ],
+        [
+         29.919028801693884,
+         44.849001476740625
+        ],
+        [
+         29.852756168566582,
+         44.782796596629964
+        ],
+        [
+         29.77144436926718,
+         44.72570835065825
+        ],
+        [
+         29.677562473866093,
+         44.679442028084594
+        ],
+        [
+         29.573933656747652,
+         44.645376052117804
+        ],
+        [
+         29.463653034789242,
+         44.62452330860504
+        ],
+        [
+         29.35,
+         44.617502959600316
+        ],
+        [
+         29.23634696521076,
+         44.62452330860504
+        ],
+        [
+         29.12606634325235,
+         44.645376052117804
+        ],
+        [
+         29.022437526133906,
+         44.67944202808459
+        ],
+        [
+         28.92855563073282,
+         44.72570835065825
+        ],
+        [
+         28.84724383143342,
+         44.782796596629964
+        ],
+        [
+         28.780971198306116,
+         44.849001476740625
+        ],
+        [
+         28.731778082576838,
+         44.922339181012795
+        ],
+        [
+         28.701211211090424,
+         45.000604329912335
+        ],
+        [
+         28.690270732335012,
+         45.08143419465143
+        ],
+        [
+         28.699371457293406,
+         45.162378576730134
+        ],
+        [
+         28.728320416686362,
+         45.24097347028447
+        ],
+        [
+         28.776312574299432,
+         45.3148163874127
+        ],
+        [
+         28.84194606759263,
+         45.38164102719112
+        ],
+        [
+         28.923257683748005,
+         45.439388837101006
+        ],
+        [
+         29.017778438390263,
+         45.486274974740965
+        ],
+        [
+         29.122608150019662,
+         45.520846248439284
+        ],
+        [
+         29.234506867215558,
+         45.54202881124507
+        ],
+        [
+         29.35,
+         45.54916370706636
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1796040919692000",
+      "series": "D",
+      "number": "D4484/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-11-30T12:14:00.000Z",
+      "affectedFir": "LRBB",
+      "selectionCode": "QRTCA",
+      "traffic": "IV",
+      "purpose": "BO ",
+      "scope": "W ",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "LRBB",
+      "effectiveStart": "2026-12-01T00:00:00.000Z",
+      "effectiveEnd": "2026-12-31T23:59:00.000Z",
+      "text": "TEMPORARY RESTRICTED AREA FOR IFR, VFR AND UNMANNED ACFT FLT\r\n   WILL TAKE PLACE INTO THE FLW AREA:\r\n   451745N0284737E-UKRAINIAN BORDER-451302N0293942E\r\n   451109N0294812E-450642N0295644E-445235N0295315E-445237N0293703E\r\n   445933N0291322E-450156N0290644E-450234N0290318E\r\n   EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR, SMURD AND EMERG FLT\r\n   EXPECT RADAR VECTORING",
+      "classification": "INTL",
+      "accountId": "LRBBYNYX",
+      "lastUpdated": "2026-11-30T12:15:00.000Z",
+      "icaoLocation": "LRBB",
+      "lowerLimit": "GND",
+      "upperLimit": "FL240",
+      "coordinates": "4505N02921E",
+      "radius": "28"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "D4484/26 NOTAMN\r\nQ) LRBB/QRTCA/IV/BO /W /000/240/4505N02921E028\r\nA) LRBB B) 2612010000 C) 2612312359\r\nE) TEMPORARY RESTRICTED AREA FOR IFR, VFR AND UNMANNED ACFT FLT\r\n   WILL TAKE PLACE INTO THE FLW AREA:\r\n   451745N0284737E-UKRAINIAN BORDER-451302N0293942E\r\n   451109N0294812E-450642N0295644E-445235N0295315E-445237N0293703E\r\n   445933N0291322E-450156N0290644E-450234N0290318E\r\n   EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR, SMURD AND EMERG FLT\r\n   EXPECT RADAR VECTORING\r\nF) GND G) FL240"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         27.933333333333334,
+         45.28327359812378
+        ],
+        [
+         27.94154514399792,
+         45.2827678032927
+        ],
+        [
+         27.949507014922467,
+         45.28126581369721
+        ],
+        [
+         27.956976652404194,
+         45.27881334304965
+        ],
+        [
+         27.963726816220998,
+         45.27548502563541
+        ],
+        [
+         27.969552257901707,
+         45.27138213441795
+        ],
+        [
+         27.97427597493537,
+         45.26662948654263
+        ],
+        [
+         27.977754588745558,
+         45.26137163236807
+        ],
+        [
+         27.979882683064965,
+         45.25576844605269
+        ],
+        [
+         27.980595973107118,
+         45.24999025376589
+        ],
+        [
+         27.979873213355788,
+         45.24421264924854
+        ],
+        [
+         27.97773679151231,
+         45.238611155347954
+        ],
+        [
+         27.97425199678462,
+         45.23335589410371
+        ],
+        [
+         27.969524990950177,
+         45.22860642692891
+        ],
+        [
+         27.963699549264614,
+         45.22450692054303
+        ],
+        [
+         27.956952674241165,
+         45.22118178383079
+        ],
+        [
+         27.949489217675257,
+         45.21873190611578
+        ],
+        [
+         27.941535674279642,
+         45.21723160893704
+        ],
+        [
+         27.933333333333334,
+         45.2167264018762
+        ],
+        [
+         27.92513099238703,
+         45.21723160893704
+        ],
+        [
+         27.917177448991406,
+         45.21873190611578
+        ],
+        [
+         27.909713992425498,
+         45.22118178383079
+        ],
+        [
+         27.90296711740205,
+         45.22450692054303
+        ],
+        [
+         27.897141675716494,
+         45.22860642692891
+        ],
+        [
+         27.892414669882047,
+         45.23335589410371
+        ],
+        [
+         27.888929875154357,
+         45.238611155347954
+        ],
+        [
+         27.886793453310883,
+         45.24421264924854
+        ],
+        [
+         27.88607069355955,
+         45.24999025376589
+        ],
+        [
+         27.886783983601703,
+         45.25576844605269
+        ],
+        [
+         27.88891207792111,
+         45.26137163236807
+        ],
+        [
+         27.892390691731297,
+         45.26662948654263
+        ],
+        [
+         27.89711440876496,
+         45.27138213441795
+        ],
+        [
+         27.902939850445673,
+         45.27548502563541
+        ],
+        [
+         27.909690014262477,
+         45.27881334304965
+        ],
+        [
+         27.917159651744203,
+         45.28126581369721
+        ],
+        [
+         27.925121522668746,
+         45.2827678032927
+        ],
+        [
+         27.933333333333334,
+         45.28327359812378
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1796041632516000",
+      "series": "D",
+      "number": "D4489/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-11-30T12:26:00.000Z",
+      "affectedFir": "LRBB",
+      "selectionCode": "QRTCA",
+      "traffic": "IV",
+      "purpose": "BO ",
+      "scope": "W ",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "LRBB",
+      "effectiveStart": "2026-12-01T00:00:00.000Z",
+      "effectiveEnd": "2026-12-31T23:59:00.000Z",
+      "text": "TEMPORARY RESTRICTED AREA FOR VFR AND UNMANNED ACFT FLT WILL\r\n   TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD\r\n   451517N0275543E WITH 2KM RADIUS   \r\n   EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR, SMURD, AND EMERG FLT",
+      "classification": "INTL",
+      "accountId": "LRBBYNYX",
+      "lastUpdated": "2026-11-30T12:27:00.000Z",
+      "icaoLocation": "LRBB",
+      "lowerLimit": "GND",
+      "upperLimit": "4000FT AMSL",
+      "coordinates": "4515N02756E",
+      "radius": "2"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "D4489/26 NOTAMN\r\nQ) LRBB/QRTCA/IV/BO /W /000/040/4515N02756E002\r\nA) LRBB B) 2612010000 C) 2612312359\r\nE) TEMPORARY RESTRICTED AREA FOR VFR AND UNMANNED ACFT FLT WILL\r\n   TAKE PLACE INTO A CIRCLE CENTERED ON POINT OF COORD\r\n   451517N0275543E WITH 2KM RADIUS   \r\n   EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR, SMURD, AND EMERG FLT\r\nF) GND G) 4000FT AMSL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       128.23333333333332,
+       36.05
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1790818176924000",
+      "series": "E",
+      "number": "E4739/26",
+      "year": "2026",
+      "type": "R",
+      "issued": "2026-10-01T01:29:00.000Z",
+      "affectedFir": "RKRR",
+      "selectionCode": "QRTCA",
+      "traffic": "IV",
+      "purpose": "BO",
+      "scope": "W",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "RKRR",
+      "effectiveStart": "2026-10-01T01:28:00.000Z",
+      "effectiveEnd": "2027-01-01T15:00:00.000Z",
+      "estimated": "True",
+      "text": "TEMPO RESTRICTED AREA ACT AS FLW :\r\n1. AREA : A SEMICIRCLE, 360118N1281017E - A CLOCKWISE 3NM ARC\r\n   CENTERED ON 360243N1281333E-360408N1281649E TO THE BEGINNING\r\n   EXC A CIRCLE RADIUS 1.5NM CENTERED ON 360243N1281333E FM SFC TO\r\n   9500FT MSL.\r\n2. RMK : \r\n   -  THIS NOTAM APPLIES ONLY TO THE MIL ACFT EQUIPPED WITH EED\r\n      (ELECTRO EXPLOSIVE DEVICE). \r\n   -  REF AIP ENR 5.1-8",
+      "classification": "INTL",
+      "accountId": "RKRRYNYX",
+      "lastUpdated": "2026-10-01T01:29:00.000Z",
+      "icaoLocation": "RKRR",
+      "lowerLimit": "SFC",
+      "upperLimit": "FL196",
+      "coordinates": "3603N12814E",
+      "radius": "4"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "E4739/26 NOTAMR E3260/26 \r\nQ)RKRR/QRTCA/IV/BO/W/000/196/3603N12814E004\r\nA)RKRR B)2610010128 C)2701011500EST\r\nE)TEMPO RESTRICTED AREA ACT AS FLW :\r\n1. AREA : A SEMICIRCLE, 360118N1281017E - A CLOCKWISE 3NM ARC\r\n   CENTERED ON 360243N1281333E-360408N1281649E TO THE BEGINNING\r\n   EXC A CIRCLE RADIUS 1.5NM CENTERED ON 360243N1281333E FM SFC TO\r\n   9500FT MSL.\r\n2. RMK : \r\n   -  THIS NOTAM APPLIES ONLY TO THE MIL ACFT EQUIPPED WITH EED\r\n      (ELECTRO EXPLOSIVE DEVICE). \r\n   -  REF AIP ENR 5.1-8\r\nF)SFC G)FL196"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       3.3666666666666667,
+       51.38333333333333
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1793434326218000",
+      "series": "M",
+      "number": "M5322/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-10-31T08:12:00.000Z",
+      "affectedFir": "EHXX",
+      "selectionCode": "QRALW",
+      "traffic": "IV",
+      "purpose": "NBO",
+      "scope": "W ",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "EBBU",
+      "effectiveStart": "2026-10-31T07:29:00.000Z",
+      "effectiveEnd": "2026-11-01T08:00:00.000Z",
+      "estimated": "True",
+      "text": "SEARCH AND RESCUE TAKING PLACE AT PSN 5123N 00322E RADIUS 2NM.\nAVOID AREA.",
+      "classification": "MIL",
+      "accountId": "EBSZYNYX",
+      "lastUpdated": "2026-10-31T08:12:00.000Z",
+      "icaoLocation": "EBBU",
+      "lowerLimit": "SFC",
+      "upperLimit": "1000FT AMSL",
+      "coordinates": "5123N00322E",
+      "radius": "2"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "M5322/26 NOTAMN\nQ) EHXX/QRALW/IV/NBO/W /000/010/5123N00322E002\nA) EBBU B) 2610310729 C) 2611010800EST\nE) SEARCH AND RESCUE TAKING PLACE AT PSN 5123N 00322E RADIUS 2NM.\nAVOID AREA.\nF) SFC G) 1000FT AMSL"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         28.683333333333334,
+         60.33327359812378
+        ],
+        [
+         28.695006757863297,
+         60.33276758607625
+        ],
+        [
+         28.706324433263195,
+         60.33126497109189
+        ],
+        [
+         28.71694154771581,
+         60.32881154248203
+        ],
+        [
+         28.726534816140806,
+         60.325482050308615
+        ],
+        [
+         28.73481238632112,
+         60.321377909467245
+        ],
+        [
+         28.741522750663552,
+         60.31662408801399
+        ],
+        [
+         28.746462387542195,
+         60.311365277951985
+        ],
+        [
+         28.74948190020431,
+         60.30576146871739
+        ],
+        [
+         28.75049047225665,
+         60.299983061500654
+        ],
+        [
+         28.749458514587012,
+         60.29420567579887
+        ],
+        [
+         28.746418436948993,
+         60.288604807899944
+        ],
+        [
+         28.741463536170528,
+         60.283350504227144
+        ],
+        [
+         28.734745050057654,
+         60.27860221068113
+        ],
+        [
+         28.726467479849152,
+         60.27450395251884
+        ],
+        [
+         28.716882333151414,
+         60.27117998825845
+        ],
+        [
+         28.706280482588838,
+         60.26873106604663
+        ],
+        [
+         28.69498337219303,
+         60.267231392405705
+        ],
+        [
+         28.683333333333334,
+         60.2667264018762
+        ],
+        [
+         28.671683294473638,
+         60.267231392405705
+        ],
+        [
+         28.660386184077833,
+         60.26873106604663
+        ],
+        [
+         28.649784333515257,
+         60.27117998825845
+        ],
+        [
+         28.64019918681752,
+         60.27450395251884
+        ],
+        [
+         28.631921616609016,
+         60.27860221068113
+        ],
+        [
+         28.625203130496143,
+         60.283350504227144
+        ],
+        [
+         28.620248229717678,
+         60.288604807899944
+        ],
+        [
+         28.617208152079655,
+         60.29420567579887
+        ],
+        [
+         28.616176194410023,
+         60.299983061500654
+        ],
+        [
+         28.617184766462362,
+         60.30576146871739
+        ],
+        [
+         28.620204279124472,
+         60.311365277951985
+        ],
+        [
+         28.625143916003115,
+         60.31662408801399
+        ],
+        [
+         28.63185428034555,
+         60.321377909467245
+        ],
+        [
+         28.64013185052587,
+         60.325482050308615
+        ],
+        [
+         28.64972511895086,
+         60.32881154248203
+        ],
+        [
+         28.660342233403473,
+         60.33126497109189
+        ],
+        [
+         28.671659908803374,
+         60.33276758607625
+        ],
+        [
+         28.683333333333334,
+         60.33327359812378
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "coreNOTAMData": {
+     "notam": {
+      "id": "NMS_ID_1795248458718000",
+      "series": "Q",
+      "number": "Q2065/26",
+      "year": "2026",
+      "type": "N",
+      "issued": "2026-11-21T08:05:00.000Z",
+      "affectedFir": "ULLL",
+      "selectionCode": "QRTCA",
+      "traffic": "IV",
+      "purpose": "BO",
+      "scope": "W",
+      "minimumFl": "000",
+      "maximumFl": "999",
+      "location": "ULLL",
+      "effectiveStart": "2026-11-23T00:00:00.000Z",
+      "effectiveEnd": "2026-11-28T23:59:00.000Z",
+      "text": "AIRSPACE CLSD WI AREA:\r\nFROM 585145N 0273032E ALONG STATE BORDER TO 614422N 0295906E,\r\nTHEN CLOCKWISE BY ARC OF CIRCLE RADIUS 200KM CENTRE\r\n595700N 0301900E TO 585145N 0273032E.\r\nFLW FLT NOT AFFECTED:\r\n- VIP SPECIAL FLT AND ACFT FOR THEIR SUPPORT,\r\n- SKED INTL AND SKED DOM FLT VIA ATS RTE,\r\n- ACFT ARR TO/DEP FROM SANKT-PETERBURG/PULKOVO AD,\r\n- UNMANNED ACFT FLT, STATE AND EXPERIMENTAL AVIATION FLT, SPECIAL\r\n  FLT, MEDICAL AND SAN FLT AND ACT FOR AIRSPACE USING NOT CONNECTED\r\n  WITH ACFT FLT SUBJ COOR WITH DUTY OFFICER.\r\n- FLT OF ACFT WO CONTINUOUS TWO-WAY COM WITH ATS (ATFM) UNIT\r\n  PROHIBITED.",
+      "classification": "INTL",
+      "accountId": "UUUUYNYX",
+      "lastUpdated": "2026-11-21T08:07:00.000Z",
+      "icaoLocation": "ULLL",
+      "schedule": "DAILY 0000-0700 1700-2359",
+      "lowerLimit": "GND",
+      "upperLimit": "3050M AMSL",
+      "coordinates": "6018N02841E",
+      "radius": "2"
+     },
+     "notamTranslation": [
+      {
+       "type": "ICAO",
+       "formattedText": "Q2065/26 NOTAMN\r\nQ)ULLL/QRTCA/IV/BO/W/000/100/6018N02841E002\r\nA)ULLL B)2611230000 C)2611282359\r\nD)DAILY 0000-0700 1700-2359\r\nE)AIRSPACE CLSD WI AREA:\r\nFROM 585145N 0273032E ALONG STATE BORDER TO 614422N 0295906E,\r\nTHEN CLOCKWISE BY ARC OF CIRCLE RADIUS 200KM CENTRE\r\n595700N 0301900E TO 585145N 0273032E.\r\nFLW FLT NOT AFFECTED:\r\n- VIP SPECIAL FLT AND ACFT FOR THEIR SUPPORT,\r\n- SKED INTL AND SKED DOM FLT VIA ATS RTE,\r\n- ACFT ARR TO/DEP FROM SANKT-PETERBURG/PULKOVO AD,\r\n- UNMANNED ACFT FLT, STATE AND EXPERIMENTAL AVIATION FLT, SPECIAL\r\n  FLT, MEDICAL AND SAN FLT AND ACT FOR AIRSPACE USING NOT CONNECTED\r\n  WITH ACFT FLT SUBJ COOR WITH DUTY OFFICER.\r\n- FLT OF ACFT WO CONTINUOUS TWO-WAY COM WITH ATS (ATFM) UNIT\r\n  PROHIBITED.\r\nF)GND  G)3050M AMSL"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

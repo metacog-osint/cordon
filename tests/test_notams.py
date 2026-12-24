@@ -129,10 +129,84 @@ class Shape(unittest.TestCase):
         f = feat("A0001/26", text="AIRSPACE CLSD")
         ring = [[37.5, 55.5], [37.6, 55.5], [37.6, 55.6], [37.5, 55.6], [37.5, 55.5]]
         f["geometry"]["geometries"].append({"type": "Polygon", "coordinates": [ring]})
-        self.assertEqual(nt.geometry(f, nms.icao_text(f))[1:], ("nms", "area"))
-        far = [[[p[0] + 10, p[1]] for p in ring]]
-        f["geometry"]["geometries"][-1]["coordinates"] = far
+        # an international NOTAM's NMS polygon is never used: it is almost always a circle of the Q) radius
         self.assertEqual(nt.geometry(f, nms.icao_text(f))[1:], ("q-line circle", "approximate"))
+        us = feat("A0001/26", text="AIRSPACE CLSD", cls="DOM")
+        us["geometry"]["geometries"].append({"type": "Polygon", "coordinates": [ring]})
+        self.assertEqual(nt.geometry(us, nms.icao_text(us))[1:], ("nms", "area"))
+        far = [[[p[0] + 10, p[1]] for p in ring]]
+        us["geometry"]["geometries"][-1]["coordinates"] = far
+        self.assertEqual(nt.geometry(us, nms.icao_text(us))[1:], ("q-line circle", "approximate"))
+
+    def test_q_radius_circle_off_centre_is_the_q_circle(self):
+        q = nt.qline(nms.icao_text(feat("A0001/26", radius="20")))
+        off = nt.circle(q["lon"] + 1.5, q["lat"] + 1.0, 20 * nt.NM_M, sides=36)
+        self.assertTrue(nt._is_q_circle(off, q))                     # the radius matches; the centre is not compared
+        self.assertFalse(nt._is_q_circle(nt.circle(q["lon"], q["lat"], 8 * nt.NM_M, sides=36), q))
+        us = feat("A0001/26", text="AIRSPACE CLSD", cls="DOM", radius="20")
+        us["geometry"]["geometries"].append({"type": "Polygon", "coordinates": [off]})
+        self.assertEqual(nt.geometry(us, nms.icao_text(us))[1], "q-line circle")
+
+    def test_more_text_circles(self):
+        for text, r in (("WI THE CIRCULAR AREA OF RADIUS 4KM AND\nCENTERED AT (241132.5N 0902035.4E)", 4000),
+                        ("A CIRCLE CENTERED ON POINT OF COORD\n   451517N0275543E WITH 2KM RADIUS", 2000),
+                        ("SEARCH AND RESCUE TAKING PLACE AT PSN 5123N 00322E RADIUS 2NM.", 3704),
+                        ("WI 2NM RADIUS CENTERED ON 451517N0275543E", 3704)):
+            got = nt.shape(text)
+            self.assertEqual([(x["kind"], x["radius_m"]) for x in got], [("circle", r)], text)
+        self.assertEqual(nt.shape("FROM 585145N 0273032E ALONG STATE BORDER TO 614422N 0295906E,\nTHEN CLOCKWISE "
+                                  "BY ARC OF CIRCLE RADIUS 200KM CENTRE\n595700N 0301900E TO 585145N 0273032E."), [])
+
+
+NAMED = json.loads((ROOT / "tests" / "fixtures" / "notams-named-2026-12.json").read_text(encoding="utf-8"))
+
+
+def named(number):
+    return copy.deepcopy(next(f for f in NAMED["features"] if nms.meta(f)["number"] == number))
+
+
+class NamedNotams(unittest.TestCase):
+    """Real international NOTAMs whose cause, footprint or growth the ranking once misread (method tic-significance-0.2)."""
+
+    def test_exemption_lists_set_no_cause(self):
+        for n in ("Q2065/26", "D4489/26", "D4484/26", "D2840/26", "A3370/26"):
+            c = sg.cause(named(n))
+            self.assertEqual((c["cause"], c["cause_group"]), ("unknown", "unknown"), n)
+
+    def test_words_before_an_exemption_still_count(self):
+        c = sg.cause(feat("A0001/26", q="QRTCA", text="AIRSPACE CLSD DUE TO VIP MOVEMENT. FLW FLT NOT AFFECTED: SAR FLT"))
+        self.assertEqual(c["cause"], "VIP movement")
+        c = sg.cause(feat("A0001/26", q="QRTCA", text="RESTRICTED AREA FOR FOREST FIRE FIGHTING EXCEPT STATE FLT"))
+        self.assertEqual(c["cause_group"], "disaster_response")
+        c = sg.cause(feat("A0001/26", q="QRTCA", text="AIRSPACE CLSD FOR VIP FLT, SKED FLT NOT AFFECTED"))
+        self.assertEqual(c["cause"], "VIP movement")
+        c = sg.cause(feat("A0001/26", q="QRTCA", text="AIRSPACE CLSD.\nVIP AND STATE FLT NOT AFFECTED."))
+        self.assertEqual(c["cause"], "unknown")
+
+    def test_search_and_rescue_under_ra(self):
+        for n in ("A4391/26", "M5322/26"):
+            c = sg.cause(named(n))
+            self.assertEqual((c["cause"], c["cause_group"]), ("search and rescue", "disaster_response"), n)
+        c = sg.cause(feat("A0001/26", q="QRACA", text="ACT DUE MIL FLYING FOR SAR TRAINING"))
+        self.assertEqual(c["cause_group"], "military_and_test")      # a military word first still wins
+
+    def test_weather_modification(self):
+        c = sg.cause(named("A4429/26"))
+        self.assertEqual((c["cause"], c["cause_group"]), ("weather modification", "scheduled_and_routine"))
+
+    def test_hazards_kept(self):
+        self.assertEqual(sg.cause(named("A4551/26"))["cause_group"], "hazard_to_people")
+        self.assertEqual(sg.cause(named("A0442/26"))["cause_group"], "hazard_to_people")
+        self.assertEqual(sg.cause(named("E4739/26"))["cause_group"], "military_and_test")
+
+    def test_footprints(self):
+        g, basis, prec = nt.geometry(named("A0442/26"), nms.icao_text(named("A0442/26")))
+        self.assertEqual((basis, prec), ("text", "area"))
+        lon, lat = g["coordinates"][0][0]
+        self.assertLess(nt._dist(90.3432, 24.1924, lon, lat), 4100)  # 4 km round the depot, not the Q) centre
+        for n in ("D4489/26", "M5322/26"):
+            self.assertEqual(nt.geometry(named(n), nms.icao_text(named(n)))[1], "text", n)
+        self.assertEqual(nt.geometry(named("Q2065/26"), nms.icao_text(named("Q2065/26")))[1], "q-line circle")
 
 
 class ChainFirst(unittest.TestCase):

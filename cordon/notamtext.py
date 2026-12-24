@@ -21,12 +21,13 @@ always kept beside what was read from it.
     daily, 1,566 schedule, 737 span (about half of those sunrise or sunset), 8 with no window.
   - shape(): polygons from runs of three or more positions joined only by separators (-, commas, TO, AND), not on
     a line, route, track or corridor; circles from "RADIUS n NM|KM|M CENTRE(D) ON <position>", "n NM RADIUS OF
-    <position>" and "CENTRE <position> RADIUS n"; a circle the text excludes (EXC A CIRCLE ...) is not drawn.
+    <position>", "CENTRE <position> RADIUS n", "RADIUS n AND CENTERED AT (<position>)", "CENTERED ON <position> WITH n
+    RADIUS" and "PSN <position> RADIUS n"; the circle of an arc ("BY ARC OF CIRCLE RADIUS ...") is not drawn; a circle the text excludes (EXC A CIRCLE ...) is not drawn.
     Arcs are not read. Circles are 32-sided polygons, as Cordon draws NGA's.
   - geometry(): the footprint for the map, first that applies: the shape from the E) text (the NOTAM's own words),
-    NMS's own polygon (when it is not the Q) line circle and sits where the Q) line puts the NOTAM: on 26 Nov 2026,
-    562 of 855 international NOTAMs with an NMS polygon had it elsewhere, often a circle round the A) aerodrome),
-    the Q) line circle, the Q) line centre (radius 999 or none), NMS's point.
+    NMS's own polygon, for US NOTAMs only (when it is not a circle of the Q) radius and sits where the Q) line puts
+    the NOTAM; for international NOTAMs it is almost always a circle of the Q) radius, often centred elsewhere: on
+    15 Dec 2026, 3,268 of the 3,271 active ones that could be tested), the Q) line circle, the Q) line centre (radius 999 or none), NMS's point.
 
 Standard library only.
 """
@@ -296,14 +297,22 @@ DIST = r"(\d+(?:\.\d+)?)\s*(NM|KM|M)\b"
 POS = r"(" + COORD.pattern + r")"
 CIRCLES = [
     # RADIUS 300M CENTER 351020N1365524E; RADIUS OF 5NM CENTRED ON ...
-    (re.compile(r"\bRADIUS\s*(?:OF\s*)?" + DIST + r"[\s,]*(?:CENT(?:ER|RE)(?:D)?|CENTRED|CENTERED)\s*(?:ON|AT)?\s*:?\s*"
-                + POS), 1, 2, 3),
+    # (CIRCULAR AREA OF) RADIUS 4KM AND CENTERED AT (241132.5N 0902035.4E)
+    (re.compile(r"\bRADIUS\s*(?:OF\s*)?" + DIST + r"[\s,]*(?:AND\s+)?(?:CENT(?:ER|RE)(?:E?D)?|CENTRED|CENTERED)\s*(?:ON|AT)?"
+                r"\s*:?\s*\(?\s*" + POS), 1, 2, 3),
     # WI 1.5NM RADIUS OF 532210N 0024107W
-    (re.compile(DIST + r"\s*RADIUS\s*(?:OF|CENT(?:ER|RE)D?\s*(?:ON|AT)?)\s*:?\s*" + POS), 1, 2, 3),
+    (re.compile(DIST + r"\s*RADIUS\s*(?:OF|CENT(?:ER|RE)(?:E?D)?\s*(?:ON|AT)?)\s*:?\s*\(?\s*" + POS), 1, 2, 3),
     # CENTRE 351020N1365524E RADIUS 300M
-    (re.compile(r"\bCENT(?:ER|RE)(?:D)?\s*(?:ON|AT)?\s*:?\s*" + POS + r"[\s,]*(?:WITH\s*)?(?:A\s*)?RADIUS\s*(?:OF\s*)?"
+    (re.compile(r"\bCENT(?:ER|RE)(?:E?D)?\s*(?:ON|AT)?\s*:?\s*\(?\s*" + POS + r"\)?" + r"[\s,]*(?:WITH\s*)?(?:A\s*)?RADIUS\s*(?:OF\s*)?"
                 + DIST), 10, 11, 1),
+    # A CIRCLE CENTERED ON POINT OF COORD 451517N0275543E WITH 2KM RADIUS
+    (re.compile(r"\bCENT(?:ER|RE)(?:E?D)?\s*(?:ON|AT)?\s*(?:POINT\s*(?:OF\s*)?(?:COORD\w*)?)?\s*:?\s*\(?\s*" + POS
+                + r"\)?\s*WITH\s*(?:A\s*)?" + DIST + r"\s*RADIUS"), 10, 11, 1),
+    # AT PSN 5123N 00322E RADIUS 2NM
+    (re.compile(r"\b(?:PSN|POSITION)\s*:?\s*\(?\s*" + POS + r"\)?[\s,]*(?:WITH\s*)?(?:A\s*)?RADIUS\s*(?:OF\s*)?" + DIST),
+     10, 11, 1),
 ]
+ARC = re.compile(r"\bARC\b[^\n]{0,30}$")    # "BY ARC OF CIRCLE RADIUS 200KM CENTRE ...": a boundary, not a circle
 EXCLUDED = re.compile(r"\bEXC(?:EPT|LUDING)?\b[^\n]{0,20}$")
 
 
@@ -360,7 +369,7 @@ def shape(text: str | None) -> list[dict]:
         for m in pat.finditer(t):
             if any(a <= m.start() < b for a, b in used):
                 continue
-            if EXCLUDED.search(t[max(0, m.start() - 40):m.start()]):
+            if EXCLUDED.search(t[max(0, m.start() - 40):m.start()]) or ARC.search(t[max(0, m.start() - 40):m.start()]):
                 continue
             pos = _coord(m, pos_g)
             if not pos:
@@ -403,11 +412,16 @@ def shape(text: str | None) -> list[dict]:
 # ---------- the footprint ----------
 
 def _is_q_circle(ring: list, q: dict | None) -> bool:
-    """Whether NMS's polygon is the Q) line circle (every vertex at the Q) radius from its centre, within 10%)."""
-    if not q or not q.get("radius_nm") or len(ring) < 16:
+    """Whether NMS's polygon is a circle of the Q) line radius, wherever it is centred: every vertex at the Q)
+    radius from the ring's own centre, within 10% (at least 500 m). The centre is not compared: NMS often draws the
+    Q) radius round a point other than the Q) centre, and such a circle is still the Q) line's envelope, not a shape
+    the NOTAM draws."""
+    if not q or not q.get("radius_nm") or q["radius_nm"] >= 999 or len(ring) < 16:
         return False
+    pts = ring[:-1] if ring[0] == ring[-1] else ring
+    lon, lat = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
     r = q["radius_nm"] * NM_M
-    return all(abs(_dist(q["lon"], q["lat"], p[0], p[1]) - r) <= max(0.1 * r, 500) for p in ring)
+    return all(abs(_dist(lon, lat, p[0], p[1]) - r) <= max(0.1 * r, 500) for p in pts)
 
 
 def _dist(lon1, lat1, lon2, lat2) -> float:
@@ -439,8 +453,8 @@ def _agrees(rings: list, q: dict | None, international: bool) -> bool:
 
 def geometry(f: dict, icao: str | None = None) -> tuple[dict | None, str, str]:
     """(geometry, basis, precision_class) for one NMS feature, in this order: "text" (the shape the E) text draws,
-    in the NOTAM's own words), "nms" (NMS's own polygon, when it is not just the Q) line circle and agrees with the
-    Q) line), "q-line circle" (the Q) line's centre and radius: an envelope), "q-line point" (the Q) line centre;
+    in the NOTAM's own words), "nms" (NMS's own polygon, for a US NOTAM only, when it is not just a circle of the Q)
+    radius and agrees with the Q) line), "q-line circle" (the Q) line's centre and radius: an envelope), "q-line point" (the Q) line centre;
     radius 999, the whole FIR, or none), "nms point", or "none"."""
     q = qline(icao)
     notam = ((f.get("properties") or {}).get("coreNOTAMData") or {}).get("notam") or {}
@@ -456,7 +470,9 @@ def geometry(f: dict, icao: str | None = None) -> tuple[dict | None, str, str]:
             nms_rings.append(g["coordinates"][0])
         elif (g or {}).get("type") == "MultiPolygon":
             nms_rings += [p[0] for p in g["coordinates"] if p and len(p[0]) >= 4]
-    own = [_unwrap([list(p[:2]) for p in r]) for r in nms_rings if not _is_q_circle(r, q)]
+    # NMS's polygon is used for US NOTAMs only. For international ones it is almost always a circle of the Q) radius
+    # (on 15 Dec 2026, 3,268 of 3,271 that could be tested), often centred elsewhere: the Q) line circle is drawn.
+    own = [] if international else [_unwrap([list(p[:2]) for p in r]) for r in nms_rings if not _is_q_circle(r, q)]
     if own and _agrees(own, q, international):
         return _polys(own), "nms", "area"
     if q and q.get("radius_nm") and q["radius_nm"] < 999:

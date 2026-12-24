@@ -1,4 +1,4 @@
-"""Offline tests for the significance of international NOTAMs (cordon/significance.py, method tic-significance-0.1)
+"""Offline tests for the significance of international NOTAMs (cordon/significance.py, method tic-significance-0.2)
 and its place in the NMS lane: no network."""
 import json
 import sys
@@ -237,7 +237,9 @@ class Tier(unittest.TestCase):
     def test_rules(self):
         t = sg.tier
         self.assertEqual(t("hazard_to_people", "rare", self.NONE, None, "WH")[0], "significant")
-        self.assertEqual(t("disaster_response", "rare", self.NONE, None, "RT")[0], "significant")
+        self.assertEqual(t("disaster_response", "rare", self.NONE, None, "RT", 5)[0], "significant")
+        self.assertEqual(t("disaster_response", "rare", self.NONE, None, "RT", 3)[0], "notable",
+                         "a small fire block is notable, not significant")
         self.assertEqual(t("hazard_to_people", "history_short", self.NONE, None, "WH")[0], "notable")
         self.assertEqual(t("disaster_response", "common", self.NONE, None, "RT")[0], "routine")
         self.assertEqual(t("security_and_law_enforcement", "rare", self.NONE, None, "RT")[0], "notable")
@@ -247,8 +249,37 @@ class Tier(unittest.TestCase):
                          "routine")
         self.assertEqual(t("military_and_test", "common", {"date_slips": 0, "enlarged": True}, None, "RD")[0],
                          "notable")
-        self.assertEqual(t("unknown", "common", self.NONE, True, "RT")[0], "notable")
+        self.assertEqual(t("unknown", "common", self.NONE, True, "RT")[0], "routine", "size alone: unknown cause")
+        self.assertEqual(t("security_and_law_enforcement", "common", self.NONE, True, "RT")[0], "notable")
+        en = {"date_slips": 0, "enlarged": True}
+        self.assertEqual(t("unknown", "common", en, None, "RT")[0], "routine")
+        self.assertEqual(t("scheduled_and_routine", "common", en, None, "RA")[0], "routine")
+        self.assertEqual(t("military_and_test", "common", en, None, "WU")[0], "routine", "growth never lifts WU")
         self.assertEqual(t("unknown", "common", self.NONE, True, "WU")[0], "routine", "large lifts RT, RP, RD only")
+
+    def test_enlarged_needs_real_growth(self):
+        b, ch = sg.new_baseline("2026-11-19"), {}
+        now = DAY0 + timedelta(days=1)
+        a = feat("B5387/26", q="QRRCA", text="RESTRICTED AREA FOR DRONE FLT", radius="0", lu="2026-11-19T01:00:00.000Z")
+        r = feat("B5390/26", q="QRRCA", typ="R", refers="B5387/26", text="RESTRICTED AREA FOR DRONE FLT", radius="10",
+                 lu="2026-11-19T02:00:00.000Z")
+        sg.update(b, ch, [a, r], now)
+        self.assertFalse(sg.assess(r, b, ch, now, country=None)["dynamics"]["enlarged"], "000 to 010 is a correction")
+        b, ch = sg.new_baseline("2026-11-19"), {}
+        a = feat("C0001/26", q="QRTCA", text="SECURITY AREA", radius="10", lu="2026-11-19T01:00:00.000Z")
+        small = feat("C0002/26", q="QRTCA", typ="R", refers="C0001/26", text="SECURITY AREA", radius="11",
+                     lu="2026-11-19T02:00:00.000Z")
+        big = feat("C0003/26", q="QRTCA", typ="R", refers="C0002/26", text="SECURITY AREA", radius="14",
+                   lu="2026-11-19T03:00:00.000Z")
+        sg.update(b, ch, [a, small], now)
+        self.assertFalse(sg.assess(small, b, ch, now, country=None)["dynamics"]["enlarged"], "10 to 11 NM: too small")
+        sg.update(b, ch, [big], now)
+        s = sg.assess(big, b, ch, now, country=None)
+        self.assertTrue(s["dynamics"]["enlarged"])
+        self.assertEqual(s["tier"], "notable")
+
+    def test_old_enlarged_flag_not_read(self):
+        self.assertFalse(sg.dynamics({"en": True})["enlarged"])
 
     def test_caps(self):
         self.assertEqual(sg.tier("scheduled_and_routine", "rare", self.NONE, True, "RT")[0], "notable")
@@ -259,7 +290,7 @@ class Tier(unittest.TestCase):
         f = feat("A0001/26", q="QWHLW", text="BLASTING TO DEMOLISH THE BRIDGE")
         sg.update(b, ch, [f], DAY0 + timedelta(days=8))
         s = sg.assess(f, b, ch, DAY0 + timedelta(days=8), country=lambda _f: "Russia")
-        self.assertEqual((s["tier"], s["method"], s["rarity"]), ("notable", "tic-significance-0.1", "history_short"))
+        self.assertEqual((s["tier"], s["method"], s["rarity"]), ("notable", "tic-significance-0.2", "history_short"))
         self.assertEqual(s["basis"], "blasting notice, Russia (UUWV); history short (0 days)")
         self.assertEqual(sg.assess(feat("A0003/26", q="QWHLW", text="BLASTING ACT"), b, ch, DAY0)["tier"], "routine")
         self.assertIsNone(sg.assess(feat("A0002/26", q="QRDCA", text="SPACE DEBRIS"), b, ch, DAY0))
