@@ -49,6 +49,8 @@ PRESTO_HOLD_H = 72   # a SIDC fast warning has no window: it is listed this long
 STATEMENT_KINDS = ("watch", "warning")   # the statements of another authority that are notices
 NOTICE_KINDS = ("watch", "warning", "alert")
 LEVELS = {"MOD": "moderate", "SEV": "severe"}
+# The latitude bands of an ICAO advisory, as the advisory template names them (south and north edge, degrees).
+BANDS = {"HNH": (60, 90), "MNH": (30, 60), "EQN": (0, 30), "EQS": (-30, 0), "MSH": (-60, -30), "HSH": (-90, -60)}
 _T = "%Y-%m-%dT%H:%M:%SZ"
 _ADV = ("centre", "centre_name", "effect", "effect_name", "level", "level_name", "forecast_level", "observed",
         "status", "area", "area_icao", "area_box", "valid_from", "valid_to", "issued", "updated", "next_due", "nr",
@@ -226,6 +228,43 @@ def collect(old: dict | None, when: str | None = None, fetch=fetch_or_none):
         kept.update(mine)
     state["notices"] = dict(sorted(kept.items()))
     return state, errs, detail
+
+
+def _num(v, lo, hi) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi
+
+
+def area_rects(box, as_issued) -> list[list[float]]:
+    """The rectangles an advisory's area covers when the centre stated it as latitude bands: [[south, north, west,
+    east]], with east counted past 180 when the area crosses the antimeridian (west 150, east 210). The bands are
+    read from the centre's own area text (`as_issued`, for example "HNH HSH E150 - W150") and the longitudes from
+    the file's `area_box`; bands that touch are joined, and bands that do not (HNH and HSH) stay apart. No
+    longitudes stated means every longitude. Returns [] for any other kind of area (a polygon, the dayside or the
+    nightside), and when the two readings of the bands disagree: an area Cordon cannot state exactly is not drawn."""
+    if not isinstance(box, dict) or box.get("kind") != "bands":
+        return []
+    codes = [b for b in BANDS if re.search(rf"\b{b}\b", str(as_issued or ""))]
+    lat = box.get("lat")
+    if not codes or not isinstance(lat, list) or len(lat) != 2:
+        return []
+    if [min(BANDS[b][0] for b in codes), max(BANDS[b][1] for b in codes)] != lat:
+        return []
+    lon = box.get("lon")
+    if lon is None:
+        west, east = -180, 180
+    elif isinstance(lon, list) and len(lon) == 2 and all(_num(v, -180, 180) for v in lon):
+        west, east = lon
+        if east <= west:
+            east += 360
+    else:
+        return []
+    runs = []
+    for south, north in sorted(BANDS[b] for b in codes):
+        if runs and runs[-1][1] == south:
+            runs[-1][1] = north
+        else:
+            runs.append([south, north])
+    return [[south, north, west, east] for south, north in runs]
 
 
 def level_words(a: dict) -> str:

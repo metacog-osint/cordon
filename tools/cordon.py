@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cordon import collect, easa, events, feed, gnss, navarea, nms  # noqa: E402
+from cordon import collect, easa, events, feed, gnss, navarea, nms, swx  # noqa: E402
 from cordon.common import load, read_jsonl  # noqa: E402
 from tic_doctrine import contract, geo, registers  # noqa: E402
 from tic_doctrine import feeds as tic_feeds  # noqa: E402
@@ -127,7 +127,11 @@ def map_data(d: dict, fc: dict) -> dict:
         # The FAA's prohibitions and advisories as published in the feed (withheld there when stale).
         "swx": [{"id": f["properties"]["id"], "title": f["properties"]["title"], "link": f["properties"]["link"],
                  "issuer": f["properties"]["sources"][0]["publisher"],
-                 "until": f["properties"].get("valid_until"), **f["properties"]["measures"]}
+                 "until": f["properties"].get("valid_until"), **f["properties"]["measures"],
+                 # An advisory's latitude bands as rectangles for the map (cordon/swx.py); [] when not stated as bands.
+                 **({"area_rects": swx.area_rects(f["properties"]["measures"].get("area_box"),
+                                                  f["properties"]["measures"].get("area_as_issued"))}
+                    if f["properties"]["id"].startswith("cordon:swxadvisory:") else {})}
                 for f in fc["features"] if f["properties"]["id"].startswith(("cordon:swxadvisory:", "cordon:swxalert:", "cordon:swxnotice:"))],
         "faaprn": [{"id": f["properties"]["id"], "tier": f["properties"]["tier"], "title": f["properties"]["title"],
                     "link": f["properties"]["link"], "countries": f["properties"]["countries"],

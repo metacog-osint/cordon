@@ -189,7 +189,7 @@
     b.addEventListener("click", function () { map.fitBounds(r[1]); });
     return b; }));
   map.attributionControl.setPrefix(false);
-  map.attributionControl.addAttribution("Natural Earth · State Dept · EASA · NGA · FAA · UK FCDO (OGL v3.0) · Global Affairs Canada (OGL-Canada) · NZ MFAT (CC BY 4.0) · CDC");
+  map.attributionControl.addAttribution("Natural Earth · State Dept · EASA · NGA · FAA · UK FCDO (OGL v3.0) · Global Affairs Canada (OGL-Canada) · NZ MFAT (CC BY 4.0) · CDC · ICAO space weather centres");
   var layers = {};
 
   function levelColor(n) { return n ? css("--l" + n) : css("--land"); }
@@ -322,6 +322,25 @@
       }
     }).addTo(map);
 
+    // ICAO space weather advisories in force whose centre stated the area as latitude bands (map.json area_rects:
+    // south, north, west, east, with east past 180 when the area crosses the antimeridian). The tint takes no
+    // pointer events, so the notices under an area as wide as an ocean keep their own tooltips; the outline
+    // carries the advisory's.
+    layers.swx = L.layerGroup();
+    (d.swx || []).forEach(function (s) {
+      if (s.status !== "in force" || !s.area_rects || !s.area_rects.length) return;
+      var text = s.title.replace(/ \([^()]*\)$/, "") + "\nArea as the centre stated it: " + s.area_as_issued
+        + "\nThis is the area of the highest level the centre observed in this event. Its newest advisory may state another."
+        + (s.valid_from ? "\nFrom " + when(s.valid_from) : "");
+      s.area_rects.forEach(function (r) {
+        var box = [[r[0], r[2]], [r[1], r[3]]];
+        L.rectangle(box, { stroke: false, fillColor: css("--swx"), fillOpacity: 0.1, interactive: false }).addTo(layers.swx);
+        L.rectangle(box, { color: css("--swx"), weight: 2, dashArray: "8 3 2 3", fill: false })
+          .bindTooltip(tip(text), { sticky: true }).addTo(layers.swx);
+      });
+    });
+    layers.swx.addTo(map);
+
     document.querySelectorAll(".layers input").forEach(function (box) {
       box.addEventListener("change", function () {
         var l = layers[box.getAttribute("data-layer")];
@@ -347,7 +366,8 @@
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--faa") }), "FAA airport program"]),
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--faa-key") }), "unusual number of ground stops"]),
       h("span", null, [h("span", { "class": "dt", style: "background:" + css("--tfr") }), "FAA flight restriction"]),
-      h("span", null, [h("span", { "class": "dt", style: "background:" + css("--tfr-key") }), "new restriction of some impact"]));
+      h("span", null, [h("span", { "class": "dt", style: "background:" + css("--tfr-key") }), "new restriction of some impact"]),
+      h("span", null, [h("span", { "class": "sw swx" }), "space weather advisory area"]));
   }
 
   // Header row (tic-shell): counts from this build. A source that is not fresh is withheld from the map, so its tile
