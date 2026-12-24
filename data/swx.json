@@ -99,6 +99,19 @@
    "valid_to": null,
    "first_read": "2026-12-24T09:10:37Z"
   },
+  "ALTK05-2068": {
+   "id": "ALTK05-2068",
+   "kind": "alert",
+   "code": "ALTK05",
+   "issued": "2026-12-24T15:11:04Z",
+   "headline": "ALERT: Geomagnetic K-index of 5",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-24T14:59:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-24T15:40:45Z"
+  },
   "ALTK06-730": {
    "id": "ALTK06-730",
    "kind": "alert",
