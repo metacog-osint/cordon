@@ -54,6 +54,32 @@
    "valid_to": "2026-12-24T03:00:00Z",
    "first_read": "2026-12-23T18:40:51Z"
   },
+  "WARK04-5471": {
+   "id": "WARK04-5471",
+   "kind": "extended warning",
+   "code": "WARK04",
+   "issued": "2026-12-24T01:31:36Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 4 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-23T13:32:00Z",
+   "valid_to": "2026-12-24T15:00:00Z",
+   "first_read": "2026-12-24T04:40:40Z"
+  },
+  "WARK04-5472": {
+   "id": "WARK04-5472",
+   "kind": "extended warning",
+   "code": "WARK04",
+   "issued": "2026-12-24T03:53:56Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 4 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-23T13:32:00Z",
+   "valid_to": "2026-12-24T21:00:00Z",
+   "first_read": "2026-12-24T04:40:40Z"
+  },
   "WARK05-2278": {
    "id": "WARK05-2278",
    "kind": "warning",
@@ -66,6 +92,32 @@
    "valid_from": "2026-12-23T17:13:00Z",
    "valid_to": "2026-12-24T03:00:00Z",
    "first_read": "2026-12-23T18:10:58Z"
+  },
+  "WARK05-2279": {
+   "id": "WARK05-2279",
+   "kind": "extended warning",
+   "code": "WARK05",
+   "issued": "2026-12-24T03:29:43Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 5 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-23T17:13:00Z",
+   "valid_to": "2026-12-24T09:00:00Z",
+   "first_read": "2026-12-24T04:40:40Z"
+  },
+  "WARK05-2280": {
+   "id": "WARK05-2280",
+   "kind": "extended warning",
+   "code": "WARK05",
+   "issued": "2026-12-24T03:54:30Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 5 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-23T17:13:00Z",
+   "valid_to": "2026-12-24T23:59:00Z",
+   "first_read": "2026-12-24T04:40:40Z"
   },
   "WATA20-1146": {
    "id": "WATA20-1146",
