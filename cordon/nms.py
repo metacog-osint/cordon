@@ -25,7 +25,7 @@ cancelling (NOTAMC) notice removes the one it names; a
 notice ended over ENDED_KEEP_DAYS ago is dropped. Lost cache: the store is rebuilt from Cordon's own published subset files,
 then a delta from the time those files were pulled to (the ranked NOTAMs come back with the next bulk).
 
-Significance (method tic-significance-0.1, cordon/significance.py): each pull's features update the baseline
+Significance (method tic-significance-0.2, cordon/significance.py): each pull's features update the baseline
 (data/nms_significance.json, committed, never pruned: daily counts of new NOTAMs per FIR, Q-code subject and
 cause group, and size histograms; built by the lane from the archive's release day files when missing)
 and the chains (one entry per ranked NOTAM held, for dedupe and dynamics: working state, in the Actions cache beside
@@ -55,7 +55,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import common, gnss as gnss_lane, nmsarchive, significance
+from . import common, gnss as gnss_lane, nmsarchive, notamlaunch, significance
 from .common import DATA, ROOT, describe, load, save
 
 HOSTS = {"staging": "https://api-staging.cgifederal-aim.com", "prod": "https://api-nms.aim.faa.gov"}
@@ -414,6 +414,7 @@ def write_out(store: dict, state: dict, now: datetime) -> dict:
              "lane_note": state.get("note") or state.get("error"), "mode": state.get("mode"),
              "bulk_at": state.get("bulk_at"), "pulled_to": state.get("pulled_to"), "generated_at": iso(now),
              "held": len(store), "subsets": subsets, "gnss_notams": gnss_lane.PUBLISHED + "index.json", "significance": write_significant(store, state, now),
+             "launch": write_launch(store, state, now),
              "archive": {**nmsarchive.about(), **{
                  k: (state.get("archive") or {}).get(k) for k in ("status", "archived_to", "pending")}},
              "about": "The active set at the last pull. Read these files, never the FAA: Cordon holds the suite's "
@@ -620,7 +621,7 @@ def write_significant(store: dict, state: dict, now: datetime) -> dict:
     """significant.json into cache/nms/out/: the active international NOTAMs ranked notable or significant. Returns
     its index entry."""
     entry = {"name": "significant", "file": SIG_FILE, "url": PUBLISHED + SIG_FILE, "method": significance.METHOD,
-             "rule": "International NOTAMs ranked by tic-significance-0.1 (cause, rarity, dynamics; no coincidence or "
+             "rule": "International NOTAMs ranked by tic-significance-0.2 (cause, rarity, dynamics; no coincidence or "
                      "consequence yet): notable and significant only, active or still to come."}
     try:
         b, chains = load_significance()
@@ -636,6 +637,25 @@ def write_significant(store: dict, state: dict, now: datetime) -> dict:
                           ensure_ascii=False, separators=(",", ":")) + "\n"
         (OUT / SIG_FILE).write_text(body, encoding="utf-8", newline="\n")
         return {**entry, "n": len(feats), "bytes": len(body.encode("utf-8")), "tiers": tiers, "status": "ok"}
+    except Exception as e:  # noqa: BLE001 - never fails the lane; the index says why
+        return {**entry, "status": "failing", "error": describe(e)}
+
+
+def write_launch(store: dict, state: dict, now: datetime) -> dict:
+    """launch.json into cache/nms/out/: the space-operations NOTAMs, read for Launch (cordon/notamlaunch.py). Not a
+    subset (the subsets are NMS's features as NMS gives them; this one carries Cordon's reading). Returns its index
+    entry."""
+    entry = {"name": "launch", "file": notamlaunch.FILE, "url": PUBLISHED + notamlaunch.FILE,
+             "method": notamlaunch.METHOD, "rule": " ".join((notamlaunch.selected.__doc__ or "").split())}
+    try:
+        feats = notamlaunch.collection(store, now)
+        body = json.dumps({"type": "FeatureCollection", "dataset": "launch", "method": notamlaunch.METHOD,
+                           "source_note": SOURCE_NOTE, "terms": TERMS, "pulled_to": state.get("pulled_to"),
+                           "generated_at": iso(now), "rule": entry["rule"], "about": notamlaunch.ABOUT,
+                           "features": feats},
+                          ensure_ascii=False, separators=(",", ":")) + "\n"
+        (OUT / notamlaunch.FILE).write_text(body, encoding="utf-8", newline="\n")
+        return {**entry, "n": len(feats), "bytes": len(body.encode("utf-8")), "status": "ok"}
     except Exception as e:  # noqa: BLE001 - never fails the lane; the index says why
         return {**entry, "status": "failing", "error": describe(e)}
 
@@ -693,6 +713,7 @@ def collect(now: datetime | None = None, env: dict | None = None, opener=None, f
         index = write_out(store, state, now)
         state["subsets"] = {s["name"]: s["n"] for s in index["subsets"]}
         state["significance"]["tiers"] = index["significance"].get("tiers")
+        state["launch"] = index["launch"].get("n")
     state["gnss"] = run_gnss(store, state, now, _bytes_getter(fetch))
     save(STATE, state)
     return state, client.requests > 0

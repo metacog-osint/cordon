@@ -2,7 +2,8 @@
 
 Cordon collects official warnings that tell people to stay away: US travel advisories and embassy departure status,
 the UK's, Canada's and New Zealand's travel advice, CDC's travel health notices, EASA conflict-zone bulletins and the FAA's flight prohibitions and advisories for foreign airspace for aircraft, NGA's navigational warnings for ships, and
-the FAA's ground stops, ground delay programs, airport closures and temporary flight restrictions. It states them in the terms of
+the FAA's ground stops, ground delay programs, airport closures and temporary flight restrictions, and international NOTAMs it
+ranks notable or significant. It states them in the terms of
 The Intelligence Company's doctrine kit (`doctrine/kit/`).
 
 ## What it collects (hourly, GitHub Actions)
@@ -350,7 +351,7 @@ with other lines at the same place, and gives a baseline for rarity; it is not a
   release, ordnance or disaster cause that is rare in the state; notable for a hazard-to-people cause or a rare one.
   On the 188 temporary rules published 11 Nov 2025 to 16 Dec 2026, 13 read notable and none significant.
 
-## Significance of international NOTAMs (`tic-significance-0.1`, draft)
+## Significance of international NOTAMs (`tic-significance-0.2`, draft, 24 Dec 2026)
 Cordon ranks the international NOTAMs it reads through the FAA's NMS-API by the event behind them, not their shape,
 following tic-doctrine's `docs/significance.md` (cause, rarity and dynamics, tier). Only what Cordon alone knows is
 used: coincidence with other sources and consequence (people and sites inside) come later from COP, so nothing here
@@ -369,6 +370,15 @@ is ranked on them. Code: `cordon/significance.py`.
   evacuation ("MEDICAL EMERG EVACUATION", MEDEVAC, CASEVAC) is not an evacuation from a hazard. Fireworks are
   scheduled and routine, under WD and WH too. Launch's launch words make a NOTAM space operations, except a bare
   missile, rocket or stage (military firing, model rockets) and the "space" inside "airspace".
+- **Exemptions** (from 0.2): a clause naming flights the NOTAM does not stop sets no cause. Before the cause words are
+  read, Cordon sets aside each clause from an exemption phrase (EXCEPT, EXC, EXCLUDING, EXEMPT, DOES NOT APPLY TO, NOT
+  APPLICABLE, NOT AFFECTED, NOT RESTRICTED, OTHER THAN) to the end of its sentence, and for NOT AFFECTED, EXEMPT and
+  NOT RESTRICTED also back to the start of its line or the last comma, colon or full stop. So "FLW FLT NOT AFFECTED:
+  VIP SPECIAL FLT ..." is not a VIP closure and "EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR ... FLT" is not a disaster
+  response; words before the phrase still count. In the archive to 15 Dec 2026, 23 of 25 disaster-response causes
+  under 0.1 came from such lists.
+- **Airspace reservations** (RA, from 0.2) are military unless their words give a search and rescue or another
+  disaster response (a search for a missing person) or weather-modification flights (scheduled and routine).
 - **Rarity:** counted against Cordon's own record of new NOTAMs per flight information region (FIR; the location when
   there is none), Q-code subject and cause group per day, `data/nms_significance.json`, which starts with the archive
   (19 Nov 2026; the lane builds it from the archive's day files itself when it is missing, a few minutes a run, and
@@ -384,14 +394,70 @@ is ranked on them. Code: `cordon/significance.py`.
   subsets, so it does not read empty until that bulk.
 - **Dynamics,** along a chain of replacing NOTAMs: `date_slips` (the start moved later before the earlier start was
   reached: a postponement, not a standing area re-activated day by day), `extended` (end moved later), `enlarged`
-  (the Q-line radius grew or the ceiling rose), `cancelled_early`.
+  (from 0.2: the Q-line circle's area at least 1.5 times the one it replaces, the radius about a fifth larger, and
+  never from a radius given as 000, which is a correction; or the ceiling at least 20 flight levels higher),
+  `cancelled_early`. Chains flagged enlarged under 0.1 are not carried over.
 - **Large for the region:** the Q-line circle's area above the 95th percentile of that FIR and subject, once the FIR
   has 90 days of history and 30 are held.
-- **Tier:** `significant` only for a hazard-to-people or disaster-response cause that is rare; `notable` for a rare
-  one, a hazard-to-people cause, two or more date slips, an enlarged chain, or an RT, RP or RD area large for its
-  region; scheduled and unknown causes never above notable; the rest `routine`. Each item says why, in `basis`.
+- **Tier:** `significant` only for a rare hazard-to-people cause, or a rare disaster response whose Q-line radius
+  is at least 5 NM (a small fire block is notable, not significant); `notable` for a rare one, a hazard-to-people
+  cause, two or more date slips, or, when the cause is known and not scheduled, an enlarged chain (never an
+  unmanned-aircraft WU notice) or an RT, RP or RD area large for its region; scheduled and unknown causes never above
+  notable; the rest `routine`. Each item says why, in `basis`.
+- **Out of scope:** volcano notices (QWW), conflict-zone cautions (QAF) and overflight bans (QRO) are not ranked
+  subjects, so they are never in `significant.json` or the feed. Cordon's FAA prohibitions lane and EASA's
+  conflict-zone bulletins cover part of what QAF and QRO notices say.
 - **Published** as `/data/notams/significant.json` (notable and significant, active or still to come), listed in
-  `index.json` under `significance`. No feed items yet.
+  `index.json` under `significance`, and as feed items from method `cordon-feed-1.3` (below).
+
+## NOTAM feed items and launch areas (method `cordon-feed-1.3`, 26 Nov 2026)
+Each international NOTAM ranked notable or significant is a feed item (`cordon:notam:<FIR>:<number>`), built from
+the lane's `significant.json` in the same run (`feed.notam_items`). Cordon reads each NOTAM's own words
+(`cordon/notamtext.py`) and adds no cause: the cause and its basis are the ranking's, from the Q-code and the text.
+
+- **Text and title:** the E) item as the issuing state wrote it, in `measures.text`; the title is the number, the
+  location and FIR, the Q-code subject and the start of that text.
+- **Subject:** `cordon:notam:<FIR>:<first number>`, the first NOTAM of its chain of replacements (`chain_first`), so a
+  NOTAMR keeps the subject of the NOTAM it replaced. A NOTAM ranked before the chains recorded their first number (26
+  Nov 2026) falls back to the number it names, then to its own.
+- **Tier:** `anomaly` only for a NOTAM ranked `significant` and issued (new, or replacing another) within 72 hours,
+  against Cordon's own record of new NOTAMs of its subject and cause group in the FIR (`baseline_ref`
+  `cordon-notam-history`); a notable NOTAM, or an older significant one, is `routine`. Significance is a ranking,
+  not a change, so a notable NOTAM is never an anomaly. Until the record holds 90 days (from 19 Nov 2026), rarity is
+  `history_short`, nothing is significant and every NOTAM item is routine. There is no `response_stage`: a NOTAM
+  has no ladder in the kit's grading register.
+- **Last change:** `new` at the issue time for a NOTAMN issued within 72 hours, `changed` for a NOTAMR. **Event
+  time:** B) to C); C) marked EST says so in `measures.estimated`. **Signal:** the count of earlier NOTAMs of the
+  same subject and cause group in the FIR (or ICAO prefix) over the rarity window, once rarity has its 90 days; none
+  before. **Place basis** `location`; countries are those the footprint overlaps. **Source** `faa-nms`, graded A2
+  like every source, independence group `faa`: the relay, since one origin per NOTAM is read (the issuing state is its
+  author; whether that should be its own group is open).
+- **Footprint** (`notamtext.geometry`), first that applies: the shape the E) text draws (polygons from runs of three
+  or more positions; circles from "RADIUS n CENTRE <position>", "RADIUS n AND CENTERED AT (<position>)", "n NM
+  RADIUS OF <position>", "CENTRE <position> RADIUS n", "CENTERED ON <position> WITH n RADIUS" and "PSN <position>
+  RADIUS n"; an excluded circle, a line, a route, an arc or the circle an arc is drawn on is not drawn), `area`; for a
+  US NOTAM only, NMS's own polygon when it is not a circle of the Q-line radius and sits where the Q line puts the
+  NOTAM, `area` (an international NOTAM's NMS polygon is almost always a circle of the Q-line radius, often centred
+  elsewhere: of the 3,271 active on 15 Dec 2026 that could be tested, 3,268 were); the Q-line circle, `approximate` (an envelope; the
+  map draws it dashed); the Q-line centre or NMS's point, `approximate`. `measures.geometry_basis` says which.
+- **Windows:** the D) schedule read into UTC windows within B) and C) (`measures.windows`, those still to come, at
+  most 60, with `windows_total`; `window_mode` single, schedule, daily, or `span` when D) was not read in full:
+  sunrise and sunset, or a reading that would fall outside B) to C)). On 26 Nov 2026, 5,386 of 6,131 D) items were
+  read in full.
+- **Health:** the `faa-nms` lane carries `items`, the ranking's `tiers`, `launch_areas` (the count in
+  `launch.json`) and `data_as_of` (the lane's `pulled_to`). A stale lane's items are withheld (`withheld`).
+
+**Launch areas** (`cordon/notamlaunch.py`, method `cordon-notam-launch-1.0`): space operations stay Launch's and are
+never feed items. Cordon publishes them as `/data/notams/launch.json`, listed in `index.json` under `launch` (not
+among the subsets, which are NMS's features as given): every NOTAM of the launch-areas subset that Cordon's
+space-operations rule names (rocket launch, stage and debris fall, reentry; not "airspace", not a model rocket), not a
+cancellation, with a Q-code subject R, W or X or no Q line, in force, still to come or ended within a day. Each is the
+trimmed NMS feature with Cordon's footprint as its geometry and `properties.launch`: id, number, FIR, location, type,
+the number it replaces, issue and update times, Q-code and flight levels, F) and G), `hazard` (reentry, debris fall,
+stage fall or launch, the first the text names) and the launch words it uses, B), C), EST, D), `windows` and
+`window_mode`, `geometry_basis`, `precision_class` and the E) text. A separate file, not feed items, because Launch
+matches NOTAMs to launches by NMS id and needs every space-operations NOTAM, ranked or not, at the moment it is read;
+the feed holds Cordon's own items only. Cordon does not match them to launches.
 
 ## Official space weather notices
 
