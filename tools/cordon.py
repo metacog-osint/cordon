@@ -1,6 +1,8 @@
 """Cordon command line. Standard library only.
 
     python tools/cordon.py collect          fetch every source; update data/ (a failing source keeps its last data)
+    python tools/cordon.py collect --skip nms   every source but the FAA NMS-API lane
+    python tools/cordon.py collect --only nms   the FAA NMS-API lane alone (it uploads the archive with GITHUB_TOKEN)
     python tools/cordon.py build            write site/ (the map page, feed.geojson, map.json) from data/
     python tools/cordon.py check            lint the feed with the doctrine kit; check the registers
     python tools/cordon.py feeds            write site/feeds/ (Atom and JSON Feed) from site/data/feed.geojson
@@ -252,7 +254,12 @@ def significance_backfill(directory: Path):
 def main(argv=None) -> int:
     cmd = (argv or sys.argv[1:] or ["help"])[0]
     if cmd == "collect":
-        for k, v in collect.run().items():
+        rest = (argv or sys.argv[1:])[1:]
+        part = {("--skip", "nms"): "base", ("--only", "nms"): "nms", (): "all"}.get(tuple(rest))
+        if part is None:
+            print("usage: cordon.py collect [--skip nms | --only nms]", file=sys.stderr)
+            return 2
+        for k, v in collect.run(part=part).items():
             print(f"{k}: {v}")
         return 0
     if cmd == "build":

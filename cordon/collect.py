@@ -13,9 +13,19 @@ def recent_cut(when: str, hours: int) -> str:
     return (datetime.strptime(when, "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def run(when: str | None = None) -> dict:
+PARTS = ("all", "base", "nms")
+
+
+def run(when: str | None = None, part: str = "all") -> dict:
+    """One collection run. part "base" runs every lane but the FAA NMS-API one, "nms" runs only that lane, "all"
+    both. The workflow runs the two apart so that only the NMS lane, which uploads the archive's day assets, has the
+    workflow's token in its environment; health.json is read and written per source, so the two runs add up."""
+    if part not in PARTS:
+        raise ValueError(f"part must be one of {PARTS}, not {part!r}")
     when = when or now_utc()
     summary = {}
+    if part == "nms":
+        return _nms(summary, when)
 
     advisories, changes, err = state.collect(load("advisories.json", {}).get("advisories"), when)
     if err:
@@ -240,7 +250,10 @@ def run(when: str | None = None) -> dict:
         append_jsonl("changes.jsonl", [{**c, "lane": "faaprn"} for c in prn_changes])
         health("faa-prohibitions-notices", True, faaprn.summary(sections), when)
     summary["faaprn"] = err or f"{len(sections)} sections, {len(prn_changes)} changes"
+    return summary if part == "base" else _nms(summary, when)
 
+
+def _nms(summary: dict, when: str) -> dict:
     # FAA NMS-API: the suite's one NOTAM reader (cordon/nms.py). No feed items of its own yet: it publishes subset
     # files for other programs. Health is written only when a request was made, so "waiting" (no keys) and the
     # bulk-window wait leave the feed's health block untouched.

@@ -11,6 +11,10 @@ name: update
 # (the Actions cache, the unpushed-data artifact); the archive keeps every version. Nothing here reads the archive
 # back: a lost cache is still rebuilt from the public release and the published files.
 #
+# Tokens: the checkout keeps no credentials in .git/config, and the steps that read third-party text (Collect, Build
+# site, History, Feeds) have no token in their environment. The workflow's own token is given only to the steps that
+# need it: the NMS lane (its archive's release uploads), the two pushes, the review issues and the release download.
+#
 # GitHub delays and drops scheduled runs under load: from 1 to 4 Nov 2026 a single hourly trigger ran about once every
 # six hours. So the schedule fires four times an hour and the gate job skips the run when the site was deployed less
 # than 45 minutes ago (a skipped run deploys nothing, so it can't hold the next one back).
@@ -60,7 +64,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: main, persist-credentials: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       # FAA NMS-API store (cordon/nms.py): the NOTAMs the subsets keep, in the private Actions cache, never committed.
@@ -75,16 +79,21 @@ jobs:
             cache/nms/archive
           key: nms-store-${{ github.run_id }}
           restore-keys: nms-store-
+      # Every lane but NMS, with no token and no secret in the environment.
       - name: Collect
         id: collect
+        run: python tools/cordon.py collect --skip nms
+      - name: Collect the FAA NMS-API lane
+        id: collect_nms
         env:
           # FAA NMS-API keys (production), set by hand; without them the nms lane waits and makes no request.
           NMS_CLIENT_ID: ${{ secrets.NMS_CLIENT_ID }}
           NMS_CLIENT_SECRET: ${{ secrets.NMS_CLIENT_SECRET }}
           NMS_ENV: ${{ vars.NMS_ENV || 'prod' }}
           # the workflow's own token (contents: write): uploads the NMS archive's day assets to this repo's releases
+          # and reads them back (cordon/nmsarchive.py, the significance backfill in cordon/nms.py)
           GITHUB_TOKEN: ${{ github.token }}
-        run: python tools/cordon.py collect
+        run: python tools/cordon.py collect --only nms
       - name: Save the NMS store
         if: always() && (hashFiles('cache/nms/store.json.gz') != '' || hashFiles('cache/nms/archive/meta.json') != '')
         uses: actions/cache/save@v4
@@ -95,7 +104,10 @@ jobs:
           key: nms-store-${{ github.run_id }}
       - name: Commit data when its content changed
         id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if [ -n "$(git status --porcelain -- data ':!data/health.json' ':!data/nms_state.json')" ]; then
             git config user.name "cordon-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -106,9 +118,9 @@ jobs:
             # step, and fail the run at the end, so nothing this run collected is discarded unseen.
             pushed=no
             for i in 1 2 3; do
-              if git push -q origin HEAD:main; then pushed=yes; break; fi
+              if git push -q "$remote" HEAD:main; then pushed=yes; break; fi
               echo "::warning::data push attempt $i failed"
-              sleep $((i * 15)); git pull -q --rebase origin main || true
+              sleep $((i * 15)); git pull -q --rebase "$remote" main || true
             done
             if [ "$pushed" != yes ]; then
               echo "::error::data not committed this run (all pushes failed); data/ is uploaded as an artifact"
@@ -117,11 +129,13 @@ jobs:
           else
             echo "no content change"
           fi
+      # The review files are written from the changes log with no token; only gh has it.
+      - name: Write the review files for new embassy-status changes
+        run: python tools/cordon.py reviews reviews
       - name: Open a review issue for each new embassy-status change
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python tools/cordon.py reviews reviews
           [ -n "$(ls reviews)" ] || exit 0
           gh label create cordon-review --color 5B3FA8 --description "Embassy status read from advisory text: check it" 2>/dev/null || true
           gh issue list --state all --label cordon-review --limit 500 --json title --jq '.[].title' > existing.txt
@@ -152,10 +166,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history
           git commit -q -m "history: $(date -u +%Y-%m-%dT%H:%MZ)"
+          echo "commit=yes" >> "$GITHUB_OUTPUT"
+      # The history commit is pushed in a step of its own, the only one here with the token.
+      - name: Push history
+        id: history_push
+        if: steps.history.outputs.commit == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for i in 1 2 3; do
-            git push -q origin HEAD:main && exit 0
+            git push -q "$remote" HEAD:main && exit 0
             echo "::warning::history push attempt $i failed"
-            sleep $((i * 15)); git pull -q --rebase origin main || true
+            sleep $((i * 15)); git pull -q --rebase "$remote" main || true
           done
           echo "::error::history not committed this run (all pushes failed); data/ is uploaded as an artifact"
           echo "unpushed=yes" >> "$GITHUB_OUTPUT"
@@ -169,7 +192,7 @@ jobs:
       - name: Lint the feed
         run: python doctrine/kit/tic.py lint site/data/feed.geojson --doctrine doctrine
       - name: Keep this run's data and history when a push failed
-        if: steps.commit.outputs.unpushed == 'yes' || steps.history.outputs.unpushed == 'yes'
+        if: steps.commit.outputs.unpushed == 'yes' || steps.history_push.outputs.unpushed == 'yes'
         uses: actions/upload-artifact@v4
         with:
           name: unpushed-data-${{ github.run_id }}
@@ -245,6 +268,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.TIC_ARCHIVE_TOKEN }}
           COLLECTED: ${{ steps.collect.outcome }}
+          COLLECTED_NMS: ${{ steps.collect_nms.outcome }}
           HISTORY: ${{ steps.history.outcome }}
           HISTORY_FAILED: ${{ steps.history.outputs.failed }}
           DEPLOYED: ${{ steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success' }}
@@ -264,7 +288,7 @@ jobs:
           else
             echo "nms: no closed NMS archive day in the cache this run, so none was archived"
           fi
-          if [ "$COLLECTED" = "success" ]; then
+          if [ "$COLLECTED" = "success" ] && [ "$COLLECTED_NMS" = "success" ]; then
             python tools/tic_archive.py put --program cordon --lane data --src data --exclude 'history/*' || failed=1
           else
             echo "data: collect did not finish this run, so data/ was not archived"
@@ -291,7 +315,7 @@ jobs:
       # After the deploy (audit C2): a failed history step or an unpushed commit fails the run, so it is seen, while
       # the site was still deployed and the data kept as the unpushed-data artifact.
       - name: Fail the run when history or a push failed
-        if: always() && (steps.history.outputs.failed == 'yes' || steps.history.outputs.unpushed == 'yes' || steps.commit.outputs.unpushed == 'yes')
+        if: always() && (steps.history.outputs.failed == 'yes' || steps.history_push.outputs.unpushed == 'yes' || steps.commit.outputs.unpushed == 'yes')
         run: |
-          echo "::error::history failed: ${{ steps.history.outputs.failed == 'yes' }}; data push failed: ${{ steps.commit.outputs.unpushed == 'yes' }}; history push failed: ${{ steps.history.outputs.unpushed == 'yes' }}. The site was still deployed; see the unpushed-data artifact."
+          echo "::error::history failed: ${{ steps.history.outputs.failed == 'yes' }}; data push failed: ${{ steps.commit.outputs.unpushed == 'yes' }}; history push failed: ${{ steps.history_push.outputs.unpushed == 'yes' }}. The site was still deployed; see the unpushed-data artifact."
           exit 1
