@@ -49,7 +49,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-RULE = "gnss-1.0"
+RULE = "gnss-1.1"
 RUNS_KEEP_DAYS = 16     # the run log only; NOTAMs and day files are kept for good
 REVISE_HOURS = 48
 HOLD_HOURS = 24         # a day's first file waits for data past the day's end (pulled_to) up to this long
@@ -87,6 +87,14 @@ SELECTION = ("No launch filters. Kept, first that applies (matched_by): q-code, 
              "unusable, inaccurate, anomaly, suspended), after phrases such as 'aircraft equipped with ... GPS', "
              "procedure names like 'RNAV (GPS) RWY 18' and 'in case of GNSS failure' are taken out; refers, a "
              "cancellation or replacement of a NOTAM kept here.")
+KIND_RULE = ("gnss-1.1 adds two fields to every kept NOTAM, worked out from its own text and Q line (nothing is dropped "
+             "or re-selected). kind: gbas-procedure when the Q-code is QGWAU or the E) text names GBAS, GLS or a "
+             "procedure 'not provided', and says nothing of interference, jamming, spoofing or unreliable signals; "
+             "interference when the Q-code is QGWXX or the E) text says interference, jamming, spoofing, unreliable, "
+             "signals missing, malfunctioning, or 'interruption' of GNSS operation; other for the rest, a bare "
+             "cancel included (a cancel or replace that carries text is read like any other). extent: from the Q "
+             "line's radius, fir-wide when it is 999, aerodrome when it is smaller (a place or an area with a stated "
+             "radius); null when the NOTAM has no Q line.")
 WINDOW_RULE = ("A NOTAM is in a day's file when its window (effectiveStart to effectiveEnd, PERM open-ended, cut "
                "at the cancel or replacement that ended it) overlaps the UTC day and it was in the FAA's active "
                "set then; cancels and replaces issued that day are listed too.")
@@ -144,6 +152,37 @@ def select(f: dict) -> dict | None:
     if w:
         return {"matched_by": "text", "q_code": q, "words": w}
     return None
+
+
+GBAS = re.compile(r"\bGBAS\b|\bGLS\b|PROC(?:EDURES?)?\s+NOT\s+PROVIDED|NOT\s+PROVIDED")
+INTERF = re.compile(r"INTERFERENCE|JAMM(?:ING|ED|ER)|SPOOF(?:ING|ED)?|UNRELIAB\w*|SIGNALS?\s+MISSING|MALFUNCTION\w*|"
+                    r"INTERRUPTION")
+QFULL = re.compile(r"Q\)\s*[A-Z]{4}/(Q[A-Z]{4})/[^/]*/[^/]*/[^/]*/\d{3}/\d{3}/\d{4}[NS]\d{5}[EW](\d{3})")
+
+
+def kind_of(n: dict) -> str:
+    """gbas-procedure | interference | other, for a store record or a published notice (see KIND_RULE)."""
+    icao = n.get("icao_text") or ""
+    e = (icao or (n.get("notam") or {}).get("text") or "").upper()
+    e = e.split("E)", 1)[-1] if "E)" in e else e
+    q = (n.get("q_code") or "").upper()
+    if not q:
+        m = QLINE.search(icao)
+        q = m.group(1) if m else ""
+    hit = INTERF.search(e)
+    if (q == "QGWAU" or GBAS.search(e)) and not hit:
+        return "gbas-procedure"
+    if q == "QGWXX" or hit:
+        return "interference"
+    return "other"
+
+
+def extent_of(n: dict) -> str | None:
+    """fir-wide when the Q line's radius is 999, aerodrome when smaller, None without a Q line."""
+    m = QFULL.search(n.get("icao_text") or "")
+    if not m:
+        return None
+    return "fir-wide" if int(m.group(2)) >= 999 else "aerodrome"
 
 
 def key(n: dict) -> str:
@@ -297,6 +336,7 @@ def on_day(v: dict, d0: datetime) -> bool:
 def _public(v: dict, at: datetime | None = None) -> dict:
     out = {k: v.get(k) for k in ("matched_by", "q_code", "words", "refers_to", "notam", "icao_text", "geometry",
                                  "first_seen", "last_seen", "gone_at", "cancelled_by", "replaced_by", "ended_at")}
+    out["kind"], out["extent"] = kind_of(v), extent_of(v)
     if at is not None:
         out["in_force"] = in_force(v, at)
     return out
@@ -320,7 +360,7 @@ def header(s: dict, lane: dict, source_note: str) -> dict:
     return {"program": "cordon", "dataset": "gnss-notams", "rule": RULE, "source": "FAA NMS-API",
             "source_note": source_note, "env": s.get("env"), "lane_status": lane.get("status"),
             "lane_note": lane.get("note") or lane.get("error"), "bulk_at": s.get("bulk_at"),
-            "pulled_to": s.get("pulled_to"), "selection": SELECTION,
+            "pulled_to": s.get("pulled_to"), "selection": SELECTION, "kind_rule": KIND_RULE,
             "email_note": f"Email addresses in the text are replaced by '{EMAIL_NOTE}'."}
 
 
@@ -336,6 +376,13 @@ def day_doc(s: dict, day: datetime, lane: dict, source_note: str, now: datetime)
     return {**header(s, lane, source_note), "day": d0.strftime("%Y-%m-%d"), "window_rule": WINDOW_RULE,
             "runs_that_day": by, "written_at": iso(now), "revised_at": None, "n": len(pub), **_counts(pub),
             "notices": pub}
+
+
+def _upgrade(doc: dict) -> dict:
+    """A day file written under an older rule, with kind and extent added to each NOTAM and the rule text updated.
+    written_at and revised_at stay as they were: the NOTAMs, windows and counts are unchanged."""
+    notices = [{**n, "kind": kind_of(n), "extent": extent_of(n)} for n in doc["notices"]]
+    return {**doc, "rule": RULE, "kind_rule": KIND_RULE, "notices": notices, **_counts(notices)}
 
 
 def _same(a: dict, b: dict) -> bool:
@@ -494,6 +541,9 @@ def publish(gdir: Path, now: datetime, lane: dict, source_note: str, getter=None
     days = []
     for p in sorted(days_dir.glob("*.json"), reverse=True) if days_dir.exists() else []:
         doc = _read(p) or {}
+        if doc.get("notices") and doc.get("rule") != RULE:     # a day file written under an older rule: add kind and extent
+            doc = _upgrade(doc)
+            _write(p, doc)
         days.append({"day": p.stem, "n": doc.get("n"), "written_at": doc.get("written_at"),
                      "revised_at": doc.get("revised_at"), "runs_that_day": doc.get("runs_that_day"),
                      "url": PUBLISHED + p.stem + ".json"})
