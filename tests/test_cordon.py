@@ -2157,5 +2157,35 @@ class NewZealandDayTests(unittest.TestCase):
         self.assertEqual(got[0]["properties"]["data_as_of"], "2026-12-22T00:00:00Z")
 
 
+class CollectParts(unittest.TestCase):
+    """The workflow runs the NMS lane apart from the others, so only it holds the token."""
+
+    def test_nms_alone_reads_no_other_source(self):
+        from cordon import collect, nms
+        with unittest.mock.patch.object(state, "collect", side_effect=AssertionError("state read")), \
+                unittest.mock.patch.object(nms, "collect", return_value=({"status": "waiting", "note": "no keys"}, False)):
+            out = collect.run(when="2026-12-24T00:00:00Z", part="nms")
+        self.assertEqual(list(out), ["nms"])
+
+    def test_base_skips_nms_and_bad_part_refused(self):
+        from cordon import collect, nms
+        with unittest.mock.patch.object(state, "collect", side_effect=RuntimeError("stop after the first lane")), \
+                unittest.mock.patch.object(nms, "collect", side_effect=AssertionError("nms read")):
+            with self.assertRaises(RuntimeError):
+                collect.run(when="2026-12-24T00:00:00Z", part="base")
+        with self.assertRaises(ValueError):
+            collect.run(part="other")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cordon_cli", ROOT / "tools" / "cordon.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        with unittest.mock.patch.object(collect, "run", return_value={"nms": "ok"}) as run:
+            self.assertEqual(cli.main(["collect", "--only", "nms"]), 0)
+            self.assertEqual(cli.main(["collect", "--skip", "nms"]), 0)
+            self.assertEqual(cli.main(["collect"]), 0)
+            self.assertEqual(cli.main(["collect", "--only", "state"]), 2)
+        self.assertEqual([c.kwargs["part"] for c in run.call_args_list], ["nms", "base", "all"])
+
+
 if __name__ == "__main__":
     unittest.main()

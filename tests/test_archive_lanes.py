@@ -241,14 +241,28 @@ class TestWorkflowLanes(unittest.TestCase):
         (job,) = re.findall(r"(?m)^    timeout-minutes: (\d+)$", WF.split("\n  update:\n", 1)[1].split("\n    steps:", 1)[0])
         self.assertLess(int(limit), int(job))
 
+    def test_steps_that_read_third_party_text_hold_no_token(self):
+        self.assertIn("persist-credentials: false", STEPS["actions/checkout@v4"])
+        for name in ("Collect", "Write the review files", "Build site", "History", "Feeds", "Lint the feed"):
+            text = STEPS[name] if name in STEPS else step(name)
+            self.assertNotIn("github.token", text, name)
+            self.assertNotIn("_TOKEN", text, name)
+            self.assertNotIn("secrets.", text, name)
+        self.assertIn("--skip nms", STEPS["Collect"])
+        self.assertIn("GITHUB_TOKEN: ${{ github.token }}", step("Collect the FAA NMS-API lane"))
+        for name in ("Commit data", "Push history"):
+            self.assertIn('git push -q "$remote" HEAD:main', step(name), name)
+
     def test_each_lane_only_after_the_step_that_writes_it(self):
         text = STEPS[STEP_NAME]
-        for line in ("COLLECTED: ${{ steps.collect.outcome }}", "HISTORY: ${{ steps.history.outcome }}",
+        for line in ("COLLECTED: ${{ steps.collect.outcome }}", "COLLECTED_NMS: ${{ steps.collect_nms.outcome }}",
+                     "HISTORY: ${{ steps.history.outcome }}",
                      "HISTORY_FAILED: ${{ steps.history.outputs.failed }}",
                      "DEPLOYED: ${{ steps.deployment.outcome == 'success' || "
                      "steps.deployment_retry.outcome == 'success' }}"):
             self.assertIn(line, text)
-        self.assertIn("id: collect", step("Collect"))
+        self.assertIn("id: collect\n", STEPS["Collect"])
+        self.assertIn("id: collect_nms", step("Collect the FAA NMS-API lane"))
         self.assertIn("id: history", step("History"))
         # The History step ends 0 when the kit failed and says so in its output `failed`.
         self.assertIn('echo "failed=yes" >> "$GITHUB_OUTPUT"; exit 0', step("History"))
@@ -579,7 +593,7 @@ class TestArchiveStepShell(unittest.TestCase):
     def tearDownClass(cls):
         shutil.rmtree(cls.work, ignore_errors=True)
 
-    GOOD = {"GH_TOKEN": "token", "COLLECTED": "success", "HISTORY": "success", "HISTORY_FAILED": "",
+    GOOD = {"GH_TOKEN": "token", "COLLECTED": "success", "COLLECTED_NMS": "success", "HISTORY": "success", "HISTORY_FAILED": "",
             "DEPLOYED": "true"}
 
     def run_case(self, env: dict, root: Path | None = None, fail_lane: str = "") -> tuple[int, list[list[str]], str]:
@@ -622,6 +636,7 @@ class TestArchiveStepShell(unittest.TestCase):
     def test_each_lane_waits_for_its_step(self):
         cases = {("COLLECTED", "failure"): ["nms", "history", "site", "notams"],
                  ("COLLECTED", "skipped"): ["nms", "history", "site", "notams"],
+                 ("COLLECTED_NMS", "failure"): ["nms", "history", "site", "notams"],
                  ("HISTORY", "skipped"): ["nms", "data", "site", "notams"],
                  ("HISTORY_FAILED", "yes"): ["nms", "data", "site", "notams"],
                  ("DEPLOYED", "false"): ["nms", "data", "history"]}
