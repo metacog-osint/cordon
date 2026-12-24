@@ -28,6 +28,32 @@
    "valid_to": null,
    "first_read": "2026-12-23T19:10:45Z"
   },
+  "ALTK05-2066": {
+   "id": "ALTK05-2066",
+   "kind": "alert",
+   "code": "ALTK05",
+   "issued": "2026-12-24T04:47:20Z",
+   "headline": "ALERT: Geomagnetic K-index of 5",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-24T04:36:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-24T05:10:49Z"
+  },
+  "ALTTP2-1537": {
+   "id": "ALTTP2-1537",
+   "kind": "alert",
+   "code": "ALTTP2",
+   "issued": "2026-12-24T04:59:11Z",
+   "headline": "ALERT: Type II Radio Emission",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-24T04:58:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-24T05:10:49Z"
+  },
   "WARK04-5469": {
    "id": "WARK04-5469",
    "kind": "warning",
