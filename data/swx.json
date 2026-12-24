@@ -203,6 +203,19 @@
    "valid_to": "2026-12-24T23:59:00Z",
    "first_read": "2026-12-24T04:40:40Z"
   },
+  "WARK04-5473": {
+   "id": "WARK04-5473",
+   "kind": "extended warning",
+   "code": "WARK04",
+   "issued": "2026-12-24T17:44:54Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 4 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-23T13:32:00Z",
+   "valid_to": "2026-12-25T08:59:00Z",
+   "first_read": "2026-12-24T18:10:38Z"
+  },
   "WARK05-2278": {
    "id": "WARK05-2278",
    "kind": "warning",
@@ -242,6 +255,19 @@
    "valid_to": "2026-12-24T21:00:00Z",
    "first_read": "2026-12-24T04:40:40Z"
   },
+  "WARK05-2281": {
+   "id": "WARK05-2281",
+   "kind": "extended warning",
+   "code": "WARK05",
+   "issued": "2026-12-24T17:46:12Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 5 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-23T17:13:00Z",
+   "valid_to": "2026-12-24T23:59:00Z",
+   "first_read": "2026-12-24T18:10:38Z"
+  },
   "WARK06-674": {
    "id": "WARK06-674",
    "kind": "warning",
@@ -254,6 +280,19 @@
    "valid_from": "2026-12-24T05:17:00Z",
    "valid_to": "2026-12-24T09:00:00Z",
    "first_read": "2026-12-24T05:40:37Z"
+  },
+  "WARK06-675": {
+   "id": "WARK06-675",
+   "kind": "warning",
+   "code": "WARK06",
+   "issued": "2026-12-24T17:47:41Z",
+   "headline": "WARNING: Geomagnetic K-index of 6 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 2,
+   "valid_from": "2026-12-24T17:46:00Z",
+   "valid_to": "2026-12-24T23:59:00Z",
+   "first_read": "2026-12-24T18:10:38Z"
   },
   "WATA20-1146": {
    "id": "WATA20-1146",
