@@ -214,7 +214,7 @@ SITE_URL = "https://cordon.theintelligence.company"
 # The kinds of item (the second part of a subject_id) that get a feed of their own even when none is in the feed this
 # run, so a subscription never breaks. tests/test_feeds.py fails if cordon/ writes a kind missing here.
 FEED_KINDS = ("advisory", "alert", "canada", "cdc", "czib", "dvids", "epa", "faa", "faaprn", "fcdo", "fedreg", "japan",
-              "japannotice", "navwarn", "netherlands", "posture", "safetravel", "sib", "swxadvisory", "swxalert", "swxnotice",
+              "japannotice", "navwarn", "netherlands", "notam", "posture", "safetravel", "sib", "swxadvisory", "swxalert", "swxnotice",
               "tfr")
 # The "levels" feed: the items whose level is their status (the State Department's advisory level, an embassy's
 # posture, an EASA conflict-zone bulletin), so a reader sees each level change.
