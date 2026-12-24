@@ -3916,6 +3916,27 @@
    "cancel_at": null
   },
   {
+   "id": "12-908-2026",
+   "area": "NAVAREA XII",
+   "subregion": null,
+   "number": "NAVAREA XII 908/2026",
+   "issued": "232034Z DEC 2026",
+   "authority": "",
+   "category": "radio_service",
+   "sea": "North Pacific",
+   "place": "Alaska",
+   "headline": "USCG REMOTE COMMUNICATION FACILITY KODIAK 57-46.00N 152-34.00W MF, HF AND DSC TRANSMIT AND RECEIVE CAPABILITIES OFF AIR 281800Z TO 281930Z DEC.",
+   "text": "NORTH PACIFIC.\nALASKA.\n1. USCG REMOTE COMMUNICATION FACILITY\n   KODIAK 57-46.00N 152-34.00W MF, HF AND\n   DSC TRANSMIT AND RECEIVE CAPABILITIES\n   OFF AIR 281800Z TO 281930Z DEC.\n2. CANCEL THIS MSG 282030Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -152.567,
+     57.767
+    ]
+   },
+   "cancel_at": "2026-12-28T20:30:00Z"
+  },
+  {
    "id": "12-907-2026",
    "area": "NAVAREA XII",
    "subregion": null,
@@ -4833,6 +4854,175 @@
    "cancel_at": null
   },
   {
+   "id": "A-2583-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2583/2026",
+   "issued": "241402Z DEC 2026",
+   "authority": "",
+   "category": "ice",
+   "sea": "South Atlantic",
+   "place": "Antarctica",
+   "headline": "ICEBERGS REPORTED IN",
+   "text": "SOUTH ATLANTIC.\nSCOTIA SEA.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A81, 53-08.0S 037-05.0W.\n   B. D33B, 55-21.0S 035-43.0W.\n   C. D35, 60-25.0S 043-23.0W.\n   D. D33D, 63-43.0S 055-20.0W.\n   E. A83, 59-37.0S 047-37.0W.\n   F. D32, 56-22.0S 038-52.0W.\n   G. A85, 52-59.0S 044-47.0W.\n   H. 61-41.0S 053-59.0W.\n   I. 60-06.0S 042-36.0W.\n   J. 61-43.0S 053-55.0W.\n   K. 62-36.0S 053-33.0W.\n   L. 63-33.0S 065-00.0W.\n   M. 62-45.0S 053-26.0W.\n   N. 55-20.0S 035-26.0W.\n2. CANCEL THIS MSG 251402Z DEC 26.",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      -37.083,
+      -53.133
+     ],
+     [
+      -35.717,
+      -55.35
+     ],
+     [
+      -43.383,
+      -60.417
+     ],
+     [
+      -55.333,
+      -63.717
+     ],
+     [
+      -47.617,
+      -59.617
+     ],
+     [
+      -38.867,
+      -56.367
+     ],
+     [
+      -44.783,
+      -52.983
+     ],
+     [
+      -53.983,
+      -61.683
+     ],
+     [
+      -42.6,
+      -60.1
+     ],
+     [
+      -53.917,
+      -61.717
+     ],
+     [
+      -53.55,
+      -62.6
+     ],
+     [
+      -65.0,
+      -63.55
+     ],
+     [
+      -53.433,
+      -62.75
+     ],
+     [
+      -35.433,
+      -55.333
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-25T14:02:00Z"
+  },
+  {
+   "id": "A-2582-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2582/2026",
+   "issued": "240837Z DEC 2026",
+   "authority": "",
+   "category": "underwater_ops",
+   "sea": "South Atlantic",
+   "place": "Brazil",
+   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL 040259Z JAN 27 BY M/V SISTAC VITORIA IN 22-06.62S 039-54.93W.",
+   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. UNDERWATER OPERATIONS IN PROGRESS\n   UNTIL 040259Z JAN 27 BY M/V SISTAC VITORIA\n   IN 22-06.62S 039-54.93W.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 040359Z JAN 27.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -39.916,
+     -22.11
+    ]
+   },
+   "cancel_at": "2027-01-04T03:59:00Z"
+  },
+  {
+   "id": "A-2581-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2581/2026",
+   "issued": "240754Z DEC 2026",
+   "authority": "",
+   "category": "wreck",
+   "sea": "North Atlantic",
+   "place": null,
+   "headline": "THREE CONTAINERS ADRIFT IN VICINITY 46-23.00N 007-46.00W AT 240631Z DEC.",
+   "text": "NORTH ATLANTIC.\n1. THREE CONTAINERS ADRIFT IN VICINITY\n   46-23.00N 007-46.00W AT 240631Z DEC.\n   REPORTS TO NAVAREA II,\n   E-MAIL: COORD.NAVAREA2@SHOM.FR.\n2. CANCEL THIS MSG 270753Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.767,
+     46.383
+    ]
+   },
+   "cancel_at": "2026-12-27T07:53:00Z"
+  },
+  {
+   "id": "A-2580-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2580/2026",
+   "issued": "240352Z DEC 2026",
+   "authority": "",
+   "category": "ice",
+   "sea": "South Atlantic",
+   "place": "Antarctica",
+   "headline": "ICEBERGS REPORTED IN",
+   "text": "SOUTH ATLANTIC.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A84, 68-04.20S 085-45.60W.\n   B. D33A, 64-34.20S 054-43.20W.\n   C. D33D, 63-39.00S 055-24.00W.\n2. CANCEL THIS MSG 250351Z DEC 26.",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      -85.76,
+      -68.07
+     ],
+     [
+      -54.72,
+      -64.57
+     ],
+     [
+      -55.4,
+      -63.65
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-25T03:51:00Z"
+  },
+  {
+   "id": "A-2579-2026",
+   "area": "HYDROLANT",
+   "subregion": null,
+   "number": "HYDROLANT 2579/2026",
+   "issued": "232153Z DEC 2026",
+   "authority": "",
+   "category": "wreck",
+   "sea": "North Atlantic",
+   "place": "Morocco",
+   "headline": "DERELICT VESSEL PARTIALLY SUBMERGED AND ADRIFT IN 33-45.47N 007-33.17W AT 231500Z DEC.",
+   "text": "NORTH ATLANTIC.\nMOROCCO.\n1. DERELICT VESSEL PARTIALLY SUBMERGED AND\n   ADRIFT IN 33-45.47N 007-33.17W AT 231500Z DEC.\n   REPORTS TO NAVAREA II,\n   EMAIL: COORD.NAVAREA2@SHOM.FR.\n2. CANCEL THIS MSG 262153Z DEC 26.",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.553,
+     33.758
+    ]
+   },
+   "cancel_at": "2026-12-26T21:53:00Z"
+  },
+  {
    "id": "A-2577-2026",
    "area": "HYDROLANT",
    "subregion": null,
@@ -4952,37 +5142,6 @@
     ]
    },
    "cancel_at": "2027-01-07T19:00:00Z"
-  },
-  {
-   "id": "A-2574-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 2574/2026",
-   "issued": "230354Z DEC 2026",
-   "authority": "",
-   "category": "ice",
-   "sea": "South Atlantic",
-   "place": "Antarctica",
-   "headline": "ICEBERGS REPORTED IN",
-   "text": "SOUTH ATLANTIC.\nANTARCTICA.\n1. ICEBERGS REPORTED IN:\n   A. A84, 68-04.20S 085-45.60W.\n   B. D33A, 64-34.20S 054-43.20W.\n   C. D33D, 63-39.00S 055-24.00W.\n2. CANCEL THIS MSG 240352Z DEC 26.",
-   "geometry": {
-    "type": "MultiPoint",
-    "coordinates": [
-     [
-      -85.76,
-      -68.07
-     ],
-     [
-      -54.72,
-      -64.57
-     ],
-     [
-      -55.4,
-      -63.65
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-24T03:52:00Z"
   },
   {
    "id": "A-2573-2026",
@@ -8312,27 +8471,6 @@
    "cancel_at": "2026-07-01T13:27:00Z"
   },
   {
-   "id": "A-1258-2026",
-   "area": "HYDROLANT",
-   "subregion": null,
-   "number": "HYDROLANT 1258/2026",
-   "issued": "270101Z JUN 2026",
-   "authority": "",
-   "category": "aids_to_navigation",
-   "sea": "South Atlantic",
-   "place": "Brazil",
-   "headline": "ODAS BUOY TEMPORARILY ESTABLISHED IN 32-14.29S 051-58.16W.",
-   "text": "SOUTH ATLANTIC.\nBRAZIL.\n1. ODAS BUOY TEMPORARILY ESTABLISHED IN\n   32-14.29S 051-58.16W.\n2. CANCEL THIS MSG 232200Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -51.969,
-     -32.238
-    ]
-   },
-   "cancel_at": "2026-12-23T22:00:00Z"
-  },
-  {
    "id": "A-986-2026",
    "area": "HYDROLANT",
    "subregion": null,
@@ -9688,6 +9826,434 @@
    ]
   },
   {
+   "id": "P-3833-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3833/2026",
+   "issued": "241236Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Bay Of Bengal",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 260630Z TO 261200Z DEC IN AREA BOUND BY 17-21.10N 083-18.00E, 17-21.10N 083-30.50E, 16-59.60N 083-16.50E, 16-59.60N 083-04.00E.",
+   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 260630Z TO 261200Z  DEC\n   IN AREA BOUND BY\n   17-21.10N 083-18.00E, 17-21.10N 083-30.50E,\n   16-59.60N 083-16.50E, 16-59.60N 083-04.00E.\n2. CANCEL THIS MSG 261300Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.3,
+       17.352
+      ],
+      [
+       83.508,
+       17.352
+      ],
+      [
+       83.275,
+       16.993
+      ],
+      [
+       83.067,
+       16.993
+      ],
+      [
+       83.3,
+       17.352
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-26T13:00:00Z"
+  },
+  {
+   "id": "P-3832-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3832/2026",
+   "issued": "241155Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Bay Of Bengal",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 0430Z TO 0630Z AND 0830Z TO 1030Z DAILY 29 THRU 31 DEC IN AREA BOUND BY 21-09.53N 086-49.50E, 19-58.72N 088-10.13E, 21-02.55N 088-50.13E, 2",
+   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 0430Z TO 0630Z\n   AND 0830Z TO 1030Z DAILY 29 THRU 31 DEC\n   IN AREA BOUND BY\n   21-09.53N 086-49.50E, 19-58.72N 088-10.13E,\n   21-02.55N 088-50.13E, 21-33.17N 087-16.10E,\n   21-30.00N 087-08.00E, 21-24.00N 086-58.00E,\n   21-19.00N 086-54.00E.\n2. CANCEL THIS MSG 311130Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       86.825,
+       21.159
+      ],
+      [
+       88.169,
+       19.979
+      ],
+      [
+       88.835,
+       21.043
+      ],
+      [
+       87.268,
+       21.553
+      ],
+      [
+       87.133,
+       21.5
+      ],
+      [
+       86.967,
+       21.4
+      ],
+      [
+       86.9,
+       21.317
+      ],
+      [
+       86.825,
+       21.159
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-31T11:30:00Z"
+  },
+  {
+   "id": "P-3831-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3831/2026",
+   "issued": "241130Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Bay Of Bengal",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 280330Z TO 281130Z, 0330Z TO 0430Z, 0630Z TO 0830Z AND 1030Z TO 1130Z DAILY 29 THRU 31 DEC IN AREA BOUND BY 20-57.0N 086-54.0E, 21-13.0N 08",
+   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 280330Z TO 281130Z,\n   0330Z TO 0430Z, 0630Z TO 0830Z AND\n   1030Z TO 1130Z DAILY 29 THRU 31 DEC\n   IN AREA BOUND BY\n   20-57.0N 086-54.0E, 21-13.0N 087-23.0E,\n   21-31.0N 087-42.0E, 21-41.0N 087-45.0E,\n   21-34.0N 087-21.0E, 21-31.0N 087-07.0E,\n   21-13.0N 086-50.0E, 21-03.0N 086-52.0E.\n2. CANCEL THIS MSG 311230Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       86.9,
+       20.95
+      ],
+      [
+       87.383,
+       21.217
+      ],
+      [
+       87.7,
+       21.517
+      ],
+      [
+       87.75,
+       21.683
+      ],
+      [
+       87.35,
+       21.567
+      ],
+      [
+       87.117,
+       21.517
+      ],
+      [
+       86.833,
+       21.217
+      ],
+      [
+       86.867,
+       21.05
+      ],
+      [
+       86.9,
+       20.95
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-31T12:30:00Z"
+  },
+  {
+   "id": "P-3830-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3830/2026",
+   "issued": "241044Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Arabian Sea",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 290330Z TO 290730Z DEC IN AREA BOUND BY 15-22.12N 073-31.30E, 15-24.43N 073-47.03E, 15-24.41N 073-47.03E, 15-13.12N 073-37.00E.",
+   "text": "ARABIAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 290330Z TO 290730Z DEC\n   IN AREA BOUND BY\n   15-22.12N 073-31.30E, 15-24.43N 073-47.03E,\n   15-24.41N 073-47.03E, 15-13.12N 073-37.00E.\n2. CANCEL THIS MSG 290830Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       73.522,
+       15.369
+      ],
+      [
+       73.784,
+       15.407
+      ],
+      [
+       73.784,
+       15.407
+      ],
+      [
+       73.617,
+       15.219
+      ],
+      [
+       73.522,
+       15.369
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-29T08:30:00Z"
+  },
+  {
+   "id": "P-3829-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3829/2026",
+   "issued": "241037Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Bay Of Bengal",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 2330Z TO 1030Z DAILY 28 AND 29 DEC IN AREA BOUND BY 17-23.00N 083-41.00E, 17-33.00N 083-41.00E, 17-33.00N 083-51.00E, 17-23.00N 083-51.00E.",
+   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 2330Z TO 1030Z DAILY\n   28 AND 29 DEC IN AREA BOUND BY\n   17-23.00N 083-41.00E, 17-33.00N 083-41.00E,\n   17-33.00N 083-51.00E, 17-23.00N 083-51.00E.\n2. CANCEL THIS MSG 291130Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.683,
+       17.383
+      ],
+      [
+       83.683,
+       17.55
+      ],
+      [
+       83.85,
+       17.55
+      ],
+      [
+       83.85,
+       17.383
+      ],
+      [
+       83.683,
+       17.383
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-29T11:30:00Z"
+  },
+  {
+   "id": "P-3828-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3828/2026",
+   "issued": "241032Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Arabian Sea",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 0330Z TO 0830Z DAILY 28 AND 30 DEC IN AREA BOUND BY 21-32.00N 068-56.00E, 21-32.00N 069-24.00E, 21-17.00N 069-24.00E, 21-17.00N 069-06.00E.",
+   "text": "ARABIAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 0330Z TO 0830Z\n   DAILY 28 AND 30 DEC IN AREA BOUND BY\n   21-32.00N 068-56.00E, 21-32.00N 069-24.00E,\n   21-17.00N 069-24.00E, 21-17.00N 069-06.00E.\n2. CANCEL THIS MSG 300930Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       68.933,
+       21.533
+      ],
+      [
+       69.4,
+       21.533
+      ],
+      [
+       69.4,
+       21.283
+      ],
+      [
+       69.1,
+       21.283
+      ],
+      [
+       68.933,
+       21.533
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-30T09:30:00Z"
+  },
+  {
+   "id": "P-3827-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3827/2026",
+   "issued": "200355Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Mozambique Channel",
+   "place": "Mayotte",
+   "headline": "HAZARDOUS OPERATIONS 291030Z TO 291400Z DEC IN AREAS WITHIN",
+   "text": "MOZAMBIQUE CHANNEL.\nMAYOTTE.\n1. HAZARDOUS OPERATIONS 291030Z TO 291400Z DEC\n   IN AREAS WITHIN:\n   A. THREE MILES OF 12-48.00S 045-23.00E.\n   B. THREE MILES OF 12-30.37S 045-06.47E.\n   C. ONE MILE OF 13-04.75S 045-15.22E.\n2. CANCEL THIS MSG 291500Z DEC 26.",
+   "geometry": {
+    "type": "MultiPoint",
+    "coordinates": [
+     [
+      45.383,
+      -12.8
+     ],
+     [
+      45.108,
+      -12.506
+     ],
+     [
+      45.254,
+      -13.079
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-29T15:00:00Z"
+  },
+  {
+   "id": "P-3826-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3826/2026",
+   "issued": "240912Z DEC 2026",
+   "authority": "",
+   "category": "launch",
+   "sea": "South Pacific",
+   "place": "Papua New Guinea",
+   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 270001Z TO 270600Z DEC IN AREA BOUND BY 05-53.60S 162-24.92E, 03-24.63S 160-19.07E, 02-56.60S 160-52.02E, 05-25.65S 162-57.90",
+   "text": "SOUTH PACIFIC.\nPAPUA NEW GUINEA.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   270001Z TO 270600Z DEC\n   IN AREA BOUND BY\n   05-53.60S 162-24.92E, 03-24.63S 160-19.07E,\n   02-56.60S 160-52.02E, 05-25.65S 162-57.90E.\n2. CANCEL THIS MSG 270700Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       162.415,
+       -5.893
+      ],
+      [
+       160.318,
+       -3.41
+      ],
+      [
+       160.867,
+       -2.943
+      ],
+      [
+       162.965,
+       -5.428
+      ],
+      [
+       162.415,
+       -5.893
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-27T07:00:00Z"
+  },
+  {
+   "id": "P-3823-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3823/2026",
+   "issued": "231545Z DEC 2026",
+   "authority": "",
+   "category": "military",
+   "sea": "Bay Of Bengal",
+   "place": "India",
+   "headline": "HAZARDOUS OPERATIONS 250030Z TO 250530Z DEC IN AREA BOUND BY 16-39.17N 082-40.49E, 16-49.38N 082-40.49E, 16-49.38N 082-51.08E, 16-39.17N 082-51.08E.",
+   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 250030Z TO 250530Z DEC\n   IN AREA BOUND BY\n   16-39.17N 082-40.49E, 16-49.38N 082-40.49E,\n   16-49.38N 082-51.08E, 16-39.17N 082-51.08E.\n2. CANCEL THIS MSG 250630Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       82.675,
+       16.653
+      ],
+      [
+       82.675,
+       16.823
+      ],
+      [
+       82.851,
+       16.823
+      ],
+      [
+       82.851,
+       16.653
+      ],
+      [
+       82.675,
+       16.653
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-25T06:30:00Z"
+  },
+  {
+   "id": "P-3821-2026",
+   "area": "HYDROPAC",
+   "subregion": null,
+   "number": "HYDROPAC 3821/2026",
+   "issued": "231533Z DEC 2026",
+   "authority": "",
+   "category": "drilling_survey",
+   "sea": "Gulf Of Oman",
+   "place": "U.A.E",
+   "headline": "SURVEY OPERATIONS IN PROGRESS UNTIL 26 DEC BY BARGE GHAGHA 2 IN AREA BOUND BY 25-07.84N 056-21.85E, 25-07.56N 056-22.25E, 25-07.48N 056-23.00E, 25-08.62N 056-22",
+   "text": "GULF OF OMAN.\nU.A.E.\n1. SURVEY OPERATIONS IN PROGRESS UNTIL 26 DEC\n   BY BARGE GHAGHA 2 IN AREA BOUND BY\n   25-07.84N 056-21.85E, 25-07.56N 056-22.25E,\n   25-07.48N 056-23.00E, 25-08.62N 056-22.82E.\n   WIDE BERTH REQUESTED.\n2. CANCEL THIS MSG 270001Z DEC 26.",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       56.364,
+       25.131
+      ],
+      [
+       56.371,
+       25.126
+      ],
+      [
+       56.383,
+       25.125
+      ],
+      [
+       56.38,
+       25.144
+      ],
+      [
+       56.364,
+       25.131
+      ]
+     ]
+    ]
+   },
+   "cancel_at": "2026-12-27T00:01:00Z"
+  },
+  {
    "id": "P-3820-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -9707,162 +10273,6 @@
     ]
    },
    "cancel_at": "2027-02-16T00:01:00Z"
-  },
-  {
-   "id": "P-3819-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3819/2026",
-   "issued": "231103Z DEC 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Eastern Indian Ocean",
-   "place": "Sri Lanka",
-   "headline": "HAZARDOUS OPERATIONS 240330Z TO 241030Z DEC IN AREA WITHIN FIVE MILES OF 05-30.00N 080-30.00E.",
-   "text": "EASTERN INDIAN OCEAN.\nSRI LANKA.\n1. HAZARDOUS OPERATIONS 240330Z TO 241030Z DEC\n   IN AREA WITHIN FIVE MILES OF 05-30.00N 080-30.00E.\n2. CANCEL THIS MSG 241130Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       80.5,
-       5.5833
-      ],
-      [
-       80.5163,
-       5.5817
-      ],
-      [
-       80.532,
-       5.5769
-      ],
-      [
-       80.5465,
-       5.5692
-      ],
-      [
-       80.5592,
-       5.5589
-      ],
-      [
-       80.5696,
-       5.5463
-      ],
-      [
-       80.5773,
-       5.5319
-      ],
-      [
-       80.5821,
-       5.5162
-      ],
-      [
-       80.5837,
-       5.5
-      ],
-      [
-       80.5821,
-       5.4838
-      ],
-      [
-       80.5773,
-       5.4681
-      ],
-      [
-       80.5696,
-       5.4537
-      ],
-      [
-       80.5592,
-       5.4411
-      ],
-      [
-       80.5465,
-       5.4308
-      ],
-      [
-       80.532,
-       5.4231
-      ],
-      [
-       80.5163,
-       5.4183
-      ],
-      [
-       80.5,
-       5.4167
-      ],
-      [
-       80.4837,
-       5.4183
-      ],
-      [
-       80.468,
-       5.4231
-      ],
-      [
-       80.4535,
-       5.4308
-      ],
-      [
-       80.4408,
-       5.4411
-      ],
-      [
-       80.4304,
-       5.4537
-      ],
-      [
-       80.4227,
-       5.4681
-      ],
-      [
-       80.4179,
-       5.4838
-      ],
-      [
-       80.4163,
-       5.5
-      ],
-      [
-       80.4179,
-       5.5162
-      ],
-      [
-       80.4227,
-       5.5319
-      ],
-      [
-       80.4304,
-       5.5463
-      ],
-      [
-       80.4408,
-       5.5589
-      ],
-      [
-       80.4535,
-       5.5692
-      ],
-      [
-       80.468,
-       5.5769
-      ],
-      [
-       80.4837,
-       5.5817
-      ],
-      [
-       80.5,
-       5.5833
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-24T11:30:00Z",
-   "radius_m": [
-    9260
-   ]
   },
   {
    "id": "P-3818-2026",
@@ -10683,47 +11093,6 @@
    "cancel_at": "2026-12-26T09:30:00Z"
   },
   {
-   "id": "P-3785-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3785/2026",
-   "issued": "211032Z DEC 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Andaman Sea",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 240900Z TO 241230Z DEC IN AREA BOUND BY 11-39.70N 092-46.30E, 11-40.60N 092-47.00E, 11-38.70N 092-53.10E, 11-32.90N 092-48.30E.",
-   "text": "ANDAMAN SEA.\nINDIA.\n1. HAZARDOUS OPERATIONS 240900Z TO 241230Z DEC\n   IN AREA BOUND BY\n   11-39.70N 092-46.30E, 11-40.60N 092-47.00E,\n   11-38.70N 092-53.10E, 11-32.90N 092-48.30E.\n2. CANCEL THIS MSG 241330Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       92.772,
-       11.662
-      ],
-      [
-       92.783,
-       11.677
-      ],
-      [
-       92.885,
-       11.645
-      ],
-      [
-       92.805,
-       11.548
-      ],
-      [
-       92.772,
-       11.662
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-24T13:30:00Z"
-  },
-  {
    "id": "P-3784-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -10873,48 +11242,6 @@
     ]
    },
    "cancel_at": "2027-01-08T16:00:00Z"
-  },
-  {
-   "id": "P-3780-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3780/2026",
-   "issued": "210014Z DEC 2026",
-   "authority": "",
-   "category": "wreck",
-   "sea": "Arafura Sea",
-   "place": null,
-   "headline": "SEVEN METER LONG LOG ADRIFT IN 09-40.33S 136-07.00E AT 201628Z DEC.",
-   "text": "ARAFURA SEA.\n1. SEVEN METER LONG LOG ADRIFT IN\n   09-40.33S 136-07.00E AT 201628Z DEC.\n2. CANCEL HYDROPAC 3697/26.\n3. CANCEL THIS MSG 240014Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     136.117,
-     -9.672
-    ]
-   },
-   "cancel_at": "2026-12-24T00:14:00Z"
-  },
-  {
-   "id": "P-3779-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3779/2026",
-   "issued": "210005Z DEC 2026",
-   "authority": "",
-   "category": "wreck",
-   "sea": "Arafura Sea",
-   "place": null,
-   "headline": "TEN METER LONG LOG PARTIALLY SUBMERGED AND ADRIFT IN 09-31.75S 136-06.16E AT 201622Z DEC.",
-   "text": "ARAFURA SEA.\n1. TEN METER LONG LOG PARTIALLY SUBMERGED\n   AND ADRIFT IN 09-31.75S 136-06.16E\n   AT 201622Z DEC.\n2. CANCEL HYDROPAC 3774/26.\n3. CANCEL THIS MSG 240005Z DEC 26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     136.103,
-     -9.529
-    ]
-   },
-   "cancel_at": "2026-12-24T00:05:00Z"
   },
   {
    "id": "P-3778-2026",
@@ -11229,55 +11556,6 @@
     ]
    },
    "cancel_at": "2027-01-22T00:01:00Z"
-  },
-  {
-   "id": "P-3766-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3766/2026",
-   "issued": "181818Z DEC 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Bay Of Bengal",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 0330Z TO 0730Z 23 AND 24 DEC IN AREA BOUND BY 20-47.48N 087-01.77E, 20-16.58N 086-49.12E, 19-00.40N 087-18.83E, 19-20.70N 088-12.30E, 20-35",
-   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 0330Z TO 0730Z\n   23 AND 24 DEC IN AREA BOUND BY\n   20-47.48N 087-01.77E, 20-16.58N 086-49.12E,\n   19-00.40N 087-18.83E, 19-20.70N 088-12.30E,\n   20-35.22N 087-38.15E, 20-49.18N 087-06.25E.\n2. CANCEL THIS MSG 240830Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       87.029,
-       20.791
-      ],
-      [
-       86.819,
-       20.276
-      ],
-      [
-       87.314,
-       19.007
-      ],
-      [
-       88.205,
-       19.345
-      ],
-      [
-       87.636,
-       20.587
-      ],
-      [
-       87.104,
-       20.82
-      ],
-      [
-       87.029,
-       20.791
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-24T08:30:00Z"
   },
   {
    "id": "P-3762-2026",
@@ -11763,47 +12041,6 @@
    "cancel_at": "2026-12-23T09:30:00Z"
   },
   {
-   "id": "P-3754-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3754/2026",
-   "issued": "180950Z DEC 2026",
-   "authority": "",
-   "category": "launch",
-   "sea": "Arafura Sea",
-   "place": "Indonesia",
-   "headline": "HAZARDOUS OPERATIONS, SPACE DEBRIS 1800Z TO 1930Z DAILY 21 THRU 23 DEC IN AREA BOUND BY 09-54.00S 137-20.00E, 09-31.00S 137-57.00E, 13-23.00S 140-23.00E, 13-46.",
-   "text": "ARAFURA SEA.\nGULF OF CARPENTARIA.\nINDONESIA.\n1. HAZARDOUS OPERATIONS, SPACE DEBRIS\n   1800Z TO 1930Z DAILY 21 THRU 23 DEC\n   IN AREA BOUND BY\n   09-54.00S 137-20.00E, 09-31.00S 137-57.00E,\n   13-23.00S 140-23.00E, 13-46.00S 139-45.00E.\n2. CANCEL THIS MSG 232030Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       137.333,
-       -9.9
-      ],
-      [
-       137.95,
-       -9.517
-      ],
-      [
-       140.383,
-       -13.383
-      ],
-      [
-       139.75,
-       -13.767
-      ],
-      [
-       137.333,
-       -9.9
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-23T20:30:00Z"
-  },
-  {
    "id": "P-3753-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -12081,47 +12318,6 @@
     ]
    },
    "cancel_at": null
-  },
-  {
-   "id": "P-3729-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3729/2026",
-   "issued": "161636Z DEC 2026",
-   "authority": "",
-   "category": "military",
-   "sea": "Bay Of Bengal",
-   "place": "India",
-   "headline": "HAZARDOUS OPERATIONS 201330Z TO 231530Z DEC IN AREA BOUND BY 16-46.30N 083-55.60E, 16-36.70N 086-29.30E, 13-55.20N 085-22.10E, 14-13.70N 082-34.10E.",
-   "text": "BAY OF BENGAL.\nINDIA.\n1. HAZARDOUS OPERATIONS 201330Z TO 231530Z DEC\n   IN AREA BOUND BY\n   16-46.30N 083-55.60E, 16-36.70N 086-29.30E,\n   13-55.20N 085-22.10E, 14-13.70N 082-34.10E.\n2. CANCEL HYDROPAC 3722/26.\n3. CANCEL THIS MSG 231630Z DEC 26.",
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       83.927,
-       16.772
-      ],
-      [
-       86.488,
-       16.612
-      ],
-      [
-       85.368,
-       13.92
-      ],
-      [
-       82.568,
-       14.228
-      ],
-      [
-       83.927,
-       16.772
-      ]
-     ]
-    ]
-   },
-   "cancel_at": "2026-12-23T16:30:00Z"
   },
   {
    "id": "P-3728-2026",
@@ -12518,27 +12714,6 @@
    "cancel_at": null
   },
   {
-   "id": "P-3640-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3640/2026",
-   "issued": "080147Z DEC 2026",
-   "authority": "",
-   "category": "search_and_rescue",
-   "sea": "South Pacific",
-   "place": null,
-   "headline": "M/V MATANGI DISABLED AND ADRIFT IN VICINITY 39-14.00S 077-53.00W.",
-   "text": "SOUTH PACIFIC.\n1. M/V MATANGI DISABLED AND ADRIFT\n   IN VICINITY 39-14.00S 077-53.00W.\n   VESSELS IN VICINITY REQUESTED TO KEEP A\n   SHARP LOOKOUT, ASSIST IF POSSIBLE.\n   REPORTS TO ANY COASTAL RADIO STATION.\n2. CANCEL HYDROPAC 3625/26.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     -77.883,
-     -39.233
-    ]
-   },
-   "cancel_at": null
-  },
-  {
    "id": "P-3638-2026",
    "area": "HYDROPAC",
    "subregion": null,
@@ -12621,27 +12796,6 @@
     "coordinates": [
      56.538,
      26.477
-    ]
-   },
-   "cancel_at": null
-  },
-  {
-   "id": "P-3609-2026",
-   "area": "HYDROPAC",
-   "subregion": null,
-   "number": "HYDROPAC 3609/2026",
-   "issued": "042110Z DEC 2026",
-   "authority": "",
-   "category": "underwater_ops",
-   "sea": "Eastern Indian Ocean",
-   "place": "Australia",
-   "headline": "UNDERWATER OPERATIONS IN PROGRESS UNTIL FURTHER NOTICE BY M/V SKANDI SINGAPORE IN 19-48.50S 114-36.30E.",
-   "text": "EASTERN INDIAN OCEAN.\nAUSTRALIA.\nUNDERWATER OPERATIONS IN PROGRESS\nUNTIL FURTHER NOTICE BY M/V SKANDI SINGAPORE\nIN 19-48.50S 114-36.30E.\nONE MILE BERTH REQUESTED.",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     114.605,
-     -19.808
     ]
    },
    "cancel_at": null
