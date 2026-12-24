@@ -430,7 +430,16 @@ level of its own and no storm item, and Elements does not republish the notices.
 baseline for these notices, so none is marked unusual.
 
 **Area.** The area is given in the centre's words and as the bands it stated (`measures.area_box`), nothing finer.
-The feed item has no geometry and the notices are not drawn on the map. A Space Weather Canada zone is given by the
+The feed item has no geometry. Cordon's own map draws the area of an advisory in force when the centre stated it as
+latitude bands (HNH, MNH, EQN, EQS, MSH, HSH, each 30 degrees of latitude) with or without a longitude range: one
+rectangle per run of touching bands, across the antimeridian where the range crosses it, and every longitude when the
+centre gave none. An area stated as a polygon, the dayside or the nightside is not drawn, and neither is one whose
+bands Cordon cannot match to the centre's text. Ended advisories and the other issuers' notices are not drawn.
+
+**Level and area of an event.** Noisefloor links a centre's advisories into one event by the advisory each says it
+replaces, and gives the event the highest level the centre observed and the area of that observation. Cordon lists
+and draws those. While the event is in force the centre's newest advisory may state a lower level or another area;
+the notice links to that newest bulletin and to every earlier one (`measures.bulletins`). A Space Weather Canada zone is given by the
 name the notice uses (`measures.zone`); Cordon holds no outline for it.
 
 **Endings.** An advisory ends when its centre says so; it stays listed for 72 hours after its end, marked ended. A

@@ -84,6 +84,7 @@
         <label><input type="checkbox" data-layer="navwarn" checked> Warnings to mariners</label>
         <label><input type="checkbox" data-layer="faa" checked> US airport programs (FAA)</label>
         <label><input type="checkbox" data-layer="tfr" checked> US flight restrictions (FAA TFRs)</label>
+        <label><input type="checkbox" data-layer="swx" checked> Space weather advisory areas (ICAO)</label>
       </fieldset>
       <div class="legend" id="legend"></div>
     </div>
@@ -205,7 +206,10 @@
           weather centres for aviation (SWPC, PECASUS, ACFJ and CRC), in force or ended in the last 72 hours, and NOAA's
           watches, warnings and alerts of the last 72 hours. An advisory names an effect (GNSS is satellite navigation,
           HF COM is high-frequency radio, SATCOM is satellite communications, RADIATION is radiation at flight levels)
-          and a level, MOD (moderate) or SEV (severe); a level a centre only forecast is called a forecast. A NOAA watch
+          and a level, MOD (moderate) or SEV (severe); a level a centre only forecast is called a forecast. An
+          advisory in force is listed with the highest level its centre has observed in the event and the area of
+          that observation, and the map draws that area when the centre stated it as latitude bands; the centre's
+          newest bulletin, which the notice links to, may state a lower level or another area. A NOAA watch
           is a forecast, a warning says conditions are expected or occurring, and an alert says a threshold was reached.
           Two more authorities are listed in their own words: Space Weather Canada's watches (its forecast) and
           warnings (the activity is occurring or imminent) of major geomagnetic storms, some for a named zone of

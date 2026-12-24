@@ -50,6 +50,29 @@ def sidc(product, stamp, issued, statements=()):
             "file": f"https://example.org/kept/sidc-{stamp}.txt", "superseded_by": None, "newest": True}
 
 
+class Areas(unittest.TestCase):
+    def test_bands_become_rectangles(self):
+        def box(lat, lon):
+            return {"lat": lat, "lon": lon, "kind": "bands"}
+        # two touching bands and a longitude range: one rectangle
+        self.assertEqual(swx.area_rects(box([-90, -30], [-90, -30]), "HSH MSH W090 - W030"), [[-90, -30, -90, -30]])
+        # across the antimeridian: east is counted past 180
+        self.assertEqual(swx.area_rects(box([30, 60], [150, -150]), "MNH E150 - W150"), [[30, 60, 150, 210]])
+        # bands that do not touch stay apart; no longitudes stated means every longitude
+        self.assertEqual(swx.area_rects(box([-90, 90], None), "HNH HSH"), [[-90, -60, -180, 180], [60, 90, -180, 180]])
+        self.assertEqual(swx.area_rects(box([0, 30], [-180, 180]), "EQN W180 - E180"), [[0, 30, -180, 180]])
+
+    def test_areas_not_stated_as_bands_are_not_drawn(self):
+        self.assertEqual(swx.area_rects({"lat": None, "lon": None, "kind": "dayside"}, "DAYSIDE"), [])
+        self.assertEqual(swx.area_rects({"lat": [10, 20], "lon": [5, 9], "kind": "polygon"}, "N10 E005 - N20 E009"), [])
+        self.assertEqual(swx.area_rects(None, "HNH"), [])
+        # the file's box and the centre's text disagree, or a longitude is out of range: nothing is drawn
+        self.assertEqual(swx.area_rects({"lat": [30, 90], "lon": None, "kind": "bands"}, "MNH"), [])
+        self.assertEqual(swx.area_rects({"lat": [30, 60], "lon": None, "kind": "bands"}, ""), [])
+        self.assertEqual(swx.area_rects({"lat": [30, 60], "lon": [0, 400], "kind": "bands"}, "MNH"), [])
+        self.assertEqual(swx.area_rects({"lat": [30, 60], "lon": [0, True], "kind": "bands"}, "MNH"), [])
+
+
 def notices_block(**kw):
     return {"read": {"nrcan-swx-atom": "2026-12-11T01:55:00Z", "sidc-rwc-products": "2026-12-11T01:55:00Z"},
             "items": [nrcan("20261211T0030Z", "2026-12-11T00:30:00Z"),
