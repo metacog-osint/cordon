@@ -12,18 +12,19 @@
    "issued": "2026-12-24T14:59:00Z"
   },
   {
-   "kind": "ground_stop",
-   "airport": "MCO",
-   "airport_name": "Orlando International",
-   "start": "2026-12-24T22:55:00Z",
-   "end": "2026-12-25T00:30:00Z",
-   "updated": "2026-12-24T23:36:55Z",
-   "reason": "thunderstorms",
-   "center": "ZMA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=118&adv_date=12242026&facId=MCO&title=ATCSCC ADVZY 118 MCO/ZJX 12/24/2026 CDM GROUND STOP&titleDate=12/24/2026",
-   "included_facilities": 5,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
+   "kind": "ground_delay",
+   "airport": "SFO",
+   "airport_name": "San Francisco International",
+   "start": "2026-12-25T01:00:00Z",
+   "end": "2026-12-25T06:59:00Z",
+   "updated": "2026-12-25T00:08:42Z",
+   "reason": "wind",
+   "center": "ZOA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6&adv_date=12252026&facId=SFO&title=ATCSCC ADVZY 006 SFO/ZOA 12/25/2026 CDM GROUND DELAY PROGRAM&titleDate=12/25/2026",
+   "included_facilities": 23,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 113.0,
+   "max_delay_min": 185.0
   }
  ],
  "airports": {
