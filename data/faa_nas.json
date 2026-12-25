@@ -1,17 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "closure",
-   "airport": "LMT",
-   "airport_name": "Klamath Falls International",
-   "start": "2026-12-25T15:57:00Z",
-   "end": "2026-12-25T19:00:00Z",
-   "updated": "2026-12-25T16:00:15Z",
-   "notam": "!LMT 12/033 LMT AD AP CLSD EXC 2HR PPR 541-891-2620 2612251557-2612251900",
-   "issued": "2026-12-25T15:56:00Z"
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,
