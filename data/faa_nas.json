@@ -3,6 +3,16 @@
  "programs": [
   {
    "kind": "closure",
+   "airport": "BGM",
+   "airport_name": "Binghamton Regional/Edwin A Link Field",
+   "start": "2026-12-25T10:46:00Z",
+   "end": "2026-12-25T15:30:00Z",
+   "updated": "2026-12-25T10:48:37Z",
+   "notam": "!BGM 12/083 BGM AD AP CLSD 2612251046-2612251530",
+   "issued": "2026-12-25T10:46:00Z"
+  },
+  {
+   "kind": "closure",
    "airport": "CDW",
    "airport_name": "Essex County Airport",
    "start": "2026-12-24T15:00:00Z",
@@ -62,6 +72,11 @@
    -122.3041,
    47.5374,
    "Boeing Field/King County International"
+  ],
+  "BGM": [
+   -75.9814,
+   42.2086,
+   "Binghamton Regional/Edwin A Link Field"
   ],
   "BGR": [
    -68.8155,
