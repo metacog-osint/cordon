@@ -12,19 +12,14 @@
    "issued": "2026-12-24T14:59:00Z"
   },
   {
-   "kind": "ground_delay",
-   "airport": "SFO",
-   "airport_name": "San Francisco International",
-   "start": "2026-12-25T01:00:00Z",
-   "end": "2026-12-25T06:59:00Z",
-   "updated": "2026-12-25T00:12:52Z",
-   "reason": "wind",
-   "center": "ZOA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=14&adv_date=12252026&facId=SFO&title=ATCSCC ADVZY 014 SFO/ZOA 12/25/2026 CDM GROUND DELAY PROGRAM&titleDate=12/25/2026",
-   "included_facilities": 23,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 71.0,
-   "max_delay_min": 159.0
+   "kind": "closure",
+   "airport": "LMT",
+   "airport_name": "Klamath Falls International",
+   "start": "2026-12-25T06:00:00Z",
+   "end": "2026-12-25T16:00:00Z",
+   "updated": "2026-12-25T05:09:52Z",
+   "notam": "!LMT 12/025 LMT AD AP CLSD EXC 2HR PPR 133.975/541-891-2620 2612250600-2612251600",
+   "issued": "2026-12-25T05:05:00Z"
   }
  ],
  "airports": {
@@ -227,6 +222,11 @@
    -73.874,
    40.7769,
    "La Guardia"
+  ],
+  "LMT": [
+   -121.7369,
+   42.1618,
+   "Klamath Falls International"
   ],
   "MBS": [
    -84.082,
