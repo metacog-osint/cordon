@@ -101,37 +101,39 @@
    "centre_name": "PECASUS consortium, led by the Finnish Meteorological Institute, ICAO space weather centre",
    "effect": "HF COM",
    "effect_name": "HF radio",
-   "level": "MOD",
-   "level_name": "moderate",
+   "level": "SEV",
+   "level_name": "severe",
    "forecast_level": null,
    "observed": true,
    "status": "in force",
-   "area": "0-30°N, 165°E to 180°",
-   "area_icao": "EQN E165 - E180",
+   "area": "0-60°S, 90°W to 45°W",
+   "area_icao": "EQS MSH W090 - W045",
    "area_box": {
     "lat": [
-     0,
-     30
+     -60,
+     0
     ],
     "lon": [
-     165,
-     180
+     -90,
+     -45
     ],
     "kind": "bands"
    },
    "valid_from": "2026-12-25T19:29:00Z",
    "valid_to": null,
    "issued": "2026-12-25T19:41:00Z",
-   "updated": "2026-12-25T19:41:00Z",
+   "updated": "2026-12-25T23:49:00Z",
    "next_due": null,
    "nr": "2026/209",
    "advisories": [
-    "2026/209"
+    "2026/209",
+    "2026/210"
    ],
    "files": [
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261225T1941Z.txt"
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261225T1941Z.txt",
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261225T2349Z.txt"
    ],
-   "text": "PECASUS observed moderate (MOD) HF radio effects over 0-30°N, 165°E to 180° from 19:29 UTC 25 Dec 2026, in force (advisory 2026/209).",
+   "text": "PECASUS observed severe (SEV) HF radio effects over 0-60°S, 90°W to 45°W from 19:29 UTC 25 Dec 2026, in force (advisories 2026/209 and 2026/210).",
    "in_force": true,
    "first_read": "2026-12-25T20:10:40Z"
   }
