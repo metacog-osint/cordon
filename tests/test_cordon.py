@@ -2115,8 +2115,9 @@ class Site(unittest.TestCase):
         for js in src.glob("*.js"):
             fetched |= set(re.findall(r'"(https://[a-z0-9.-]+)"', js.read_text(encoding="utf-8")))
         fetched = {o for o in fetched if any(f'{name} = "{o}"' in js.read_text(encoding="utf-8")
-                                             for js in src.glob("*.js") for name in ("COP",))}
-        self.assertEqual(fetched, {"https://cop.theintelligence.company"}, "the one other origin the scripts read")
+                                             for js in src.glob("*.js") for name in ("COP", "NF"))}
+        self.assertEqual(fetched, {"https://cop.theintelligence.company", "https://noisefloor.theintelligence.company"},
+                         "the other origins the scripts read")
         for p in pages:
             html = p.read_text(encoding="utf-8")
             m = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', html)
@@ -2137,6 +2138,19 @@ class Site(unittest.TestCase):
         for js in src.glob("*.js"):
             code = js.read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"\beval\(|new Function\(|setTimeout\(\s*[\"']", code), f"{js.name}: needs unsafe-eval")
+
+    def test_the_index_page_carries_the_shared_space_weather_line(self):
+        """The header holds the hidden line tic-swx.js fills; the script loads after tic-time.js and the stylesheet is linked."""
+        html = (ROOT / "site_src" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(html.count("<p data-tic-swx hidden></p>"), 1)
+        self.assertIn('<link rel="stylesheet" href="tic-swx.css">', html)
+        self.assertLess(html.index('src="tic-time.js"'), html.index('src="tic-swx.js"'))
+        self.assertLess(html.index("<header"), html.index("data-tic-swx"))
+        self.assertLess(html.index("data-tic-swx"), html.index("</header>"))
+        for name in ("tic-swx.js", "tic-swx.css"):
+            text = (ROOT / "site_src" / name).read_text(encoding="utf-8")
+            self.assertRegex(text.split("\n", 1)[0], rf"^/\*! {name.replace('.', r'[.]')} v\d+\.\d+ ", name)
+            self.assertNotIn("\r", text, f"{name}: copied from the hub's committed blob, LF line ends")
 
     def test_the_sources_table_marks_a_list_its_source_stopped_updating(self):
         js = (ROOT / "site_src" / "app.js").read_text(encoding="utf-8")
