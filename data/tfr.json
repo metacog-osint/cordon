@@ -8630,6 +8630,185 @@
     }
    }
   },
+  "6/5134": {
+   "notam_id": "6/5134",
+   "type": "UAS PUBLIC GATHERING",
+   "facility": "ZTL",
+   "state": "GA",
+   "description": "Atlanta, GA, Friday, January 1, 2027 UTC",
+   "created": "12/26/2026",
+   "first_seen": "2026-12-26T14:40:53Z",
+   "detail": {
+    "name": "26-#158-ESA-Centennial Park (ATL) NYE Celebration (GA)",
+    "issued": "2026-12-26T14:18:26Z",
+    "effective": "2027-01-01T01:00:00Z",
+    "expires": "2027-01-01T06:00:00Z",
+    "regulation": "44812",
+    "purpose": null,
+    "city": "Atlanta",
+    "floor": "surface",
+    "ceiling": "400 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/5134 ZTL GA..AIRSPACE ATLANTA, GA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 1NM RADIUS OF 334537N0842337W (RMG122043.5) SFC-400FT AGL. UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC POINT OF CONTACT. ATLANTA POLICE DEPARTMENT SGT. K. FRANKLIN TEL 404-623-3168 IS THE POINT OF CTC. THE EASTERN SERVICE AREA OSG /ESA/ OTHER TEL 404-304-5556 IS THE FAA CDN FAC. 2701010100-2701010600",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -84.39361,
+        33.77697
+       ],
+       [
+        -84.39014,
+        33.77672
+       ],
+       [
+        -84.38677,
+        33.77597
+       ],
+       [
+        -84.38361,
+        33.77474
+       ],
+       [
+        -84.38076,
+        33.77307
+       ],
+       [
+        -84.3783,
+        33.77101
+       ],
+       [
+        -84.3763,
+        33.76863
+       ],
+       [
+        -84.37482,
+        33.76599
+       ],
+       [
+        -84.37392,
+        33.76318
+       ],
+       [
+        -84.37362,
+        33.76028
+       ],
+       [
+        -84.37392,
+        33.75738
+       ],
+       [
+        -84.37483,
+        33.75457
+       ],
+       [
+        -84.3763,
+        33.75193
+       ],
+       [
+        -84.3783,
+        33.74954
+       ],
+       [
+        -84.38076,
+        33.74749
+       ],
+       [
+        -84.38362,
+        33.74582
+       ],
+       [
+        -84.38678,
+        33.74459
+       ],
+       [
+        -84.39014,
+        33.74383
+       ],
+       [
+        -84.39361,
+        33.74358
+       ],
+       [
+        -84.39708,
+        33.74383
+       ],
+       [
+        -84.40045,
+        33.74459
+       ],
+       [
+        -84.4036,
+        33.74582
+       ],
+       [
+        -84.40646,
+        33.74749
+       ],
+       [
+        -84.40892,
+        33.74954
+       ],
+       [
+        -84.41092,
+        33.75193
+       ],
+       [
+        -84.41239,
+        33.75457
+       ],
+       [
+        -84.4133,
+        33.75738
+       ],
+       [
+        -84.4136,
+        33.76028
+       ],
+       [
+        -84.4133,
+        33.76318
+       ],
+       [
+        -84.4124,
+        33.76599
+       ],
+       [
+        -84.41093,
+        33.76863
+       ],
+       [
+        -84.40893,
+        33.77101
+       ],
+       [
+        -84.40646,
+        33.77307
+       ],
+       [
+        -84.40361,
+        33.77474
+       ],
+       [
+        -84.40045,
+        33.77597
+       ],
+       [
+        -84.39708,
+        33.77672
+       ],
+       [
+        -84.39361,
+        33.77697
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/5134",
+   "slips": 0
+  },
   "6/5945": {
    "notam_id": "6/5945",
    "type": "SECURITY",
