@@ -150,34 +150,36 @@
    "forecast_level": null,
    "observed": true,
    "status": "in force",
-   "area": "0-30°N, 120°E to 150°E",
-   "area_icao": "EQN E120 - E150",
+   "area": "0-30°N, 180° to 135°W",
+   "area_icao": "EQN W180 - W135",
    "area_box": {
     "lat": [
      0,
      30
     ],
     "lon": [
-     120,
-     150
+     -180,
+     -135
     ],
     "kind": "bands"
    },
    "valid_from": "2026-12-26T11:14:00Z",
    "valid_to": null,
    "issued": "2026-12-26T11:16:00Z",
-   "updated": "2026-12-26T16:39:00Z",
+   "updated": "2026-12-26T21:49:00Z",
    "next_due": null,
    "nr": "2026/212",
    "advisories": [
     "2026/212",
-    "2026/213"
+    "2026/213",
+    "2026/214"
    ],
    "files": [
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1118Z.txt",
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1639Z.txt"
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1639Z.txt",
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T2152Z.txt"
    ],
-   "text": "PECASUS observed moderate (MOD) HF radio effects over 0-30°N, 120°E to 150°E from 11:14 UTC 26 Dec 2026, in force (advisories 2026/212 and 2026/213).",
+   "text": "PECASUS observed moderate (MOD) HF radio effects over 0-30°N, 180° to 135°W from 11:14 UTC 26 Dec 2026, in force (advisories 2026/212, 2026/213 and 2026/214).",
    "in_force": true,
    "first_read": "2026-12-26T11:40:45Z"
   }
