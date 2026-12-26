@@ -75,6 +75,21 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 62.0,
    "max_delay_min": 165.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "TEX",
+   "airport_name": "Telluride Rgnl",
+   "start": "2026-12-26T16:00:00Z",
+   "end": "2026-12-27T00:59:00Z",
+   "updated": "2026-12-26T14:01:35Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=83&adv_date=12262026&facId=TEX&title=ATCSCC ADVZY 083 TEX/ZDV 12/26/2026 CDM GROUND DELAY PROGRAM&titleDate=12/26/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 95.0,
+   "max_delay_min": 159.0
   }
  ],
  "airports": {
@@ -462,6 +477,11 @@
    -74.0615,
    40.8583,
    "Teterboro"
+  ],
+  "TEX": [
+   -107.90875,
+   37.9538,
+   "Telluride Rgnl"
   ],
   "TPA": [
    -82.5311,
