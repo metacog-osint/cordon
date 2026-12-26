@@ -120,6 +120,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 95.0,
    "max_delay_min": 159.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "EGE",
+   "airport_name": "Eagle County Regional",
+   "start": "2026-12-26T21:08:00Z",
+   "end": "2026-12-26T22:30:00Z",
+   "updated": "2026-12-26T21:22:34Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=132&adv_date=12262026&facId=EGE&title=ATCSCC ADVZY 132 EGE/ZDV 12/26/2026 CDM GROUND STOP&titleDate=12/26/2026",
+   "included_facilities": 14,
+   "included_flights": null,
+   "probability_of_extension": "LOW"
   }
  ],
  "airports": {
