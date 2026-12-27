@@ -16,9 +16,9 @@
    "DOMESTIC": 20429
   }
  },
- "requests": 9,
- "status": "ok",
- "checked_at": "2026-12-27T10:41:44Z",
+ "requests": 1,
+ "status": "failing",
+ "checked_at": "2026-12-27T11:12:28Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
@@ -72,11 +72,10 @@
   "kept": 715,
   "days": 39,
   "written": [],
-  "revised": [
-   "2026-12-26"
-  ],
+  "revised": [],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- }
+ },
+ "error": "HTTP 403"
 }
