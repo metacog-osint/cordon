@@ -103,7 +103,7 @@
    "level_name": "moderate",
    "forecast_level": null,
    "observed": true,
-   "status": "in force",
+   "status": "ended",
    "area": "0-30°N, 105°E to 165°E",
    "area_icao": "EQN E105 - E165",
    "area_box": {
@@ -118,9 +118,9 @@
     "kind": "bands"
    },
    "valid_from": "2026-12-26T11:14:00Z",
-   "valid_to": null,
+   "valid_to": "2026-12-27T20:04:00Z",
    "issued": "2026-12-26T11:16:00Z",
-   "updated": "2026-12-27T14:37:00Z",
+   "updated": "2026-12-27T20:07:00Z",
    "next_due": null,
    "nr": "2026/212",
    "advisories": [
@@ -129,7 +129,8 @@
     "2026/214",
     "2026/215",
     "2026/216",
-    "2026/217"
+    "2026/217",
+    "2026/218"
    ],
    "files": [
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1118Z.txt",
@@ -137,10 +138,11 @@
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T2152Z.txt",
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T0328Z.txt",
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T0857Z.txt",
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T1437Z.txt"
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T1437Z.txt",
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T2008Z.txt"
    ],
-   "text": "PECASUS observed moderate (MOD) HF radio effects over 0-30°N, 105°E to 165°E from 11:14 UTC 26 Dec 2026, in force (advisories 2026/212, 2026/213, 2026/214, 2026/215, 2026/216 and 2026/217).",
-   "in_force": true,
+   "text": "PECASUS observed moderate (MOD) HF radio effects over 0-30°N, 105°E to 165°E from 11:14 UTC 26 Dec 2026, ended 20:04 UTC 27 Dec 2026 (advisories 2026/212, 2026/213, 2026/214, 2026/215, 2026/216, 2026/217 and 2026/218).",
+   "in_force": false,
    "first_read": "2026-12-26T11:40:45Z"
   }
  },
@@ -183,19 +185,6 @@
    "valid_from": "2026-12-24T18:30:00Z",
    "valid_to": null,
    "first_read": "2026-12-27T07:41:06Z"
-  },
-  "ALTK06-731": {
-   "id": "ALTK06-731",
-   "kind": "alert",
-   "code": "ALTK06",
-   "issued": "2026-12-24T20:46:40Z",
-   "headline": "ALERT: Geomagnetic K-index of 6",
-   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
-   "scale": "G",
-   "level": 2,
-   "valid_from": "2026-12-24T20:40:00Z",
-   "valid_to": null,
-   "first_read": "2026-12-24T21:10:41Z"
   }
  },
  "notices": {}
