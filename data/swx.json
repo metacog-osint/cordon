@@ -145,19 +145,6 @@
   }
  },
  "alerts": {
-  "ALTEF3-3791": {
-   "id": "ALTEF3-3791",
-   "kind": "alert",
-   "code": "ALTEF3",
-   "issued": "2026-12-24T18:36:52Z",
-   "headline": "ALERT: Electron 2MeV Integral Flux exceeded 1,000pfu",
-   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
-   "scale": null,
-   "level": null,
-   "valid_from": "2026-12-24T18:30:00Z",
-   "valid_to": null,
-   "first_read": "2026-12-24T19:10:44Z"
-  },
   "ALTEF3-3792": {
    "id": "ALTEF3-3792",
    "kind": "continued alert",
@@ -196,19 +183,6 @@
    "valid_from": "2026-12-24T18:30:00Z",
    "valid_to": null,
    "first_read": "2026-12-27T07:41:06Z"
-  },
-  "ALTK05-2070": {
-   "id": "ALTK05-2070",
-   "kind": "alert",
-   "code": "ALTK05",
-   "issued": "2026-12-24T18:41:44Z",
-   "headline": "ALERT: Geomagnetic K-index of 5",
-   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
-   "scale": "G",
-   "level": 1,
-   "valid_from": "2026-12-24T18:33:00Z",
-   "valid_to": null,
-   "first_read": "2026-12-24T19:10:44Z"
   },
   "ALTK06-731": {
    "id": "ALTK06-731",

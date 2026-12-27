@@ -8681,6 +8681,185 @@
     }
    }
   },
+  "6/5170": {
+   "notam_id": "6/5170",
+   "type": "SECURITY",
+   "facility": "ZLC",
+   "state": "ID",
+   "description": "Caldwell, ID, Thursday, December 31, 2026 Local",
+   "created": "12/27/2026",
+   "first_seen": "2026-12-27T19:10:40Z",
+   "detail": {
+    "name": "261231 Idaho Potato Drop FBI UAS only",
+    "issued": "2026-12-27T18:44:18Z",
+    "effective": "2027-01-01T03:00:00Z",
+    "expires": "2027-01-01T08:00:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "Caldwell",
+    "floor": "surface",
+    "ceiling": "400 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/5170 ZLC ID..AIRSPACE CALDWELL, ID..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 31 , 2026-JANUARY 1 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 433959N1164124W (BOI271022.7) SFC-400FT AGL EFFECTIVE 2701010300 UTC (2000 LOCAL 12/31/26) UNTIL 2701010800 UTC (0100 LOCAL 01/01/27). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA EMAIL AT HTTPS://WAIVERS.FAA.GOV. C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2701010300-2701010800",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -116.69,
+        43.68306
+       ],
+       [
+        -116.68601,
+        43.6828
+       ],
+       [
+        -116.68214,
+        43.68205
+       ],
+       [
+        -116.67852,
+        43.68082
+       ],
+       [
+        -116.67524,
+        43.67916
+       ],
+       [
+        -116.67241,
+        43.6771
+       ],
+       [
+        -116.67011,
+        43.67472
+       ],
+       [
+        -116.66842,
+        43.67209
+       ],
+       [
+        -116.66739,
+        43.66928
+       ],
+       [
+        -116.66704,
+        43.66639
+       ],
+       [
+        -116.66739,
+        43.66349
+       ],
+       [
+        -116.66842,
+        43.66069
+       ],
+       [
+        -116.67012,
+        43.65805
+       ],
+       [
+        -116.67241,
+        43.65567
+       ],
+       [
+        -116.67524,
+        43.65362
+       ],
+       [
+        -116.67852,
+        43.65195
+       ],
+       [
+        -116.68215,
+        43.65073
+       ],
+       [
+        -116.68601,
+        43.64997
+       ],
+       [
+        -116.69,
+        43.64972
+       ],
+       [
+        -116.69399,
+        43.64997
+       ],
+       [
+        -116.69785,
+        43.65073
+       ],
+       [
+        -116.70148,
+        43.65195
+       ],
+       [
+        -116.70476,
+        43.65362
+       ],
+       [
+        -116.70759,
+        43.65567
+       ],
+       [
+        -116.70988,
+        43.65805
+       ],
+       [
+        -116.71158,
+        43.66069
+       ],
+       [
+        -116.71261,
+        43.66349
+       ],
+       [
+        -116.71296,
+        43.66639
+       ],
+       [
+        -116.71261,
+        43.66928
+       ],
+       [
+        -116.71158,
+        43.67209
+       ],
+       [
+        -116.70989,
+        43.67472
+       ],
+       [
+        -116.70759,
+        43.6771
+       ],
+       [
+        -116.70476,
+        43.67916
+       ],
+       [
+        -116.70148,
+        43.68082
+       ],
+       [
+        -116.69786,
+        43.68205
+       ],
+       [
+        -116.69399,
+        43.6828
+       ],
+       [
+        -116.69,
+        43.68306
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/5170",
+   "slips": 0
+  },
   "6/5945": {
    "notam_id": "6/5945",
    "type": "SECURITY",
@@ -9761,36 +9940,6 @@
    "first_seen": "2026-12-12T13:40:33Z",
    "subject": "6/2862",
    "left_at": "2026-12-14T22:40:31Z"
-  },
-  "6/2871": {
-   "type": "SECURITY",
-   "state": "HI",
-   "bbox": [
-    -157.8634,
-    21.2502,
-    -157.7988,
-    21.3042
-   ],
-   "area_km2": 21.4,
-   "ceiling_ft": 400,
-   "first_seen": "2026-12-12T16:40:31Z",
-   "subject": "6/2871",
-   "left_at": "2026-12-13T19:10:30Z"
-  },
-  "6/2885": {
-   "type": "HAZARDS",
-   "state": "AK",
-   "bbox": [
-    -149.1192,
-    60.9428,
-    -149.0469,
-    60.9783
-   ],
-   "area_km2": 7.5,
-   "ceiling_ft": 6000,
-   "first_seen": "2026-12-13T02:40:32Z",
-   "subject": "6/2036",
-   "left_at": "2026-12-13T19:10:30Z"
   },
   "6/2966": {
    "type": "VIP",
