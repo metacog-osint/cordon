@@ -1,6 +1,82 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [],
+ "programs": [
+  {
+   "kind": "ground_delay",
+   "airport": "ASE",
+   "airport_name": "Aspen-Pitkin Co/Sardy Field",
+   "start": "2026-12-27T15:00:00Z",
+   "end": "2026-12-28T02:59:00Z",
+   "updated": "2026-12-27T12:14:45Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=81&adv_date=12272026&facId=ASE&title=ATCSCC ADVZY 081 ASE/ZDV 12/27/2026 CDM GROUND DELAY PROGRAM&titleDate=12/27/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 68.0,
+   "max_delay_min": 198.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "EGE",
+   "airport_name": "Eagle County Regional",
+   "start": "2026-12-27T16:00:00Z",
+   "end": "2026-12-28T01:59:00Z",
+   "updated": "2026-12-27T12:15:24Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=12272026&facId=EGE&title=ATCSCC ADVZY 082 EGE/ZDV 12/27/2026 CDM GROUND DELAY PROGRAM&titleDate=12/27/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 40.0,
+   "max_delay_min": 125.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "HDN",
+   "airport_name": "Yampa Valley",
+   "start": "2026-12-27T17:00:00Z",
+   "end": "2026-12-28T04:59:00Z",
+   "updated": "2026-12-27T12:17:23Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=83&adv_date=12272026&facId=HDN&title=ATCSCC ADVZY 083 HDN/ZDV 12/27/2026 CDM GROUND DELAY PROGRAM&titleDate=12/27/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 129.0,
+   "max_delay_min": 290.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "RIL",
+   "airport_name": "Rifle Garfield County",
+   "start": "2026-12-27T16:00:00Z",
+   "end": "2026-12-28T02:59:00Z",
+   "updated": "2026-12-27T12:20:31Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=85&adv_date=12272026&facId=RIL&title=ATCSCC ADVZY 085 RIL/ZDV 12/27/2026 CDM GROUND DELAY PROGRAM&titleDate=12/27/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 33.0,
+   "max_delay_min": 89.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "TEX",
+   "airport_name": "Telluride Rgnl",
+   "start": "2026-12-27T15:00:00Z",
+   "end": "2026-12-28T03:59:00Z",
+   "updated": "2026-12-27T12:19:00Z",
+   "reason": "airport volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=84&adv_date=12272026&facId=TEX&title=ATCSCC ADVZY 084 TEX/ZDV 12/27/2026 CDM GROUND DELAY PROGRAM&titleDate=12/27/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 111.0,
+   "max_delay_min": 283.0
+  }
+ ],
  "airports": {
   "ABQ": [
    -106.6129,
