@@ -15,7 +15,7 @@ Cordon collects official warnings every hour, straight from the issuing authorit
 | Embassy departure status, read from that text | Authorized or ordered departure, suspended operations | as above |
 | US embassy alerts (each post's RSS) | Security, demonstration, health and weather alerts | US public domain |
 | EASA Conflict Zone Information Bulletins (CSV export) | Airspaces to avoid, with each bulletin's expiry | EASA content, reused with acknowledgement |
-| NGA navigational warnings in force (MSI daily lists, or its API when that is current) | Launches, military activity, mines, GNSS trouble and other hazards to ships | US public domain |
+| NGA navigational warnings in force (MSI daily lists, or its API when that is current) | Launches, military activity, mines, GNSS trouble and other hazards to ships | Public information, may be copied, credit requested (nga.mil privacy policy; the msi.nga.mil portal has no terms page of its own) |
 | FAA National Airspace System status (the JSON behind nasstatus.faa.gov) | Ground stops, ground delay programs and airport closures in effect, with the FAA's airport coordinates | US Government work (17 U.S.C. 105); the FAA states no licence |
 | FAA temporary flight restrictions (tfr.faa.gov list and detail files) | Space launches and recoveries, security, VIP movements, fires and other hazards, with the FAA's own outline and UTC times | US Government work (17 U.S.C. 105); the FAA states no licence |
 | FAA Prohibitions, Restrictions and Notices (faa.gov/air_traffic/publications/us_restrictions) | US flight prohibitions (SFARs) and security NOTAMs (KICZ: prohibitions, advisories, pointers) for foreign airspace, by country or region | US Government work (17 U.S.C. 105); the FAA states no licence |
