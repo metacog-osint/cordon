@@ -346,22 +346,5 @@
    "first_read": "2026-12-24T17:40:43Z"
   }
  },
- "notices": {
-  "SIDC-presto-20261224T0944Z": {
-   "id": "SIDC-presto-20261224T0944Z",
-   "issuer": "SIDC",
-   "issuer_name": "Solar Influences Data analysis Center (SIDC), Royal Observatory of Belgium, RWC Belgium",
-   "product": "presto",
-   "product_name": "Fast warning 'PRESTO' message",
-   "issued": "2026-12-24T09:44:00Z",
-   "source_url": "https://www.sidc.be/spaceweatherservices/managed/services/archive/product/presto/2026/12/24",
-   "credit": "Source: SIDC, Royal Observatory of Belgium (RWC Belgium), https://www.sidc.be/ (each notice gives its own address)",
-   "file": "https://github.com/metacog-osint/noise-floor/releases/download/swx-notices-2026-12/sidc-presto_20261224T0944Z.txt",
-   "newest": true,
-   "superseded_by": null,
-   "type": "fast warning",
-   "text": "A fast partial halo coronal mass ejection (SIDC CME 760) with a projected velocity\naround 1250 km/s was observed by LASCO/C2 coronagraph to lift-off the north-east limb\naround 04:36 UTC on Dec 24. The eruption was accompanied by a strong white-light\nshock and bright loops over the limb. STEREO A spacecraft has detected the onset of\nproton acceleration in the 40 to 100 MeV energy range, while the proton flux levels\nas measured by GOES 18 and GOES 19 spacecraft at Earth remain at nominal levels. The\nCME is deemed back-sided with no expected impact on Earth.",
-   "first_read": "2026-12-24T10:40:38Z"
-  }
- }
+ "notices": {}
 }
