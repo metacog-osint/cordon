@@ -150,36 +150,38 @@
    "forecast_level": null,
    "observed": true,
    "status": "in force",
-   "area": "0-30°N, 180° to 135°W",
-   "area_icao": "EQN W180 - W135",
+   "area": "30-90°S, 90°W to 30°W",
+   "area_icao": "HSH MSH W090 - W030",
    "area_box": {
     "lat": [
-     0,
-     30
+     -90,
+     -30
     ],
     "lon": [
-     -180,
-     -135
+     -90,
+     -30
     ],
     "kind": "bands"
    },
    "valid_from": "2026-12-26T11:14:00Z",
    "valid_to": null,
    "issued": "2026-12-26T11:16:00Z",
-   "updated": "2026-12-26T21:49:00Z",
+   "updated": "2026-12-27T03:24:00Z",
    "next_due": null,
    "nr": "2026/212",
    "advisories": [
     "2026/212",
     "2026/213",
-    "2026/214"
+    "2026/214",
+    "2026/215"
    ],
    "files": [
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1118Z.txt",
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1639Z.txt",
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T2152Z.txt"
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T2152Z.txt",
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T0328Z.txt"
    ],
-   "text": "PECASUS observed moderate (MOD) HF radio effects over 0-30°N, 180° to 135°W from 11:14 UTC 26 Dec 2026, in force (advisories 2026/212, 2026/213 and 2026/214).",
+   "text": "PECASUS observed moderate (MOD) HF radio effects over 30-90°S, 90°W to 30°W from 11:14 UTC 26 Dec 2026, in force (advisories 2026/212, 2026/213, 2026/214 and 2026/215).",
    "in_force": true,
    "first_read": "2026-12-26T11:40:45Z"
   }
@@ -353,19 +355,6 @@
    "valid_from": "2026-12-23T13:32:00Z",
    "valid_to": "2026-12-25T08:59:00Z",
    "first_read": "2026-12-24T18:10:38Z"
-  },
-  "WARK05-2279": {
-   "id": "WARK05-2279",
-   "kind": "extended warning",
-   "code": "WARK05",
-   "issued": "2026-12-24T03:29:43Z",
-   "headline": "EXTENDED WARNING: Geomagnetic K-index of 5 expected",
-   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
-   "scale": "G",
-   "level": 1,
-   "valid_from": "2026-12-23T17:13:00Z",
-   "valid_to": "2026-12-24T09:00:00Z",
-   "first_read": "2026-12-24T04:40:40Z"
   },
   "WARK05-2280": {
    "id": "WARK05-2280",
