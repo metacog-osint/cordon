@@ -150,23 +150,23 @@
    "forecast_level": null,
    "observed": true,
    "status": "in force",
-   "area": "30-60°N, 105°W to 60°W",
-   "area_icao": "MNH W105 - W060",
+   "area": "0-30°N, 105°E to 165°E",
+   "area_icao": "EQN E105 - E165",
    "area_box": {
     "lat": [
-     30,
-     60
+     0,
+     30
     ],
     "lon": [
-     -105,
-     -60
+     105,
+     165
     ],
     "kind": "bands"
    },
    "valid_from": "2026-12-26T11:14:00Z",
    "valid_to": null,
    "issued": "2026-12-26T11:16:00Z",
-   "updated": "2026-12-27T08:49:00Z",
+   "updated": "2026-12-27T14:37:00Z",
    "next_due": null,
    "nr": "2026/212",
    "advisories": [
@@ -174,16 +174,18 @@
     "2026/213",
     "2026/214",
     "2026/215",
-    "2026/216"
+    "2026/216",
+    "2026/217"
    ],
    "files": [
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1118Z.txt",
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T1639Z.txt",
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T2152Z.txt",
     "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T0328Z.txt",
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T0857Z.txt"
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T0857Z.txt",
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261227T1437Z.txt"
    ],
-   "text": "PECASUS observed moderate (MOD) HF radio effects over 30-60°N, 105°W to 60°W from 11:14 UTC 26 Dec 2026, in force (advisories 2026/212, 2026/213, 2026/214, 2026/215 and 2026/216).",
+   "text": "PECASUS observed moderate (MOD) HF radio effects over 0-30°N, 105°E to 165°E from 11:14 UTC 26 Dec 2026, in force (advisories 2026/212, 2026/213, 2026/214, 2026/215, 2026/216 and 2026/217).",
    "in_force": true,
    "first_read": "2026-12-26T11:40:45Z"
   }
