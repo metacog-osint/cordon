@@ -165,6 +165,20 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 111.0,
    "max_delay_min": 283.0
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "ASE",
+   "airport_name": "Aspen-Pitkin Co/Sardy Field",
+   "start": "2026-12-27T19:04:00Z",
+   "end": "2026-12-27T20:30:00Z",
+   "updated": "2026-12-27T19:17:46Z",
+   "reason": "airspace volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=134&adv_date=12272026&facId=ASE&title=ATCSCC ADVZY 134 ASE/ZDV 12/27/2026 CDM GROUND STOP&titleDate=12/27/2026",
+   "included_facilities": 6,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
