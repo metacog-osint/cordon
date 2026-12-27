@@ -242,7 +242,7 @@ class TestWorkflowLanes(unittest.TestCase):
         self.assertLess(int(limit), int(job))
 
     def test_steps_that_read_third_party_text_hold_no_token(self):
-        self.assertIn("persist-credentials: false", STEPS["actions/checkout@v4"])
+        self.assertIn("persist-credentials: false", STEPS["actions/checkout@v7"])
         for name in ("Collect", "Write the review files", "Build site", "History", "Feeds", "Lint the feed"):
             text = STEPS[name] if name in STEPS else step(name)
             self.assertNotIn("github.token", text, name)

@@ -63,16 +63,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: main, persist-credentials: false }
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       # FAA NMS-API store (cordon/nms.py): the NOTAMs the subsets keep, in the private Actions cache, never committed.
       # Each run restores the newest copy and saves its own; a lost cache is rebuilt from the published files.
       # cache/nms/archive/ is the working copy of the permanent archive (cordon/nmsarchive.py): every NMS feature of
       # every pull, kept for good as release assets (nms-archive-YYYY-MM); the cache only speeds it up.
       - name: Restore the NMS store
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             cache/nms/store.json.gz
@@ -96,7 +96,7 @@ jobs:
         run: python tools/cordon.py collect --only nms
       - name: Save the NMS store
         if: always() && (hashFiles('cache/nms/store.json.gz') != '' || hashFiles('cache/nms/archive/meta.json') != '')
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: |
             cache/nms/store.json.gz
@@ -199,14 +199,14 @@ jobs:
           path: data
           retention-days: 30
           if-no-files-found: error
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with: { path: site }
       # Pages sometimes lists no artifact just after the upload has finished ("Found 0 artifact(s)": 5 of 100 runs,
       # 13-15 Nov 2026, each with the artifact finalized under an ID half a second earlier), and the site then waits a
       # run for its refresh. So a failed deploy is tried once more after a pause; the run fails only if both do.
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Wait before deploying again
         if: steps.deployment.outcome == 'failure'
@@ -215,7 +215,7 @@ jobs:
           sleep 20
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       # A lost Actions cache: cordon/nmsarchive.py then rebuilds only today's file from the release, so a closed day
       # the cache lost would never reach lane nms below. Each of the last 3 closed UTC days (the cache keeps closed
       # days 3 days) that cache/nms/archive/days/ lacks is fetched from this repository's public release
