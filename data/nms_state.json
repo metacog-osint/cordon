@@ -1,69 +1,64 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-27T10:41:44Z",
- "pulled_to": "2026-12-27T10:41:44Z",
- "mode": "bulk",
+ "pulled_to": "2026-12-27T11:41:30Z",
+ "mode": "delta",
+ "delta_from": "2026-12-27T10:41:44Z",
  "counts": {
-  "features": 69088,
-  "added": 12431,
-  "removed": 53,
-  "cancels": 0,
-  "held": 12377,
-  "by_class": {
-   "INTERNATIONAL": 38971,
-   "FDC": 4487,
-   "MILITARY": 5201,
-   "DOMESTIC": 20429
-  }
+  "features": 465,
+  "added": 43,
+  "removed": 3,
+  "cancels": 1,
+  "held": 12413
  },
- "requests": 1,
- "status": "failing",
- "checked_at": "2026-12-27T11:12:28Z",
+ "requests": 2,
+ "status": "ok",
+ "checked_at": "2026-12-27T11:41:30Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-27",
-  "added": 174,
+  "added": 465,
   "uploaded": [
    "nms-2026-12-27.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-27T10:41:44Z",
-  "day_bytes": 6727953,
-  "seen": 99936,
+  "archived_to": "2026-12-27T11:41:30Z",
+  "day_bytes": 8318617,
+  "seen": 100401,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-27T10:41:44Z",
+ "archived_to": "2026-12-27T11:41:30Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 7398,
-   "new": 26,
+   "seen": 24,
+   "new": 22,
    "replaced": 0,
-   "cancelled": 8,
-   "repeat": 7343,
+   "cancelled": 2,
+   "repeat": 2,
    "rechained": 0,
    "other_location": 0,
-   "excluded": 29
+   "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 28,
-   "chains": 20882
+   "chains_dropped": 83,
+   "chains": 20821
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-27T10:41:44Z",
-  "chains": 20882,
+  "updated_at": "2026-12-27T11:41:30Z",
+  "chains": 20821,
   "tiers": {
    "significant": 0,
    "notable": 11,
-   "routine": 7245,
+   "routine": 7251,
    "excluded": 28
   }
  },
  "subsets": {
-  "launch-areas": 2619,
+  "launch-areas": 2651,
   "gnss": 3677
  },
  "gnss": {
@@ -76,6 +71,5 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.0"
- },
- "error": "HTTP 403"
+ }
 }
