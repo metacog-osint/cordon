@@ -18,6 +18,21 @@
   },
   {
    "kind": "ground_delay",
+   "airport": "EGE",
+   "airport_name": "Eagle County Regional",
+   "start": "2026-12-28T17:00:00Z",
+   "end": "2026-12-28T23:59:00Z",
+   "updated": "2026-12-28T14:29:36Z",
+   "reason": "airspace volume",
+   "center": "ZDV",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=75&adv_date=12282026&facId=EGE&title=ATCSCC ADVZY 075 EGE/ZDV 12/28/2026 CDM GROUND DELAY PROGRAM&titleDate=12/28/2026",
+   "included_facilities": 20,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 16.0,
+   "max_delay_min": 105.0
+  },
+  {
+   "kind": "ground_delay",
    "airport": "HDN",
    "airport_name": "Yampa Valley",
    "start": "2026-12-28T17:00:00Z",
@@ -30,6 +45,21 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 40.0,
    "max_delay_min": 93.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "SFO",
+   "airport_name": "San Francisco International",
+   "start": "2026-12-28T16:00:00Z",
+   "end": "2026-12-29T06:59:00Z",
+   "updated": "2026-12-28T14:11:40Z",
+   "reason": "wind",
+   "center": "ZOA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=72&adv_date=12282026&facId=SFO&title=ATCSCC ADVZY 072 SFO/ZOA 12/28/2026 CDM GROUND DELAY PROGRAM&titleDate=12/28/2026",
+   "included_facilities": 23,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 90.0,
+   "max_delay_min": 198.0
   }
  ],
  "airports": {
