@@ -18,21 +18,6 @@
   },
   {
    "kind": "ground_delay",
-   "airport": "EGE",
-   "airport_name": "Eagle County Regional",
-   "start": "2026-12-28T17:00:00Z",
-   "end": "2026-12-28T23:59:00Z",
-   "updated": "2026-12-28T14:29:36Z",
-   "reason": "airspace volume",
-   "center": "ZDV",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=75&adv_date=12282026&facId=EGE&title=ATCSCC ADVZY 075 EGE/ZDV 12/28/2026 CDM GROUND DELAY PROGRAM&titleDate=12/28/2026",
-   "included_facilities": 20,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 16.0,
-   "max_delay_min": 105.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "EWR",
    "airport_name": "Newark International",
    "start": "2026-12-28T19:45:00Z",
@@ -45,21 +30,6 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 114.0,
    "max_delay_min": 195.0
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "HDN",
-   "airport_name": "Yampa Valley",
-   "start": "2026-12-28T17:00:00Z",
-   "end": "2026-12-29T00:59:00Z",
-   "updated": "2026-12-28T11:44:22Z",
-   "reason": "airport volume",
-   "center": "ZDV",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=57&adv_date=12282026&facId=HDN&title=ATCSCC ADVZY 057 HDN/ZDV 12/28/2026 CDM GROUND DELAY PROGRAM&titleDate=12/28/2026",
-   "included_facilities": 20,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 40.0,
-   "max_delay_min": 93.0
   },
   {
    "kind": "ground_delay",
