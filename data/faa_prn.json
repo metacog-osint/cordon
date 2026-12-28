@@ -122,7 +122,18 @@
    "name": "Cuba",
    "iso": "CU",
    "anchor": "cuba",
-   "entries": {},
+   "entries": {
+    "KICZ-A0060-26": {
+     "key": "KICZ-A0060-26",
+     "kind": "prohibition",
+     "label": "KICZ NOTAM A0060/26",
+     "text": "KICZ NOTAM A0060/26 - Security - United States of America Prohibition Against Certain Flights in the Habana Flight Information Region (MUFH)",
+     "url": "https://www.faa.gov/air_traffic/publications/us_restrictions/KICZ_NOTAM_A0060_26_MUFH.pdf",
+     "firs": [
+      "MUFH"
+     ]
+    }
+   },
    "background": [],
    "other": 2
   },
