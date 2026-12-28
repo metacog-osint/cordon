@@ -8660,6 +8660,57 @@
     }
    }
   },
+  "6/5232": {
+   "notam_id": "6/5232",
+   "type": "HAZARDS",
+   "facility": "ZHN",
+   "state": "HI",
+   "description": "HAWAII VOLCANOES NATIONAL PARK, HI, Monday, December 28, 2026 through Tuesday, December 29, 2026 UTC",
+   "created": "12/28/2026",
+   "first_seen": "2026-12-28T18:40:43Z",
+   "detail": {
+    "name": "6/5232",
+    "issued": "2026-12-28T18:13:25Z",
+    "effective": "2026-12-28T18:06:00Z",
+    "expires": "2026-12-29T10:00:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "HAWAII VOLCANOES NATIONAL PARK",
+    "floor": "surface",
+    "ceiling": "10000 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/5232 ZHN HI..AIRSPACE HAWAII VOLCANOES NATIONAL PARK, HI..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) VOLCANIC ERUPTION. WI AN AREA DEFINED AS 192316N1552134W (ITO214028.1) TO 192025N1551554W (ITO201027.0) TO 192517N1551331W (ITO203021.7) TO 192659N1551657W (ITO212022.4) TO POINT OF ORIGIN SFC-10000FT AGL ONLY RELIEF ACFT OPS UNDER DIRECTION OF HAWAII VOLCANOES NATIONAL PARK ARE AUTH IN THE AIRSPACE. HAWAII VOLCANOES NATIONAL PARK, PARK DISPATCH TEL 808-985-6170 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. HONOLULU CONTROL FACILITY/ZHN/ARTCC TEL 808-840-6201 IS THE FAA CDN FAC. 2612281806-2612291000",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -155.35944,
+        19.38778
+       ],
+       [
+        -155.265,
+        19.34028
+       ],
+       [
+        -155.22528,
+        19.42139
+       ],
+       [
+        -155.2825,
+        19.44972
+       ],
+       [
+        -155.35944,
+        19.38778
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/5232",
+   "slips": 0
+  },
   "6/5945": {
    "notam_id": "6/5945",
    "type": "SECURITY",
