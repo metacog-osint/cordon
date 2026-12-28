@@ -3,21 +3,6 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "APF",
-   "airport_name": "Naples Muni",
-   "start": "2026-12-28T16:30:00Z",
-   "end": "2026-12-28T22:59:00Z",
-   "updated": "2026-12-28T15:24:54Z",
-   "reason": "airport volume",
-   "center": "ZMA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=85&adv_date=12282026&facId=APF&title=ATCSCC ADVZY 085 APF/ZMA 12/28/2026 CDM GROUND DELAY PROGRAM&titleDate=12/28/2026",
-   "included_facilities": 4,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 49.0,
-   "max_delay_min": 110.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "ASE",
    "airport_name": "Aspen-Pitkin Co/Sardy Field",
    "start": "2026-12-28T16:00:00Z",
