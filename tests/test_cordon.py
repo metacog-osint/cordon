@@ -2133,7 +2133,8 @@ class Site(unittest.TestCase):
             self.assertNotIn("frame-ancestors", policy, "ignored in a meta tag")
             self.assertEqual(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", html), [], f"{p.name}: no inline script")
             self.assertEqual(re.findall(r"\son[a-z]+\s*=", html), [], f"{p.name}: no inline event handler")
-            for url in re.findall(r'(?:src|href)="(https?:)?//[^"]*"', html.split("<body")[0]):
+            head = re.sub(r'<link rel="canonical"[^>]*>', "", html.split("<body")[0])   # an address, not a load
+            for url in re.findall(r'(?:src|href)="(https?:)?//[^"]*"', head):
                 self.fail(f"{p.name}: the head loads from another origin")
         for js in src.glob("*.js"):
             code = js.read_text(encoding="utf-8")
