@@ -7738,57 +7738,6 @@
     }
    }
   },
-  "6/5180": {
-   "notam_id": "6/5180",
-   "type": "HAZARDS",
-   "facility": "ZAN",
-   "state": "AK",
-   "description": "80 ZAN AIRSPACEAK ANCHORAGE, AK, Monday, December 28, 2026 UTC",
-   "created": "12/28/2026",
-   "first_seen": "2026-12-28T01:40:51Z",
-   "subject": "6/2036",
-   "slips": 0,
-   "detail": {
-    "name": "6/5180",
-    "issued": "2026-12-28T01:06:50Z",
-    "effective": "2026-12-28T16:00:00Z",
-    "expires": "2026-12-28T19:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "80 ZAN AIRSPACEAK ANCHORAGE",
-    "floor": "surface",
-    "ceiling": "6000 ft MSL",
-    "statutory": false,
-    "text": "!FDC 6/5180 ZAN AIRSPACE..AK ANCHORAGE, AK..TEMPORARY FLIGHT RESTRICTIONS PURSUANT TO 14 CFR SECTION 91.137(A)(1), AVALANCHE CONTROL, WI AN AREA DEFINED AS 605726N1490709W (TED099028) TO 605842N1490456W (TED096028) TO 605740N1490249W (TED097029) TO 605634N1490541W (TED100029) TO POINT OF ORIGIN SFC-6000FT. ONLY RELIEF ACFT OPS ARE AUTH IN THE AIRSPACE. ALYESKA RESORT AVALANCHE CONTROL IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. ANCHORAGE /ZAN/ ARTCC TEL 907-269-1103 IS THE FAA CDN FAC. 2612281600-2612281900",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -149.11917,
-        60.95722
-       ],
-       [
-        -149.08222,
-        60.97833
-       ],
-       [
-        -149.04694,
-        60.96111
-       ],
-       [
-        -149.09472,
-        60.94278
-       ],
-       [
-        -149.11917,
-        60.95722
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5182": {
    "notam_id": "6/5182",
    "type": "VIP",
@@ -8668,6 +8617,8 @@
    "description": "HAWAII VOLCANOES NATIONAL PARK, HI, Monday, December 28, 2026 through Tuesday, December 29, 2026 UTC",
    "created": "12/28/2026",
    "first_seen": "2026-12-28T18:40:43Z",
+   "subject": "6/5232",
+   "slips": 0,
    "detail": {
     "name": "6/5232",
     "issued": "2026-12-28T18:13:25Z",
@@ -8707,9 +8658,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/5232",
-   "slips": 0
+   }
   },
   "6/5945": {
    "notam_id": "6/5945",
@@ -10616,6 +10565,24 @@
    "slips": 0,
    "subject": "6/5102",
    "left_at": "2026-12-28T03:10:50Z"
+  },
+  "6/5180": {
+   "type": "HAZARDS",
+   "state": "AK",
+   "bbox": [
+    -149.1192,
+    60.9428,
+    -149.0469,
+    60.9783
+   ],
+   "area_km2": 7.5,
+   "ceiling_ft": 6000,
+   "first_seen": "2026-12-28T01:40:51Z",
+   "effective": "2026-12-28T16:00:00Z",
+   "expires": "2026-12-28T19:00:00Z",
+   "slips": 0,
+   "subject": "6/2036",
+   "left_at": "2026-12-28T19:10:40Z"
   },
   "6/5181": {
    "type": "VIP",
