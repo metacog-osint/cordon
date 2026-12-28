@@ -3,21 +3,6 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "ASE",
-   "airport_name": "Aspen-Pitkin Co/Sardy Field",
-   "start": "2026-12-28T16:00:00Z",
-   "end": "2026-12-29T00:59:00Z",
-   "updated": "2026-12-28T11:43:13Z",
-   "reason": "airport volume",
-   "center": "ZDV",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=56&adv_date=12282026&facId=ASE&title=ATCSCC ADVZY 056 ASE/ZDV 12/28/2026 CDM GROUND DELAY PROGRAM&titleDate=12/28/2026",
-   "included_facilities": 20,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 48.0,
-   "max_delay_min": 151.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "EWR",
    "airport_name": "Newark International",
    "start": "2026-12-28T19:45:00Z",
@@ -47,18 +32,19 @@
    "max_delay_min": 198.0
   },
   {
-   "kind": "ground_stop",
-   "airport": "MIA",
-   "airport_name": "Miami International",
-   "start": "2026-12-28T21:45:00Z",
-   "end": "2026-12-28T23:00:00Z",
-   "updated": "2026-12-28T22:08:45Z",
-   "reason": "security",
-   "center": "ZMA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=113&adv_date=12282026&facId=MIA&title=ATCSCC ADVZY 113 MIA/ZMA 12/28/2026 CDM GROUND STOP&titleDate=12/28/2026",
-   "included_facilities": 12,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
+   "kind": "ground_delay",
+   "airport": "YUL",
+   "airport_name": "Montréal-Pierre Elliott Trudeau International Airport",
+   "start": "2026-12-28T22:55:00Z",
+   "end": "2026-12-29T02:59:00Z",
+   "updated": "2026-12-28T22:52:38Z",
+   "reason": "snow or ice",
+   "center": "CZU",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=6007&adv_date=12282026&facId=YUL&title=ATCSCC ADVZY 007 CYUL/CZU 12/28/2026 CDM GROUND DELAY PROGRAM&titleDate=12/28/2026",
+   "included_facilities": 10,
+   "included_flights": "ALL CNDN AND CONTIGUOUS US DEP",
+   "avg_delay_min": 56.0,
+   "max_delay_min": 104.0
   }
  ],
  "airports": {
