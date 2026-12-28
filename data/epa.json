@@ -1,6 +1,6 @@
 {
  "source": "https://response.epa.gov/site/region_list.aspx?region=0",
- "tried_at": "2026-12-28T14:10:45Z",
+ "tried_at": "2026-12-28T20:41:01Z",
  "max_id": 17531,
  "sites": {
   "17350": {
@@ -127,6 +127,31 @@
     "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
    },
    "first_read": "2026-12-21T20:40:43Z"
+  },
+  "17424": {
+   "id": 17424,
+   "name": "UCGPE26610-Magellan Pipeline",
+   "city": "Tulsa",
+   "state": "OK",
+   "updated": "2026-12-28",
+   "field_activity": "Yes",
+   "response_type": "Emergency",
+   "authority": "OPA",
+   "category": "Removal Action",
+   "significance": {
+    "tier": "notable",
+    "method": "tic-significance-0.1",
+    "cause": "hazardous materials",
+    "cause_group": "hazard_to_people",
+    "cause_basis": [
+     "EPA response type: Emergency",
+     "authority: OPA"
+    ],
+    "rarity": "history_short",
+    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
+    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
+   },
+   "first_read": "2026-12-28T20:41:01Z"
   },
   "17446": {
    "id": 17446,
