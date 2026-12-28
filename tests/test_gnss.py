@@ -59,6 +59,37 @@ class Select(unittest.TestCase):
             self.assertIsNone(gnss.select(feat(q="QPIAU", text=t)), t)
 
 
+class Kind(unittest.TestCase):
+    def n(self, e, q, qline="Q) ULAA/{q}/IV/NBO/E/000/999/6400N04030E999"):
+        return {"q_code": q, "icao_text": qline.format(q=q) + "\nE) " + e, "notam": {"text": e}}
+
+    def test_interference_warning(self):
+        n = self.n("GNSS INTERFERENCE POSS WI AD AREA", "QGWXX")
+        self.assertEqual((gnss.kind_of(n), gnss.extent_of(n)), ("interference", "fir-wide"))
+
+    def test_samara_interruption(self):
+        n = self.n("INTERRUPTION POSS IN GNSS OPR", "QGWXX", "Q) UWWW/{q}/IV/NBO/E/000/999/5300N05000E100")
+        self.assertEqual((gnss.kind_of(n), gnss.extent_of(n)), ("interference", "aerodrome"))
+        self.assertEqual(gnss.kind_of(self.n("GNSS OPR INTERRUPTION POSS", None)), "interference")
+
+    def test_gbas_procedure_notice(self):
+        n = self.n("GBAS GLS RWY 06 PROC NOT PROVIDED", "QGWAU", "Q) ULMM/{q}/IV/BO/A/000/999/5900N03030E005")
+        self.assertEqual((gnss.kind_of(n), gnss.extent_of(n)), ("gbas-procedure", "aerodrome"))
+        self.assertEqual(gnss.kind_of(self.n("GLS APCH NOT PROVIDED", None)), "gbas-procedure")
+
+    def test_gbas_text_with_interference_is_interference(self):
+        self.assertEqual(gnss.kind_of(self.n("GBAS UNRELIABLE DUE TO INTERFERENCE", "QGWAU")), "interference")
+
+    def test_fir_wide_in_finland_and_estonia(self):
+        for fir in ("EFIN/QGWXX/IV/NBO/E/000/999/6100N02500E999", "EETT/QGWXX/IV/NBO/E/000/999/5900N02500E999"):
+            n = self.n("GNSS UNRELIABLE WI FIR", "QGWXX", "Q) " + fir)
+            self.assertEqual((gnss.kind_of(n), gnss.extent_of(n)), ("interference", "fir-wide"))
+
+    def test_a_bare_cancel_is_other_and_has_no_extent(self):
+        n = {"q_code": None, "icao_text": None, "notam": {"text": "NOTAMC A0002/26 A0001/26"}}
+        self.assertEqual((gnss.kind_of(n), gnss.extent_of(n)), ("other", None))
+
+
 class Store(unittest.TestCase):
     def test_cancel_marks_and_is_kept(self):
         s = gnss.update(gnss.empty(), [feat()], "bulk", NOW, "staging")
@@ -107,6 +138,23 @@ class Days(unittest.TestCase):
             out = gnss.publish(d, t, OK if feats is not None else {"status": "waiting", "note": "no keys"},
                                NOTE, getter=self.site({}))   # nothing published yet (404)
         return d, out
+
+    def test_published_files_carry_both_and_old_day_files_are_upgraded(self):
+        day = datetime(2026, 11, 18, 6, 0, tzinfo=timezone.utc)
+        runs = [day, datetime(2026, 11, 19, 0, 30, tzinfo=timezone.utc)]
+        icao = "Q) LLLL/QGWXX/IV/NBO/E/000/999/3300N03500E999\nE) GNSS INTERFERENCE POSS"
+        d, _ = self.run_day([feat(icao=icao)], runs)
+        al = json.loads((d / "all.json").read_text(encoding="utf-8"))
+        self.assertEqual([(n["kind"], n["extent"]) for n in al["notices"]], [("interference", "fir-wide")])
+        p = d / "days" / "2026-11-18.json"
+        old = json.loads(p.read_text(encoding="utf-8"))
+        for n in old["notices"]:
+            del n["kind"], n["extent"]
+        old["rule"] = "gnss-1.0"
+        p.write_text(json.dumps(old), encoding="utf-8")
+        gnss.publish(d, runs[-1] + timedelta(hours=1), OK, NOTE, getter=self.site({}))
+        new = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual((new["rule"], new["notices"][0]["kind"], new["written_at"]), ("gnss-1.1", "interference", old["written_at"]))
 
     def test_day_file_after_day_ends(self):
         day = datetime(2026, 11, 18, 6, 0, tzinfo=timezone.utc)
