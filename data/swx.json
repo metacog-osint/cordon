@@ -185,6 +185,19 @@
    "valid_from": "2026-12-24T18:30:00Z",
    "valid_to": null,
    "first_read": "2026-12-27T07:41:06Z"
+  },
+  "ALTEF3-3795": {
+   "id": "ALTEF3-3795",
+   "kind": "continued alert",
+   "code": "ALTEF3",
+   "issued": "2026-12-28T05:07:00Z",
+   "headline": "CONTINUED ALERT: Electron 2MeV Integral Flux exceeded 1,000pfu",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-24T18:30:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-28T05:40:50Z"
   }
  },
  "notices": {}
