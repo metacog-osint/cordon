@@ -1,6 +1,24 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "CU": {
+   "key": "CU",
+   "iso": "CU",
+   "fips": "CU",
+   "name": "Cuba",
+   "title": "Cuba - Level 3: Reconsider Travel",
+   "level": 3,
+   "level_text": "Reconsider Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html",
+   "updated": "2026-12-27T19:00:00-05:00",
+   "text_hash": "sha256:edc7401c29641cf51789094c44a566ec3af8dcaaa10a395bcf5f7d6a614fc68d",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 412
+  },
   "AE": {
    "key": "AE",
    "iso": "AE",
@@ -3651,24 +3669,6 @@
     "effective": null
    },
    "words": 80
-  },
-  "CU": {
-   "key": "CU",
-   "iso": "CU",
-   "fips": "CU",
-   "name": "Cuba",
-   "title": "Cuba - Level 2: Exercise Increased Caution",
-   "level": 2,
-   "level_text": "Exercise Increased Caution",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.cub.html",
-   "updated": "2025-05-06T20:00:00-04:00",
-   "text_hash": "sha256:4c2b0d67dde07814c212ec4a4b9b23e87e1c936894c4cf43904d6db00e12bbb3",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 364
   },
   "BI": {
    "key": "BI",
