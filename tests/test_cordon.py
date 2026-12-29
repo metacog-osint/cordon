@@ -1551,6 +1551,13 @@ class LaunchWarn(unittest.TestCase):
         self.assertEqual(m["cancels"], [{"number": "NAVAREA IV 1070/26", "id": "cordon:navwarn:4-1070-2026"}],
                          "a cancel naming only a number is in the warning's own series")
 
+    def test_a_window_with_a_month_on_both_ends(self):
+        for text, issued, want in (
+                ("311954Z DEC TO 010032Z JAN", datetime(2026, 12, 25, tzinfo=timezone.utc), ("2026-12-31T19:54:00Z", "2027-01-01T00:32:00Z")),
+                ("230600Z NOV TO 232100Z FEB 27", datetime(2026, 11, 20, tzinfo=timezone.utc), ("2026-11-23T06:00:00Z", "2027-02-23T21:00:00Z"))):
+            [w] = launchwarn.parse_windows(text, issued)[0]
+            self.assertEqual((w["start"], w["end"]), want)
+
     def test_a_cancelled_number_below_100(self):
         text = VSFB_801.replace("785/26", "12/27")
         self.assertEqual([c["id"] for c in launchwarn.measures(text, "2027-01-13T00:14:00Z", "NAVAREA XII")["cancels"]],

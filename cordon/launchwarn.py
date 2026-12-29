@@ -16,7 +16,7 @@ MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", 
 MON = "(" + "|".join(MONTHS) + ")"
 COORD = re.compile(r"(\d{1,2})-(\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?\s?([NS])[,\s]+"
                    r"(\d{1,3})-(\d{2}(?:\.\d+)?)(?:-(\d{2}(?:\.\d+)?))?\s?([EW])")  # seconds are optional
-SPAN = re.compile(r"\b(\d{2})(\d{2})(\d{2})Z TO (\d{2})(\d{2})(\d{2})Z\b")
+SPAN = re.compile(r"\b(\d{2})(\d{2})(\d{2})Z(?: (?P<m0>" + "|".join(MONTHS) + r"))? TO (\d{2})(\d{2})(\d{2})Z\b")
 DAILY = re.compile(r"\b(\d{2})(\d{2})Z TO (\d{2})(\d{2})Z (?:COMMENCING )?DAILY (\d{1,2})(?: " + MON + r")?"
                    r" (?:THRU|THR|TO) (\d{1,2}) " + MON)
 DAILY_AND = re.compile(r"\b(\d{2})(\d{2})Z TO (\d{2})(\d{2})Z (?:COMMENCING )?DAILY ((?:\d{1,2}(?:, | AND ))+\d{1,2}) "
@@ -65,7 +65,7 @@ def _span_months(t: str, spans: list) -> list[tuple[int, int] | None]:
     31 Aug); alternates listed out of order a few days apart (252100Z TO 261100Z AUG, ALTERNATE 241200Z TO
     251100Z ...) stay in the month. With no month after any window, the next month named in the text anchors the
     last one. None where no month can be found."""
-    days = [(int(m.group(1)), int(m.group(4))) for m in spans]
+    days = [(int(m.group(1)), int(m.group(5))) for m in spans]
     out: list[tuple[int, int] | None] = [None] * len(spans)
     for i, m in enumerate(spans):
         own = SPAN_OWN_MON.match(t, m.end())
@@ -137,7 +137,9 @@ def parse_windows(text: str, issued: datetime) -> tuple[list[dict], str]:
     for m, months in zip(spans, _span_months(t, spans)):
         if not months:
             continue
-        d0, h0, n0, d1, h1, n1 = (int(g) for g in m.groups())
+        d0, h0, n0, d1, h1, n1 = (int(m.group(g)) for g in (1, 2, 3, 5, 6, 7))
+        if m["m0"]:      # "311954Z DEC TO 010032Z JAN": the start has its own month
+            months = (MONTHS.index(m["m0"]) + 1, months[1])
         try:
             s = _when(d0, h0, n0, months[0], issued)
             e = _when(d1, h1, n1, months[1], issued)
