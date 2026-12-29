@@ -11,9 +11,9 @@
   "cancels": 0,
   "held": 13434
  },
- "requests": 2,
- "status": "ok",
- "checked_at": "2026-12-29T22:47:09Z",
+ "requests": 1,
+ "status": "failing",
+ "checked_at": "2026-12-29T23:11:54Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
@@ -71,5 +71,6 @@
   "held": [],
   "restored": 0,
   "rule": "gnss-1.1"
- }
+ },
+ "error": "HTTP 403"
 }
