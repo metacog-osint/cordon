@@ -1,64 +1,64 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-28T11:11:29Z",
- "pulled_to": "2026-12-29T09:41:38Z",
+ "pulled_to": "2026-12-29T10:11:22Z",
  "mode": "delta",
- "delta_from": "2026-12-29T09:11:25Z",
+ "delta_from": "2026-12-29T09:41:38Z",
  "counts": {
-  "features": 306,
-  "added": 46,
-  "removed": 8,
-  "cancels": 0,
-  "held": 13840
+  "features": 328,
+  "added": 50,
+  "removed": 7,
+  "cancels": 4,
+  "held": 13877
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-29T09:41:38Z",
+ "checked_at": "2026-12-29T10:11:22Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-29",
-  "added": 297,
+  "added": 319,
   "uploaded": [
    "nms-2026-12-29.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-29T09:41:38Z",
-  "day_bytes": 7872826,
-  "seen": 113523,
+  "archived_to": "2026-12-29T10:11:22Z",
+  "day_bytes": 8240050,
+  "seen": 113842,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-29T09:41:38Z",
+ "archived_to": "2026-12-29T10:11:22Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 26,
-   "new": 16,
-   "replaced": 2,
-   "cancelled": 4,
-   "repeat": 8,
+   "seen": 27,
+   "new": 21,
+   "replaced": 0,
+   "cancelled": 5,
+   "repeat": 6,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 6,
-   "chains": 20378
+   "chains_dropped": 17,
+   "chains": 20382
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-29T09:41:38Z",
-  "chains": 20378,
+  "updated_at": "2026-12-29T10:11:22Z",
+  "chains": 20382,
   "tiers": {
    "significant": 0,
    "notable": 12,
-   "routine": 7420,
+   "routine": 7428,
    "excluded": 17
   }
  },
  "subsets": {
-  "launch-areas": 3558,
+  "launch-areas": 3578,
   "gnss": 3829
  },
  "gnss": {
@@ -67,10 +67,7 @@
   "kept": 734,
   "days": 41,
   "written": [],
-  "revised": [
-   "2026-12-27",
-   "2026-12-28"
-  ],
+  "revised": [],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.1"
