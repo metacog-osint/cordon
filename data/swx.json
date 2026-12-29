@@ -148,6 +148,19 @@
    "valid_from": "2026-12-29T04:47:00Z",
    "valid_to": "2026-12-29T15:00:00Z",
    "first_read": "2026-12-29T05:10:42Z"
+  },
+  "WARK05-2282": {
+   "id": "WARK05-2282",
+   "kind": "warning",
+   "code": "WARK05",
+   "issued": "2026-12-29T06:50:58Z",
+   "headline": "WARNING: Geomagnetic K-index of 5 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-29T06:50:00Z",
+   "valid_to": "2026-12-29T15:00:00Z",
+   "first_read": "2026-12-29T07:41:13Z"
   }
  },
  "notices": {}
