@@ -2145,10 +2145,11 @@ class Site(unittest.TestCase):
             self.assertLess(m.start(), first_load, f"{p.name}: the policy comes before anything the page loads")
             policy = dict(part.strip().split(" ", 1) for part in m.group(1).split(";"))
             self.assertEqual(policy["default-src"], "'none'")
-            self.assertEqual(policy["script-src"], "'self'", "no inline script, no eval, no other origin")
+            self.assertEqual(policy["script-src"], "'self' https://static.cloudflareinsights.com",
+                             "no inline script, no eval, no other origin than the page view counter's")
             self.assertEqual(policy["base-uri"], "'none'")
             self.assertEqual(policy["form-action"], "'none'")
-            self.assertEqual(set(policy["connect-src"].split()), {"'self'"} | fetched)
+            self.assertEqual(set(policy["connect-src"].split()), {"'self'", "https://cloudflareinsights.com"} | fetched)
             self.assertNotIn("frame-ancestors", policy, "ignored in a meta tag")
             self.assertEqual(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>", html), [], f"{p.name}: no inline script")
             self.assertEqual(re.findall(r"\son[a-z]+\s*=", html), [], f"{p.name}: no inline event handler")
