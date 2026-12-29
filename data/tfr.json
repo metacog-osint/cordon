@@ -8430,6 +8430,185 @@
     }
    }
   },
+  "6/5391": {
+   "notam_id": "6/5391",
+   "type": "HAZARDS",
+   "facility": "ZHN",
+   "state": "HI",
+   "description": "KAILUA-KONA, HI, Tuesday, December 29, 2026 through Wednesday, December 30, 2026 UTC",
+   "created": "12/29/2026",
+   "first_seen": "2026-12-29T17:10:46Z",
+   "detail": {
+    "name": "6/5391",
+    "issued": "2026-12-29T16:48:06Z",
+    "effective": "2026-12-29T16:46:00Z",
+    "expires": "2026-12-30T05:00:00Z",
+    "regulation": "91.137(a)(2)",
+    "purpose": "TO PROVIDE A SAFE ENVIRONMENT FOR FIRE FIGHTING ACFT OPS WI AN AREA DEFINED AS 1NM RADIUS OF 194221N1560016W",
+    "city": "KAILUA-KONA",
+    "floor": "surface",
+    "ceiling": "400 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/5391 ZHN HI..AIRSPACE KAILUA-KONA, HI..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(2) TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT TO PROVIDE A SAFE ENVIRONMENT FOR FIRE FIGHTING ACFT OPS WI AN AREA DEFINED AS 1NM RADIUS OF 194221N1560016W (KOA096002.4) SFC-400FT AGL HAWAII FIRE DEPT DANIEL VOLPE TEL 808-765-6068 KOA BRUSH FIRE IS IN CHARGE OF THE OPS. HONOLULU CONTROL FACILITY/ZHN/ARTCC TEL 808-840-6204 IS THE FAA CDN FAC. 2612291646-2612300500",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -156.00444,
+        19.72256
+       ],
+       [
+        -156.00138,
+        19.72231
+       ],
+       [
+        -155.9984,
+        19.72155
+       ],
+       [
+        -155.99561,
+        19.72032
+       ],
+       [
+        -155.99309,
+        19.71865
+       ],
+       [
+        -155.99091,
+        19.71659
+       ],
+       [
+        -155.98915,
+        19.7142
+       ],
+       [
+        -155.98784,
+        19.71155
+       ],
+       [
+        -155.98705,
+        19.70874
+       ],
+       [
+        -155.98678,
+        19.70583
+       ],
+       [
+        -155.98705,
+        19.70293
+       ],
+       [
+        -155.98785,
+        19.70011
+       ],
+       [
+        -155.98915,
+        19.69747
+       ],
+       [
+        -155.99091,
+        19.69508
+       ],
+       [
+        -155.99309,
+        19.69302
+       ],
+       [
+        -155.99561,
+        19.69134
+       ],
+       [
+        -155.9984,
+        19.69011
+       ],
+       [
+        -156.00138,
+        19.68936
+       ],
+       [
+        -156.00444,
+        19.6891
+       ],
+       [
+        -156.00751,
+        19.68936
+       ],
+       [
+        -156.01049,
+        19.69011
+       ],
+       [
+        -156.01328,
+        19.69134
+       ],
+       [
+        -156.0158,
+        19.69302
+       ],
+       [
+        -156.01798,
+        19.69508
+       ],
+       [
+        -156.01974,
+        19.69747
+       ],
+       [
+        -156.02104,
+        19.70011
+       ],
+       [
+        -156.02184,
+        19.70293
+       ],
+       [
+        -156.02211,
+        19.70583
+       ],
+       [
+        -156.02184,
+        19.70874
+       ],
+       [
+        -156.02104,
+        19.71155
+       ],
+       [
+        -156.01974,
+        19.7142
+       ],
+       [
+        -156.01798,
+        19.71659
+       ],
+       [
+        -156.0158,
+        19.71865
+       ],
+       [
+        -156.01328,
+        19.72032
+       ],
+       [
+        -156.01049,
+        19.72155
+       ],
+       [
+        -156.00751,
+        19.72231
+       ],
+       [
+        -156.00444,
+        19.72256
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/5391",
+   "slips": 0
+  },
   "6/5945": {
    "notam_id": "6/5945",
    "type": "SECURITY",
