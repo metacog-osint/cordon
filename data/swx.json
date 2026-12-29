@@ -136,6 +136,19 @@
    "valid_to": null,
    "first_read": "2026-12-29T06:40:49Z"
   },
+  "ALTK04-2704": {
+   "id": "ALTK04-2704",
+   "kind": "alert",
+   "code": "ALTK04",
+   "issued": "2026-12-29T21:52:15Z",
+   "headline": "ALERT: Geomagnetic K-index of 4",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-29T21:52:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-29T22:21:40Z"
+  },
   "WARK04-5474": {
    "id": "WARK04-5474",
    "kind": "warning",
@@ -149,6 +162,19 @@
    "valid_to": "2026-12-29T15:00:00Z",
    "first_read": "2026-12-29T05:10:42Z"
   },
+  "WARK04-5475": {
+   "id": "WARK04-5475",
+   "kind": "warning",
+   "code": "WARK04",
+   "issued": "2026-12-29T21:48:49Z",
+   "headline": "WARNING: Geomagnetic K-index of 4 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-29T21:47:00Z",
+   "valid_to": "2026-12-30T06:00:00Z",
+   "first_read": "2026-12-29T22:21:40Z"
+  },
   "WARK05-2282": {
    "id": "WARK05-2282",
    "kind": "warning",
@@ -161,6 +187,19 @@
    "valid_from": "2026-12-29T06:50:00Z",
    "valid_to": "2026-12-29T15:00:00Z",
    "first_read": "2026-12-29T07:41:13Z"
+  },
+  "WATA20-1148": {
+   "id": "WATA20-1148",
+   "kind": "watch",
+   "code": "WATA20",
+   "issued": "2026-12-29T22:11:20Z",
+   "headline": "WATCH: Geomagnetic Storm Category G1 Predicted",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": "G",
+   "level": 1,
+   "valid_from": "2026-12-30T00:00:00Z",
+   "valid_to": "2026-12-31T00:00:00Z",
+   "first_read": "2026-12-29T22:21:40Z"
   }
  },
  "notices": {}
