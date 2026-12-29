@@ -1551,10 +1551,17 @@ class LaunchWarn(unittest.TestCase):
         self.assertEqual(m["cancels"], [{"number": "NAVAREA IV 1070/26", "id": "cordon:navwarn:4-1070-2026"}],
                          "a cancel naming only a number is in the warning's own series")
 
+    def test_a_cancelled_number_below_100(self):
+        text = VSFB_801.replace("785/26", "12/27")
+        self.assertEqual([c["id"] for c in launchwarn.measures(text, "2027-01-13T00:14:00Z", "NAVAREA XII")["cancels"]],
+                         ["cordon:navwarn:12-12-2027"])
+
     def test_a_january_warning_that_still_lists_december(self):
         want = [{"start": "2026-12-31T23:00:00Z", "end": "2027-01-01T03:00:00Z"}]
         for issued in (datetime(2026, 12, 30, tzinfo=timezone.utc), datetime(2027, 1, 1, 0, 30, tzinfo=timezone.utc)):
             self.assertEqual(launchwarn.parse_windows("312300Z TO 010300Z JAN", issued)[0], want, issued)
+        ahead = launchwarn.parse_windows("0100Z TO 0300Z DAILY 10 AND 11 AUG", datetime(2027, 1, 4, tzinfo=timezone.utc))[0]
+        self.assertEqual([w["start"] for w in ahead], ["2027-08-10T01:00:00Z", "2027-08-11T01:00:00Z"])
 
     def test_missile_firing_has_no_launch_hazard(self):
         text = ("AEGEAN SEA.\n1. MISSILE OPERATIONS 0530Z TO SUNSET DAILY IN AREA BOUND BY\n"
