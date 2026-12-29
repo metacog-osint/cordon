@@ -22,7 +22,7 @@ DAILY = re.compile(r"\b(\d{2})(\d{2})Z TO (\d{2})(\d{2})Z (?:COMMENCING )?DAILY 
 DAILY_AND = re.compile(r"\b(\d{2})(\d{2})Z TO (\d{2})(\d{2})Z (?:COMMENCING )?DAILY ((?:\d{1,2}(?:, | AND ))+\d{1,2}) "
                        + MON)
 CANCEL_THIS = re.compile(r"CANCEL THIS MSG (\d{2})(\d{2})(\d{2})Z " + MON + r"(?: (\d{2}))?")
-CANCEL_OTHER = re.compile(r"CANCEL (?!THIS)((?:HYDROPAC|HYDROLANT|HYDROARC|NAVAREA [IVX]+) )?(\d{3,4})/(\d{2})")
+CANCEL_OTHER = re.compile(r"CANCEL (?!THIS)((?:HYDROPAC|HYDROLANT|HYDROARC|NAVAREA [IVX]+) )?(\d{1,4})/(\d{2})")
 AREA_LABEL = re.compile(r"(?m)^\s*([A-Z])\.\s+")
 
 
@@ -32,8 +32,8 @@ def _iso(dt: datetime) -> str:
 
 def _year_for(month: int, issued: datetime) -> int:
     """A window's year: the warning's own year, the next one for a January window issued in December, or the one
-    before for a December window that a warning issued in January still lists."""
-    return issued.year + (month < issued.month - 6) - (month > issued.month + 6)
+    before for a December window that a warning issued in January still lists. An August window stays ahead."""
+    return issued.year + (month < issued.month - 6) - (month > issued.month + 9)
 
 
 def _clock_ok(hh: int, mm: int) -> bool:
@@ -255,7 +255,7 @@ def measures(text: str, issued: str | None, series: str | None) -> dict:
         return {"hazard": None}
     cancels = []
     for c in body["cancels"]:
-        m = re.match(r"(?:(.+) )?(\d{3,4})/(\d{2})$", c)
+        m = re.match(r"(?:(.+) )?(\d{1,4})/(\d{2})$", c)
         name = (m.group(1) or series or "").strip()
         code = SERIES_CODE.get(name)
         cancels.append({"number": f"{name} {m.group(2)}/{m.group(3)}".strip(),
