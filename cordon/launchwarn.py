@@ -31,8 +31,9 @@ def _iso(dt: datetime) -> str:
 
 
 def _year_for(month: int, issued: datetime) -> int:
-    """A window's year: the warning's own year, or the next one for a January window issued in December."""
-    return issued.year + 1 if month < issued.month - 6 else issued.year
+    """A window's year: the warning's own year, the next one for a January window issued in December, or the one
+    before for a December window that a warning issued in January still lists."""
+    return issued.year + (month < issued.month - 6) - (month > issued.month + 6)
 
 
 def _clock_ok(hh: int, mm: int) -> bool:
