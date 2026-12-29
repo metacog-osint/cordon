@@ -1,50 +1,6 @@
 {
  "source": "https://noisefloor.theintelligence.company/data/swx/current.json",
  "advisories": {
-  "PECASUS-2026-209": {
-   "id": "PECASUS-2026/209",
-   "centre": "PECASUS",
-   "centre_name": "PECASUS consortium, led by the Finnish Meteorological Institute, ICAO space weather centre",
-   "effect": "HF COM",
-   "effect_name": "HF radio",
-   "level": "SEV",
-   "level_name": "severe",
-   "forecast_level": null,
-   "observed": true,
-   "status": "ended",
-   "area": "0-60°S, 90°W to 45°W",
-   "area_icao": "EQS MSH W090 - W045",
-   "area_box": {
-    "lat": [
-     -60,
-     0
-    ],
-    "lon": [
-     -90,
-     -45
-    ],
-    "kind": "bands"
-   },
-   "valid_from": "2026-12-25T19:29:00Z",
-   "valid_to": "2026-12-26T05:09:00Z",
-   "issued": "2026-12-25T19:41:00Z",
-   "updated": "2026-12-26T05:10:00Z",
-   "next_due": null,
-   "nr": "2026/209",
-   "advisories": [
-    "2026/209",
-    "2026/210",
-    "2026/211"
-   ],
-   "files": [
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261225T1941Z.txt",
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261225T2349Z.txt",
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261226T0512Z.txt"
-   ],
-   "text": "PECASUS observed severe (SEV) HF radio effects over 0-60°S, 90°W to 45°W from 19:29 UTC 25 Dec 2026, ended 05:09 UTC 26 Dec 2026 (advisories 2026/209, 2026/210 and 2026/211).",
-   "in_force": false,
-   "first_read": "2026-12-25T20:10:40Z"
-  },
   "PECASUS-2026-212": {
    "id": "PECASUS-2026/212",
    "centre": "PECASUS",
@@ -179,6 +135,19 @@
    "valid_from": "2026-12-24T18:30:00Z",
    "valid_to": null,
    "first_read": "2026-12-28T05:40:50Z"
+  },
+  "WARK04-5474": {
+   "id": "WARK04-5474",
+   "kind": "warning",
+   "code": "WARK04",
+   "issued": "2026-12-29T04:48:41Z",
+   "headline": "WARNING: Geomagnetic K-index of 4 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-29T04:47:00Z",
+   "valid_to": "2026-12-29T15:00:00Z",
+   "first_read": "2026-12-29T05:10:42Z"
   }
  },
  "notices": {}
