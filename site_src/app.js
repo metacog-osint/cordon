@@ -122,6 +122,7 @@
       // the government's lowest level.
       function none(key, text, lane) {
         if (!fresh(d, key)) return "No current data: see Sources.";
+        if (lane && ((d.unread || {})[lane] || []).indexOf(iso) >= 0) return "Listed by this government; Cordon cannot read its entry";
         return lane && d.listed && (d.listed[lane] || []).indexOf(iso) < 0 ? "No separate entry for this place in this government's list" : text;
       }
       (src.state[iso] || []).forEach(function (a) {
@@ -463,7 +464,7 @@
 
     var ch = d.changes;
     document.getElementById("changes").replaceChildren(ch.length ? table(["When", "Where", "Change"], changeRows(ch))
-      : h("p", { "class": "empty" }, ["No changes recorded yet. Collection began on 31 Oct 2026."]));
+      : h("p", { "class": "empty" }, ["No changes in the last 30 days."]));
 
     var counts = {};
     d.warnings.forEach(function (w) { counts[w.category] = (counts[w.category] || 0) + 1; });

@@ -19,6 +19,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from . import canada as ca, cdc, fcdo, japan, netherlands, safetravel
+from .common import covered
 from .feed import (CANADA_SRC, CDC_SRC, FAAPRN_SRC, FCDO_SRC, JAPAN_SRC, NL_SRC, SAFETRAVEL_SRC, STATE_SRC)
 
 EASA_PAGE = "https://www.easa.europa.eu/en/domains/air-operations/czibs"
@@ -110,7 +111,7 @@ def _just_issued(c: dict) -> bool:
 
 
 def _change_event(c: dict) -> dict:
-    countries = c.get("countries") if c["lane"] in ("cdc", "easa") else ([c["iso"]] if c.get("iso") else [])
+    countries = c.get("countries") if c["lane"] in ("cdc", "easa") else covered(c.get("iso"), c.get("name"))
     if c["lane"] == "easa":
         c = {**c, "key": c["id"], "name": c.get("subject") or c["id"], "link": EASA_PAGE}
     if c["lane"] == "faaprn":  # the FAA's page, at the section; the entry's own document is in the descriptor
@@ -145,7 +146,7 @@ def _canada_declared(places: dict, changes: list[dict], cutoff: str) -> list[dic
         out.append({
             "id": f"{when[:10]}-canada-{_slug(key)}-update", "date": when[:10],
             "title": f"{rec['name']}: Canada's travel advice{said}: {ca.first_note(rec)}", "kind": "advisory_change",
-            "occurred": True, "countries": [rec["iso"]] if rec.get("iso") else [], "origin": "cordon", "ref": key,
+            "occurred": True, "countries": covered(rec.get("iso"), rec.get("name")), "origin": "cordon", "ref": key,
             "source": {"publisher": PUBLISHERS["canada"], "url": rec.get("link"),
                        "descriptor": f"Canada's own update note of {when} (read by Cordon)"},
         })

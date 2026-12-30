@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cordon import collect, easa, events, feed, gnss, japan, navarea, nms, swx  # noqa: E402
+from cordon import collect, easa, events, fcdo, feed, gnss, japan, navarea, nms, swx  # noqa: E402
 from cordon.common import covered, load, read_jsonl  # noqa: E402
 from tic_doctrine import contract, geo, registers  # noqa: E402
 from tic_doctrine import feeds as tic_feeds  # noqa: E402
@@ -57,8 +57,9 @@ def map_data(d: dict, fc: dict) -> dict:
              and w.get("area") not in old_areas and nga.get("state") not in ("stale", "never")]
     # The places each government keeps a record for, so the page can tell "nothing above the lowest level" from "no
     # record of its own" (Japan keeps none for North Korea, for one).
-    listed = {name: sorted({c for r in (d[file].get("countries") or {}).values()
-                            for c in (japan.places(r) if name == "japan" else covered(r.get("iso"), r.get("name")))})
+    listed = {name: sorted({c for key, r in (d[file].get("countries") or {}).items()
+                            for c in (japan.places(r) if name == "japan" else
+                                      covered(r.get("iso") or (fcdo.iso_for(key) if name == "fcdo" else None), r.get("name")))})
               for name, file in (("fcdo", "fcdo.json"), ("canada", "canada.json"), ("safetravel", "safetravel.json"),
                                  ("japan", "japan.json"), ("netherlands", "netherlands.json"))}
     leads, merged = navarea.rebroadcasts(shown)  # a warning NGA also broadcast in another series is drawn once
@@ -75,6 +76,8 @@ def map_data(d: dict, fc: dict) -> dict:
                      for w in shown if w["id"] not in merged],
         "alerts": d["alerts.json"].get("posts") or {},
         "listed": listed,
+        # Places a government lists whose entry cannot be read (Japan's file for Aruba answers with a maintenance page).
+        "unread": {"japan": sorted(japan.COUNTRIES[c] for c in japan.NO_FILE)},
         "changes": sorted(feed.recent_changes(datetime.now(timezone.utc)), key=lambda c: c.get("at", ""), reverse=True),
         "health": fc["health"],
         # FAA programs as published in the feed (a stale list is withheld there, so it is not drawn either).

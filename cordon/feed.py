@@ -939,6 +939,8 @@ def faaprn_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
                                      "window": "the SFARs and KICZ NOTAMs the FAA listed for the section before"}
             props["measures"].update({"changed_at": max(c["at"] for c in ch), "added": added, "removed": removed})
             rev21.stamp(props, "changed", props["measures"]["changed_at"])  # an SFAR or KICZ NOTAM listed or taken off
+        elif all((skey, e["key"]) in faaprn.LISTED_BEFORE for e in ents):
+            props["last_change"] = "none"  # the FAA listed it before Cordon could read it: not new
         feat = {"type": "Feature", "geometry": _pt(iso, iso) if iso else None, "properties": props}
         out.append(_place(feat, link))
     return out

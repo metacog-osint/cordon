@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from cordon import airports, common, faaprn, feed, japan, navarea, swx, tfr  # noqa: E402
+from cordon import airports, common, events, faaprn, feed, japan, navarea, swx, tfr  # noqa: E402
 
 NOW = datetime(2026, 12, 29, 22, 0, tzinfo=timezone.utc)
 STAMP = "2026-12-29T22:00:00Z"
@@ -40,6 +40,13 @@ class SharedAdvice(unittest.TestCase):
         for p in (ca, nz, jp):
             self.assertEqual(p["countries"], ["IL", "PS"], p["id"])
         self.assertTrue(jp["title"].startswith("Japan's advice for Israel and Palestine: Level 4"), jp["title"])
+
+    def test_a_change_of_a_shared_record_is_an_event_for_both_places(self):
+        c = {"at": "2026-12-20T10:00:00Z", "lane": "japan", "kind": "level", "key": "IL", "iso": "IL", "link": "x",
+             "name": "Israel and Palestine", "from": 4, "to": 3}
+        said = {**self.CANADA, "updated": "2026-12-20T10:00:00Z", "update_type": "Regional advisory modified", "update": "Risk levels"}
+        ev = events.build([], [c], NOW, canada={"IL": said})["events"]
+        self.assertEqual([e["countries"] for e in ev], [["IL", "PS"]] * 2)
 
     def test_a_record_that_names_one_place_covers_one(self):
         self.assertEqual(common.covered("IL", "Israel"), ["IL"])
@@ -138,6 +145,11 @@ class FaaPage(unittest.TestCase):
         other = self.SAUDI.replace("A0057/26", "A0070/26")
         self.assertEqual([c["key"] for c in faaprn.diff(old, faaprn.parse(self.REST + other), STAMP)], ["KICZ-A0070-26"])
 
+    def test_an_entry_listed_before_cordon_read_it_is_not_called_new(self):
+        s = faaprn.parse(self.REST + self.SAUDI)
+        item = next(f["properties"] for f in feed.faaprn_items({"sections": s}, NOW, []) if f["properties"]["id"].endswith("saudi-arabia"))
+        self.assertEqual((item["last_change"], item["tier"]), ("none", "routine"))
+
 
 class SpaceWeatherAlerts(unittest.TestCase):
     def msg(self, serial, code, kind, issued, start, end=None):
@@ -207,6 +219,8 @@ class MapData(unittest.TestCase):
         self.assertNotIn("old", [c["key"] for c in m["changes"]])
         self.assertIn("PS", m["listed"]["canada"])
         self.assertNotIn("KP", m["listed"]["japan"])
+        self.assertIn("BS", m["listed"]["fcdo"])  # the FCDO's page for The Bahamas, whatever code the held row has
+        self.assertIn("AW", m["unread"]["japan"])
 
 
 if __name__ == "__main__":

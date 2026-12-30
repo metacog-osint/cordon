@@ -21,7 +21,7 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   (`list_as_of`) and marks the lists late (`list_late`) once that is 30 hours old.
 - **FAA National Airspace System status** (`nasstatus.faa.gov/api/airport-events`, the JSON behind the FAA's NAS
   status page; keyless): ground stops, ground delay programs and airport closures in effect, with the reason in the
-  FAA's own words and UTC start and end times. Each run's count of programs goes to `data/faa_counts.jsonl`.
+  FAA's own words and UTC start and end times. Closures to some aircraft only, which the FAA lists as free text, are not read. Each run's count of programs goes to `data/faa_counts.jsonl`.
 - **UK FCDO foreign travel advice** (GOV.UK Content API, keyless, Open Government Licence v3.0): for about 226
   countries, the FCDO's "advise against" statements (all travel or all but essential travel, to parts or the whole
   country) and its own one-line note of each update. A country's page is read only when the FCDO updates it.
