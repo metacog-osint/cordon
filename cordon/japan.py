@@ -39,7 +39,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .common import MAX_BYTES, USER_AGENT, country_name, describe, now_utc
+from .common import MAX_BYTES, USER_AGENT, country_name, covered, describe, now_utc
 
 SITE = "https://www.ezairyu.mofa.go.jp"
 INDEX_URL = SITE + "/html/opendata/index.html"
@@ -201,7 +201,14 @@ def jst_date(utc: str) -> str:
     return (datetime.strptime(utc, "%Y-%m-%dT%H:%M:%SZ") + timedelta(hours=9)).strftime("%Y-%m-%d")
 
 
+def places(rec: dict) -> list[str]:
+    """The ISO codes a country file or a notice covers, by the ministry's own headline (common.covered)."""
+    return covered(rec.get("iso"), rec.get("risk_title_ja"), rec.get("title_ja"), rec.get("name_ja"))
+
+
 def english_title(rec: dict) -> str:
+    if len(places(rec)) > 1:
+        return "Israel and Palestine"  # the ministry's headline: イスラエル、パレスチナの危険情報
     return country_name(rec["iso"], rec.get("name_ja") or "")
 
 

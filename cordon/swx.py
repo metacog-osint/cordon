@@ -276,16 +276,26 @@ def level_words(a: dict) -> str:
     return "no level stated"
 
 
-def alert_status(a: dict, when: str) -> str:
-    """in force, upcoming, ended, or issued (a message with no validity window)."""
+def continued_by(a: dict, held: dict) -> str | None:
+    """The id of the newest later message that continues this one: the same NOAA code and the same start time, worded
+    as a continued or extended message. None when there is none."""
+    later = [b for b in held.values() if b.get("code") == a.get("code") and b["issued"] > a["issued"]
+             and a.get("valid_from") and b.get("valid_from") == a["valid_from"]
+             and re.match(r"continu|exten", b.get("kind") or "", re.I)]
+    return max(later, key=lambda b: b["issued"])["id"] if later else None
+
+
+def alert_status(a: dict, when: str, held: dict | None = None) -> str:
+    """in force, upcoming, ended, replaced (a later message in `held` continues it), or issued (NOAA gave no end: an
+    alert says a threshold was reached, not that the condition still holds)."""
     kind = (a.get("kind") or "").lower()
     if kind.startswith("cancel"):
         return "cancellation"
     start, end = a.get("valid_from"), a.get("valid_to")
-    if not start and not end:
-        return "issued"
+    if continued_by(a, held or {}):
+        return "replaced"
     if end and end < when:
         return "ended"
     if start and start > when:
         return "upcoming"
-    return "in force"
+    return "in force" if end else "issued"

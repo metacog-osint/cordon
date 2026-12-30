@@ -30,8 +30,12 @@ MIN_SECTIONS = 10  # 24 sections on 15 Nov 2026; far fewer means a broken page
 SECTION_ISO = {"Korea, North": "KP", "Russian Federation": "RU", "Central America": None, "Pacific Ocean": None,
                "Persian Gulf and Gulf of Oman": None, "United States": "US"}
 H2_RE = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S | re.I)
-ANCHOR_RE = re.compile(r'class="ck-anchor"[^>]*\bid="([^"]+)"|\bid="([^"]+)"[^>]*class="ck-anchor"', re.I)
+ANCHOR_RE = re.compile(r'<a\b[^>]*\bid="([^"]+)"', re.I)  # with or without the class "ck-anchor" (Saudi Arabia has none)
 LI_RE = re.compile(r"<li\b[^>]*>(.*?)</li>", re.S | re.I)
+P_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.S | re.I)
+# Entries the FAA already listed when Cordon first read them. A0057/26 (Saudi Arabia) was on the page by 11 Dec 2026
+# and outside a list, where Cordon did not look, so its first reading is not a change by the FAA.
+LISTED_BEFORE = {("saudi-arabia", "KICZ-A0057-26")}
 HREF_RE = re.compile(r'href="([^"]+)"', re.I)
 SFAR_RE = re.compile(r"\bSFAR\)?\s*(\d{2,3})\b")
 NOTAM_RE = re.compile(r"\bA(\d{4})/(\d{2})\b")
@@ -94,7 +98,8 @@ def entry(li: str) -> dict | None:
 
 def parse(body) -> dict:
     """{section slug: {key, name, iso, anchor, entries: {key: entry}, background: [{text, url}], other: n}} for every
-    section with an anchor (the country and region sections; the page's headings without one are not sections)."""
+    section with an anchor (the country and region sections; the page's headings without one are not sections). An
+    entry is a list item, or a paragraph with a link that names an SFAR or KICZ NOTAM."""
     page = body.decode("utf-8", "replace") if isinstance(body, bytes) else body
     parts = H2_RE.split(page)
     out = {}
@@ -115,8 +120,12 @@ def parse(body) -> dict:
                 background.append({"text": e["text"], "url": e["url"]})
             else:
                 entries.setdefault(e["key"], e)
+        for p in P_RE.findall(LI_RE.sub("", block)):  # an entry the FAA wrote as a paragraph, not a list item
+            e = entry(p) if HREF_RE.search(p) else None
+            if e and e["kind"] != "background":
+                entries.setdefault(e["key"], e)
         key = slug(name)
-        out[key] = {"key": key, "name": name, "iso": iso_for(name), "anchor": a.group(1) or a.group(2),
+        out[key] = {"key": key, "name": name, "iso": iso_for(name), "anchor": a.group(1),
                     "entries": dict(sorted(entries.items())), "background": background, "other": other}
     return out
 
@@ -139,6 +148,8 @@ def diff(old: dict, new: dict, when: str) -> list[dict]:
         base = {"at": when, "section": skey, "name": sec["name"], "iso": sec.get("iso"),
                 "link": f"{PAGE_URL}#{sec.get('anchor') or skey}"}
         for k in sorted(set(b) - set(a)):
+            if (skey, k) in LISTED_BEFORE:
+                continue
             out.append({**base, "key": k, "kind": "new", "label": b[k]["label"], "entry_kind": b[k]["kind"],
                         "text": b[k]["text"], "url": b[k]["url"], "from": None, "to": b[k]["kind"]})
         for k in sorted(set(a) - set(b)):

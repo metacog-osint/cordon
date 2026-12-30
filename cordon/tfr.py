@@ -326,8 +326,7 @@ def impact(rec: dict) -> dict:
     g = d.get("geometry")
     area = area_km2(g)
     ceiling, floor = feet(d.get("ceiling")), feet(d.get("floor"))
-    pts = [(p[1], p[0]) for poly in _polys(g) for p in poly[0]]
-    near = airports.nearest_core30(pts)
+    near = airports.nearest_core30([[(p[1], p[0]) for p in poly[0]] for poly in _polys(g)])
     hours = None
     if d.get("effective") and d.get("expires"):
         hours = round((datetime.fromisoformat(d["expires"].replace("Z", "+00:00"))

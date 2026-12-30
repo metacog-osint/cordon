@@ -443,7 +443,9 @@ the notice links to that newest bulletin and to every earlier one (`measures.bul
 name the notice uses (`measures.zone`); Cordon holds no outline for it.
 
 **Endings.** An advisory ends when its centre says so; it stays listed for 72 hours after its end, marked ended. A
-NOAA message past the end of its window is marked ended. Noisefloor's file does not say which message a NOAA
+NOAA message past the end of its window is marked ended. One with no end is marked "issued": an alert says a threshold
+was reached, not that the condition still holds. A message that a later one continues or extends (the same NOAA code
+and the same start time) is marked "replaced". Noisefloor's file does not say which message a NOAA
 cancellation cancels, so Cordon lists the cancellation as its own notice and links it to nothing. A Space Weather
 Canada statement is ended when its window has passed or when the notice words it as past ("was in effect"), and
 stays listed for 72 hours after. Each of its notices states what was in effect when it was issued and neither it nor

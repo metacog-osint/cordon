@@ -27,10 +27,24 @@ def km(a, b) -> float:
     return 6371.0 * 2 * math.asin(math.sqrt(min(1.0, h)))
 
 
-def nearest_core30(points) -> tuple[str, float] | None:
-    """(airport, km) of the Core 30 airport nearest any of the (lat, lon) points, or None for no points."""
+def inside(p, ring) -> bool:
+    """Whether a (lat, lon) point is inside a ring of (lat, lon) points (even-odd rule)."""
+    hit = False
+    for (la1, lo1), (la2, lo2) in zip(ring, list(ring[1:]) + [ring[0]]):
+        if (la1 > p[0]) != (la2 > p[0]) and p[1] < (lo2 - lo1) * (p[0] - la1) / (la2 - la1) + lo1:
+            hit = not hit
+    return hit
+
+
+def nearest_core30(rings) -> tuple[str, float] | None:
+    """(airport, km) of the Core 30 airport nearest an area given as rings of (lat, lon) points, or None for no
+    points. An airport inside a ring is 0 km away; of several inside, the one nearest that ring's middle is named."""
+    within = [(km((sum(p[0] for p in r) / len(r), sum(p[1] for p in r) / len(r)), q), code)
+              for r in rings if r for code, q in CORE30.items() if inside(q, r)]
+    if within:
+        return min(within)[1], 0.0
     best = None
-    for p in points:
+    for p in (p for r in rings for p in r):
         for code, q in CORE30.items():
             d = km(p, q)
             if best is None or d < best[1]:
