@@ -110,6 +110,19 @@
    "valid_to": null,
    "first_read": "2026-12-28T05:40:50Z"
   },
+  "ALTEF3-3796": {
+   "id": "ALTEF3-3796",
+   "kind": "alert",
+   "code": "ALTEF3",
+   "issued": "2026-12-30T17:01:16Z",
+   "headline": "ALERT: Electron 2MeV Integral Flux exceeded 1,000pfu",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-30T17:00:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-30T17:40:41Z"
+  },
   "ALTK04-2703": {
    "id": "ALTK04-2703",
    "kind": "alert",
@@ -200,6 +213,19 @@
    "valid_from": "2026-12-29T21:47:00Z",
    "valid_to": "2026-12-30T18:00:00Z",
    "first_read": "2026-12-30T11:10:53Z"
+  },
+  "WARK04-5477": {
+   "id": "WARK04-5477",
+   "kind": "extended warning",
+   "code": "WARK04",
+   "issued": "2026-12-30T17:00:01Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 4 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-29T21:47:00Z",
+   "valid_to": "2026-12-30T23:59:00Z",
+   "first_read": "2026-12-30T17:40:41Z"
   },
   "WARK05-2282": {
    "id": "WARK05-2282",
