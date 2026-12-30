@@ -1,6 +1,6 @@
 {
  "source": "https://response.epa.gov/site/region_list.aspx?region=0",
- "tried_at": "2026-12-29T22:21:40Z",
+ "tried_at": "2026-12-30T04:40:41Z",
  "max_id": 17531,
  "sites": {
   "17350": {
@@ -203,31 +203,6 @@
    },
    "first_read": "2026-12-16T08:04:32Z"
   },
-  "17480": {
-   "id": 17480,
-   "name": "Gheens Oil Well Discharge - UCGPE27601",
-   "city": "Des Allemands",
-   "state": "LA",
-   "updated": "2026-12-15",
-   "field_activity": "Yes",
-   "response_type": "Emergency",
-   "authority": "OPA",
-   "category": "Removal Action",
-   "significance": {
-    "tier": "notable",
-    "method": "tic-significance-0.1",
-    "cause": "hazardous materials",
-    "cause_group": "hazard_to_people",
-    "cause_basis": [
-     "EPA response type: Emergency",
-     "authority: OPA"
-    ],
-    "rarity": "history_short",
-    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
-    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
-   },
-   "first_read": "2026-12-16T08:04:32Z"
-  },
   "17483": {
    "id": 17483,
    "name": "Fansteel Supersack Removal",
@@ -302,31 +277,6 @@
     "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
    },
    "first_read": "2026-12-16T20:40:39Z"
-  },
-  "17518": {
-   "id": 17518,
-   "name": "Ottawa River Mystery Sheen",
-   "city": "Toledo",
-   "state": "OH",
-   "updated": "2026-12-15",
-   "field_activity": "Yes",
-   "response_type": "Emergency",
-   "authority": "OPA",
-   "category": "Removal Action",
-   "significance": {
-    "tier": "notable",
-    "method": "tic-significance-0.1",
-    "cause": "hazardous materials",
-    "cause_group": "hazard_to_people",
-    "cause_basis": [
-     "EPA response type: Emergency",
-     "authority: OPA"
-    ],
-    "rarity": "history_short",
-    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
-    "basis": "hazardous materials (EPA response site), hazard to people, rarity not measured"
-   },
-   "first_read": "2026-12-16T08:04:32Z"
   },
   "17531": {
    "id": 17531,
