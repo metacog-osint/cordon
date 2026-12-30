@@ -373,22 +373,27 @@ is ranked on them. Code: `cordon/significance.py`.
   evacuation ("MEDICAL EMERG EVACUATION", MEDEVAC, CASEVAC) is not an evacuation from a hazard. Fireworks are
   scheduled and routine, under WD and WH too. Launch's launch words make a NOTAM space operations, except a bare
   missile, rocket or stage (military firing, model rockets) and the "space" inside "airspace".
-- **Flights let through** (from 0.2): a list of the flights that a NOTAM does not stop sets no cause, so Cordon sets
-  such lists aside before it reads the cause words. A list opens with a phrase of exemption or permission, such as
-  EXCEPT, EXC, EXCLUDING, OTHER THAN, NOT AFFECT, NOT APPLY TO or OVERFLIGHT CLEARED ONLY. It ends at a full stop, at a
-  blank line, at the NOTAM's next numbered paragraph, or at the closing bracket when the phrase stands in brackets. A
-  list that has numbers or dashes of its own runs to its last item. Some lists close with the phrase instead ("VIP FLT
-  AND FLT FOR THEIR SUPPORT, SKED FLT VIA ATS RTE ... NOT AFFECTED"). Cordon then also sets aside the flights named
-  before the phrase in the same sentence, but it never goes back over the words that say what is closed. Lines that
-  start with a dash and name scheduled, international or domestic flights are such a list even without a phrase. For
-  example, "RESTRICTIONS NOT AFFECT: VIP FLT AND SUPPORTING FLT" does not make a notice a VIP movement, and "OVERFLIGHT
-  CLEARED ONLY ... CORPS OF STATE SECURITY" does not make it a security area.
-- **Words that still count** (from 0.2): Cordon reads the words before an exemption phrase as usual. It also reads a
-  cause that the NOTAM states after the list with DUE, or after a word such as CLOSED or PROHIBITED ("EXCEPT EMERG FLT
-  DUE TO GAS LEAK"). Words for a hazard to people count even inside a list, unless they name flights ("EVACUATION
-  FLT"), because missing a hazard is the worst error this step can make. Aircraft "involved in the exercise" count as
-  well, because those words say what the area is for. Days and hours left out of a schedule ("EXC SUN AND PUBLIC HOL")
-  are not an exemption.
+- **Flights let through** (from 0.2): the flights that a NOTAM does not stop are not its cause. Cordon finds the lists
+  of such flights before it reads the cause words. In them it sets aside words such as VIP, police, military and
+  search and rescue, because in such a list they are kinds of flight. A list opens with a phrase of exemption or
+  permission, such as EXCEPT, EXC, EXCLUDING, OTHER THAN, NOT AFFECT, NOT APPLY TO or OVERFLIGHT CLEARED ONLY. It ends
+  at a full stop, at a blank line, at the NOTAM's next numbered paragraph, or at the closing bracket when the phrase
+  stands in brackets. A list that has numbers or dashes of its own runs to its last item. Some lists close with the
+  phrase instead ("VIP FLT AND FLT FOR THEIR SUPPORT, SKED FLT VIA ATS RTE ... NOT AFFECTED"). Such a list starts on
+  the line of the phrase. When the lines before also belong to the list, it starts at the beginning of the sentence,
+  but it never goes back over the words that say what is closed. Lines that start with a dash and name scheduled,
+  international or domestic flights are such a list even without a phrase. For example, "RESTRICTIONS NOT AFFECT: VIP
+  FLT AND SUPPORTING FLT" does not make a notice a VIP movement, and "OVERFLIGHT CLEARED ONLY ... CORPS OF STATE
+  SECURITY" does not make it a security area.
+- **Words that still count** (from 0.2): every other word in such a list counts as usual, because missing a hazard to
+  people is the worst error this step can make. "ALL ACFT EXC HEMS TO AVOID AREA: DEMOLITION OF THE SILO" is a hazard
+  to people, and aircraft "involved in the exercise" make a notice military. Words such as evacuation, bomb disposal
+  and training are set aside only where they name flights ("EVACUATION AND FIRE FIGHTING FLT"). The quoted name of
+  another area is set aside too ("EXC ZRT 'LE TOUQUET AIR SHOW'"). A kind of flight still counts where the list states
+  a cause: it follows DUE, REASON or a word such as CLOSED or PROHIBITED ("EXC SKED FLT DUE TO VIP FLT"), or a word
+  for an event follows it ("VIP MOVEMENT", "MIL TRG"). What stands directly beside the phrase is always let through
+  ("SAR OPS NOT AFFECTED"). "NO ENTRY PERMITTED FOR" lets nothing through. Days and hours left out of a schedule ("EXC
+  SUN AND PUBLIC HOL") are not an exemption.
 - **Airspace reservations** (RA, from 0.2) are military unless their words give a search and rescue, another disaster
   response, or weather-modification flights, which are scheduled and routine.
 - **Stated purposes** (from 0.2): a notice that cites 14 CFR 91.141 is a VIP movement, whichever other aircraft it

@@ -4,6 +4,7 @@ import copy
 import json
 import sys
 import tempfile
+import textwrap
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -296,7 +297,9 @@ class NamedNotams(unittest.TestCase):
                                         "MIL/POLICE/HOSP/SAR \nEXEMPTED."),
             ("A1341/26, ESAA", "QRTCA", "ALL AIR TRAFFIC NOT PARTICIPATING IN THE ACTIVITY \nIS PROHIBITED. "
                                         "MILITARY FLIGHTS, POLICE, AMBULANCE AND LIFE-SAVING \nOPERATIONS, THE COAST "
-                                        "GUARD, ALL OF THEM WHEN ON MISSION, ARE EXEMPT FROM THE RESTRICTIONS"),
+                                        "GUARD, SEARCH AND RESCUE (SAR) OPERATIONS, AND \nRESCUE SERVICES IN "
+                                        "ACCORDANCE WITH CIVIL PROTECTION ACT (2003:778), \nALL OF THEM WHEN ON "
+                                        "MISSION, ARE EXEMPT FROM THE RESTRICTIONS"),
             ("I0801/26, SBRE", "QRRCA", "PUBLIC SAFETY ACFT (MILITARY POLICE, FIRE DEPARTMENT AND CIVIL POLICE) "
                                         "ALREADY HAVE PRIOR COORDINATION WITH COFIC"),
         ):
@@ -305,6 +308,65 @@ class NamedNotams(unittest.TestCase):
         self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD FOR VIP FLT, SKED FLT, EMERG FLT NOT AFFECTED")[0],
                          "VIP movement", "the list is not read back over what is closed")
         self.assertEqual(self.c("QRTCA", "AREA ACT FOR MISSILE FRNG, SKED FLT NOT AFFECTED")[1], "military_and_test")
+
+    def test_a_cause_on_the_line_before_a_list_counts(self):
+        for q, text, group in (
+            ("QWDLW", "UXO DISPOSAL\nTFC NOT AFFECTED", "hazard_to_people"),
+            ("QWDLW", "UXO DISPOSAL\nTRG FLT NOT AFFECTED", "hazard_to_people"),
+            ("QWRLW", "AMMONIA LEAK\nACFT NOT AFFECTED", "hazard_to_people"),
+            ("QWRLW", "AMMONIA LEAK\nAGRICULTURAL FLT NOT AFFECTED", "hazard_to_people"),
+            ("QRTCA", "GAS EXPLOSION\nFLT NOT AFFECTED", "hazard_to_people"),
+            ("QRTCA", "VIP MOVEMENT\nSKED FLT NOT AFFECTED", "scheduled_and_routine"),
+            ("QRTCA", "VIP FLT OF HEAD OF STATE, SFC-FL100\nSKED FLT NOT AFFECTED", "scheduled_and_routine"),
+            ("QRTCA", "AIRSPACE CLSD WI 5KM OF PSN DUE TO\nVIP FLT, SKED FLT NOT AFFECTED", "scheduled_and_routine"),
+            ("QRTCA", "MIL EXERCISE WILL TAKE PLACE\nCIV TFC NOT AFFECTED", "military_and_test"),
+            ("QRTCA", "FIRE FIGHTING IN PROGRESS\nIFR TFC NOT AFFECTED", "disaster_response"),
+            ("QRTCA", "FIRE FIGHTING ACFT AND HEL IN OPS\nIFR TFC NOT AFFECTED", "disaster_response"),
+            ("QRTCA", "PRESIDENTIAL FLT, ALL OTHER TFC NOT AFFECTED", "scheduled_and_routine"),
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.c(q, text)[1], group)
+
+    def test_a_list_on_several_lines_sets_no_cause(self):
+        for text in ("TEMPO RESTRICTED AREA\nVIP FLT, STATE ACFT AND\nSAR FLT NOT AFFECTED",
+                     "AIRSPACE CLSD\nPOLICE, SAR AND HOSP FLT NOT AFFECTED", "AIRSPACE CLSD\nVIP FLT\nARE EXEMPTED",
+                     "AIRSPACE CLSD\nVIP MOVEMENT NOT AFFECTED"):
+            with self.subTest(text):
+                self.assertEqual(self.c("QRTCA", text), ("unknown", "unknown"))
+        # the lists of Q1594/26 (ULLL), E2969/26 (LIBB), A1341/26 (ESAA) and I0801/26 (SBRE), with their lines broken
+        # at every width that publishers use
+        for text in ("VIP FLT AND FLT FOR THEIR SUPPORT, SKED FLT VIA ATS RTE, FLT TO/FM ULLI AD NOT AFFECTED.",
+                     "RMK: MANNED AND UNMANNED STATE ACFT, EMERG, BUSTER AIR TRAFFIC (BAT), FIRE FIGHTING AND HOSP "
+                     "FLT, FROM/TO LIBN AD,'SNAM-TAP' AUTHORIZED ACFT AND FURTHER ACTIVITIES AUTHORIZED BY "
+                     "'PREFETTURA LECCE' ARE NOT AFFECTED",
+                     "MILITARY FLIGHTS, POLICE, AMBULANCE AND LIFE-SAVING OPERATIONS, THE COAST GUARD, SEARCH AND "
+                     "RESCUE (SAR) OPERATIONS, AND RESCUE SERVICES IN ACCORDANCE WITH CIVIL PROTECTION ACT (2003:778), "
+                     "ALL OF THEM WHEN ON MISSION, ARE EXEMPT FROM THE RESTRICTIONS",
+                     "PUBLIC SAFETY ACFT (MILITARY POLICE, FIRE DEPARTMENT AND CIVIL POLICE) ALREADY HAVE PRIOR "
+                     "COORDINATION WITH COFIC"):
+            for width in range(40, 111):
+                lines = "AIRSPACE CLSD.\r\n" + "\r\n".join(textwrap.wrap(text, width, break_on_hyphens=False))
+                self.assertEqual(self.c("QRTCA", lines)[0], "unknown", lines)
+
+    def test_more_ways_to_let_flights_through(self):
+        for text in ("AIRSPACE CLSD EXC STATE, SAR, EVACUATION AND FIRE FIGHTING FLT",
+                     "AIRSPACE CLSD EXC EVACUATION, SAR AND POLICE FLT", "EXEMPT FLT: POLICE, FIRE FIGHTING",
+                     "EXC WHEN AUTHORIZED: POLICE, FIRE FIGHTING FLT", "NOT RESTRICTED FLT: VIP, POLICE",
+                     "EXC ACFT DIVERTING DUE TO WX, POLICE AND FIRE FIGHTING FLT",
+                     "AIRSPACE CLSD EXC ACFT DIVERTING DUE TO WX\nPOLICE FLT",
+                     "AIRSPACE CLSD\nPOLICE FLT NOT AFFECTED AND MAY PROCEED",
+                     "AIRSPACE CLSD. RESTRICTION NOT AFFECT: 1. VIP MOVEMENT, 2. SAR OPS",
+                     # R2484/26, LFXX: the name of another area
+                     "ADD : 'EXC ZRT 'LE TOUQUET AIR SHOW' PUBLISHED BY NOTAM WHEN IT IS\nACTIVE'"):
+            with self.subTest(text):
+                self.assertEqual(self.c("QRTCA", text), ("unknown", "unknown"))
+
+    def test_no_entry_permitted_lets_nothing_through(self):
+        for text in ("NO ENTRY PERMITTED FOR CIV ACFT, MIL EXERCISE IN PROGRESS",
+                     "ENTRY NOT PERMITTED FOR CIV ACFT, MIL EXERCISE IN PROGRESS",
+                     "NO OVERFLIGHT OR ENTRY PERMITTED FOR CIV ACFT\nMIL UNITS ON THE GROUND"):
+            with self.subTest(text):
+                self.assertEqual(self.c("QRTCA", text)[1], "military_and_test")
 
     def test_a_list_of_flights_without_a_phrase(self):
         # Q4024/26, ULLL
@@ -320,6 +382,19 @@ class NamedNotams(unittest.TestCase):
                      "ALL FLT EXC SKED FLT PROHIBITED FOR VIP MOVEMENT"):
             with self.subTest(text):
                 self.assertEqual(self.c("QRTCA", text)[0], "VIP movement")
+
+    def test_a_cause_on_the_line_after_a_list_counts(self):
+        for q, text, group in (
+            ("QWHLW", "ALL ACFT EXC HEMS TO AVOID AREA: DEMOLITION OF THE SILO", "hazard_to_people"),
+            ("QRTCA", "AREA CLSD EXC POLICE\nEVACUATION, SKED FLT DIVERTED", "hazard_to_people"),
+            ("QRTCA", "AREA CLSD EXC SKED FLT\nVIP MOVEMENT", "scheduled_and_routine"),
+            ("QRTCA", "AREA CLSD EXC SKED FLT\nREASON: VIP FLT", "scheduled_and_routine"),
+            ("QRTCA", "AIRSPACE CLSD EXC SAR ACFT\nMISSILE FRNG TAKING PLACE", "military_and_test"),
+            ("QRTCA", "TFC TO/FM AD NOT AFFECTED\nFIRE FIGHTING", "disaster_response"),
+            ("QRTCA", "AREA CLSD EXC HEMS, SAR OPS IN PROGRESS", "disaster_response"),
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.c(q, text)[1], group)
 
     def test_a_cause_stated_after_an_exemption_counts(self):
         for q, text, group in (
@@ -340,6 +415,7 @@ class NamedNotams(unittest.TestCase):
                          "hazard_to_people")
         self.assertEqual(self.c("QWDLW", "AREA CLSD EXC FOR EOD TEAM: DISPOSAL OF UNEXPLODED ORDNANCE")[1],
                          "hazard_to_people")
+        self.assertEqual(self.c("QRTCA", "EVACUATION, EMERG FLT NOT AFFECTED")[1], "hazard_to_people")
         self.assertEqual(self.c("QRTCA", "RESTRICTION NOT APPLY TO EVACUATION FLT AND BOMB DISPOSAL HEL"),
                          ("unknown", "unknown"), "there the words name flights")
 
@@ -521,7 +597,7 @@ class NotamTier(unittest.TestCase):
         self.assertEqual([(c["n"], c["o"]) for c in ch.values()], [(n, "D0001/26") for n in (1, 2, 3)])
 
     def test_a_chain_of_three_begun_under_0_1_has_no_first_number(self):
-        # 0.1 did not record the number, so it is known only for a chain that has had a single NOTAM
+        # 0.1 did not record the number, and its chains do not say whether their NOTAM replaced another
         b, ch, then = sg.new_baseline("2026-11-19"), {}, DAY0 + timedelta(days=5)
         sg.update(b, ch, [feat("C0001/26"), self.later("C0002/26", "C0001/26", 20),
                           self.later("C0003/26", "C0002/26", 21), feat("D0001/26")], then)
@@ -530,8 +606,7 @@ class NotamTier(unittest.TestCase):
         sg.update(b, ch, [self.later("C0004/26", "C0003/26", 22), self.later("C0005/26", "C0004/26", 23),
                           self.later("D0002/26", "D0001/26", 22), self.later("D0003/26", "D0002/26", 23)], then)
         o = {k.split("|")[0]: c.get("o") for k, c in ch.items()}
-        self.assertEqual([o[n] for n in ("C0004/26", "C0005/26")], [None, None])
-        self.assertEqual([o[n] for n in ("D0002/26", "D0003/26")], ["D0001/26", "D0001/26"])
+        self.assertEqual([o[n] for n in ("C0004/26", "C0005/26", "D0002/26", "D0003/26")], [None] * 4)
 
     def test_the_published_block(self):
         s = sg.assess(feat("A0001/26"), sg.new_baseline("2026-11-19"), {}, DAY0, country=None)

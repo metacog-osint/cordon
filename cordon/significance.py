@@ -18,7 +18,7 @@ Steps, each writing its reasons:
     (CODE_MILITARY), and the rest take CODE_DEFAULT. RT, RR, RP and WU take their cause from the NOTAM's own words
     alone (NOTAM_WORDS, in order). In RT, RR and RA a military word before a hazard or disaster word wins
     (MILITARY_FIRST), and before a public event or a VIP movement only a stated military purpose does (MIL_PURPOSE). A
-    medical evacuation is no evacuation (MED_EVAC), and a list of the flights a NOTAM lets through sets no cause
+    medical evacuation is no evacuation (MED_EVAC), and the flights in a list that a NOTAM lets through set no cause
     (unexempt()). Fireworks under WD or WH are scheduled and routine. Space words (nms.LAUNCH_WORDS, see space())
     make it space operations, which Launch owns, and a GNSS subject (G) is Noisefloor's: both are excluded from the
     ranking.
@@ -221,19 +221,51 @@ def space(text: str) -> str | None:
 # Exemptions and permissions name flights a NOTAM does not stop, and those are not its cause: "RESTRICTIONS NOT AFFECT:
 # - VIP FLT AND SUPPORTING FLT" (H6295/26, UUWV), "OVERFLIGHT CLEARED ONLY ... CORPS OF STATE SECURITY" (D6812/26,
 # LECB), "EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR ... FLT" (D4489/26, LRBB), "MIL/POLICE/HOSP/SAR EXEMPTED" (A8733/26,
-# ENOR). In Cordon's archive to 15 Dec 2026, 23 of 25 disaster-response causes came from such lists, so unexempt()
-# blanks them before the cause words are read.
+# ENOR). In Cordon's archive to 15 Dec 2026, 23 of 25 disaster-response causes came from such lists. unexempt() finds
+# the lists and blanks the words in them that can name a flight (KIND). Every other word still counts, so a hazard to
+# people or an exercise named beside the flights keeps its reading.
 
-FLIGHTS = re.compile(r"\b(?:FLTS?|FLIGHTS?|ACFTS?|AIRCRAFT|TFCS?|TRAFFIC|HEL|HELICOPTERS?|MISSIONS?)\b")
-# The phrases that open a list. The first ones can also close it ("FIRE FIGHTING AND HOSP FLT ... ARE NOT AFFECTED",
-# E2969/26, LIBB), and then the flights named before them belong to it too.
+_FLIGHT = r"(?:FLTS?|FLIGHTS?|ACFTS?|AIRCRAFT|TFCS?|TRAFFIC|HEL|HELICOPTERS?|MISSIONS?|HEMS|MEDEVAC)\b"
+# A line runs on when it ends in a comma, a slash or one of these words, or when the next one starts with AND or OR. Any
+# other line break can end an item.
+BREAK = re.compile(r"(?<![,/])(?<![ /](?:OR|TO|OF|BY|IN|WI|FM))(?<![ /](?:AND|FOR|THE))\n(?!(?:AND|OR)\b)")
+# The cause words that name a flight by themselves, and those that do so only before a word for flights, alone or in a
+# list with AND or OR on the same line ("EVACUATION AND FIRE FIGHTING FLT"). The name of another area is no cause either
+# ("EXC ZRT 'LE TOUQUET AIR SHOW'", R2484/26, LFXX).
+_KIND = (r"\b(?:V?VIP|HEAD OF STATE|PRESIDENT\w*|PRIME MINISTER|ROYAL|LAW ENFORCEMENT|POLICE|SECURITY|MIL|MILITARY|"
+         r"AIR DEFEN[CS]E|SEARCH (?:AND|&) RESCUE|SAR|RESCUE|(?:(?:FOREST|WILD|BUSH) ?)?FIRE ?(?:FIGHT|BOMB)\w*|"
+         r"FIGHTING \w+ FIRES?|DISASTER|(?:FLOOD )?RELIEF|HUMANITARIAN)\b")
+_ITEM = rf"(?:{_KIND}|STATE|HOSP\w*|MED\w*|EMERG\w*)"
+_BEFORE_FLIGHTS = (r"\b(?:EVACUAT\w*|EOD|(?:BOMB|ORDNANCE|UXO) DISPOSAL|HAZMAT|TRG|TRAINING|SURVEY|SPRAY\w*|"
+                   rf"AGRICULTUR\w*|SPORTS?)(?=(?:(?: ?[,/] ?{_ITEM})* (?:AND|OR) {_ITEM})? {_FLIGHT})")
+# A list can also state the cause, and then these words still count. The first form is the rest of an item after DUE,
+# REASON or a word for a closure. The second is a kind of flight with a word for an event ("VIP MOVEMENT", "MIL TRG").
+# The third is a kind of flight at work, at the start of a line or a sentence ("SAR OPS").
+_EVENT = (r"(?:ACT|ACTIONS?|ACTIVIT(?:Y|IES)|OPERATION|TRG|TRAINING|FLYING|MOVEMENTS?|MOV|VISITS?|EVENTS?|THREATS?|"
+          r"AREA|ZONE|REASONS?|MEASURES|EXPECTED|IN PROGRESS|(?:WILL )?TAK(?:E|ING) PLACE)\b")
+_BETWEEN = rf"\s(?:(?:AIR|AVIATION|UAS|UAV|UNMANNED|PJE|LIVE|OPS|OPERATIONS|{_FLIGHT})\s)*"
+KIND = re.compile(
+    rf"(?P<stated>\b(?:DUE\b(?!\s+REGARD)|(?:REASON|CLSD|CLOSED|PROHIBITED|FORBIDDEN|SUSPENDED)\b)"
+    rf"(?:(?!{BREAK.pattern})[^,;])*|{_KIND}{_BETWEEN}{_EVENT}(?! {_FLIGHT})|"
+    rf"(?:^|(?<=\. )|(?<={BREAK.pattern})){_KIND}{_BETWEEN}(?:OPS|OPERATIONS|OPR|OPERATING|WORKING)\b)|"
+    rf"{_KIND}|{_BEFORE_FLIGHTS}|\b(?:AREA|CTR|TMA|ZONE|ZRT)\s'[^']{{1,40}}'")
+# What stands right after an opening phrase, right after a list mark or right before a closing phrase is let through,
+# whatever it says: "EXC SAR OPS", "NOT AFFECT: 1. VIP MOVEMENT", "SAR OPS ARE EXEMPTED".
+FIRST = re.compile(rf"(?:[\s:(*-]|\b(?:FOR|TO|THE|ONLY)\b)*{_KIND}")
+MARKED = re.compile(rf"(?:\d ?[.)]|\n[-*]) ?{_KIND}")
+LAST = re.compile(rf"{_KIND}(?:{_BETWEEN}\w+)?\s*$")
+# The phrases. Those of the first group close a list ("FIRE FIGHTING AND HOSP FLT ... ARE NOT AFFECTED", E2969/26,
+# LIBB) unless a colon or the flights follow them. The others open one. "NO ENTRY PERMITTED FOR" lets nothing through.
+_NOT = r"(?:NOT|\w+N'T)\s+(?:BE\s+)?"
 EXEMPT = re.compile(
-    r"\b(?:(?P<after>(?:EXCEPTED|EXCLUDED|EXEMPT(?:ED)?|(?:NOT|\w+N'T)\s+(?:BE\s+)?(?:AFFECTED|RESTRICTED)|"
-    rf"ALREADY\s+HAVE\s+PRIOR\s+COORDINATION)\b(?!\s+{FLIGHTS.pattern}))|EXCL?\b\.?|"
-    r"(?:EXCEPT(?:ED|ING|IONS?)?|EXCLUDING|EXEMPT(?:ED|IONS?)|OTHER\s+THAN|"
-    r"(?:NOT|\w+N'T)\s+(?:BE\s+)?(?:APPL(?:Y|IED|ICABLE)|AFFECT(?:S|ED|ING)?)|"
-    r"(?:OVERFL(?:IGHTS?|YING)|ENTRY|ACCESS|TRANSIT|PENETRATION)\s+(?:(?:IS|ARE|ONLY)\s+)*"
-    r"(?:CLEARED|AUTHORI[SZ]ED|PERMITTED|ALLOWED)\s+(?:ONLY|FOR|TO))\b)")
+    r"\b(?:(?P<closes>(?:(?:IS|ARE|WILL|SHALL)\s+)?(?:EXCEPTED|EXCLUDED|EXEMPT(?:ED)?|"
+    rf"{_NOT}(?:AFFECTED|RESTRICTED)|ALREADY\s+HAVE\s+PRIOR\s+COORDINATION)"
+    r"(?= ?(?:[.,;)\n]|$|(?:AFTER|AND|BY|DUE|DURING|FM|FROM|IF|IN|ON|WHEN|WITH)\b))"
+    r"(?![^.,;\n]*:|\n(?:[-*]|1 ?[.)])))|"
+    r"EXCL?\b\.?|(?:EXCEPT(?:ED|ING|IONS?)?|EXCLUD(?:ED|ING)|EXEMPT(?:ED|IONS?)?|OTHER\s+THAN|"
+    rf"{_NOT}(?:APPL(?:Y|IED|ICABLE)|AFFECT(?:S|ED|ING)?|RESTRICTED)|"
+    r"(?P<no>NO\s+(?:\w+\s+){0,3})?(?:OVERFL(?:IGHTS?|YING)|ENTRY|ACCESS|TRANSIT|PENETRATION)\s+"
+    r"(?:(?:IS|ARE|ONLY)\s+)*(?:CLEARED|AUTHORI[SZ]ED|PERMITTED|ALLOWED)\s+(?:ONLY|FOR|TO))\b)")
 # Days and hours left out of a schedule are no exemption: "DAILY 0600-1430 EXC SUN AND PUBLIC HOL ...: MISSILE FRNG"
 # (A3190/26, FAJA).
 _MONTH = (r"(?:JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUNE?|JULY?|AUG(?:UST)?|SEPT?(?:EMBER)?|"
@@ -241,7 +273,7 @@ _MONTH = (r"(?:JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUNE?|JULY?|
 SCHEDULE = re.compile(
     r"\s+(?:(?:ON|THE|FOR|FROM|FM|BTN|BETWEEN|DURING|DAILY|DLY|AND|PUBLIC|PUB|NATIONAL|LEGAL|BANK|STATE|LOCAL|"
     rf"RELIGIOUS|\d{{4}}|{_MONTH})\s+)*(?:(?:MON|TUES?|WED(?:NES)?|THU(?:RS)?|FRI|SAT(?:UR)?|SUN)(?:DAYS?|S)?|"
-    rf"HOL(?:S|IDAYS?)?|WEEK-?ENDS?|WHEN|{_MONTH}\s+\d{{1,2}}|\d{{1,2}}(?:\s*(?:[-,/]|AND|TO)\s*\d{{1,2}})*\s+{_MONTH}|"
+    rf"HOL(?:S|IDAYS?)?|WEEK-?ENDS?|{_MONTH}\s+\d{{1,2}}|\d{{1,2}}(?:\s*(?:[-,/]|AND|TO)\s*\d{{1,2}})*\s+{_MONTH}|"
     r"\d{2}:?\d{2}\s*(?:UTC|Z)?\s*(?:-|TO|AND)\s*\d{2}:?\d{2})\b")
 # A list ends at the number of a list or of a line, at a full stop that closes a word, or at a blank line. A list with
 # numbers or dashes of its own goes on while its next item follows ("1. VIP FLT ... SUPPORT. 2. INTL AND DOM FLT").
@@ -252,40 +284,37 @@ ABBREVIATION = re.compile(r"(?:\b(?:NO|NR|TEL|ART|ST)|\.[A-Z])$")
 _MARK = r"(?:(\d{1,2})\s?([.)])|([-*]|(?<=\s)\.))\s*(?=[A-Z'(])"
 OWN_LIST = re.compile(rf"(?:(?:(?!\n\s*\n|\bRMK\b)[^.:]){{0,60}}:)?\s*{_MARK}")
 NEXT_ITEM = re.compile(rf"\.?\s*{_MARK}")
-ITEM = re.compile(rf"(?<=\s)-\s*(?=[A-Z'(])|{_NUMBER}")
+# The words that name flights, and a line that starts with a kind of flight of its own ("SKED FLT NOT AFFECTED").
+NAMED = re.compile(rf"{_KIND}|\b{_FLIGHT}")
+ANOTHER = re.compile(rf"(?!{_FLIGHT})[^,;]*\b{_FLIGHT}")
 # The words that say what is closed. No list is read back over them: "AIRSPACE CLSD FOR VIP FLT, SKED FLT NOT
 # AFFECTED" is a VIP movement.
 CLOSED = re.compile(r"\b(?:CLSD|CLOSED|CLOSURE|PROHIBITED|FORBIDDEN|SUSPENDED|RESTRICT(?:ED|IONS?)|RESERVED|SEGREGATED|"
-                    r"DANGER(?:OUS)?|AREAS?|AIRSPACE|ZONES?|ESTABLISHED|ACTIVATED|DUE)\b")
+                    r"DANGER(?:OUS)?|(?<!THE )(?:AREAS?|AIRSPACE|ZONES?)|ESTABLISHED|ACTIVATED|DUE)\b")
 # Lines that start with a dash and name flights, scheduled, international or domestic ones among them, are such a list
 # without any phrase (Q4024/26, ULLL).
 _LINE = r"(?:(?!\.[ \t]+\S)[^\n])*"
-FLIGHT_LINES = re.compile(rf"(?:(?:^|\n)[ \t]*-{_LINE}{FLIGHTS.pattern}{_LINE}){{2,}}")
+FLIGHT_LINES = re.compile(rf"(?:(?:^|\n)[ \t]*-{_LINE}\b{_FLIGHT}{_LINE}){{2,}}")
 SCHEDULED = re.compile(r"\b(?:SKED|SCHEDULED|INTL|INTERNATIONAL|DOM|DOMESTIC)\b")
-# Three things in a list still count. A cause stated after the exemption does: "EXCEPT EMERG FLT DUE TO GAS LEAK", "ALL
-# ACFT EXC HEMS PROHIBITED ...". The aircraft taking part name what the area is for: "EXCEPT FOR: ACFT INVOLVED IN THE
-# EXERCISE" (R0564/26, LFFF). The words for a hazard to people count unless they name flights ("EVACUATION FLT"),
-# because losing a hazard is the worst error this step can make.
-STATED = re.compile(r"\b(?:DUE\b(?!\s+REGARD)|(?:CLSD|CLOSED|PROHIBITED|FORBIDDEN|SUSPENDED)\b)")
-TAKING_PART = re.compile(r"\b(?:INVOLVED|PARTICIPATING|TAKING\s+PART)\s+IN\s+(?:THE\s+|AN?\s+)?(?:MIL\w*\s+)?EXER\w*")
-HAZARD_WORDS = re.compile(
-    "(?:" + "|".join([p.pattern for p, _, g in WORDS if g == "hazard_to_people"] + [CODE_HAZARD.pattern]) +
-    rf")(?!\s+(?:AND\s+\w+\s+|DISPOSAL\s+)?{FLIGHTS.pattern})")
 
 
 def _list_start(text: str, a: int) -> int:
-    """Where the flights named before a phrase at a ("... NOT AFFECTED") start: back over the items of its sentence as
-    far as the first that names flights, and never over one that says what is closed."""
-    lo = max([0] + [c.end() for c in re.compile(r":\s+(?=\S)").finditer(text, 0, a)] +
+    """Where the list that a phrase at a closes starts: at the phrase's own line, or at its sentence when the lines
+    before are part of the list, and never before the words for a closure. The lines before are part of it when the
+    last of them runs on. They also are when they name two flights or more, unless they hold no comma and the phrase's
+    own line starts with another kind of flight."""
+    lo = max([0] + [c.end() for c in re.compile(r":\s+(?=\S)|[,;\n] ?(?:ALL )?OTHER\b").finditer(text, 0, a)] +
              [s.end() for s in STOP.finditer(text, 0, a) if not ABBREVIATION.search(text, 0, s.start())])
-    start = hi = a
-    for at in reversed([lo] + [c.end() for c in re.compile(r"[,;]|\s-\s").finditer(text, lo, a)]):
-        if CLOSED.search(text, at, hi):
-            break
-        if hi == a or FLIGHTS.search(text, at, hi):
-            start = at
-        hi = at
-    return start
+    line = text.rfind("\n", lo, a) + 1
+    before, own = text[lo:line], text[line:a]
+    named = [i for i in re.split(r"[,/(]|\b(?:AND|OR)\b", before) if NAMED.search(i)]
+    if line and own.strip() and BREAK.match(text, line - 1) and (
+            len(named) < 2 or "," not in before and ANOTHER.match(own)):
+        lo = line
+    for c in CLOSED.finditer(text, lo, a):
+        item = re.compile(rf"[,;]|\s-\s|{BREAK.pattern}").search(text, c.end(), a)
+        lo = item.end() if item else a
+    return lo
 
 
 def _list_end(text: str, phrase: re.Match) -> int:
@@ -310,27 +339,29 @@ def _list_end(text: str, phrase: re.Match) -> int:
 
 
 def unexempt(text: str) -> str:
-    """The text with its lists of exempt flights blanked, the same length."""
+    """The text with the kinds of flight blanked in its lists of flights let through (runs of blanks become one)."""
+    text = "\n".join(" ".join(line.split()) for line in text.strip().split("\n"))
     out = list(text)
 
     def blank(a: int, b: int) -> None:
         out[a:b] = [c if c == "\n" else " " for c in out[a:b]]
 
-    for m in FLIGHT_LINES.finditer(text):
-        if SCHEDULED.search(m[0]) and not CLOSED.search(m[0]):
-            blank(*m.span())
+    lists = [m.span() for m in FLIGHT_LINES.finditer(text) if SCHEDULED.search(m[0]) and not CLOSED.search(m[0])]
     for m in EXEMPT.finditer(text):
-        if SCHEDULE.match(text, m.end()):
+        if m["closes"]:
+            lists.append((_list_start(text, m.start()), m.start()))
+            edges = [LAST.search(text, *lists[-1])]
+        elif m["no"] or SCHEDULE.match(text, m.end()):
             continue
-        at, end = _list_start(text, m.start()) if m["after"] else m.start(), _list_end(text, m)
-        while at < end:                                 # up to a stated cause, then on from the item after it
-            s = STATED.search(text, max(at, m.end()), end)
-            blank(at, s.start() if s else end)
-            nxt = ITEM.search(text, s.end(), end) if s else None
-            at = nxt.start() if nxt else end
-    for pat in (TAKING_PART, HAZARD_WORDS):
-        for m in pat.finditer(text):
-            out[m.start():m.end()] = m[0]
+        else:
+            lists.append((m.end(), _list_end(text, m)))
+            edges = [FIRST.match(text, *lists[-1]), *MARKED.finditer(text, *lists[-1])]
+        for e in filter(None, edges):
+            blank(*e.span())
+    for a, b in lists:
+        for k in KIND.finditer(text, a, b):
+            if not k["stated"]:
+                blank(*k.span())
     return "".join(out)
 
 
@@ -685,7 +716,7 @@ def update(b: dict, chains: dict, feats: list[dict], now: datetime, counted_befo
         if old is not None:
             issued = _min(m.get("issued")) or int(now.timestamp() // 60)
             slip = bool(s is not None and old.get("s") is not None and s > old["s"] and issued < old["s"])
-            first = old["o"] if "o" in old else ref.split("|", 1)[0] if old.get("n", 1) == 1 else None
+            first = old.get("o")
             ch = {**old, "id": m.get("id"), "o": first, "s": s, "e": e, "a": a, "fl": fl, "rq": rq,
                   "n": old.get("n", 1) + 1, "sl": old.get("sl", 0) + (1 if slip else 0),
                   "ex": bool(old.get("ex") or (e is not None and old.get("e") is not None and e > old["e"])
