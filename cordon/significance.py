@@ -10,43 +10,51 @@ Which NOTAMs: international ones whose ICAO Q-code subject (letters 2-3 of NMS's
 is a restriction or warning in SUBJECTS. Everything else is out of scope and never ranked.
 
 Steps, each writing its reasons:
-  - cause(): from the Q-code subject first (CODE_CAUSE: WM, WE, RD, RA military and test; WH, WD, WR a hazard to
-    people only with ordnance, structure-demolition, evacuation or release words, else quarry, mine and avalanche
-    blasting or spraying (scheduled and routine), training (military and test), or CODE_DEFAULT), then the NOTAM's
-    own words (WORDS, in order; RT, RR, RP and WU take their cause from the words alone; in RT, RR and RA a military
-    word before a hazard or disaster word wins, MILITARY_FIRST; a medical evacuation is no evacuation, MED_EVAC;
-    a training word anywhere keeps WH, WD and WR military). Fireworks under WD or WH
-    are scheduled and routine. Space words (nms.LAUNCH_WORDS, see space()) make it space operations, which Launch
-    owns, and a GNSS subject (G) is Noisefloor's and Launch's: both are excluded from the ranking.
+  - cause(): the Q-code subject comes first. WM, WE, RD and RA are military and test (CODE_CAUSE), but an RA area whose
+    words give a search and rescue, another disaster response or weather modification takes that cause. WH, WD and WR
+    are a hazard to people only with ordnance, structure-demolition, evacuation or release words (CODE_HAZARD) and
+    without a routine-work or training word. Else quarry, mine, avalanche, construction and survey blasting and
+    spraying are scheduled and routine (CODE_ROUTINE), a military or training word makes the notice military and test
+    (CODE_MILITARY), and the rest take CODE_DEFAULT. RT, RR, RP and WU take their cause from the NOTAM's own words
+    alone (NOTAM_WORDS, in order). In RT, RR and RA a military word before a hazard or disaster word wins
+    (MILITARY_FIRST), and before a public event or a VIP movement only a stated military purpose does (MIL_PURPOSE). A
+    medical evacuation is no evacuation (MED_EVAC), and a list of the flights a NOTAM lets through sets no cause
+    (unexempt()). Fireworks under WD or WH are scheduled and routine. Space words (nms.LAUNCH_WORDS, see space())
+    make it space operations, which Launch owns, and a GNSS subject (G) is Noisefloor's: both are excluded from the
+    ranking.
   - the baseline (new_baseline(), update(); small, committed, never pruned): counts of new NOTAMs per (region,
     subject, cause group) per day, where the region is the FIR (affectedFir, else location) and the wider scope its
     ICAO prefix (first two letters; a prefix, not a country; its count is the sum of its regions'); each scope's
     first day (its history starts the first day any international NOTAM is seen there); half-octave histograms of
     area and duration per (region, subject).
   - the chains (working state, beside the baseline, pruned CHAIN_KEEP_DAYS after a chain ends; rebuildable from the
-    permanent archive): one entry per ranked NOTAM held, keyed as the store keys it (number, FIR, location), with
-    the number of the chain's first NOTAM ("o"; assess() gives it as chain_first). A NOTAM
-    counts once, when its chain starts: the same version seen again, a later version, a copy for another location,
-    or a replacement of a NOTAM already chained does not count again.
+    permanent archive): one entry per ranked NOTAM held, keyed as the store keys it (number, FIR, location). "o" is
+    the number of the chain's first NOTAM, None when it is not known; it is recorded and not published. A NOTAM counts
+    once, when its chain starts: the same version seen again, a later version, a copy for another location, or a
+    replacement of a NOTAM already chained does not count again.
   - rarity(): rare (none), uncommon (at most two) or common, for the same subject and cause group, against the 365
     days before the NOTAM was first seen (or the whole history, if shorter), at the narrowest scope with at least
     MIN_HISTORY_DAYS of history; before that, history_short with the count and the days held.
   - dynamics along a chain: a replacing NOTAM (type R, naming the one it replaces) or a cancel (type C): date_slips
     (start moved later before the earlier start was reached: a postponement, not a day-by-day re-activation),
-    extended (end moved later), enlarged (area at least ENLARGE_AREA times, never from a 000 radius, or ceiling at
-    least ENLARGE_FL higher), cancelled_early.
+    extended (end moved later), enlarged (the Q) radius at least ENLARGE_NM larger and the area at least ENLARGE_AREA
+    times as large, never from a 000 radius; or the ceiling at least ENLARGE_FL higher, never from or to 999),
+    cancelled_early.
   - large(): area (the Q) line circle) above the (region, subject)'s 95th percentile, once the region has
     MIN_HISTORY_DAYS of history and MIN_SIZE_N are held.
-  - notam_tier(): significant only for a rare hazard-to-people cause, or a rare disaster response of at least
-    SIG_DISASTER_RADIUS_NM; notable for rare, a hazard-to-people cause, two or more date slips, or (for a known cause
-    that is not scheduled) enlarged (not WU) or large for region on an RT, RP or RD area; scheduled and unknown
-    causes never above notable; the rest routine.
-  - country_of(): the country a reader is told is the one at the centre the Q) line gives.
+  - notam_tier(): significant only for a rare hazard-to-people cause, or a rare disaster response with a Q) radius of
+    at least SIG_DISASTER_RADIUS_NM (999, a whole flight region, included); notable for rare, a hazard-to-people cause,
+    two or more date slips, or (for a known cause that is not scheduled) enlarged (not WU) or large for region on an
+    RT, RP or RD area; scheduled and unknown causes never above notable; the rest routine.
+  - country_of(): the country a reader is told is the one at the centre the Q) line gives (see centre()).
 
-Method 0.2 (30 Dec 2026) corrects five faults of 0.1: a word in a list of exempt flights set the cause (unexempt());
-a search for a missing person or a weather-modification flight in an RA area read as military; a presidential movement
-(14 CFR 91.141) read as military; a corrected radius or a small change read as "enlarged"; and the country was read
-under the first point of the drawn circle.
+The radius, the ceiling and the centre come from the Q) line of the ICAO text, and from NMS's own fields only when that
+line does not give them: NMS puts 999 in maximumFl for most notices, whatever their Q) line says.
+
+Method 0.2 (30 Dec 2026) corrects these faults of 0.1. A word in a list of flights a NOTAM lets through set the cause
+(unexempt()). A search for a missing person or a weather-modification flight in an RA area read as military, and so
+did a presidential movement (14 CFR 91.141). A hospital named Royal read as a VIP movement. A corrected radius, a small
+change or the 999 in maximumFl read as "enlarged". The country was read under the first point of the drawn circle.
 
 Other lanes (tfrsig.py, ngasig.py, fedreg.py, epa.py, dvids.py) use METHOD, WORDS and tier(), which stay as 0.1 has
 them. The NOTAM ranking uses NOTAM_METHOD, NOTAM_WORDS and notam_tier().
@@ -54,7 +62,8 @@ them. The NOTAM ranking uses NOTAM_METHOD, NOTAM_WORDS and notam_tier().
 Rarity and size are judged once, when a NOTAM is first seen, against the history before it, and kept on its chain,
 so a later burst of the same kind does not make the first one common after the fact.
 
-Standard library only. Pure functions: the lane (cordon/nms.py) loads, updates and stores the baseline and chains.
+Standard library only, except that centre() and country_of() use the tic_doctrine kit's geography. Pure functions: the
+lane (cordon/nms.py) loads, updates and stores the baseline and chains.
 """
 from __future__ import annotations
 
@@ -73,7 +82,8 @@ WINDOW_DAYS = 365          # rarity counts over the year before (or the whole hi
 MIN_SIZE_N = 30            # "large for region" needs this many NOTAMs of the subject held in the region (and the
                            # region MIN_HISTORY_DAYS of history)
 LARGE_PCT = 0.95           # ... and means an area above their 95th percentile
-ENLARGE_AREA = 1.5         # "enlarged": the area grew to at least 1.5 times (the radius by about a fifth) ...
+ENLARGE_NM = 2             # "enlarged": the radius grew by at least 2 NM (Q) lines give whole NM, so 1 can be rounding)
+ENLARGE_AREA = 1.5         # ... and the area to at least 1.5 times, ...
 ENLARGE_FL = 20            # ... or the ceiling rose by at least 20 flight levels (2,000 ft)
 SIG_DISASTER_RADIUS_NM = 5  # a disaster-response NOTAM is significant only over at least this Q) radius
 CHAIN_KEEP_DAYS = 16     # an ended chain is kept as long as the store keeps an ended NOTAM (nms.ENDED_KEEP_DAYS)
@@ -117,15 +127,18 @@ WORDS = [
                 r"MANOEUVRES?|MANEUVERS?|AIR DEFEN[CS]E|SHOOTING|BOMBING)\b"), "military operation",
      "military_and_test"),
 ]
-# The NOTAM ranking reads three more things in the words: the FAA's legal basis for a presidential movement (its notice
-# for West Palm Beach also names firefighting and military aircraft, among those it lets in: A3173/26, KZMA), more ways
-# to say a search and rescue, and weather modification.
+# The NOTAM ranking reads four things in the words differently: the FAA's legal basis for a presidential movement (its
+# notice for West Palm Beach also names firefighting and military aircraft, among those it lets in: A3173/26, KZMA),
+# more ways to say a search and rescue, weather modification, and "royal" only for a movement of the royal family (the
+# Royal Perth Hospital in F4644/26, YMMM, is an address).
 _VIP_BASIS = (re.compile(r"\b(?:14 CFR (?:SECTION |PART )?)?91\.141\b"), "VIP movement", "scheduled_and_routine")
 _SAR = (re.compile(r"\b(?:SEARCH AND RESCUE|SEARCH & RESCUE|SAR OPS?|SAR ACT\w*|RESCUE OPS?|RESCUE OPERATIONS?|"
                    r"MISSING PERSONS?|PERSONS? IN THE WATER)\b"), "search and rescue", "disaster_response")
 _WEATHER = (re.compile(r"\b(?:WEATHER MODIFICATION|CLOUD SEEDING|RAIN ENHANCEMENT|RAINMAKING)\b"),
             "weather modification", "scheduled_and_routine")
-NOTAM_WORDS = [_VIP_BASIS] + [x for w in WORDS for x in ([_WEATHER, w] if w[1] == "VIP movement" else
+_VIP = (re.compile(r"\b(?:VIP|VVIP|HEAD OF STATE|PRESIDENT\w*|PRIME MINISTER|STATE VISIT|SUMMIT|"
+                   r"ROYAL (?:VISIT|FAMILY|MOVEMENT|FLIGHT|FLT))\b"), "VIP movement", "scheduled_and_routine")
+NOTAM_WORDS = [_VIP_BASIS] + [x for w in WORDS for x in ([_WEATHER, _VIP] if w[1] == "VIP movement" else
                                                          [_SAR] if w[1] == "search and rescue" else [w])]
 # WH (blasting), WD (demolition of explosives) and WR (radioactive or toxic materials) are a hazard to people only
 # with words for ordnance, the demolition of a structure, an evacuation or a release; without them most are quarry,
@@ -153,27 +166,11 @@ MED_EVAC = re.compile(r"\b(?:MEDICAL|AEROMEDICAL|AERO-MEDICAL|MED|CASUALTY|CASUA
 # hazard word is something done inside it ("ACT DUE MIL FLYING ... FOR SAR, ... FLOOD OR FIRE RELIEF"; "THIS NOTAM
 # APPLIES ONLY TO THE MIL ACFT EQUIPPED WITH EED (ELECTRO EXPLOSIVE DEVICE)", E4739/26, RKRR).
 MILITARY_FIRST = ("RT", "RR", "RA")
-# Before any other cause word (a public event, a VIP movement), only a stated military purpose does so: "'CRUCEY' FOR
-# MIL ACT ... ACT SUSPENDED: AEROBATICS 6206" (R3114/26, LFFF).
-MIL_PURPOSE = re.compile(r"\b(?:FOR|DUE(?: TO)?) (?:MIL|MILITARY)\b")
-# Exemptions and permissions name flights the NOTAM does not stop, not its cause: "FLW FLT NOT AFFECTED: VIP SPECIAL
-# FLT ..." (Q2065/26, ULLL), "EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR ... FLT" (D4489/26, LRBB), "RESTRICTION DOES NOT
-# APPLY TO SAR, HOSP, ESTONIAN POLICE ..." (A3370/26, EETT), "EXC SKED CIV ACFT ..., EMERG ACFT(FIRE FIGHTING, ...)"
-# (D2840/26, RKRR). In Cordon's archive to 15 Dec 2026, 23 of 25 disaster-response causes came from such lists. The
-# clause is set aside before the cause words are read: from the phrase to the end of its sentence (a full stop, a
-# blank line, or the end of the text), and for "... NOT AFFECTED" and "... EXEMPT(ED)" also back to the start of its
-# line or the last comma, colon or full stop. Words before the phrase still count ("DUE TO VIP MOVEMENT EXCEPT SKED
-# FLT" is a VIP closure). Two things are not exemptions: days left out of a schedule ("DAILY 0600-1430 EXC SUN AND
-# PUBLIC HOL ...: MISSILE FRNG", A3190/26, FAJA), and the aircraft taking part ("EXCEPT FOR: ACFT INVOLVED IN THE
-# EXERCISE", R0564/26, LFFF), which name what the area is for.
-EXEMPT_FWD = re.compile(
-    r"\b(?:(?:EXCEPT(?:ION OF|ING)?|EXC|EXCL(?:UDING)?)\b"
-    r"(?!\s+(?:ON\s+)?(?:MON|TUE|WED|THU|FRI|SAT|SUN|(?:PUBLIC |NATIONAL )?HOL|WEEKEND|\d))|"
-    r"EXEMPT(?:ED|ION)?\b|(?:DOES|DO|SHALL|WILL) NOT APPLY\b|NOT APPLICABLE\b|NOT AFFECTED\b|NOT RESTRICTED\b|"
-    r"OTHER THAN\b)")
-TAKING_PART = re.compile(r"\b(?:INVOLVED|PARTICIPATING|TAKING PART) IN (?:THE |AN? )?(?:MIL\w* )?EXER\w*")
-EXEMPT_BACK = re.compile(r"\b(?:NOT AFFECTED|EXEMPT(?:ED)?|NOT RESTRICTED)\b")
-SENTENCE_END = re.compile(r"\.(?:\s|$)|\n\s*\n")
+# Before a public event or a VIP movement only a stated military purpose does so: "'CRUCEY' FOR MIL ACT ... ACT
+# SUSPENDED: AEROBATICS 6206" (R3114/26, LFFF). The purpose has to name an activity: a military parade is an event.
+MIL_PURPOSE = re.compile(
+    r"\b(?:FOR|DUE(?:\s+TO)?)\s+(?:MIL|MILITARY)\s+(?:(?:AIR|ACFT|AIRCRAFT|AVIATION|UAS|UAV|UNMANNED|PJE|LIVE)\s+)*"
+    r"(?:ACT|ACTIVIT(?:Y|IES)|EXER|EXERCISES?|OPS|OPERATIONS?|TRG|TRAINING|FLYING|FIRING|FRNG)\b")
 CODE_DEFAULT = {"WH": ("blasting, no hazard words", "scheduled_and_routine"),
                 "WD": ("demolition of explosives, no hazard words", "military_and_test"),
                 "WR": ("radioactive or toxic materials, no hazard words", "unknown")}
@@ -219,19 +216,121 @@ def space(text: str) -> str | None:
     return None
 
 
+# ---------- the flights a NOTAM lets through ----------
+#
+# Exemptions and permissions name flights a NOTAM does not stop, and those are not its cause: "RESTRICTIONS NOT AFFECT:
+# - VIP FLT AND SUPPORTING FLT" (H6295/26, UUWV), "OVERFLIGHT CLEARED ONLY ... CORPS OF STATE SECURITY" (D6812/26,
+# LECB), "EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR ... FLT" (D4489/26, LRBB), "MIL/POLICE/HOSP/SAR EXEMPTED" (A8733/26,
+# ENOR). In Cordon's archive to 15 Dec 2026, 23 of 25 disaster-response causes came from such lists, so unexempt()
+# blanks them before the cause words are read.
+
+FLIGHTS = re.compile(r"\b(?:FLTS?|FLIGHTS?|ACFTS?|AIRCRAFT|TFCS?|TRAFFIC|HEL|HELICOPTERS?|MISSIONS?)\b")
+# The phrases that open a list. The first ones can also close it ("FIRE FIGHTING AND HOSP FLT ... ARE NOT AFFECTED",
+# E2969/26, LIBB), and then the flights named before them belong to it too.
+EXEMPT = re.compile(
+    r"\b(?:(?P<after>(?:EXCEPTED|EXCLUDED|EXEMPT(?:ED)?|(?:NOT|\w+N'T)\s+(?:BE\s+)?(?:AFFECTED|RESTRICTED)|"
+    rf"ALREADY\s+HAVE\s+PRIOR\s+COORDINATION)\b(?!\s+{FLIGHTS.pattern}))|EXCL?\b\.?|"
+    r"(?:EXCEPT(?:ED|ING|IONS?)?|EXCLUDING|EXEMPT(?:ED|IONS?)|OTHER\s+THAN|"
+    r"(?:NOT|\w+N'T)\s+(?:BE\s+)?(?:APPL(?:Y|IED|ICABLE)|AFFECT(?:S|ED|ING)?)|"
+    r"(?:OVERFL(?:IGHTS?|YING)|ENTRY|ACCESS|TRANSIT|PENETRATION)\s+(?:(?:IS|ARE|ONLY)\s+)*"
+    r"(?:CLEARED|AUTHORI[SZ]ED|PERMITTED|ALLOWED)\s+(?:ONLY|FOR|TO))\b)")
+# Days and hours left out of a schedule are no exemption: "DAILY 0600-1430 EXC SUN AND PUBLIC HOL ...: MISSILE FRNG"
+# (A3190/26, FAJA).
+_MONTH = (r"(?:JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUNE?|JULY?|AUG(?:UST)?|SEPT?(?:EMBER)?|"
+          r"OCT(?:OBER)?|NOV(?:EMBER)?|DEC(?:EMBER)?)")
+SCHEDULE = re.compile(
+    r"\s+(?:(?:ON|THE|FOR|FROM|FM|BTN|BETWEEN|DURING|DAILY|DLY|AND|PUBLIC|PUB|NATIONAL|LEGAL|BANK|STATE|LOCAL|"
+    rf"RELIGIOUS|\d{{4}}|{_MONTH})\s+)*(?:(?:MON|TUES?|WED(?:NES)?|THU(?:RS)?|FRI|SAT(?:UR)?|SUN)(?:DAYS?|S)?|"
+    rf"HOL(?:S|IDAYS?)?|WEEK-?ENDS?|WHEN|{_MONTH}\s+\d{{1,2}}|\d{{1,2}}(?:\s*(?:[-,/]|AND|TO)\s*\d{{1,2}})*\s+{_MONTH}|"
+    r"\d{2}:?\d{2}\s*(?:UTC|Z)?\s*(?:-|TO|AND)\s*\d{2}:?\d{2})\b")
+# A list ends at the number of a list or of a line, at a full stop that closes a word, or at a blank line. A list with
+# numbers or dashes of its own goes on while its next item follows ("1. VIP FLT ... SUPPORT. 2. INTL AND DOM FLT").
+_NUMBER = r"(?<![^\s,;:])(?:\d{1,2}\s?\.|(?<!\d\s)\d{1,2}\s?\))(?=\s*[A-Z'(-])"
+STOP = re.compile(rf"{_NUMBER}|(?<=[^\s.])\.(?=\s|$)|\n[ \t\r]*\n|"
+                  r"\n[ \t]*(?:\d{1,2}\s*[-/]|\d{1,2}(?:\.\d{1,2})+\b[.)-]?)\s*(?=[A-Z'(])")
+ABBREVIATION = re.compile(r"(?:\b(?:NO|NR|TEL|ART|ST)|\.[A-Z])$")
+_MARK = r"(?:(\d{1,2})\s?([.)])|([-*]|(?<=\s)\.))\s*(?=[A-Z'(])"
+OWN_LIST = re.compile(rf"(?:(?:(?!\n\s*\n|\bRMK\b)[^.:]){{0,60}}:)?\s*{_MARK}")
+NEXT_ITEM = re.compile(rf"\.?\s*{_MARK}")
+ITEM = re.compile(rf"(?<=\s)-\s*(?=[A-Z'(])|{_NUMBER}")
+# The words that say what is closed. No list is read back over them: "AIRSPACE CLSD FOR VIP FLT, SKED FLT NOT
+# AFFECTED" is a VIP movement.
+CLOSED = re.compile(r"\b(?:CLSD|CLOSED|CLOSURE|PROHIBITED|FORBIDDEN|SUSPENDED|RESTRICT(?:ED|IONS?)|RESERVED|SEGREGATED|"
+                    r"DANGER(?:OUS)?|AREAS?|AIRSPACE|ZONES?|ESTABLISHED|ACTIVATED|DUE)\b")
+# Lines that start with a dash and name flights, scheduled, international or domestic ones among them, are such a list
+# without any phrase (Q4024/26, ULLL).
+_LINE = r"(?:(?!\.[ \t]+\S)[^\n])*"
+FLIGHT_LINES = re.compile(rf"(?:(?:^|\n)[ \t]*-{_LINE}{FLIGHTS.pattern}{_LINE}){{2,}}")
+SCHEDULED = re.compile(r"\b(?:SKED|SCHEDULED|INTL|INTERNATIONAL|DOM|DOMESTIC)\b")
+# Three things in a list still count. A cause stated after the exemption does: "EXCEPT EMERG FLT DUE TO GAS LEAK", "ALL
+# ACFT EXC HEMS PROHIBITED ...". The aircraft taking part name what the area is for: "EXCEPT FOR: ACFT INVOLVED IN THE
+# EXERCISE" (R0564/26, LFFF). The words for a hazard to people count unless they name flights ("EVACUATION FLT"),
+# because losing a hazard is the worst error this step can make.
+STATED = re.compile(r"\b(?:DUE\b(?!\s+REGARD)|(?:CLSD|CLOSED|PROHIBITED|FORBIDDEN|SUSPENDED)\b)")
+TAKING_PART = re.compile(r"\b(?:INVOLVED|PARTICIPATING|TAKING\s+PART)\s+IN\s+(?:THE\s+|AN?\s+)?(?:MIL\w*\s+)?EXER\w*")
+HAZARD_WORDS = re.compile(
+    "(?:" + "|".join([p.pattern for p, _, g in WORDS if g == "hazard_to_people"] + [CODE_HAZARD.pattern]) +
+    rf")(?!\s+(?:AND\s+\w+\s+|DISPOSAL\s+)?{FLIGHTS.pattern})")
+
+
+def _list_start(text: str, a: int) -> int:
+    """Where the flights named before a phrase at a ("... NOT AFFECTED") start: back over the items of its sentence as
+    far as the first that names flights, and never over one that says what is closed."""
+    lo = max([0] + [c.end() for c in re.compile(r":\s+(?=\S)").finditer(text, 0, a)] +
+             [s.end() for s in STOP.finditer(text, 0, a) if not ABBREVIATION.search(text, 0, s.start())])
+    start = hi = a
+    for at in reversed([lo] + [c.end() for c in re.compile(r"[,;]|\s-\s").finditer(text, lo, a)]):
+        if CLOSED.search(text, at, hi):
+            break
+        if hi == a or FLIGHTS.search(text, at, hi):
+            start = at
+        hi = at
+    return start
+
+
+def _list_end(text: str, phrase: re.Match) -> int:
+    """Where the list that a phrase opens ends (see STOP), at the latest at the bracket that the phrase stands in."""
+    own = OWN_LIST.match(text, phrase.end())
+    n = int(own[1] or 0) if own else 0
+    end = len(text)
+    for s in STOP.finditer(text, own.end() if own else phrase.end()):
+        nxt = NEXT_ITEM.match(text, s.start())
+        if own and nxt and (nxt[2] or nxt[3]) == (own[2] or own[3]) and int(nxt[1] or n) in (n, n + 1):
+            n = int(nxt[1] or n)
+        elif not ABBREVIATION.search(text, phrase.end(), s.start()):
+            end = s.start()
+            break
+    if text.rfind("(", 0, phrase.start()) > text.rfind(")", 0, phrase.start()):
+        depth = 0
+        for i in range(phrase.end(), end):
+            depth += (text[i] == "(") - (text[i] == ")")
+            if depth < 0:
+                return i
+    return end
+
+
 def unexempt(text: str) -> str:
-    """The text with its exemption and permission clauses blanked (see EXEMPT_FWD), same length."""
+    """The text with its lists of exempt flights blanked, the same length."""
     out = list(text)
-    for m in EXEMPT_FWD.finditer(text):
-        a = m.start()
-        if EXEMPT_BACK.fullmatch(m.group(0)):
-            a = max(text.rfind(ch, 0, a) for ch in "\n,:.") + 1
-        end = SENTENCE_END.search(text, m.end())
-        for i in range(a, end.start() if end else len(text)):
-            if out[i] != "\n":
-                out[i] = " "
-    for m in TAKING_PART.finditer(text):
-        out[m.start():m.end()] = m.group(0)
+
+    def blank(a: int, b: int) -> None:
+        out[a:b] = [c if c == "\n" else " " for c in out[a:b]]
+
+    for m in FLIGHT_LINES.finditer(text):
+        if SCHEDULED.search(m[0]) and not CLOSED.search(m[0]):
+            blank(*m.span())
+    for m in EXEMPT.finditer(text):
+        if SCHEDULE.match(text, m.end()):
+            continue
+        at, end = _list_start(text, m.start()) if m["after"] else m.start(), _list_end(text, m)
+        while at < end:                                 # up to a stated cause, then on from the item after it
+            s = STATED.search(text, max(at, m.end()), end)
+            blank(at, s.start() if s else end)
+            nxt = ITEM.search(text, s.end(), end) if s else None
+            at = nxt.start() if nxt else end
+    for pat in (TAKING_PART, HAZARD_WORDS):
+        for m in pat.finditer(text):
+            out[m.start():m.end()] = m[0]
     return "".join(out)
 
 
@@ -257,7 +356,8 @@ def cause(f: dict) -> dict:
             break
     if words and subj in MILITARY_FIRST and words[1] != "military_and_test":
         pat, c, g = NOTAM_WORDS[-1]
-        mil = (pat if words[1] in ("hazard_to_people", "disaster_response") else MIL_PURPOSE).search(text)
+        mil = (pat.search(text) if words[1] in ("hazard_to_people", "disaster_response") else
+               MIL_PURPOSE.search(text) if words[0] in ("public event", "VIP movement") else None)
         if mil and mil.start() < hit.start():
             words = (c, g, "text: " + mil.group(0))
     if subj in CODE_CAUSE:
@@ -306,18 +406,29 @@ def prefix(reg: str) -> str:
     return reg[:2]
 
 
-def radius_nm(f: dict) -> int | None:
-    """The Q) line radius in NM (NMS's radius field, else the ICAO text); 999 (the whole FIR) and none are None."""
-    m = nms.meta(f)
-    r = m.get("radius")
-    if r in (None, ""):
-        hit = re.search(r"Q\)\s*[^\n]*/\d{4}[NS]\d{5}[EW](\d{3})", nms.icao_text(f) or "")
-        r = hit.group(1) if hit else None
+Q_CENTRE = re.compile(r"(?<!\d)(\d{2})(\d{2})([NS])(\d{3})(\d{2})([EW])(\d{3})?")
+
+
+def _q_line(f: dict) -> str:
+    """The Q) line of the ICAO text (FIR/code/traffic/purpose/scope/lower/upper/centre and radius), or ""."""
+    hit = re.search(r"Q\)[^\n]*", nms.icao_text(f) or "")
+    return hit[0].upper() if hit else ""
+
+
+def q_radius(f: dict) -> int | None:
+    """The radius as the Q) line gives it, in NM, else NMS's radius field. 999 stands for the whole flight region."""
+    hit = Q_CENTRE.search(_q_line(f))
     try:
-        r = int(str(r).strip())
-    except (TypeError, ValueError):
+        r = int(str(hit[7] if hit and hit[7] else nms.meta(f).get("radius")).strip())
+    except ValueError:
         return None
-    return r if 0 <= r < 999 else None
+    return r if 0 <= r <= 999 else None
+
+
+def radius_nm(f: dict) -> int | None:
+    """The Q) radius in NM as a size: None when there is none, and for 999, the whole flight region."""
+    r = q_radius(f)
+    return None if r == 999 else r
 
 
 def area_km2(f: dict) -> float | None:
@@ -341,8 +452,11 @@ def hours(m: dict) -> float | None:
     return round((b - a) / 60, 1) if a is not None and b is not None and b >= a else None
 
 
-def _fl(m: dict) -> int | None:
-    v = nms._fl(m.get("maximumFl"), -1)
+def ceiling(f: dict) -> int | None:
+    """The upper limit as a flight level: the Q) line's, else NMS's maximumFl. (NMS gives 999 in most notices, whatever
+    their Q) line says.) 999 stands for no limit and for no answer."""
+    q = nms.QLINE.search(nms.icao_text(f) or "")
+    v = int(q[3]) if q else nms._fl(nms.meta(f).get("maximumFl"), -1)
     return v if v >= 0 else None
 
 
@@ -448,10 +562,13 @@ def rarity(b: dict, reg: str, subj: str, group: str, day: int, own_day: int | No
     held. A scope's history starts the first day an international NOTAM of any subject was seen there.
 
     own_day: the day the baseline already counted this NOTAM itself (it is judged again after the chains were lost).
-    That one count is taken off when it falls in the window, so a NOTAM is never judged against itself."""
+    That one count is taken off, so a NOTAM is never judged against itself, but only when this region, subject and
+    group has a count on that day: 0.1 may have counted the NOTAM under another group."""
+    counted = own_day is not None and str(own_day) in (b["counts"].get(_key(reg, subj, group)) or {})
+
     def count(scope: str, lo: int) -> int:
         n = _count(b, scope, subj, group, lo, day)
-        return n - 1 if n and own_day is not None and lo <= own_day <= day else n
+        return n - 1 if counted and lo <= own_day <= day else n
     for scope in (reg, prefix(reg)):
         held = _history(b, scope, day)
         if held is None or held < MIN_HISTORY_DAYS:
@@ -463,14 +580,19 @@ def rarity(b: dict, reg: str, subj: str, group: str, day: int, own_day: int | No
     return "history_short", [reg, count(reg, day - held), held]
 
 
-def own_day(b: dict, m: dict, counted_before: str | None) -> int | None:
+def own_day(b: dict, m: dict, counted_before: str | None, key: str = "") -> int | None:
     """The baseline day a NOTAM issued before counted_before (the baseline's time when the chains were lost) was
-    counted on: its issue day, no earlier than the baseline's first day. None when it was not counted before."""
+    counted on: its issue day, no earlier than the baseline's first day. A NOTAM issued just before midnight may have
+    been counted after it, so the next day is taken when only that one has a count under key (region, subject and cause
+    group). None when the NOTAM was not counted before."""
     when = m.get("issued") or m.get("lastUpdated")
     if not counted_before or not when or when >= counted_before:
         return None
     d = nms._dt(when)
-    return max(0, day_of(b, d)) if d else None
+    if d is None:
+        return None
+    day, held = max(0, day_of(b, d)), b["counts"].get(key) or {}
+    return day + 1 if str(day) not in held and str(day + 1) in held else day
 
 
 def rarity_text(label: str, nums: list, subj: str, reg: str, group: str = "") -> str:
@@ -558,14 +680,14 @@ def update(b: dict, chains: dict, feats: list[dict], now: datetime, counted_befo
             out["excluded"] += 1
             continue
         a, h, rq = area_km2(f), hours(m), radius_nm(f)
-        s, e, fl = _min(m.get("effectiveStart")), _min(m.get("effectiveEnd")), _fl(m)
+        s, e, fl = _min(m.get("effectiveStart")), _min(m.get("effectiveEnd")), ceiling(f)
         old = chains.get(ref) if typ == "R" and ref else None
         if old is not None:
             issued = _min(m.get("issued")) or int(now.timestamp() // 60)
             slip = bool(s is not None and old.get("s") is not None and s > old["s"] and issued < old["s"])
-            ch = {**old, "id": m.get("id"), "o": old.get("o") or ref.split("|", 1)[0],
-                  "s": s, "e": e, "a": a, "fl": fl, "rq": rq, "n": old.get("n", 1) + 1,
-                  "sl": old.get("sl", 0) + (1 if slip else 0),
+            first = old["o"] if "o" in old else ref.split("|", 1)[0] if old.get("n", 1) == 1 else None
+            ch = {**old, "id": m.get("id"), "o": first, "s": s, "e": e, "a": a, "fl": fl, "rq": rq,
+                  "n": old.get("n", 1) + 1, "sl": old.get("sl", 0) + (1 if slip else 0),
                   "ex": bool(old.get("ex") or (e is not None and old.get("e") is not None and e > old["e"])
                              or (_permanent(m) and old.get("e") is not None)),
                   "eg": bool(old.get("eg") or enlarged(old, a, fl, rq))}
@@ -584,9 +706,10 @@ def update(b: dict, chains: dict, feats: list[dict], now: datetime, counted_befo
         if sib is not None and "ra" in sib:
             lab, rn, big, ln = sib["ra"], sib["rn"], sib.get("lg"), sib.get("ln")
         else:
-            lab, rn = rarity(b, reg, subj, g, day, own_day=own_day(b, m, counted_before))
+            lab, rn = rarity(b, reg, subj, g, day, own_day=own_day(b, m, counted_before, _key(reg, subj, g)))
             big, ln = large(b, reg, subj, a, day)
-        chains[k] = {"id": m.get("id"), "o": m.get("number"), "r": reg, "q": subj, "g": g, "d": day, "s": s, "e": e,
+        first = ref.split("|", 1)[0] if typ == "R" and ref else m.get("number")
+        chains[k] = {"id": m.get("id"), "o": first, "r": reg, "q": subj, "g": g, "d": day, "s": s, "e": e,
                      "a": a, "fl": fl, "rq": rq, "n": 1, "sl": 0, "ex": False, "eg": False, "ra": lab, "rn": rn,
                      "lg": big, "ln": ln}
         if nf in held:
@@ -602,17 +725,23 @@ def update(b: dict, chains: dict, feats: list[dict], now: datetime, counted_befo
     return out
 
 
+def _radius_of(area: float | None) -> int | None:
+    """The whole NM whose circle has this area; None for 1 NM, which is also what a radius of 000 was stored as."""
+    r = round(math.sqrt(area / math.pi) / NM_KM) if area else 0
+    return r if r > 1 else None
+
+
 def enlarged(old: dict, area: float | None, fl: int | None, rq: int | None) -> bool:
-    """Whether a replacing NOTAM really grew: its Q) area at least ENLARGE_AREA times the one it replaces, or its
-    ceiling at least ENLARGE_FL higher. A radius given as 000 is no size, so a Q) line corrected from 000 to 010, with
-    10 NM in the E) text both times, is not growth (B5387/26, MMFR). A chain begun under 0.1 kept no radius, and its
-    area for 000 is the one for 1 NM, so that area is not compared either."""
-    was = old.get("rq")
-    if was is None and old.get("a") == _circle(1):
-        was = 0
-    if area is not None and old.get("a") is not None and was != 0 and rq != 0 and area >= ENLARGE_AREA * old["a"]:
+    """Whether a replacing NOTAM really grew. Either its Q) radius is at least ENLARGE_NM larger than that of the one
+    it replaces, and its area at least ENLARGE_AREA times as large, or its ceiling is at least ENLARGE_FL higher. A
+    radius given as 000 is no size, so a Q) line corrected from 000 to 010, with 10 NM in the E) text both times, is
+    not growth (B5387/26, MMFR). Neither is a ceiling of 999, which stands for no limit and for no answer (Z7313/26,
+    USTV, corrected it from 010 with 100 m in the G) line both times). A chain begun under 0.1 kept no radius, so it is
+    worked out from the area."""
+    was = old["rq"] if "rq" in old else _radius_of(old.get("a"))
+    if was and rq and area is not None and rq >= was + ENLARGE_NM and area >= ENLARGE_AREA * _circle(was):
         return True
-    return bool(fl is not None and old.get("fl") is not None and fl >= old["fl"] + ENLARGE_FL)
+    return bool(fl is not None and old.get("fl") is not None and old["fl"] + ENLARGE_FL <= fl < 999)
 
 
 def prune(chains: dict, now: datetime) -> dict:
@@ -738,17 +867,13 @@ def basis(c: dict, subj: str, reg: str, country: str | None, rar: str, rnums: li
     return "; ".join(parts)
 
 
-Q_CENTRE = re.compile(r"(?<!\d)(\d{2})(\d{2})([NS])(\d{3})(\d{2})([EW])")
-
-
 def centre(f: dict) -> tuple[float, float] | None:
-    """(lat, lon) of the middle of a NOTAM's area: the centre its Q) line gives (NMS's coordinates field, else the ICAO
-    text; 0000N00000E is a blank), else the middle of the shape NMS gives. NMS's circle is often drawn about the
-    aerodrome the NOTAM is filed under, so the issuer's own centre comes first."""
+    """(lat, lon) of the middle of a NOTAM's area: the centre its Q) line gives, else NMS's coordinates field (in both,
+    0000N00000E is a blank), else the middle of the shape NMS gives. NMS's circle is often drawn about the aerodrome
+    the NOTAM is filed under, so the issuer's own centre comes first."""
     from tic_doctrine import geo
-    q = re.search(r"Q\)[^\n]*", nms.icao_text(f) or "")
-    for text in (nms.meta(f).get("coordinates"), q.group(0) if q else None):
-        hit = Q_CENTRE.search(str(text or "").upper())
+    for text in (_q_line(f), str(nms.meta(f).get("coordinates") or "").upper()):
+        hit = Q_CENTRE.search(text)
         if hit:
             lat, lon = int(hit[1]) + int(hit[2]) / 60, int(hit[4]) + int(hit[5]) / 60
             if (lat or lon) and lat <= 90 and lon <= 180:
@@ -783,19 +908,16 @@ def assess(f: dict, b: dict, chains: dict, now: datetime, country=country_of) ->
         # not seen through the chains (a store rebuilt from the published files): judged now, without its own count
         # when the baseline counted it before the chains were lost
         lab, rn = rarity(b, reg, subj, c["cause_group"], day_of(b, now),
-                         own_day=own_day(b, m, b.get("rechain_before")))
+                         own_day=own_day(b, m, b.get("rechain_before"), _key(reg, subj, c["cause_group"])))
         big, ln = large(b, reg, subj, area_km2(f), day_of(b, now))
         ch = {"ra": lab, "rn": rn, "lg": big, "ln": ln}
     dyn = dynamics(ch)
-    first = ch.get("o") or (nms.refers(f) or "").split("|", 1)[0] or m.get("number")
-    t, reasons = notam_tier(c["cause_group"], ch["ra"], dyn, ch.get("lg"), subj, radius_nm(f))
+    t, reasons = notam_tier(c["cause_group"], ch["ra"], dyn, ch.get("lg"), subj, q_radius(f))
     return {"tier": t, "method": NOTAM_METHOD, "cause": c["cause"], "cause_group": c["cause_group"],
             "cause_basis": c["cause_basis"], "rarity": ch["ra"],
             "rarity_basis": rarity_text(ch["ra"], ch["rn"], subj, reg, ch.get("g") or c["cause_group"]),
-            "rarity_counts": {"scope": ch["rn"][0], "earlier": ch["rn"][1], "days": ch["rn"][2]},
-            "dynamics": dyn, "chain_first": first,
-            "large_for_region": ch.get("lg"), "large_basis": large_text(ch.get("lg"), ch["ln"], subj, reg),
-            "reasons": reasons,
+            "dynamics": dyn, "large_for_region": ch.get("lg"),
+            "large_basis": large_text(ch.get("lg"), ch["ln"], subj, reg), "reasons": reasons,
             "basis": basis(c, subj, reg, country(f) if country and t != "routine" else None, ch["ra"], ch["rn"],
                            dyn, ch.get("lg"), day_of(b, now) - b["first"].get(reg, day_of(b, now)))}
 

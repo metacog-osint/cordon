@@ -302,8 +302,11 @@ detonation on DVIDS on 24 Nov 2026, about 11 hours before it. Code: `cordon/dvid
   Washington only from a dateline). Releases give no outline: an item is placed at state (`admin1`) or country level
   and never drawn.
 - **Tier:** the item is `routine` in the feed (a release is a footprint, not a warning). `measures.significance`
-  carries the cause and its tier by the tier rule of 0.1: `notable` for a hazard to people, else `routine`; rarity is not
-  measured for releases. COP joins it with other lines at the same place and time.
+  carries the cause and its tier by the tier rule of 0.1. That rule makes a notice `significant` when a hazard to people
+  or a disaster response is rare in its region, `notable` when it is a hazard to people, rare, postponed at least twice,
+  enlarged, or a temporary restricted, prohibited or danger area that is large for its region, and `routine` otherwise.
+  Rarity is not measured for releases, so a release is `notable` for a hazard to people and `routine` otherwise. COP
+  joins it with other lines at the same place and time.
 - Releases are held 14 days from publication.
 
 ## EPA response sites (`tic-significance-0.1`, official-release line)
@@ -346,8 +349,9 @@ with other lines at the same place, and gives a baseline for rarity; it is not a
   (none), uncommon (at most two), common. A zone with no state read is counted nationwide. The archive is classified
   again on every read, so a change of cause words applies to the history too.
 - **Place:** the state or territory from the title (`admin1`), with the waterway and city named; never drawn.
-- **Tier:** `routine` in the feed. `measures.significance` follows the tier rule of 0.1: significant for a casualty,
-  release, ordnance or disaster cause that is rare in the state; notable for a hazard-to-people cause or a rare one.
+- **Tier:** `routine` in the feed. `measures.significance` follows the tier rule of 0.1, which the section on Defense
+  Department releases states. A zone is significant for a casualty, release, ordnance or disaster cause that is rare in
+  the state, and notable for a hazard-to-people cause or a rare one.
   On the 188 temporary rules published 11 Nov 2025 to 16 Dec 2026, 13 read notable and none significant.
 
 ## Significance of international NOTAMs (`tic-significance-0.2`, draft, 30 Dec 2026)
@@ -369,18 +373,32 @@ is ranked on them. Code: `cordon/significance.py`.
   evacuation ("MEDICAL EMERG EVACUATION", MEDEVAC, CASEVAC) is not an evacuation from a hazard. Fireworks are
   scheduled and routine, under WD and WH too. Launch's launch words make a NOTAM space operations, except a bare
   missile, rocket or stage (military firing, model rockets) and the "space" inside "airspace".
-- **Exemptions** (from 0.2): a clause that names flights a NOTAM does not stop sets no cause. Before Cordon reads the
-  cause words, it sets aside each clause from an exemption phrase (EXCEPT, EXC, EXCLUDING, EXEMPT, DOES NOT APPLY, NOT
-  APPLICABLE, NOT AFFECTED, NOT RESTRICTED, OTHER THAN) to the end of its sentence. For NOT AFFECTED, EXEMPT and NOT
-  RESTRICTED it also goes back to the start of the line or the last comma, colon or full stop. So "FLW FLT NOT
-  AFFECTED: VIP SPECIAL FLT" is not a VIP closure, and "EXCEPT STATE, SPECIAL, HUMANITARIAN, SAR FLT" is not a disaster
-  response. Words before the phrase still count. Days left out of a schedule ("EXC SUN AND PUBLIC HOL") are not an
-  exemption. Aircraft "involved in the exercise" are not one either, because those words say what the area is for.
+- **Flights let through** (from 0.2): a list of the flights that a NOTAM does not stop sets no cause, so Cordon sets
+  such lists aside before it reads the cause words. A list opens with a phrase of exemption or permission, such as
+  EXCEPT, EXC, EXCLUDING, OTHER THAN, NOT AFFECT, NOT APPLY TO or OVERFLIGHT CLEARED ONLY. It ends at a full stop, at a
+  blank line, at the NOTAM's next numbered paragraph, or at the closing bracket when the phrase stands in brackets. A
+  list that has numbers or dashes of its own runs to its last item. Some lists close with the phrase instead ("VIP FLT
+  AND FLT FOR THEIR SUPPORT, SKED FLT VIA ATS RTE ... NOT AFFECTED"). Cordon then also sets aside the flights named
+  before the phrase in the same sentence, but it never goes back over the words that say what is closed. Lines that
+  start with a dash and name scheduled, international or domestic flights are such a list even without a phrase. For
+  example, "RESTRICTIONS NOT AFFECT: VIP FLT AND SUPPORTING FLT" does not make a notice a VIP movement, and "OVERFLIGHT
+  CLEARED ONLY ... CORPS OF STATE SECURITY" does not make it a security area.
+- **Words that still count** (from 0.2): Cordon reads the words before an exemption phrase as usual. It also reads a
+  cause that the NOTAM states after the list with DUE, or after a word such as CLOSED or PROHIBITED ("EXCEPT EMERG FLT
+  DUE TO GAS LEAK"). Words for a hazard to people count even inside a list, unless they name flights ("EVACUATION
+  FLT"), because missing a hazard is the worst error this step can make. Aircraft "involved in the exercise" count as
+  well, because those words say what the area is for. Days and hours left out of a schedule ("EXC SUN AND PUBLIC HOL")
+  are not an exemption.
 - **Airspace reservations** (RA, from 0.2) are military unless their words give a search and rescue, another disaster
   response, or weather-modification flights, which are scheduled and routine.
 - **Stated purposes** (from 0.2): a notice that cites 14 CFR 91.141 is a VIP movement, whichever other aircraft it
-  names. In an RT, RR or RA area, a stated military purpose ("FOR MIL ACT") comes before a public event or a VIP
-  movement that the text names later.
+  names. The word "royal" makes one only before visit, family, movement or flight, because a notice can give the Royal
+  Perth Hospital as an address. In an RT, RR or RA area, a stated military purpose ("FOR MIL ACT") comes before a public
+  event or a VIP movement that the text names later. The purpose has to name an activity, an exercise, operations,
+  training, flying or firing, so airspace closed for a military parade is a public event.
+- **Radius, ceiling and centre** (from 0.2) are read from the Q line of the ICAO text, and from the NMS-API's own fields
+  only when the Q line does not give them. Those fields are not reliable for the ceiling: of the 11,669 notices measured
+  below, 11,094 have a ceiling of 999 in the NMS field and a lower one in the Q line.
 - **Rarity:** counted against Cordon's own record of new NOTAMs per flight information region (FIR; the location when
   there is none), Q-code subject and cause group per day, `data/nms_significance.json`, which starts with the archive
   (19 Nov 2026; the lane builds it from the archive's day files itself when it is missing, a few minutes a run, and
@@ -388,39 +406,44 @@ is ranked on them. Code: `cordon/significance.py`.
   `rare` is none of its subject and cause group in the region in the year before (or the whole history, if shorter),
   `uncommon` at most two, `common` the rest; the FIR's ICAO prefix (its first two letters, not a country) is used
   when the FIR's own history is short. A label needs 90 days of history; until then the rarity is `history_short`,
-  with the count and the days held. Rarity and size are judged when a NOTAM is first seen. A NOTAM is never judged
+  with the count and the days held. Rarity and size are judged when a NOTAM is first seen. A NOTAM is not judged
   against its own count: another location of a NOTAM already held takes that location's judgement, and a NOTAM the
   record counted before the working chains were lost (a lost Actions cache, or chains saved apart from the committed
   record after a failed data push) is judged with its own count taken off, until the next bulk pull has brought every
   held NOTAM back. After a lost cache the ranked list is rebuilt from the published `significant.json` as well as the
   subsets, so it does not read empty until that bulk. New NOTAMs counted before 30 Dec 2026 were grouped by the causes
   0.1 read, and those counts are kept as they were. A rarity label can therefore compare groups that the two versions
-  filled differently.
+  filled differently. For the same reason Cordon takes a NOTAM's own count off only when its region, subject and cause
+  group have a count on the day it was issued or, if there is none on that day, on the next day.
 - **Dynamics,** along a chain of replacing NOTAMs: `date_slips` (the start moved later before the earlier start was
   reached: a postponement, not a standing area re-activated day by day), `extended` (end moved later), `enlarged`
-  (from 0.2: the Q-line circle has at least 1.5 times the area of the one it replaces, or the ceiling is at least 20
-  flight levels higher), `cancelled_early`. A radius given as 000 is a blank, so a change from 000 is a correction and
-  does not count as growth. `enlarged` is null for a chain that only the 0.1 rule marked, because the sizes that rule
-  compared were not kept.
+  (from 0.2: the Q-line radius is at least 2 NM larger than that of the NOTAM it replaces and its circle has at least
+  1.5 times the area, or the ceiling is at least 20 flight levels higher), `cancelled_early`. A Q line gives the radius
+  in whole nautical miles, so a step of 1 NM can be rounding. A radius given as 000 is a blank, so a change from 000 is
+  a correction and does not count as growth. A ceiling of 999 stands for no limit or for no answer, so a change from or
+  to 999 does not count either. `enlarged` is null for a chain that only the 0.1 rule marked, because the sizes that
+  rule compared were not kept.
 - **Large for the region:** the Q-line circle's area above the 95th percentile of that FIR and subject, once the FIR
   has 90 days of history and 30 are held.
 - **Tier:** `significant` only for a rare hazard-to-people cause, or a rare disaster response whose Q-line radius is at
-  least 5 NM, so a small fire block is notable at most. `notable` for a rare notice, a hazard-to-people cause or two or
-  more date slips. When the cause is known and not scheduled, an enlarged chain (never an unmanned-aircraft WU notice)
-  and an RT, RP or RD area large for its region are notable too. The rest are `routine`. Each item says why, in `basis`.
-- **Country** (from 0.2): `basis` names the country at the centre the Q line gives, or at the centre of the shape NMS
-  gives when there is no Q line. It names none at sea. A notice for a whole flight information region can have its centre
-  in a neighbouring country: one Kolkata notice gives a centre in Bangladesh.
+  least 5 NM, so a small fire block is notable at most. A radius of 999 stands for a whole flight information region and
+  passes that test. `notable` for a rare notice, a hazard-to-people cause or two or more date slips. When the cause is
+  known and not scheduled, an enlarged chain (never an unmanned-aircraft WU notice) and an RT, RP or RD area large for
+  its region are notable too. The rest are `routine`. Each item lists its reasons in `reasons`, and `basis` describes
+  the notice in one sentence.
+- **Country** (from 0.2): `basis` names the country at the centre the Q line gives. When the Q line gives none, or
+  gives the blank 0000N00000E, Cordon takes NMS's coordinates field, and after that the centre of the shape NMS gives.
+  `basis` names no country at sea. A notice for a whole flight information region can have its centre in a neighbouring
+  country: one Kolkata notice gives a centre in Bangladesh.
 - **Out of scope:** volcano notices (QWW), conflict-zone cautions (QAF) and overflight bans (QRO) are not ranked
   subjects, so they are never in `significant.json`. Cordon's FAA prohibitions and EASA's conflict-zone bulletins cover
   part of what QAF and QRO notices say.
-- **What 0.2 changed:** ten of the twelve notices that 0.1 ranked notable on 30 Dec 2026 were there for growth alone, and
-  none of the ten is notable under 0.2. Three days of the archive (19 Nov, 15 Dec and 29 Dec 2026) hold 11,669 notices of
-  these subjects. The two versions read a different cause in 77 of them, and both read the same four as a hazard to
-  people.
+- **What 0.2 changed:** ten of the twelve notices that 0.1 ranked notable on 30 Dec 2026 were there for growth alone,
+  and none of the ten is notable under 0.2. Three days of the archive (19 Nov, 15 Dec and 29 Dec 2026) hold 11,669
+  notices of these subjects. The two versions read a different cause in 175 of them, and 160 of those changes come from
+  the rule on flights let through. Both versions read the same four notices as a hazard to people.
 - **Published** as `/data/notams/significant.json` (notable and significant, active or still to come), listed in
-  `index.json` under `significance`. No feed items yet. Each notice also gives the counts behind its rarity label
-  (`rarity_counts`) and the first NOTAM of its chain of replacements (`chain_first`).
+  `index.json` under `significance`. No feed items yet.
 
 ## Official space weather notices
 

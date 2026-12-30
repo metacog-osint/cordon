@@ -257,10 +257,100 @@ class NamedNotams(unittest.TestCase):
         self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD FOR VIP FLT, SKED FLT NOT AFFECTED")[0], "VIP movement")
         self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD.\nVIP AND STATE FLT NOT AFFECTED.")[0], "unknown")
 
+    def test_lists_that_open_with_a_phrase(self):
+        clsd = "AIRSPACE CLSD WI CIRCLE RADIUS 30KM CENTRE 580012N0331947E."
+        for n, text in (
+            ("H6295/26, UUWV", clsd + "\r\nRESTRICTIONS NOT AFFECT:\r\n- VIP FLT AND SUPPORTING FLT\r\n"
+                                      "- INTL AND DOM FLT VIA ATS RTE"),
+            ("N0291/26, UWWW", clsd + "\nCLOSURE NOT AFFECT:\n- VIP FLT AND ACFT FOR THEIR SUPPORT.\n"
+                                      "- INTL AND DOM FLT VIA ATS RTE.\n- FLT ARR TO/DEP FM UWKE AD."),
+            ("Z6733/26, USSV", clsd + "\nRESTRICTION NOT APPLY TO ACFT OPERATING:\n"
+                                      "1. VIP FLT AND FLT OPERATED FOR ITS PURPOSE,\n"
+                                      "2. INTL AND DOM FLT ALONG ATS RTE,\n3. FLT TO/FM CHELYABINSK (BALANDINO) AD."),
+            ("Z6913/26, USSV", clsd + "\nFLW FLT NOT AFFECTED:\n1. VIP SPECIAL FLT AND ACFT FOR THEIR SUPPORT.\n"
+                                      "2. INTL AND DOM FLT VIA ATS RTE.\n3. FLT FROM/TO PERM (BOLSHOE SAVINO) AD."),
+            ("Q4092/26, ULLL", clsd + "\nCLOSURE NOT AFFECT:\n1. STATE AVITION. 2. VIP FLT AND ACFT FOR THEIR\n"
+                                      "SUPPOT.\n3. SAR, EMERGENCY AND SAN FLT."),
+            ("D6779/26, LECM", "TEMPORARY RESTRICTED AREA ESTABLISHED\n\nRMK: OVERFLIGHT AUTHORIZED FOR EMERGENCY\n"
+                               "     ACFT, STATE, VIP, SAR, HOSPITAL AND ACFT PARTICIPATING IN THE ACT."),
+            ("D6812/26, LECB", "IFR TFC WILL NOT BE AFFECTED BY THIS RESTRICTION. OVERFLIGHT CLEARED\n"
+                               "ONLY ACFT PROPERLY AUTHORIZED, STATE ACFT,\nACFT OF THE FORCES AND CORPS OF STATE\n"
+                               "SECURITY AND ACFT OF \nTHE EMERGENCY SERVICES."),
+            ("D5977/26, LECM", "RMK: EXCEPTED FLT (EMERGENCY SITUATIONS, SPECIAL OPERATIONS AND\n     POLICE ACFT IN "
+                               "REAL MISSION) MUST COORINATE WITH ATC UNIT"),
+            ("R2307/26, LFFF", "COMPLUSORY BY-PASSING, EXC FOR :\n. UA AUTHORIZED BY MANAGER\n. ACFT ON MIL, "
+                               "CUSTOMS, POLICE MISSIONS\n5- ACTUAL ACTIVITY AVBL AT : SEINE INFO"),
+        ):
+            with self.subTest(n):
+                self.assertEqual(self.c("QRTCA", text), ("unknown", "unknown"))
+
+    def test_lists_that_close_with_a_phrase(self):
+        for n, q, text in (
+            ("Q1594/26, ULLL", "QRTCA", "AIRSPACE CLSD WI CIRCLE RADIUS 40KM CENTRE 592700N0320000E.\nVIP FLT AND "
+                                        "FLT FOR THEIR SUPPORT, SKED FLT VIA ATS RTE, FLT TO/FM\nULLI AD NOT "
+                                        "AFFECTED."),
+            ("E2969/26, LIBB", "QRPCA", "RMK: MANNED AND UNMANNED STATE ACFT, EMERG, BUSTER AIR TRAFFIC\n(BAT), FIRE "
+                                        "FIGHTING AND HOSP FLT, FROM/TO LIBN AD,'SNAM-TAP'\nAUTHORIZED ACFT AND "
+                                        "FURTHER ACTIVITIES AUTHORIZED BY 'PREFETTURA\nLECCE' ARE NOT AFFECTED"),
+            ("A8733/26, ENOR", "QRTCA", "EFFECTING UNMANNED AND MODEL ACFT ONLY. PSN 661648N 0140212E RADIUS 0.1NM. "
+                                        "MIL/POLICE/HOSP/SAR \nEXEMPTED."),
+            ("A1341/26, ESAA", "QRTCA", "ALL AIR TRAFFIC NOT PARTICIPATING IN THE ACTIVITY \nIS PROHIBITED. "
+                                        "MILITARY FLIGHTS, POLICE, AMBULANCE AND LIFE-SAVING \nOPERATIONS, THE COAST "
+                                        "GUARD, ALL OF THEM WHEN ON MISSION, ARE EXEMPT FROM THE RESTRICTIONS"),
+            ("I0801/26, SBRE", "QRRCA", "PUBLIC SAFETY ACFT (MILITARY POLICE, FIRE DEPARTMENT AND CIVIL POLICE) "
+                                        "ALREADY HAVE PRIOR COORDINATION WITH COFIC"),
+        ):
+            with self.subTest(n):
+                self.assertEqual(self.c(q, text), ("unknown", "unknown"))
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD FOR VIP FLT, SKED FLT, EMERG FLT NOT AFFECTED")[0],
+                         "VIP movement", "the list is not read back over what is closed")
+        self.assertEqual(self.c("QRTCA", "AREA ACT FOR MISSILE FRNG, SKED FLT NOT AFFECTED")[1], "military_and_test")
+
+    def test_a_list_of_flights_without_a_phrase(self):
+        # Q4024/26, ULLL
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD WI CIRCLE RADIUS 100KM CENTRE 575800N0331400E.\r\n"
+                                         "- VIP FLT AND FLT FOR THEIR SUPPORT,\r\n"
+                                         "- INTL AND DOM FLT ALONG ATS RTE,\r\n"
+                                         "- SKED FLT TO/FROM CIVIL AD.")[0], "unknown")
+
+    def test_what_follows_a_list_still_counts(self):
+        for text in ("AIRSPACE CLSD (EXC MIL FLT) FOR VIP MOVEMENT",
+                     "AREA CLSD. EXC: 1. POLICE FLT. 2. MIL FLT. VIP MOVEMENT",
+                     "2. PROHIBITED EXC MILITARY ACFT \n3. VIP MOVEMENT",
+                     "ALL FLT EXC SKED FLT PROHIBITED FOR VIP MOVEMENT"):
+            with self.subTest(text):
+                self.assertEqual(self.c("QRTCA", text)[0], "VIP movement")
+
+    def test_a_cause_stated_after_an_exemption_counts(self):
+        for q, text, group in (
+            # the first one is A0426/26, VGFR, which writes EXP where this has EXC
+            ("QRTCA", "ALL ACFT ARE RESTRICTED TO FLY (NO FLY ZONE) EXC FOR TKOF AND LDG AND CENTRED AT SENAKUNJO, "
+                      "DHAKA CANTONMENT DUE TO VVIP MOV.", "scheduled_and_routine"),
+            ("QRTCA", "ALL FLT PROHIBITED EXCEPT EMERG FLT DUE TO GAS LEAK AND EVACUATION OF RESIDENTS",
+             "hazard_to_people"),
+            ("QWHLW", "ALL ACFT EXC HEMS PROHIBITED WI 1NM DUE TO DEMOLITION OF THE COOLING TOWERS",
+             "hazard_to_people"),
+            ("QRTCA", "ALL FLT EXCEPT FIRE FIGHTING ACFT PROHIBITED DUE TO WILDFIRE", "disaster_response"),
+        ):
+            with self.subTest(text):
+                self.assertEqual(self.c(q, text)[1], group)
+
+    def test_hazard_words_count_inside_an_exemption(self):
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD EXC EMERG FLT, GAS LEAK, RESIDENTS EVACUATED")[1],
+                         "hazard_to_people")
+        self.assertEqual(self.c("QWDLW", "AREA CLSD EXC FOR EOD TEAM: DISPOSAL OF UNEXPLODED ORDNANCE")[1],
+                         "hazard_to_people")
+        self.assertEqual(self.c("QRTCA", "RESTRICTION NOT APPLY TO EVACUATION FLT AND BOMB DISPOSAL HEL"),
+                         ("unknown", "unknown"), "there the words name flights")
+
     def test_days_left_out_of_a_schedule_are_not_an_exemption(self):
-        # A3190/26, FAJA
-        self.assertEqual(self.c("QRRCA", "DAILY 0600-1430 EXC SUN AND PUBLIC HOL FAR148 (ALKANTPAN TEST RANGE): "
-                                         "MISSILE FRNG TAKING PLACE.")[1], "military_and_test")
+        # A3190/26, FAJA, and other ways to leave out days and hours
+        text = "DAILY 0600-1430 EXC SUN AND PUBLIC HOL FAR148 (ALKANTPAN TEST RANGE): MISSILE FRNG TAKING PLACE."
+        for days in ("SUN AND PUBLIC HOL", "LEGAL HOL", "DEC 25", "24 AND 25 DEC", "ON 2026 NOV 11", "BTN 1200-1300",
+                     "WHEN NOTIFIED"):
+            with self.subTest(days):
+                self.assertEqual(self.c("QRRCA", text.replace("SUN AND PUBLIC HOL", days))[1], "military_and_test")
+        self.assertEqual(self.c("QRRCA", "ACT DAILY EXC HOLDERS OF POLICE PERMIT AND 2 MIL HEL")[1], "unknown")
 
     def test_the_aircraft_taking_part_name_the_cause(self):
         # R3338/26, LFFF
@@ -275,11 +365,26 @@ class NamedNotams(unittest.TestCase):
         self.assertEqual(self.c("QRTCA", "CTC MIL ATC. AREA CLSD FOR AIRSHOW")[0], "public event",
                          "a military word that states no purpose does not")
 
+    def test_a_military_purpose_names_an_activity(self):
+        for text in ("AIRSPACE CLSD DUE TO MILITARY PARADE", "TEMPO RESTRICTED AREA FOR MIL AIR DISPLAY"):
+            self.assertEqual(self.c("QRTCA", text)[0], "public event", text)
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD FOR MIL VIP FLT")[0], "VIP movement")
+        for what in ("ACTIVITY", "LIVE FIRING", "FLYING", "EXERCISE", "OPS", "UAS TRAINING"):
+            self.assertEqual(self.c("QRTCA", f"AREA ACT DUE TO MIL {what}. AIRSHOW")[1], "military_and_test", what)
+        for text in ("AREA FOR MILITARY POLICE OPERATION", "AREA FOR MIL OPS. SECURITY AREA"):
+            self.assertEqual(self.c("QRTCA", text)[1], "security_and_law_enforcement", "only before an event or a VIP")
+
     def test_a_presidential_movement_is_a_vip_movement(self):
         # A3173/26, KZMA: its list of aircraft let in ends one sentence and firefighting is named in another
         self.assertEqual(self.c("QRTCA", "PURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS ARE PROHIBITED EXC FOR: APPROVED "
                                          "LAW ENFORCEMENT, MIL ACFT. EMERGENCY FLIGHTS (MEDICAL, FIREFIGHTING) CTC ATC")
                          , ("VIP movement", "scheduled_and_routine"))
+
+    def test_a_royal_name_is_no_vip_movement(self):
+        # F4644/26, YMMM
+        self.assertEqual(self.c("QWULW", "UA OPS (MULTI-ROTOR BLW 2KG) WILL TAKE PLACE BRG 257 MAG 350M FM ROYAL PERTH "
+                                         "HOSPITAL HELIPAD (YXRP)")[0], "unknown")
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD DUE TO ROYAL FLT")[0], "VIP movement")
 
     def test_search_and_rescue_under_ra(self):
         for n in ("A4391/26", "M5322/26"):
@@ -319,11 +424,12 @@ class NamedNotams(unittest.TestCase):
         f = feat("A0001/26", point=(-30.0, 30.0))
         self.assertEqual(sg.centre(f), (55.5, 37.5), "the Q) line's centre, before the point NMS gives")
         nms.meta(f)["coordinates"] = "2124S04749W"
-        self.assertEqual([round(x, 3) for x in sg.centre(f)], [-21.4, -47.817])
+        self.assertEqual(sg.centre(f), (55.5, 37.5), "the Q) line's centre, before NMS's coordinates field")
+        icao = f["properties"]["coreNOTAMData"]["notamTranslation"][0]
+        icao["formattedText"] = icao["formattedText"].replace("5530N03730E", "0000N00000E")
+        self.assertEqual([round(x, 3) for x in sg.centre(f)], [-21.4, -47.817], "a blank centre is passed over")
         nms.meta(f)["coordinates"] = "0000N00000E"
-        self.assertEqual(sg.centre(f), (55.5, 37.5), "a blank centre is passed over")
-        f["properties"]["coreNOTAMData"]["notamTranslation"] = []
-        self.assertEqual(sg.centre(f), (30.0, -30.0), "no Q) line: the shape")
+        self.assertEqual(sg.centre(f), (30.0, -30.0), "no centre in either: the shape")
         f["geometry"] = {"type": "Polygon", "coordinates": [[[179, 10], [-177, 10], [-177, 14], [179, 14], [179, 10]]]}
         self.assertEqual(sg.centre(f), (12.0, -179.0), "across 180 degrees")
         f["geometry"] = None
@@ -355,6 +461,13 @@ class NotamTier(unittest.TestCase):
         for g in ("unknown", "scheduled_and_routine", "military_and_test"):
             self.assertEqual(t(g, "rare", {"date_slips": 3, "enlarged": True}, True, "RP", 99)[0], "notable", g)
 
+    def test_a_rare_disaster_response_over_the_whole_region_is_significant(self):
+        b = sg.new_baseline("2026-08-01")
+        b["first"] = {"UUWV": 0, "UU": 0}
+        for radius, want in (("999", "significant"), ("5", "significant"), ("4", "notable")):
+            f = feat("A0001/26", text="SEARCH AND RESCUE IN PROGRESS", radius=radius)
+            self.assertEqual(sg.assess(f, b, {}, DAY0, country=None)["tier"], want, radius)
+
     def test_enlarged_needs_real_growth(self):
         def grew(r1, r2, fl1="100", fl2="100"):
             b, ch = sg.new_baseline("2026-11-19"), {}
@@ -364,13 +477,66 @@ class NotamTier(unittest.TestCase):
             sg.update(b, ch, [a, r], DAY0 + timedelta(days=1))
             s = sg.assess(r, b, ch, DAY0 + timedelta(days=1), country=None)
             self.assertEqual(s["tier"], "notable" if s["dynamics"]["enlarged"] else "routine")
-            self.assertEqual(s["chain_first"], "C0001/26")
             return s["dynamics"]["enlarged"]
         self.assertFalse(grew("0", "10"), "000 to 010 is a correction (B5387/26, MMFR)")
         self.assertFalse(grew("10", "11"), "too small")
+        self.assertFalse(grew("2", "3"), "1 NM can be rounding, though the area is 2.25 times as large")
+        self.assertFalse(grew("10", "12"), "2 NM, but the area is not 1.5 times as large")
         self.assertTrue(grew("10", "14"))
+        self.assertTrue(grew("1", "3"))
         self.assertFalse(grew("10", "10", "100", "110"), "1,000 ft")
         self.assertTrue(grew("10", "10", "100", "120"), "2,000 ft")
+        self.assertFalse(grew("10", "10", "010", "999"), "999 is no answer (Z7313/26, USTV: 100 m in the G) line both "
+                                                         "times)")
+
+    def test_the_ceiling_is_the_one_in_the_q_line(self):
+        # R3092/25 and R3783/26 (LFPM): 000/010 in both Q) lines, while NMS's field went from 010 to 999
+        a = feat("R3092/25", fir="LFFF", loc="LFPM", radius="3", fl="010", lu="2026-11-19T01:00:00.000Z")
+        r = feat("R3783/26", typ="R", refers="R3092/25", fir="LFFF", loc="LFPM", radius="3", fl="010",
+                 lu="2026-11-19T02:00:00.000Z")
+        nms.meta(r)["maximumFl"] = "999"
+        b, ch = sg.new_baseline("2026-11-19"), {}
+        sg.update(b, ch, [a, r], DAY0)
+        self.assertEqual({c["fl"] for c in ch.values()}, {10})
+        self.assertFalse(sg.dynamics(ch["R3783/26|LFFF|LFPM"])["enlarged"])
+        self.assertFalse(sg.enlarged({"a": sg._circle(3), "rq": 3, "fl": 999}, sg._circle(3), 10, 3),
+                         "a chain begun earlier may hold NMS's 999")
+        r["properties"]["coreNOTAMData"]["notamTranslation"] = []
+        nms.meta(r)["maximumFl"] = "120"
+        self.assertEqual(sg.ceiling(r), 120, "no Q) line: NMS's field")
+
+    @staticmethod
+    def later(number, refers, day):
+        return feat(number, typ="R", refers=refers, lu=f"2026-11-{day}T01:00:00.000Z")
+
+    def test_a_chain_of_three_keeps_its_first_number(self):
+        b, ch, then = sg.new_baseline("2026-11-19"), {}, DAY0 + timedelta(days=5)
+        sg.update(b, ch, [feat("C0001/26"), self.later("C0002/26", "C0001/26", 20),
+                          self.later("C0003/26", "C0002/26", 21)], then)
+        self.assertEqual([(c["n"], c["o"]) for c in ch.values()], [(n, "C0001/26") for n in (1, 2, 3)])
+        # D0001/26 is not held, so the first of these three only names it
+        ch = {}
+        sg.update(b, ch, [self.later("D0002/26", "D0001/26", 20), self.later("D0003/26", "D0002/26", 21),
+                          self.later("D0004/26", "D0003/26", 22)], then)
+        self.assertEqual([(c["n"], c["o"]) for c in ch.values()], [(n, "D0001/26") for n in (1, 2, 3)])
+
+    def test_a_chain_of_three_begun_under_0_1_has_no_first_number(self):
+        # 0.1 did not record the number, so it is known only for a chain that has had a single NOTAM
+        b, ch, then = sg.new_baseline("2026-11-19"), {}, DAY0 + timedelta(days=5)
+        sg.update(b, ch, [feat("C0001/26"), self.later("C0002/26", "C0001/26", 20),
+                          self.later("C0003/26", "C0002/26", 21), feat("D0001/26")], then)
+        for c in ch.values():
+            del c["o"]
+        sg.update(b, ch, [self.later("C0004/26", "C0003/26", 22), self.later("C0005/26", "C0004/26", 23),
+                          self.later("D0002/26", "D0001/26", 22), self.later("D0003/26", "D0002/26", 23)], then)
+        o = {k.split("|")[0]: c.get("o") for k, c in ch.items()}
+        self.assertEqual([o[n] for n in ("C0004/26", "C0005/26")], [None, None])
+        self.assertEqual([o[n] for n in ("D0002/26", "D0003/26")], ["D0001/26", "D0001/26"])
+
+    def test_the_published_block(self):
+        s = sg.assess(feat("A0001/26"), sg.new_baseline("2026-11-19"), {}, DAY0, country=None)
+        self.assertEqual(set(s), {"tier", "method", "cause", "cause_group", "cause_basis", "rarity", "rarity_basis",
+                                  "dynamics", "large_for_region", "large_basis", "reasons", "basis"})
 
     def test_a_chain_begun_under_the_older_rule(self):
         self.assertIsNone(sg.dynamics({"en": True})["enlarged"], "marked by 0.1 only: not known")
@@ -380,6 +546,7 @@ class NotamTier(unittest.TestCase):
         self.assertFalse(sg.enlarged({"a": one, "fl": 100}, ten, 100, 10), "its 1 NM area may stand for 000")
         self.assertTrue(sg.enlarged({"a": one, "fl": 100, "rq": 1}, ten, 100, 10))
         self.assertTrue(sg.enlarged({"a": ten, "fl": 100}, sg._circle(20), 100, 20))
+        self.assertFalse(sg.enlarged({"a": sg._circle(3), "fl": 100}, sg._circle(4), 100, 4), "3 NM to 4 NM")
 
     def test_the_other_lanes_keep_the_first_rules(self):
         self.assertEqual(sg.METHOD, "tic-significance-0.1")
@@ -580,6 +747,22 @@ class NeverItsOwnBaseline(unittest.TestCase):
         # an older count of the same kind still counts: the NOTAM takes only its own count off
         self.b["counts"]["RJJJ|WD|hazard_to_people"]["50"] = 1
         self.assertEqual(sg.rarity(self.b, "RJJJ", "WD", "hazard_to_people", 110, own_day=110)[1][1], 1)
+
+    def test_only_its_own_count_is_taken_off(self):
+        # 0.1 read a VIP movement in this list of flights and counted the NOTAM there; the one count under "unknown" is
+        # another NOTAM's
+        f = feat("Q0001/26", q="QRPCA", fir="RJJJ", text="AIRSPACE CLSD. FLW FLT NOT AFFECTED: VIP FLT")
+        self.b["counts"] = {"RJJJ|RP|scheduled_and_routine": {"110": 1}, "RJJJ|RP|unknown": {"60": 1}}
+        self.assertEqual(sg.rarity(self.b, "RJJJ", "RP", "unknown", 120, own_day=110)[1][1], 1)
+        lost, later = {}, self.now + timedelta(days=10)
+        sg.update(self.b, lost, [f], later, counted_before=nms.iso(later))
+        self.assertEqual(lost["Q0001/26|RJJJ|RJJJ"]["rn"][:2], ["RJJJ", 1])
+        # a NOTAM issued just before midnight and counted after it is still not judged against itself
+        night = self.bomb("RJTT", lu="2026-11-18T23:50:00.000Z")
+        sg.update(self.b, {}, [night], self.now)
+        lost = {}
+        sg.update(self.b, lost, [night], later, counted_before=self.b["updated_at"])
+        self.assertEqual(lost[nms.key(night)]["ra"], "rare")
 
     def test_unchained_after_lost_chains_is_judged_without_itself(self):
         f = self.bomb("RJTT")
