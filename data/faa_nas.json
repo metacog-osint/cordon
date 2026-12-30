@@ -3,21 +3,6 @@
  "programs": [
   {
    "kind": "ground_delay",
-   "airport": "APF",
-   "airport_name": "Naples Muni",
-   "start": "2026-12-30T16:30:00Z",
-   "end": "2026-12-30T22:59:00Z",
-   "updated": "2026-12-30T16:51:17Z",
-   "reason": "airport volume",
-   "center": "ZMA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=82&adv_date=12302026&facId=APF&title=ATCSCC ADVZY 082 APF/ZMA 12/30/2026 CDM GROUND DELAY PROGRAM&titleDate=12/30/2026",
-   "included_facilities": 5,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 66.0,
-   "max_delay_min": 195.0
-  },
-  {
-   "kind": "ground_delay",
    "airport": "LAS",
    "airport_name": "Harry Reid International",
    "start": "2026-12-30T19:00:00Z",
