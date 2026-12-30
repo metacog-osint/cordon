@@ -1,73 +1,80 @@
 {
  "env": "prod",
- "bulk_at": "2026-12-29T11:11:55Z",
- "pulled_to": "2026-12-30T11:11:49Z",
- "mode": "delta",
- "delta_from": "2026-12-30T10:41:40Z",
+ "bulk_at": "2026-12-30T11:41:25Z",
+ "pulled_to": "2026-12-30T11:41:25Z",
+ "mode": "bulk",
  "counts": {
-  "features": 372,
-  "added": 42,
-  "removed": 7,
-  "cancels": 2,
-  "held": 13994
+  "features": 70230,
+  "added": 12762,
+  "removed": 53,
+  "cancels": 0,
+  "held": 12708,
+  "by_class": {
+   "INTERNATIONAL": 39403,
+   "FDC": 4472,
+   "MILITARY": 5486,
+   "DOMESTIC": 20869
+  }
  },
- "requests": 2,
+ "requests": 9,
  "status": "ok",
- "checked_at": "2026-12-30T11:11:49Z",
+ "checked_at": "2026-12-30T11:41:25Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-30",
-  "added": 359,
+  "added": 214,
   "uploaded": [
    "nms-2026-12-30.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-30T11:11:49Z",
-  "day_bytes": 8194154,
-  "seen": 117639,
+  "archived_to": "2026-12-30T11:41:25Z",
+  "day_bytes": 8474499,
+  "seen": 105174,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-30T11:11:49Z",
+ "archived_to": "2026-12-30T11:41:25Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 18,
-   "new": 15,
-   "replaced": 0,
-   "cancelled": 3,
-   "repeat": 3,
+   "seen": 7585,
+   "new": 35,
+   "replaced": 1,
+   "cancelled": 4,
+   "repeat": 7530,
    "rechained": 0,
-   "other_location": 0,
-   "excluded": 0
+   "other_location": 1,
+   "excluded": 18
   },
   "pruned": {
-   "chains_dropped": 19,
-   "chains": 20020
+   "chains_dropped": 24,
+   "chains": 20033
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-30T11:11:49Z",
-  "chains": 20020,
+  "updated_at": "2026-12-30T11:41:25Z",
+  "chains": 20033,
   "tiers": {
    "significant": 0,
    "notable": 12,
-   "routine": 7424,
+   "routine": 7429,
    "excluded": 17
   }
  },
  "subsets": {
-  "launch-areas": 3618,
-  "gnss": 3780
+  "launch-areas": 2793,
+  "gnss": 3685
  },
  "gnss": {
   "status": "ok",
-  "active": 231,
+  "active": 227,
   "kept": 746,
   "days": 42,
   "written": [],
-  "revised": [],
+  "revised": [
+   "2026-12-29"
+  ],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.1"
