@@ -20,6 +20,20 @@
    "updated": "2026-12-30T07:41:27Z",
    "notam": "!SUN 12/174 SUN AD AP CLSD 2612300737-2612301400",
    "issued": "2026-12-30T07:36:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "EWR",
+   "airport_name": "Newark International",
+   "start": "2026-12-30T13:11:00Z",
+   "end": "2026-12-30T14:30:00Z",
+   "updated": "2026-12-30T13:28:42Z",
+   "reason": "disabled aircraft on the runway",
+   "center": "ZNY",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=61&adv_date=12302026&facId=EWR&title=ATCSCC ADVZY 061 EWR/ZNY 12/30/2026 CDM GROUND STOP&titleDate=12/30/2026",
+   "included_facilities": 9,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
