@@ -149,6 +149,19 @@
    "valid_to": null,
    "first_read": "2026-12-29T22:21:40Z"
   },
+  "ALTTP2-1538": {
+   "id": "ALTTP2-1538",
+   "kind": "alert",
+   "code": "ALTTP2",
+   "issued": "2026-12-30T02:41:57Z",
+   "headline": "ALERT: Type II Radio Emission",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2026-12-30T02:24:00Z",
+   "valid_to": null,
+   "first_read": "2026-12-30T03:10:38Z"
+  },
   "WARK04-5474": {
    "id": "WARK04-5474",
    "kind": "warning",
