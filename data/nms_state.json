@@ -1,73 +1,76 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-29T11:11:55Z",
- "pulled_to": "2026-12-30T08:41:39Z",
+ "pulled_to": "2026-12-30T09:11:30Z",
  "mode": "delta",
- "delta_from": "2026-12-30T08:11:54Z",
+ "delta_from": "2026-12-30T08:41:39Z",
  "counts": {
-  "features": 259,
-  "added": 30,
-  "removed": 4,
+  "features": 184,
+  "added": 23,
+  "removed": 3,
   "cancels": 0,
-  "held": 13880
+  "held": 13897
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-30T08:41:39Z",
+ "checked_at": "2026-12-30T09:11:30Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-30",
-  "added": 251,
+  "added": 183,
   "uploaded": [
    "nms-2026-12-30.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-30T08:41:39Z",
-  "day_bytes": 5689581,
-  "seen": 116147,
+  "archived_to": "2026-12-30T09:11:30Z",
+  "day_bytes": 5849839,
+  "seen": 116330,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-30T08:41:39Z",
+ "archived_to": "2026-12-30T09:11:30Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 17,
-   "new": 12,
+   "seen": 11,
+   "new": 10,
    "replaced": 0,
-   "cancelled": 4,
-   "repeat": 5,
+   "cancelled": 1,
+   "repeat": 1,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 10,
-   "chains": 20044
+   "chains_dropped": 36,
+   "chains": 20018
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-30T08:41:39Z",
-  "chains": 20044,
+  "updated_at": "2026-12-30T09:11:30Z",
+  "chains": 20018,
   "tiers": {
    "significant": 0,
    "notable": 12,
-   "routine": 7424,
+   "routine": 7418,
    "excluded": 17
   }
  },
  "subsets": {
-  "launch-areas": 3552,
+  "launch-areas": 3560,
   "gnss": 3780
  },
  "gnss": {
   "status": "ok",
   "active": 231,
-  "kept": 743,
+  "kept": 744,
   "days": 42,
   "written": [],
-  "revised": [],
+  "revised": [
+   "2026-12-28",
+   "2026-12-29"
+  ],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.1"
