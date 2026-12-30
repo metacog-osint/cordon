@@ -20,36 +20,6 @@
    "updated": "2026-12-29T21:34:58Z",
    "notam": "!SNA 12/069 SNA AD AP CLSD 2612300700-2612301415",
    "issued": "2026-12-29T21:31:00Z"
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "LAS",
-   "airport_name": "Harry Reid International",
-   "start": "2026-12-30T04:00:00Z",
-   "end": "2026-12-30T07:59:00Z",
-   "updated": "2026-12-30T01:14:52Z",
-   "reason": "other",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=25&adv_date=12302026&facId=LAS&title=ATCSCC ADVZY 025 LAS/ZLA 12/30/2026 CDM GROUND DELAY PROGRAM&titleDate=12/30/2026",
-   "included_facilities": 20,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 73.0,
-   "max_delay_min": 148.0
-  },
-  {
-   "kind": "ground_delay",
-   "airport": "SFO",
-   "airport_name": "San Francisco International",
-   "start": "2026-12-30T04:15:00Z",
-   "end": "2026-12-30T07:59:00Z",
-   "updated": "2026-12-30T04:19:30Z",
-   "reason": "wind",
-   "center": "ZOA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=36&adv_date=12302026&facId=SFO&title=ATCSCC ADVZY 036 SFO/ZOA 12/30/2026 CDM GROUND DELAY PROGRAM&titleDate=12/30/2026",
-   "included_facilities": 23,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 325.0,
-   "max_delay_min": 981.0
   }
  ],
  "airports": {
