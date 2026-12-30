@@ -20,6 +20,16 @@
    "updated": "2026-12-29T21:34:58Z",
    "notam": "!SNA 12/069 SNA AD AP CLSD 2612300700-2612301415",
    "issued": "2026-12-29T21:31:00Z"
+  },
+  {
+   "kind": "closure",
+   "airport": "SUN",
+   "airport_name": "Friedman Memorial",
+   "start": "2026-12-30T07:37:00Z",
+   "end": "2026-12-30T14:00:00Z",
+   "updated": "2026-12-30T07:41:27Z",
+   "notam": "!SUN 12/174 SUN AD AP CLSD 2612300737-2612301400",
+   "issued": "2026-12-30T07:36:00Z"
   }
  ],
  "airports": {
@@ -412,6 +422,11 @@
    -80.2246,
    27.1781,
    "Witham Field"
+  ],
+  "SUN": [
+   -114.2992,
+   43.5036,
+   "Friedman Memorial"
   ],
   "SYR": [
    -76.1145,
