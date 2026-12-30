@@ -1,5 +1,6 @@
-"""Offline tests for the significance of international NOTAMs (cordon/significance.py, method tic-significance-0.1)
-and its place in the NMS lane: no network."""
+"""Offline tests for the significance of international NOTAMs (cordon/significance.py, method tic-significance-0.2)
+and its place in the NMS lane: no network. tests/fixtures/notams-named-2026-12.json holds 13 real ones."""
+import copy
 import json
 import sys
 import tempfile
@@ -14,6 +15,11 @@ from cordon import common, nms, nmsarchive, significance as sg  # noqa: E402
 from test_nms import KEYS, SEED, FakeFAA  # noqa: E402
 
 DAY0 = datetime(2026, 11, 19, 12, 0, tzinfo=timezone.utc)
+NAMED = json.loads((ROOT / "tests" / "fixtures" / "notams-named-2026-12.json").read_text(encoding="utf-8"))
+
+
+def named(number):
+    return copy.deepcopy(next(f for f in NAMED["features"] if nms.meta(f)["number"] == number))
 
 
 def feat(number, q="QRTCA", typ="N", text="AIRSPACE CLSD", fir="UUWV", start="2026-11-20T00:00:00.000Z",
@@ -231,7 +237,159 @@ class Baseline(unittest.TestCase):
         self.assertIn('\n "UUWV|RT|unknown":{"0":1}', text, "one entry per line")
 
 
+class NamedNotams(unittest.TestCase):
+    """Real international NOTAMs whose cause, growth or country method 0.1 misread."""
+
+    def c(self, q, text):
+        c = sg.cause(feat("A0001/26", q=q, text=text))
+        return c["cause"], c["cause_group"]
+
+    def test_exemption_lists_set_no_cause(self):
+        for n in ("Q2065/26", "D4489/26", "D4484/26", "D2840/26", "A3370/26"):
+            c = sg.cause(named(n))
+            self.assertEqual((c["cause"], c["cause_group"]), ("unknown", "unknown"), n)
+
+    def test_words_before_an_exemption_still_count(self):
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD DUE TO VIP MOVEMENT. FLW FLT NOT AFFECTED: SAR FLT")[0],
+                         "VIP movement")
+        self.assertEqual(self.c("QRTCA", "RESTRICTED AREA FOR FOREST FIRE FIGHTING EXCEPT STATE FLT")[1],
+                         "disaster_response")
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD FOR VIP FLT, SKED FLT NOT AFFECTED")[0], "VIP movement")
+        self.assertEqual(self.c("QRTCA", "AIRSPACE CLSD.\nVIP AND STATE FLT NOT AFFECTED.")[0], "unknown")
+
+    def test_days_left_out_of_a_schedule_are_not_an_exemption(self):
+        # A3190/26, FAJA
+        self.assertEqual(self.c("QRRCA", "DAILY 0600-1430 EXC SUN AND PUBLIC HOL FAR148 (ALKANTPAN TEST RANGE): "
+                                         "MISSILE FRNG TAKING PLACE.")[1], "military_and_test")
+
+    def test_the_aircraft_taking_part_name_the_cause(self):
+        # R3338/26, LFFF
+        self.assertEqual(self.c("QRTCA", "TEMPORARY RESTRICTED AREA (ZRT) 'EXTEL 14' FOR MICRODRONE ACT: COMPULSORY "
+                                         "AREA AVOIDANCE EXC : - ACFT INVOLVED IN THE EXERCISE, - ACFT CARRYING OUT "
+                                         "POLICE, SEARCH AND RESCUE, FIREFIGHTING MISSIONS")[1], "military_and_test")
+
+    def test_a_stated_military_purpose_comes_first(self):
+        # R3114/26, LFFF
+        self.assertEqual(self.c("QRTCA", "TEMPORARY RESTRICTED AREA (ZRT) 'CRUCEY' FOR MIL ACT RDL 110/19NM LFOL. ACT "
+                                         "SUSPENDED: AEROBATICS 6206")[1], "military_and_test")
+        self.assertEqual(self.c("QRTCA", "CTC MIL ATC. AREA CLSD FOR AIRSHOW")[0], "public event",
+                         "a military word that states no purpose does not")
+
+    def test_a_presidential_movement_is_a_vip_movement(self):
+        # A3173/26, KZMA: its list of aircraft let in ends one sentence and firefighting is named in another
+        self.assertEqual(self.c("QRTCA", "PURSUANT TO 14 CFR 91.141, ALL ACFT FLT OPS ARE PROHIBITED EXC FOR: APPROVED "
+                                         "LAW ENFORCEMENT, MIL ACFT. EMERGENCY FLIGHTS (MEDICAL, FIREFIGHTING) CTC ATC")
+                         , ("VIP movement", "scheduled_and_routine"))
+
+    def test_search_and_rescue_under_ra(self):
+        for n in ("A4391/26", "M5322/26"):
+            c = sg.cause(named(n))
+            self.assertEqual((c["cause"], c["cause_group"]), ("search and rescue", "disaster_response"), n)
+        self.assertEqual(self.c("QRACA", "ACT DUE MIL FLYING FOR SAR TRAINING")[1], "military_and_test",
+                         "a military word first still wins")
+
+    def test_weather_modification(self):
+        c = sg.cause(named("A4429/26"))
+        self.assertEqual((c["cause"], c["cause_group"]), ("weather modification", "scheduled_and_routine"))
+
+    def test_hazards_kept(self):
+        self.assertEqual(sg.cause(named("A4551/26"))["cause_group"], "hazard_to_people")
+        self.assertEqual(sg.cause(named("A0442/26"))["cause_group"], "hazard_to_people")
+        self.assertEqual(sg.cause(named("E4739/26"))["cause_group"], "military_and_test")
+
+    def test_three_notices_marked_enlarged_by_the_older_rule_are_routine(self):
+        now = DAY0 + timedelta(days=41)
+        for n in ("B5387/26", "B0170/26", "A4429/26"):
+            f = named(n)
+            ch = {nms.key(f): {"g": "unknown", "a": sg.area_km2(f), "fl": 999, "n": 2, "sl": 0, "ex": True, "en": True,
+                               "ra": "history_short", "rn": [nms.meta(f)["affectedFir"], 3, 0], "lg": None,
+                               "ln": [[3, 0]]}}
+            s = sg.assess(f, sg.new_baseline("2026-11-19"), ch, now)
+            self.assertEqual((s["tier"], s["reasons"], s["dynamics"]["enlarged"]), ("routine", [], None), n)
+
+    def test_the_country_is_the_one_at_the_centre(self):
+        # A0442/26, VGFR: an ammunition burn in Gazipur whose Q) radius is 999 NM; the drawn circle starts in China
+        f = named("A0442/26")
+        self.assertEqual(sg.country_of(f), "Bangladesh")
+        s = sg.assess(f, sg.new_baseline("2026-11-19"), {}, DAY0 + timedelta(days=41))
+        self.assertEqual((s["tier"], s["method"]), ("notable", "tic-significance-0.2"))
+        self.assertTrue(s["basis"].startswith("demolition of explosives notice, Bangladesh (VGFR); "), s["basis"])
+
+    def test_centre(self):
+        f = feat("A0001/26", point=(-30.0, 30.0))
+        self.assertEqual(sg.centre(f), (55.5, 37.5), "the Q) line's centre, before the point NMS gives")
+        nms.meta(f)["coordinates"] = "2124S04749W"
+        self.assertEqual([round(x, 3) for x in sg.centre(f)], [-21.4, -47.817])
+        nms.meta(f)["coordinates"] = "0000N00000E"
+        self.assertEqual(sg.centre(f), (55.5, 37.5), "a blank centre is passed over")
+        f["properties"]["coreNOTAMData"]["notamTranslation"] = []
+        self.assertEqual(sg.centre(f), (30.0, -30.0), "no Q) line: the shape")
+        f["geometry"] = {"type": "Polygon", "coordinates": [[[179, 10], [-177, 10], [-177, 14], [179, 14], [179, 10]]]}
+        self.assertEqual(sg.centre(f), (12.0, -179.0), "across 180 degrees")
+        f["geometry"] = None
+        self.assertIsNone(sg.centre(f))
+
+
+class NotamTier(unittest.TestCase):
+    NONE = {"date_slips": 0, "enlarged": False}
+
+    def test_rules(self):
+        t = sg.notam_tier
+        en = {"date_slips": 0, "enlarged": True}
+        self.assertEqual(t("hazard_to_people", "rare", self.NONE, None, "WH")[0], "significant")
+        self.assertEqual(t("disaster_response", "rare", self.NONE, None, "RT", 5)[0], "significant")
+        self.assertEqual(t("disaster_response", "rare", self.NONE, None, "RT", 3)[0], "notable", "a small fire block")
+        self.assertEqual(t("disaster_response", "rare", self.NONE, None, "RT")[0], "notable", "no radius given")
+        self.assertEqual(t("hazard_to_people", "history_short", self.NONE, None, "WH")[0], "notable")
+        self.assertEqual(t("disaster_response", "common", self.NONE, None, "RT")[0], "routine")
+        self.assertEqual(t("security_and_law_enforcement", "rare", self.NONE, None, "RT")[0], "notable")
+        self.assertEqual(t("military_and_test", "common", {"date_slips": 2}, None, "RD")[0], "notable")
+        self.assertEqual(t("military_and_test", "common", {"date_slips": 1}, None, "RD")[0], "routine")
+        self.assertEqual(t("military_and_test", "common", en, None, "RD"), ("notable", ["enlarged"]))
+        self.assertEqual(t("military_and_test", "common", en, None, "WU")[0], "routine", "growth never lifts WU")
+        self.assertEqual(t("unknown", "common", en, None, "RT")[0], "routine", "growth alone: unknown cause")
+        self.assertEqual(t("scheduled_and_routine", "common", en, None, "RA")[0], "routine")
+        self.assertEqual(t("unknown", "common", self.NONE, True, "RT")[0], "routine", "size alone: unknown cause")
+        self.assertEqual(t("security_and_law_enforcement", "common", self.NONE, True, "RT")[0], "notable")
+        self.assertEqual(t("security_and_law_enforcement", "common", self.NONE, True, "WU")[0], "routine")
+        for g in ("unknown", "scheduled_and_routine", "military_and_test"):
+            self.assertEqual(t(g, "rare", {"date_slips": 3, "enlarged": True}, True, "RP", 99)[0], "notable", g)
+
+    def test_enlarged_needs_real_growth(self):
+        def grew(r1, r2, fl1="100", fl2="100"):
+            b, ch = sg.new_baseline("2026-11-19"), {}
+            a = feat("C0001/26", text="SECURITY AREA", radius=r1, fl=fl1, lu="2026-11-19T01:00:00.000Z")
+            r = feat("C0002/26", typ="R", refers="C0001/26", text="SECURITY AREA", radius=r2, fl=fl2,
+                     lu="2026-11-19T02:00:00.000Z")
+            sg.update(b, ch, [a, r], DAY0 + timedelta(days=1))
+            s = sg.assess(r, b, ch, DAY0 + timedelta(days=1), country=None)
+            self.assertEqual(s["tier"], "notable" if s["dynamics"]["enlarged"] else "routine")
+            self.assertEqual(s["chain_first"], "C0001/26")
+            return s["dynamics"]["enlarged"]
+        self.assertFalse(grew("0", "10"), "000 to 010 is a correction (B5387/26, MMFR)")
+        self.assertFalse(grew("10", "11"), "too small")
+        self.assertTrue(grew("10", "14"))
+        self.assertFalse(grew("10", "10", "100", "110"), "1,000 ft")
+        self.assertTrue(grew("10", "10", "100", "120"), "2,000 ft")
+
+    def test_a_chain_begun_under_the_older_rule(self):
+        self.assertIsNone(sg.dynamics({"en": True})["enlarged"], "marked by 0.1 only: not known")
+        self.assertIs(sg.dynamics({"en": False})["enlarged"], False)
+        self.assertIs(sg.dynamics({"en": True, "eg": True})["enlarged"], True)
+        one, ten = sg._circle(1), sg._circle(10)
+        self.assertFalse(sg.enlarged({"a": one, "fl": 100}, ten, 100, 10), "its 1 NM area may stand for 000")
+        self.assertTrue(sg.enlarged({"a": one, "fl": 100, "rq": 1}, ten, 100, 10))
+        self.assertTrue(sg.enlarged({"a": ten, "fl": 100}, sg._circle(20), 100, 20))
+
+    def test_the_other_lanes_keep_the_first_rules(self):
+        self.assertEqual(sg.METHOD, "tic-significance-0.1")
+        self.assertNotIn("weather modification", [w[1] for w in sg.WORDS])
+        self.assertEqual(sg.tier("disaster_response", "rare", self.NONE, None, "")[0], "significant",
+                         "a Coast Guard zone for a disaster, rare in its state")
+
+
 class Tier(unittest.TestCase):
+    """tier(): the rule the lanes other than the NOTAM ranking use."""
     NONE = {"date_slips": 0, "enlarged": False}
 
     def test_rules(self):
@@ -259,14 +417,16 @@ class Tier(unittest.TestCase):
         f = feat("A0001/26", q="QWHLW", text="BLASTING TO DEMOLISH THE BRIDGE")
         sg.update(b, ch, [f], DAY0 + timedelta(days=8))
         s = sg.assess(f, b, ch, DAY0 + timedelta(days=8), country=lambda _f: "Russia")
-        self.assertEqual((s["tier"], s["method"], s["rarity"]), ("notable", "tic-significance-0.1", "history_short"))
+        self.assertEqual((s["tier"], s["method"], s["rarity"]), ("notable", "tic-significance-0.2", "history_short"))
         self.assertEqual(s["basis"], "blasting notice, Russia (UUWV); history short (0 days)")
         self.assertEqual(sg.assess(feat("A0003/26", q="QWHLW", text="BLASTING ACT"), b, ch, DAY0)["tier"], "routine")
         self.assertIsNone(sg.assess(feat("A0002/26", q="QRDCA", text="SPACE DEBRIS"), b, ch, DAY0))
 
-    def test_country_from_the_point(self):
-        self.assertEqual(sg.country_of(feat("A0001/26", point=(37.6, 55.7))), "Russia")
-        self.assertIsNone(sg.country_of(feat("A0001/26", point=(-30.0, 30.0))), "at sea")
+    def test_country_without_a_q_line(self):
+        for point, name in (((37.6, 55.7), "Russia"), ((-30.0, 30.0), None)):
+            f = feat("A0001/26", point=point)
+            f["properties"]["coreNOTAMData"]["notamTranslation"] = []
+            self.assertEqual(sg.country_of(f), name)
 
 
 class Lane(unittest.TestCase):
@@ -307,8 +467,11 @@ class Lane(unittest.TestCase):
         self.assertEqual([nms.meta(f)["number"] for f in sig["features"]], ["A0001/26"])
         self.assertEqual(sig["features"][0]["properties"]["significance"]["cause"], "blasting")
         self.assertIn("Not FAA data", sig["source_note"])
+        self.assertEqual(sig["method"], "tic-significance-0.2")
         idx = json.loads((nms.OUT / "index.json").read_text(encoding="utf-8"))
         self.assertEqual((idx["significance"]["file"], idx["significance"]["n"]), ("significant.json", 1))
+        self.assertEqual(idx["significance"]["method"], sig["method"])
+        self.assertIn("ranked by tic-significance-0.2", idx["significance"]["rule"])
         self.assertNotIn("significant", [s["name"] for s in idx["subsets"]], "not a subset a reader rebuilds from")
         b = json.loads((common.DATA / nms.SIG_BASELINE).read_text(encoding="utf-8"))
         self.assertEqual(b["start"], now.strftime("%Y-%m-%d"))

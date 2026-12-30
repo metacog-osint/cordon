@@ -25,7 +25,7 @@ cancelling (NOTAMC) notice removes the one it names; a
 notice ended over ENDED_KEEP_DAYS ago is dropped. Lost cache: the store is rebuilt from Cordon's own published subset files,
 then a delta from the time those files were pulled to (the ranked NOTAMs come back with the next bulk).
 
-Significance (method tic-significance-0.1, cordon/significance.py): each pull's features update the baseline
+Significance (method tic-significance-0.2, cordon/significance.py): each pull's features update the baseline
 (data/nms_significance.json, committed, never pruned: daily counts of new NOTAMs per FIR, Q-code subject and
 cause group, and size histograms; built by the lane from the archive's release day files when missing)
 and the chains (one entry per ranked NOTAM held, for dedupe and dynamics: working state, in the Actions cache beside
@@ -468,7 +468,9 @@ ARCHIVE_FIRST_MONTH = "2026-11"   # the archive's first release (nms-archive-202
 SIG_ABOUT = ("International NOTAMs (classification INTL) of the restriction and warning Q-code subjects, ranked by "
              "what Cordon alone knows: cause (Q-code subject, then the NOTAM's own words), rarity against Cordon's own "
              "history of new NOTAMs per FIR, subject and cause group (labels need 90 days of history; before that, history_short), "
-             "the chain's dynamics, and size against the FIR's own. Not a warning and not a prediction. Coincidence "
+             "the chain's dynamics, and size against the FIR's own. The country named is the one at the centre the Q) line "
+             "gives. New NOTAMs counted before 30 Dec 2026 were grouped by the causes tic-significance-0.1 read, and "
+             "those counts are kept as they were. Not a warning and not a prediction. Coincidence "
              "and consequence come later from COP. Space operations (Launch's) and GNSS (Noisefloor's) are left out.")
 
 
@@ -619,15 +621,16 @@ def update_significance(feats: list[dict], now: datetime, env: dict | None = Non
 def write_significant(store: dict, state: dict, now: datetime) -> dict:
     """significant.json into cache/nms/out/: the active international NOTAMs ranked notable or significant. Returns
     its index entry."""
-    entry = {"name": "significant", "file": SIG_FILE, "url": PUBLISHED + SIG_FILE, "method": significance.METHOD,
-             "rule": "International NOTAMs ranked by tic-significance-0.1 (cause, rarity, dynamics; no coincidence or "
+    entry = {"name": "significant", "file": SIG_FILE, "url": PUBLISHED + SIG_FILE,
+             "method": significance.NOTAM_METHOD,
+             "rule": f"International NOTAMs ranked by {significance.NOTAM_METHOD} (cause, rarity, dynamics; no coincidence or "
                      "consequence yet): notable and significant only, active or still to come."}
     try:
         b, chains = load_significance()
         if b is None:
             return {**entry, "status": "no baseline"}
         feats, tiers = significance.ranked(store, b, chains or {}, now)
-        body = json.dumps({"type": "FeatureCollection", "dataset": "significant", "method": significance.METHOD,
+        body = json.dumps({"type": "FeatureCollection", "dataset": "significant", "method": significance.NOTAM_METHOD,
                            "source_note": SOURCE_NOTE, "pulled_to": state.get("pulled_to"), "generated_at": iso(now),
                            "baseline": {"start": b.get("start"), "updated_at": b.get("updated_at"),
                                         "history_days": significance.day_of(b, now),
