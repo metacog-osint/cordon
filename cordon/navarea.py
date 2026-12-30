@@ -143,7 +143,7 @@ BOUND_RE = re.compile(r"\b(?:AREAS?\s+)?BOUND(?:ED)?\s+BY:?", re.I)  # also "A. 
 PARAGRAPH_RE = re.compile(r"^\s*\d+\.\s", re.M)
 LETTERED_RE = re.compile(r"^\s*[A-Z]\.\s", re.M)
 CANCEL_AT_RE = re.compile(r"CANCEL THIS (?:MSG|MESSAGE) (\d{6}Z) ([A-Z]{3}) (\d{2})\b", re.I)
-LINE_RE = re.compile(r"TRA?C?K ?LINES? JOINING:?", re.I)  # "TRAKLINE" is NGA's own spelling in HYDROLANT 2088/24
+LINE_RE = re.compile(r"TRA?C?K\s*LINES?\s+JOINING:?", re.I)  # "TRAKLINE" is NGA's own spelling in HYDROLANT 2088/24
 WITHIN_RE = re.compile(r"WITHIN\s+(\d+(?:\.\d+)?|[A-Z]+)\s+(?:NAUTICAL\s+)?(METERS?|METRES?|KILOMETERS?|KILOMETRES?|"
                        r"MILES?|NM|YARDS?|CABLES?)\s+OF:?", re.I)
 NUMBER_WORDS = {w: i for i, w in enumerate(["ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT",

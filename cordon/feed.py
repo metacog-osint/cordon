@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from . import swx
 from . import (airports, canada, cdc, dvids, easa, epa, faa, fedreg, faaprn, fcdo, japan, launchwarn, navarea, netherlands, ngasig,
                rev21, safetravel, sib, tfr, tfrsig)
-from .common import ROOT, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
+from .common import ROOT, covered, digest, load, point, read_jsonl, to_utc  # first: puts the doctrine kit on sys.path
 from tic_doctrine import CONTRACT, CONTRACT_REV, CONTRACT_REV_LATEST, __version__ as KIT, contract, geo, registers, vocab  # noqa: E402
 
 SITE = "https://cordon.theintelligence.company/"
@@ -369,7 +369,7 @@ def swx_alert_items(data: dict, now: datetime, fetched: str) -> list[dict]:
     out = []
     for key, a in sorted((data.get("alerts") or {}).items()):
         url = a.get("source_url") or swx.PAGE_URL
-        status = swx.alert_status(a, stamp)
+        status = swx.alert_status(a, stamp, data["alerts"])
         props = {**_base(fetched), "id": f"cordon:swxalert:{key}",
                  "title": f"NOAA SWPC {a.get('headline') or a.get('kind')} ({status})", "tier": "routine",
                  "data_as_of": a["issued"], "countries": [], "precision_class": "none",
@@ -485,7 +485,7 @@ def faa_items(nas: dict, state: str, now: datetime, counts_rows: list[dict]) -> 
         if where:
             # Impact (15 Nov 2026): whether the airport is one of the FAA's Core 30, whose programs ripple across
             # the system, or how far it is from the nearest. Measured only; the tier rule above is unchanged.
-            near = airports.nearest_core30([(where[1], where[0])])
+            near = airports.nearest_core30([[(where[1], where[0])]])
             code = apt.upper()[1:] if len(apt) == 4 and apt.upper().startswith("K") else apt.upper()
             props["measures"]["core30"] = code in airports.CORE30
             if near:
@@ -559,7 +559,8 @@ def canada_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
             title += f" (updated: {r['update']})"
         props = {**_base(fetched), "id": f"cordon:canada:{key}", "title": title,
                  "tier": "anomaly" if (lc or rc or declared) else "routine",
-                 "data_as_of": r.get("updated") or fetched, "countries": [r["iso"]], "precision_class": "country",
+                 "data_as_of": r.get("updated") or fetched, "countries": covered(r["iso"], r["name"]),
+                 "precision_class": "country",
                  "requirement_ids": ["CD-PIR-8"], "ie_aspect": ["informational"], "pmesii_pt": ["political"],
                  "ascope": ["areas"], "sources": [{**CANADA_SRC, "url": r["link"], "accessed_at": fetched}],
                  "link": r["link"], "measures": {"level": r["level"], "advisory": r["advisory"],
@@ -615,7 +616,7 @@ def safetravel_items(data: dict, now: datetime, changes: list[dict]) -> list[dic
                  "tier": "anomaly" if (lc or rc) else "routine",
                  # MFAT's day is a New Zealand day, up to 13 hours ahead of UTC: never later than the read itself
                  "data_as_of": min(f"{r['updated']}T00:00:00Z", fetched) if r.get("updated") else fetched,
-                 "countries": [r["iso"]], "precision_class": "country", "requirement_ids": ["CD-PIR-10"],
+                 "countries": covered(r["iso"], r["name"]), "precision_class": "country", "requirement_ids": ["CD-PIR-10"],
                  "ie_aspect": ["informational"], "pmesii_pt": ["political"], "ascope": ["areas"],
                  "sources": [{**SAFETRAVEL_SRC, "url": r["link"], "accessed_at": fetched}], "link": r["link"],
                  "measures": {"level": r["level"], "advice": r["advice"], "regional_note": r.get("regional_note"),
@@ -670,7 +671,7 @@ def japan_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
             title += f" (Japan's notice: levels {move} in all or part of the country)"
         props = {**_base(fetched), "id": f"cordon:japan:{iso}", "title": title,
                  "tier": "anomaly" if (lc or rc or move) else "routine", "data_as_of": r.get("risk_at") or fetched,
-                 "countries": [iso], "precision_class": "country", "requirement_ids": ["CD-PIR-12"],
+                 "countries": japan.places(r), "precision_class": "country", "requirement_ids": ["CD-PIR-12"],
                  "ie_aspect": ["informational"], "pmesii_pt": ["political"], "ascope": ["areas"],
                  "sources": [{**JAPAN_SRC, "url": r["link"], "accessed_at": fetched}], "link": r["link"],
                  "measures": {"level": top, "levels": r.get("levels") or [], "advice": advice,
@@ -709,7 +710,7 @@ def japan_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
         name = japan.english_title(n)
         kind = japan.INFO_TYPES.get(n["type"], n["type"])
         props = {**_base(fetched), "id": f"cordon:japannotice:{key}", "title": f"Japan's notice for {name}: {kind}: {n['title_ja']}",
-                 "tier": "routine", "data_as_of": n["at"], "countries": [n["iso"]], "precision_class": "country",
+                 "tier": "routine", "data_as_of": n["at"], "countries": japan.places(n), "precision_class": "country",
                  "requirement_ids": ["CD-PIR-12"], "ie_aspect": ["informational"], "pmesii_pt": ["political"],
                  "ascope": ["events"], "sources": [{**JAPAN_SRC, "url": n["link"], "accessed_at": fetched}],
                  "link": n["link"],
@@ -938,6 +939,8 @@ def faaprn_items(data: dict, now: datetime, changes: list[dict]) -> list[dict]:
                                      "window": "the SFARs and KICZ NOTAMs the FAA listed for the section before"}
             props["measures"].update({"changed_at": max(c["at"] for c in ch), "added": added, "removed": removed})
             rev21.stamp(props, "changed", props["measures"]["changed_at"])  # an SFAR or KICZ NOTAM listed or taken off
+        elif all((skey, e["key"]) in faaprn.LISTED_BEFORE for e in ents):
+            props["last_change"] = "none"  # the FAA listed it before Cordon could read it: not new
         feat = {"type": "Feature", "geometry": _pt(iso, iso) if iso else None, "properties": props}
         out.append(_place(feat, link))
     return out

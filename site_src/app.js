@@ -91,10 +91,15 @@
     (list || []).forEach(function (x) { (x.iso ? [x.iso] : x.countries || []).forEach(function (c) { (m[c] = m[c] || []).push(x); }); });
     return m;
   }
+  // Canada, New Zealand and Japan each keep one record for Israel and Palestine: name what the record covers.
+  function shared(x, prefix) { return (x.countries || []).length > 1 ? placeName(x, prefix) + ": " : ""; }
+  // State stamps an advisory with a day only, written as midnight UTC, so the day is read in UTC.
+  function utcDay(iso) { var t = new Date(iso || ""); return isNaN(t) ? "—" : day(t.toISOString()); }
   function placeName(x, prefix) { return x.name || x.title.replace(prefix, "").split(":")[0]; }
   function fresh(d, key) { return (d.health[key] || {}).state === "fresh"; }
   function destination(d) {
-    // Dates only, with the year, in the viewer's zone: the governments update on very different cycles.
+    // Dates only, with the year: the governments update on very different cycles. A source that gives a time is shown
+    // in the viewer's zone; one that gives only a day keeps that day.
     function date(iso) { return iso ? T.format(iso, { year: true, time: false }) : "—"; }
     var src = { state: byIso(d.advisories), fcdo: byIso(d.fcdo), canada: byIso(d.canada), safetravel: byIso(d.safetravel), cdc: byIso(d.cdc),
       japan: byIso((d.japan || []).filter(function (c) { return !c.type_en; })), netherlands: byIso(d.netherlands) };
@@ -113,30 +118,36 @@
       if (!iso || !names[iso]) { out.replaceChildren(); rel.hidden = true; return; }
       if (window.TicRelated) { var nm = {}; nm[iso] = names[iso]; TicRelated.render(rel, { countries: [iso], here: "cordon", names: nm, level: 2 }); }
       var rows = [];
-      function none(key, text) { return fresh(d, key) ? text : "No current data: see Sources."; }
+      // `lane`: the government's own list of places (map.json listed). A place with no record there is not a place at
+      // the government's lowest level.
+      function none(key, text, lane) {
+        if (!fresh(d, key)) return "No current data: see Sources.";
+        if (lane && ((d.unread || {})[lane] || []).indexOf(iso) >= 0) return "Listed by this government; Cordon cannot read its entry";
+        return lane && d.listed && (d.listed[lane] || []).indexOf(iso) < 0 ? "No separate entry for this place in this government's list" : text;
+      }
       (src.state[iso] || []).forEach(function (a) {
         rows.push(["US State Department", link(a.link, (a.name !== names[iso] ? a.name + ": " : "") + "Level " + a.level + ", " + a.level_text),
-          { td: date(a.updated), cls: "num" }]);
+          { td: utcDay(a.updated), cls: "num" }]);
         var post = POSTURE[a.posture] ? POSTURE[a.posture][1] : a.posture === "no_post" ? "No US embassy" : null;
         if (post) rows.push(["US embassy", post + (a.sentence ? ": " + a.sentence : ""), "—"]);
       });
       if (!src.state[iso]) rows.push(["US State Department", none("state-travel-advisories", "No advisory for this place"), "—"]);
       (src.fcdo[iso] || []).forEach(function (u) { rows.push(["UK FCDO", link(u.link, ukWords(u.alert_status)), { td: date(u.updated), cls: "num" }]); });
-      if (!src.fcdo[iso]) rows.push(["UK FCDO", none("uk-fcdo-travel-advice", "No advice against travel"), "—"]);
-      (src.canada[iso] || []).forEach(function (c) { rows.push(["Canada", link(c.link, c.advisory), { td: date(c.updated), cls: "num" }]); });
-      if (!src.canada[iso]) rows.push(["Canada", none("gac-travel-advisories", "Nothing above “Exercise normal security precautions”"), "—"]);
+      if (!src.fcdo[iso]) rows.push(["UK FCDO", none("uk-fcdo-travel-advice", "No advice against travel", "fcdo"), "—"]);
+      (src.canada[iso] || []).forEach(function (c) { rows.push(["Canada", link(c.link, shared(c, /^Canada's advice for /) + c.advisory), { td: date(c.updated), cls: "num" }]); });
+      if (!src.canada[iso]) rows.push(["Canada", none("gac-travel-advisories", "Nothing above “Exercise normal security precautions”", "canada"), "—"]);
       (src.safetravel[iso] || []).forEach(function (c) {
-        rows.push(["New Zealand", link(c.link, c.advice + (c.regional_note ? " (" + c.regional_note + ")" : "")),
+        rows.push(["New Zealand", link(c.link, shared(c, /^New Zealand's advice for /) + c.advice + (c.regional_note ? " (" + c.regional_note + ")" : "")),
           { td: c.updated ? day(c.updated) : "—", cls: "num" }]); });
-      if (!src.safetravel[iso]) rows.push(["New Zealand", none("nz-mfat-safetravel", "Nothing above normal safety and security precautions"), "—"]);
+      if (!src.safetravel[iso]) rows.push(["New Zealand", none("nz-mfat-safetravel", "Nothing above normal safety and security precautions", "safetravel"), "—"]);
       (src.japan[iso] || []).forEach(function (c) {
-        rows.push(["Japan", link(c.link, c.advice + (c.levels && c.levels.length > 1 ? " (other levels in some areas)" : "")),
+        rows.push(["Japan", link(c.link, shared(c, /^Japan's advice for /) + c.advice + (c.levels && c.levels.length > 1 ? " (other levels in some areas)" : "")),
           { td: day(c.updated_day), cls: "num" }]); });
-      if (!src.japan[iso]) rows.push(["Japan", none("jp-mofa-overseas-safety", "Nothing above Level 1 (exercise caution)"), "—"]);
+      if (!src.japan[iso]) rows.push(["Japan", none("jp-mofa-overseas-safety", "Nothing above Level 1 (exercise caution)", "japan"), "—"]);
       (src.netherlands[iso] || []).forEach(function (c) {
         rows.push(["Netherlands", link(c.link, c.advice + (c.regional ? " (the colour differs by area)" : "") + nlUnread(c)),
           { td: c.updated ? date(c.updated) : "—", cls: "num" }]); });
-      if (!src.netherlands[iso]) rows.push(["Netherlands", none("nl-minbuza-travel-advice", "Nothing above yellow (special security risks, travel with care), or not listed"), "—"]);
+      if (!src.netherlands[iso]) rows.push(["Netherlands", none("nl-minbuza-travel-advice", "Nothing above yellow (special security risks, travel with care)", "netherlands"), "—"]);
       (src.cdc[iso] || []).forEach(function (n) {
         rows.push(["CDC health notice", link(n.link, "Level " + n.level + ": " + n.title.replace(/^CDC Level [^:]+: /, "")),
           { td: n.date ? day(n.date) : date(n.published), cls: "num" }]); });
@@ -453,7 +464,7 @@
 
     var ch = d.changes;
     document.getElementById("changes").replaceChildren(ch.length ? table(["When", "Where", "Change"], changeRows(ch))
-      : h("p", { "class": "empty" }, ["No changes recorded yet. Collection began on 31 Oct 2026."]));
+      : h("p", { "class": "empty" }, ["No changes in the last 30 days."]));
 
     var counts = {};
     d.warnings.forEach(function (w) { counts[w.category] = (counts[w.category] || 0) + 1; });
@@ -476,7 +487,7 @@
         if (p.coordinates && !inArea({ subdivisions: p.subdivisions, geometry: { type: "Point", coordinates: p.coordinates } })) row.cls = "outside";
         return row; }))
       : h("p", { "class": "empty" }, [(d.health["faa-nas-status"] || {}).state === "fresh"
-          ? "The FAA lists no ground stop, ground delay program or airport closure."
+          ? "The FAA lists no ground stop, ground delay program or closure of a whole airport."
           : "No current FAA data: see Sources below."]));
 
     var uk = (d.fcdo || []).slice().sort(function (x, y) {

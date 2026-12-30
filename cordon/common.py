@@ -1,6 +1,7 @@
 """Shared helpers: fetching, time, JSON files, health, and country codes. Standard library only."""
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -124,6 +125,17 @@ def country_name(iso: str | None, fallback: str = "") -> str:
         return geo.name(iso) or fallback or iso or ""
     except Exception:  # noqa: BLE001 - the kit raises for a code it has no outline for
         return fallback or iso or ""
+
+
+PALESTINE = re.compile(r"palestin|パレスチナ", re.I)
+
+
+def covered(iso: str | None, *names) -> list[str]:
+    """The ISO codes a government's record covers. Canada, New Zealand and Japan each publish one record for Israel and
+    Palestine under Israel's code; it covers both places when the government's own name or headline for it says so."""
+    if not iso:
+        return []
+    return [iso, "PS"] if iso == "IL" and any(PALESTINE.search(n or "") for n in names) else [iso]
 
 
 def point(iso: str):

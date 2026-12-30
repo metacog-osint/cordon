@@ -203,7 +203,7 @@
           <h2 id="faa-h">US airport ground stops, delay programs and closures</h2>
           <p class="muted small">As the FAA's National Airspace System status lists them, with the reason in the FAA's own words.
             Cordon adds no cause. A ground stop is marked unusual when more are in effect at once than Cordon's own record of
-            them makes normal.</p>
+            them makes normal. The FAA also lists airports closed to some aircraft only; those are not shown or counted here.</p>
           <div id="faa"></div>
         </section>
       </div>
@@ -227,11 +227,12 @@
           that observation, and the map draws that area when the centre stated it as latitude bands; the centre's
           newest bulletin, which the notice links to, may state a lower level or another area. A NOAA watch
           is a forecast, a warning says conditions are expected or occurring, and an alert says a threshold was reached.
+          An alert gives no end, so its status is "issued" and it does not say that the condition still holds.
           Two more authorities are listed in their own words: Space Weather Canada's watches (its forecast) and
           warnings (the activity is occurring or imminent) of major geomagnetic storms, some for a named zone of
           Canada, and the fast warning "PRESTO" messages of SIDC, the Royal Observatory of Belgium's warning centre,
           which carry no validity window and are listed for 72 hours. "Replaced" means the authority has issued a
-          later notice. The levels are the issuers' own. Collected by
+          later notice; for a NOAA message, one that continues or extends it. The levels are the issuers' own. Collected by
           <a href="https://noisefloor.theintelligence.company/#space" rel="noopener">Noisefloor</a>, which shows the
           measurements; Cordon lists the notices.</p>
         <div id="swx"></div>
@@ -240,8 +241,8 @@
         <h2 id="tfr-h">US temporary flight restrictions</h2>
         <p class="muted small">FAA TFRs with an area: security, VIP movements, fires and other hazards, drones over crowds,
           air shows. Outlines and times as the FAA publishes them (times are UTC in its data). Impact is Cordon's measure
-          of what a TFR restricts: high near one of the FAA's 30 busiest airports, over 2,500 km&sup2; or reaching FL180
-          over a wide area; low when small, low and away from them. A security or special TFR (or a VIP TFR of high impact)
+          of what a TFR restricts: high when it is within 56 km of one of the FAA's 30 busiest airports and
+          reaches 3,000 ft or more (or states no ceiling), covers 2,500 km&sup2; or more, or reaches FL180 over a wide area; low when small, low and away from them. A security or special TFR (or a VIP TFR of high impact)
           issued in the last 72 hours is marked new unless its impact is low or it re-issues one held before. Standing nationwide notices with no area are not listed. Space
           operations TFRs (launches and recoveries) are on
           <a href="https://launch.theintelligence.company/">Launch</a>.</p>

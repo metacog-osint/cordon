@@ -21,7 +21,7 @@ The Intelligence Company's doctrine kit (`doctrine/kit/`).
   (`list_as_of`) and marks the lists late (`list_late`) once that is 30 hours old.
 - **FAA National Airspace System status** (`nasstatus.faa.gov/api/airport-events`, the JSON behind the FAA's NAS
   status page; keyless): ground stops, ground delay programs and airport closures in effect, with the reason in the
-  FAA's own words and UTC start and end times. Each run's count of programs goes to `data/faa_counts.jsonl`.
+  FAA's own words and UTC start and end times. Closures to some aircraft only, which the FAA lists as free text, are not read. Each run's count of programs goes to `data/faa_counts.jsonl`.
 - **UK FCDO foreign travel advice** (GOV.UK Content API, keyless, Open Government Licence v3.0): for about 226
   countries, the FCDO's "advise against" statements (all travel or all but essential travel, to parts or the whole
   country) and its own one-line note of each update. A country's page is read only when the FCDO updates it.
@@ -443,7 +443,9 @@ the notice links to that newest bulletin and to every earlier one (`measures.bul
 name the notice uses (`measures.zone`); Cordon holds no outline for it.
 
 **Endings.** An advisory ends when its centre says so; it stays listed for 72 hours after its end, marked ended. A
-NOAA message past the end of its window is marked ended. Noisefloor's file does not say which message a NOAA
+NOAA message past the end of its window is marked ended. One with no end is marked "issued": an alert says a threshold
+was reached, not that the condition still holds. A message that a later one continues or extends (the same NOAA code
+and the same start time) is marked "replaced". Noisefloor's file does not say which message a NOAA
 cancellation cancels, so Cordon lists the cancellation as its own notice and links it to nothing. A Space Weather
 Canada statement is ended when its window has passed or when the notice words it as past ("was in effect"), and
 stays listed for 72 hours after. Each of its notices states what was in effect when it was issued and neither it nor
