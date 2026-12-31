@@ -1,49 +1,6 @@
 {
  "source": "https://noisefloor.theintelligence.company/data/swx/current.json",
- "advisories": {
-  "PECASUS-2026-219": {
-   "id": "PECASUS-2026/219",
-   "centre": "PECASUS",
-   "centre_name": "PECASUS consortium, led by the Finnish Meteorological Institute, ICAO space weather centre",
-   "effect": "HF COM",
-   "effect_name": "HF radio",
-   "level": "MOD",
-   "level_name": "moderate",
-   "forecast_level": null,
-   "observed": true,
-   "status": "ended",
-   "area": "30-90°N, 165°E to 150°W",
-   "area_icao": "HNH MNH E165 - W150",
-   "area_box": {
-    "lat": [
-     30,
-     90
-    ],
-    "lon": [
-     165,
-     -150
-    ],
-    "kind": "bands"
-   },
-   "valid_from": "2026-12-28T05:58:00Z",
-   "valid_to": "2026-12-28T11:30:00Z",
-   "issued": "2026-12-28T06:07:00Z",
-   "updated": "2026-12-28T11:36:00Z",
-   "next_due": null,
-   "nr": "2026/219",
-   "advisories": [
-    "2026/219",
-    "2026/220"
-   ],
-   "files": [
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261228T0606Z.txt",
-    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2026-12/fnxx02.efkl_20261228T1135Z.txt"
-   ],
-   "text": "PECASUS observed moderate (MOD) HF radio effects over 30-90°N, 165°E to 150°W from 05:58 UTC 28 Dec 2026, ended 11:30 UTC 28 Dec 2026 (advisories 2026/219 and 2026/220).",
-   "in_force": false,
-   "first_read": "2026-12-28T06:40:42Z"
-  }
- },
+ "advisories": {},
  "alerts": {
   "ALTEF3-3796": {
    "id": "ALTEF3-3796",
