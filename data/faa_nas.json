@@ -2,16 +2,6 @@
  "source": "https://nasstatus.faa.gov/api/airport-events",
  "programs": [
   {
-   "kind": "closure",
-   "airport": "TVC",
-   "airport_name": "Cherry Capital",
-   "start": "2026-12-31T13:14:00Z",
-   "end": "2026-12-31T15:00:00Z",
-   "updated": "2026-12-31T13:16:37Z",
-   "notam": "!TVC 12/891 TVC AD AP CLSD 2612311314-2612311500",
-   "issued": "2026-12-31T13:13:00Z"
-  },
-  {
    "kind": "ground_stop",
    "airport": "AUS",
    "airport_name": "Austin-Bergstrom International",
