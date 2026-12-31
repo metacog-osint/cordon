@@ -191,6 +191,9 @@ jobs:
       # JSON.parse refuse the whole file). A failure stops the deploy, so the last good site stays up.
       - name: Lint the feed
         run: python doctrine/kit/tic.py lint site/data/feed.geojson --doctrine doctrine
+      # Every empty list says whether its sources were read (tic-doctrine, docs/empty-results.md).
+      - name: Empty lists state their sources
+        run: python doctrine/kit/tic.py empty site/data/feed.geojson site/index.html
       - name: Keep this run's data and history when a push failed
         if: steps.commit.outputs.unpushed == 'yes' || steps.history_push.outputs.unpushed == 'yes'
         uses: actions/upload-artifact@v4

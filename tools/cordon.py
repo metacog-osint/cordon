@@ -176,6 +176,7 @@ def build() -> dict:
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
+    shutil.copyfile(ROOT / "doctrine" / "kit" / "js" / "tic-doctrine.js", OUT / "tic-doctrine.js")  # for empty-lists.js
     (OUT / "data").mkdir(exist_ok=True)
     subs = json.loads(geo.SUBDIVISIONS.read_text(encoding="utf-8"))["subdivisions"]
     (OUT / "geo" / "states.json").write_text(json.dumps(
