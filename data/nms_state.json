@@ -1,64 +1,64 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-30T11:41:25Z",
- "pulled_to": "2026-12-31T08:41:39Z",
+ "pulled_to": "2026-12-31T09:11:29Z",
  "mode": "delta",
- "delta_from": "2026-12-31T08:11:29Z",
+ "delta_from": "2026-12-31T08:41:39Z",
  "counts": {
-  "features": 247,
-  "added": 35,
+  "features": 201,
+  "added": 27,
   "removed": 2,
-  "cancels": 0,
-  "held": 13831
+  "cancels": 1,
+  "held": 13853
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-31T08:41:39Z",
+ "checked_at": "2026-12-31T09:11:29Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-31",
-  "added": 245,
+  "added": 198,
   "uploaded": [
    "nms-2026-12-31.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-31T08:41:39Z",
-  "day_bytes": 6277182,
-  "seen": 121358,
+  "archived_to": "2026-12-31T09:11:29Z",
+  "day_bytes": 6529218,
+  "seen": 121556,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-31T08:41:39Z",
+ "archived_to": "2026-12-31T09:11:29Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 25,
-   "new": 24,
-   "replaced": 0,
-   "cancelled": 1,
-   "repeat": 1,
+   "seen": 16,
+   "new": 12,
+   "replaced": 1,
+   "cancelled": 0,
+   "repeat": 2,
    "rechained": 0,
-   "other_location": 0,
+   "other_location": 1,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 22,
-   "chains": 19776
+   "chains_dropped": 32,
+   "chains": 19758
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-31T08:41:39Z",
-  "chains": 19776,
+  "updated_at": "2026-12-31T09:11:29Z",
+  "chains": 19758,
   "tiers": {
    "significant": 0,
    "notable": 2,
-   "routine": 7249,
+   "routine": 7171,
    "excluded": 16
   }
  },
  "subsets": {
-  "launch-areas": 3579,
+  "launch-areas": 3593,
   "gnss": 3786
  },
  "gnss": {
@@ -67,10 +67,7 @@
   "kept": 779,
   "days": 43,
   "written": [],
-  "revised": [
-   "2026-12-29",
-   "2026-12-30"
-  ],
+  "revised": [],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.1"
