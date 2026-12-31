@@ -1,22 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "ground_delay",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2026-12-31T18:40:00Z",
-   "end": "2026-12-31T21:59:00Z",
-   "updated": "2026-12-31T18:46:19Z",
-   "reason": "wind",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=90&adv_date=12312026&facId=SAN&title=ATCSCC ADVZY 090 SAN/ZLA 12/31/2026 CDM GROUND DELAY PROGRAM&titleDate=12/31/2026",
-   "included_facilities": 0,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 39.0,
-   "max_delay_min": 105.0
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,
