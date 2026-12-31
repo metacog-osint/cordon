@@ -1,6 +1,21 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [],
+ "programs": [
+  {
+   "kind": "ground_stop",
+   "airport": "LAS",
+   "airport_name": "Harry Reid International",
+   "start": "2026-12-31T20:41:00Z",
+   "end": "2026-12-31T22:00:00Z",
+   "updated": "2026-12-31T20:53:59Z",
+   "reason": "wind",
+   "center": "ZLA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=98&adv_date=12312026&facId=LAS&title=ATCSCC ADVZY 098 LAS/ZLA 12/31/2026 CDM GROUND STOP&titleDate=12/31/2026",
+   "included_facilities": 5,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  }
+ ],
  "airports": {
   "ABQ": [
    -106.6129,
