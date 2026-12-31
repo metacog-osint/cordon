@@ -86,6 +86,9 @@
       (unread.length ? " Not read: " + names(unread) + "." : "") +
       " Japan and the Netherlands set levels by area and are not counted.";
   }
+  var DEST = { "state-travel-advisories": "levels", "uk-fcdo-travel-advice": "fcdo", "gac-travel-advisories": "canada",
+    "nz-mfat-safetravel": "safetravel", "jp-mofa-overseas-safety": "japan", "nl-minbuza-travel-advice": "netherlands",
+    "cdc-travel-notices": "cdc" };
   function byIso(list) {
     var m = {};
     (list || []).forEach(function (x) { (x.iso ? [x.iso] : x.countries || []).forEach(function (c) { (m[c] = m[c] || []).push(x); }); });
@@ -96,6 +99,13 @@
   // State stamps an advisory with a day only, written as midnight UTC, so the day is read in UTC.
   function utcDay(iso) { var t = new Date(iso || ""); return isNaN(t) ? "—" : day(t.toISOString()); }
   function placeName(x, prefix) { return x.name || x.title.replace(prefix, "").split(":")[0]; }
+  var E = null;  // empty-lists.js, loaded with the data
+  // The kit's sentence for an empty list comes as HTML with <time> elements. It is parsed, never assigned to innerHTML.
+  function emptyNode(d, list) {
+    var node = document.importNode(new DOMParser().parseFromString(E.check(d.health, list).html, "text/html").body.firstElementChild, true);
+    T.renderAll(node);
+    return node;
+  }
   function fresh(d, key) { return (d.health[key] || {}).state === "fresh"; }
   function destination(d) {
     // Dates only, with the year: the governments update on very different cycles. A source that gives a time is shown
@@ -121,7 +131,7 @@
       // `lane`: the government's own list of places (map.json listed). A place with no record there is not a place at
       // the government's lowest level.
       function none(key, text, lane) {
-        if (!fresh(d, key)) return "No current data: see Sources.";
+        if (!fresh(d, key)) return E.check(d.health, DEST[key]).label + ": see Sources.";
         if (lane && ((d.unread || {})[lane] || []).indexOf(iso) >= 0) return "Listed by this government; Cordon cannot read its entry";
         return lane && d.listed && (d.listed[lane] || []).indexOf(iso) < 0 ? "No separate entry for this place in this government's list" : text;
       }
@@ -423,13 +433,14 @@
     var level4 = d.advisories.filter(function (a) { return a.level === 4; }).length;
     var posts = d.advisories.filter(function (a) { return POSTURE[a.posture]; }).length;
     var us = fresh(d, "state-travel-advisories");
+    function count(list, n, shown) { return n ? (shown ? n : null) : E.allRead(d.health, list) ? 0 : null; }
     var tiles = [
-      ["US Level 4 (Do Not Travel)", us ? level4 : null],
-      ["US embassies on departure or suspended", us ? posts : null],
-      ["EASA conflict-zone bulletins", fresh(d, "easa-czib") ? d.czibs.length : null],
-      ["FAA prohibitions and advisories abroad", fresh(d, "faa-prohibitions-notices") ? d.faaprn.length : null],
-      ["Warnings to mariners", fresh(d, "nga-navwarnings") ? d.warnings.length : null],
-      ["Changes in the last 30 days", d.changes.length]
+      ["US Level 4 (Do Not Travel)", count("levels", level4, us)],
+      ["US embassies on departure or suspended", count("posture", posts, us)],
+      ["EASA conflict-zone bulletins", count("czibs", d.czibs.length, fresh(d, "easa-czib"))],
+      ["FAA prohibitions and advisories abroad", count("prn", d.faaprn.length, fresh(d, "faa-prohibitions-notices"))],
+      ["Warnings to mariners", count("warnings", d.warnings.length, fresh(d, "nga-navwarnings"))],
+      ["Changes in the last 30 days", count("changes", d.changes.length, true)]
     ];
     document.getElementById("tiles").replaceChildren.apply(document.getElementById("tiles"), tiles.map(function (t) {
       return h("div", { "class": "tile" }, [h("span", { "class": "k" }, [t[0]]),
@@ -444,7 +455,8 @@
       kids.push(h("b", {}, [String(level4)]), (level4 === 1 ? " place is" : " places are") + " at US Level 4 (Do Not Travel) and ",
         h("b", {}, [String(posts)]), (posts === 1 ? " US embassy is" : " US embassies are") + " on departure status or suspended. ");
     }
-    kids.push(h("b", {}, [String(d.changes.length)]), (d.changes.length === 1 ? " change" : " changes") + " in the last 30 days.");
+    if (d.changes.length || E.allRead(d.health, "changes"))
+      kids.push(h("b", {}, [String(d.changes.length)]), (d.changes.length === 1 ? " change" : " changes") + " in the last 30 days.");
     document.getElementById("reading").replaceChildren.apply(document.getElementById("reading"), kids);
   }
 
@@ -456,21 +468,21 @@
       .sort(function (x, y) { return began(y).localeCompare(began(x)) || x.name.localeCompare(y.name); });
     document.getElementById("posture").replaceChildren(post.length ? table(["Country", "Status", "Since", "What the advisory says"],
       post.map(function (a) { return [link(a.link, a.name), POSTURE[a.posture][1], { td: since(a.since), cls: "num" }, a.sentence || "—"]; }))
-      : h("p", { "class": "empty" }, ["No post is on authorized or ordered departure or has suspended operations."]));
+      : emptyNode(d, "posture"));
 
     var cz = d.czibs.slice().sort(function (x, y) { return (x.valid_until || "9").localeCompare(y.valid_until || "9"); });
-    document.getElementById("czibs").replaceChildren(table(["Bulletin", "Airspace", "Valid until"],
-      cz.map(function (b) { return [b.number, b.subject, { td: day(b.valid_until), cls: "num" }]; })));
+    document.getElementById("czibs").replaceChildren(cz.length ? table(["Bulletin", "Airspace", "Valid until"],
+      cz.map(function (b) { return [b.number, b.subject, { td: day(b.valid_until), cls: "num" }]; })) : emptyNode(d, "czibs"));
 
     var ch = d.changes;
     document.getElementById("changes").replaceChildren(ch.length ? table(["When", "Where", "Change"], changeRows(ch))
-      : h("p", { "class": "empty" }, ["No changes in the last 30 days."]));
+      : emptyNode(d, "changes"));
 
     var counts = {};
     d.warnings.forEach(function (w) { counts[w.category] = (counts[w.category] || 0) + 1; });
     var cats = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
     var max = Math.max.apply(null, cats.map(function (c) { return counts[c]; }).concat([1]));
-    document.getElementById("navcats").replaceChildren(h("div", { "class": "bars" }, cats.reduce(function (acc, c) {
+    document.getElementById("navcats").replaceChildren(!cats.length ? emptyNode(d, "warnings") : h("div", { "class": "bars" }, cats.reduce(function (acc, c) {
       return acc.concat([h("span", null, [NAV[c] || c]),
         h("span", null, [h("div", { "class": "bar" + (KEY_NAV[c] ? " key" : ""), style: "width:" + Math.max(2, 100 * counts[c] / max) + "%" })]),
         h("span", { "class": "num" }, [counts[c]])]); }, [])));
@@ -486,9 +498,7 @@
           p.airport + (p.airport_name ? " " + p.airport_name : ""), what, { td: when(p.until), cls: "num" }];
         if (p.coordinates && !inArea({ subdivisions: p.subdivisions, geometry: { type: "Point", coordinates: p.coordinates } })) row.cls = "outside";
         return row; }))
-      : h("p", { "class": "empty" }, [(d.health["faa-nas-status"] || {}).state === "fresh"
-          ? "The FAA lists no ground stop, ground delay program or closure of a whole airport."
-          : "No current FAA data: see Sources below."]));
+      : emptyNode(d, "faa"));
 
     var uk = (d.fcdo || []).slice().sort(function (x, y) {
       return (y.tier === "anomaly") - (x.tier === "anomaly") || (y.updated || "").localeCompare(x.updated || ""); });
@@ -497,8 +507,7 @@
         var name = u.title.replace(/^UK FCDO's advice for /, "").split(":")[0];
         return [link(u.link, name), ukWords(u.alert_status) + (u.tier === "anomaly" ? " (changed; was: " + (u.from_advice || "—") + ")" : ""),
           u.new ? (u.change || "—") : "—", { td: when(u.updated), cls: "num" }]; }))
-      : h("p", { "class": "empty" }, [(d.health["uk-fcdo-travel-advice"] || {}).state === "fresh"
-          ? "The FCDO advises against travel nowhere." : "No current UK FCDO data: see Sources below."]));
+      : emptyNode(d, "fcdo"));
 
     var hn = (d.cdc || []).slice().sort(function (x, y) {
       return (y.tier === "anomaly") - (x.tier === "anomaly") || y.level - x.level || (y.published || "").localeCompare(x.published || ""); });
@@ -509,8 +518,7 @@
         var note = n.tier === "anomaly" ? (n.change === "new" ? " (new)" : " (was level " + n.from_level + ")") : "";
         return [{ td: h("span", { "class": "lvl lvl-" + n.level }, [n.level]) }, link(n.link, what + note),
           where, { td: n.date ? day(n.date) : when(n.published), cls: "num" }]; }))
-      : h("p", { "class": "empty" }, [(d.health["cdc-travel-notices"] || {}).state === "fresh"
-          ? "CDC lists no travel health notice." : "No current CDC data: see Sources below."]));
+      : emptyNode(d, "cdc"));
 
     // The page lists Canada's two highest levels, changes and fresh updates; the feed carries every place above level 0.
     var ca = (d.canada || []).filter(function (c) { return c.level >= 2 || c.tier === "anomaly" || c.new; })
@@ -522,8 +530,7 @@
         var was = c.tier !== "anomaly" ? "" : c.from_advice ? " (changed; was: " + c.from_advice + ")"
           : c.from_regional != null ? " (regional advisories " + (c.regional ? "added" : "removed") + ")" : " (Canada lists an advisory change)";
         return [link(c.link, name), c.advisory + was, c.new ? (c.update || "—") : "—", { td: when(c.updated), cls: "num" }]; }))
-      : h("p", { "class": "empty" }, [(d.health["gac-travel-advisories"] || {}).state === "fresh"
-          ? "Canada advises avoiding travel nowhere and lists no change." : "No current Government of Canada data: see Sources below."]));
+      : emptyNode(d, "canada"));
 
     // The page lists New Zealand's two highest levels, changes and fresh updates; the feed carries the rest.
     var nz = (d.safetravel || []).filter(function (c) { return NZ_RANK[c.level] >= 3 || c.tier === "anomaly" || c.new; })
@@ -534,8 +541,7 @@
         var name = c.title.replace(/^New Zealand's advice for /, "").split(":")[0];
         var was = c.tier !== "anomaly" ? "" : c.from_advice ? " (changed; was: " + c.from_advice + ")" : " (regional note changed)";
         return [link(c.link, name), c.advice + was, c.regional_note || "—", { td: c.updated ? day(c.updated) : "—", cls: "num" }]; }))
-      : h("p", { "class": "empty" }, [(d.health["nz-mfat-safetravel"] || {}).state === "fresh"
-          ? "New Zealand advises against travel nowhere and lists no change." : "No current New Zealand data: see Sources below."]));
+      : emptyNode(d, "safetravel"));
 
     // Japan: levels 3 and 4, changes and fresh danger updates; the feed carries level 2 as well.
     var jl = (d.japan || []).filter(function (c) { return !c.type_en && (c.level >= 3 || c.tier === "anomaly" || c.new); })
@@ -548,8 +554,7 @@
           : c.declared_move ? " (Japan's notice: levels " + c.declared_move + ")" : " (levels in some areas changed)";
         return [link(c.link, name), c.advice + (c.levels && c.levels.length > 1 ? " (other levels in some areas)" : "") + was,
           h("span", { lang: "ja" }, [c.title_ja || "—"]), { td: day(c.updated_day), cls: "num" }]; }))
-      : h("p", { "class": "empty" }, [fresh(d, "jp-mofa-overseas-safety")
-          ? "Japan advises against travel nowhere and lists no change." : "No current Japanese data: see Sources below."]));
+      : emptyNode(d, "japan"));
     var jn = (d.japan || []).filter(function (c) { return c.type_en; })
       .sort(function (x, y) { return (y.issued || "").localeCompare(x.issued || ""); });
     document.getElementById("japan-notices").replaceChildren(jn.length ? table(["Place", "Kind", "Headline (Japanese, as published)", "Issued"],
@@ -557,8 +562,7 @@
         var name = c.title.replace(/^Japan's (advice|notice) for /, "").split(":")[0];
         return [link(c.link, name), c.type_en.charAt(0).toUpperCase() + c.type_en.slice(1), h("span", { lang: "ja" }, [c.title_ja || ""]),
           { td: when(c.issued), cls: "num" }]; }))
-      : h("p", { "class": "empty" }, [fresh(d, "jp-mofa-overseas-safety")
-          ? "Japan's embassies and consulates have posted no notice in the last 72 hours." : "No current Japanese data: see Sources below."]));
+      : emptyNode(d, "japanNotices"));
 
     var nlr = (d.netherlands || []).filter(function (c) { return NL_RANK[c.colour] >= 2 || c.tier === "anomaly" || c.new; })
       .sort(function (x, y) { return (y.tier === "anomaly") - (x.tier === "anomaly") || NL_RANK[y.colour] - NL_RANK[x.colour]
@@ -569,8 +573,7 @@
         var was = c.tier !== "anomaly" ? "" : c.from_advice ? " (changed; was: " + c.from_advice + ")" : " (colours in some areas changed)";
         return [link(c.link, name), c.advice + (c.regional ? " (the colour differs by area)" : "") + was + nlUnread(c),
           { td: c.updated ? T.format(c.updated, { year: true, time: false }) : "—", cls: "num" }]; }))
-      : h("p", { "class": "empty" }, [fresh(d, "nl-minbuza-travel-advice")
-          ? "The Netherlands advises against travel nowhere and lists no change." : "No current Dutch data: see Sources below."]));
+      : emptyNode(d, "netherlands"));
 
     var SWX_RANK = { "in force": 0, upcoming: 1, issued: 2, cancellation: 3, replaced: 4, ended: 5 };
     var sw = (d.swx || []).slice().sort(function (x, y) {
@@ -595,10 +598,8 @@
           ? h("span", null, [name, h("br"), h("span", { "class": "muted small" }, [s.statement + (s.credit ? " \u2014 " + s.credit : "")])])
           : name;
         return [s.issuer, words, s.status, valid]; }))
-      : swAll ? h("p", { "class": "empty" }, ["No ICAO space weather advisory is in force or ended in the "
-          + "last 72 hours; NOAA has issued no watch, warning or alert in the last 72 hours; Space Weather Canada has "
-          + "no watch or warning in force or ended in the last 72 hours; and SIDC has issued no fast warning message "
-          + "in the last 72 hours."]) : null;
+      : null;
+    if (!sw.length) { swBody = emptyNode(d, "swx"); swNote = null; }
     document.getElementById("swx").replaceChildren.apply(document.getElementById("swx"),
       [swBody, swNote].filter(Boolean));
 
@@ -614,8 +615,7 @@
         var was = s.tier !== "anomaly" ? "" : " \u2014 changed" + ((s.added || []).length ? "; new: " + s.added.join(", ") : "")
           + ((s.removed || []).length ? "; withdrawn: " + s.removed.join(", ") : "");
         return [link(s.link, name), h("span", null, [list, was]), (s.firs || []).join(" ") || "\u2014"]; }))
-      : h("p", { "class": "empty" }, [(d.health["faa-prohibitions-notices"] || {}).state === "fresh"
-          ? "The FAA lists no prohibition or advisory for foreign airspace." : "No current FAA data: see Sources below."]));
+      : emptyNode(d, "prn"));
 
     var tf = (d.tfr || []).slice().sort(function (x, y) {
       return (y.tier === "anomaly") - (x.tier === "anomaly") || (x.effective || "").localeCompare(y.effective || ""); });
@@ -627,13 +627,13 @@
           { td: when(t.effective), cls: "num" }, { td: when(t.until), cls: "num" }];
         if (!inArea(t)) row.cls = "outside";
         return row; }))
-      : h("p", { "class": "empty" }, [(d.health["faa-tfr"] || {}).state === "fresh"
-          ? "The FAA lists no flight restriction with an area." : "No current FAA TFR data: see Sources below."]));
+      : emptyNode(d, "tfr"));
 
     var hi = d.advisories.filter(function (a) { return a.level >= 3; })
       .sort(function (x, y) { return y.level - x.level || x.name.localeCompare(y.name); });
-    document.getElementById("levels").replaceChildren(table(["Level", "Place", "Advice"], hi.map(function (a) {
-      return [{ td: h("span", { "class": "lvl lvl-" + a.level }, [a.level]) }, link(a.link, a.name), a.level_text]; })));
+    document.getElementById("levels").replaceChildren(hi.length ? table(["Level", "Place", "Advice"], hi.map(function (a) {
+      return [{ td: h("span", { "class": "lvl lvl-" + a.level }, [a.level]) }, link(a.link, a.name), a.level_text]; }))
+      : emptyNode(d, "levels"));
 
     var names = { "state-travel-advisories": "State Department travel advisories", "us-embassy-alerts": "US embassy alerts",
       "easa-czib": "EASA conflict-zone bulletins", "easa-sib": "EASA safety information bulletins", "dvids-news": "Defense Department releases (DVIDS)", "epa-response": "EPA response sites", "icao-swx-advisories": "ICAO space weather advisories (through Noisefloor)", "noaa-swpc-alerts": "NOAA space weather watches, warnings and alerts (through Noisefloor)", "nrcan-swx-alerts": "Space Weather Canada watches and warnings (through Noisefloor)", "sidc-presto": "SIDC fast warning messages (through Noisefloor)", "fedreg-33cfr165": "Coast Guard temporary zones (Federal Register)", "nga-navwarnings": "NGA warnings to mariners",
@@ -660,7 +660,8 @@
   T.mountSettings(document.getElementById("time-settings"));
   Promise.all(["geo/world.json", "data/map.json", "geo/states.json"].map(function (u) {
     return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
-  })).then(function (x) {
+  }).concat([import("./empty-lists.js")])).then(function (x) {
+    E = x[3];
     if (A) A.mountSettings(document.getElementById("area-settings"), x[2].states);
     draw(x[0], x[1]);
     lists(x[1]);
