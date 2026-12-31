@@ -5305,185 +5305,6 @@
     }
    }
   },
-  "6/5130": {
-   "notam_id": "6/5130",
-   "type": "SECURITY",
-   "facility": "ZLA",
-   "state": "CA",
-   "description": "Pasadena, CA, Wednesday, December 30, 2026 through Thursday, December 31, 2026 Local",
-   "created": "12/26/2026",
-   "first_seen": "2026-12-26T11:40:45Z",
-   "subject": "6/5130",
-   "slips": 0,
-   "detail": {
-    "name": "261230-31 Pasadena, CA Equipment Validation UAS Only",
-    "issued": "2026-12-26T11:29:06Z",
-    "effective": "2026-12-30T18:00:00Z",
-    "expires": "2026-12-31T23:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Pasadena",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5130 ZLA CA..AIRSPACE PASADENA, CA..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 30-31, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1.5NM RADIUS OF 340941N1181003W (VNY088016.6) SFC-400FT AGL EFFECTIVE 2612301800 UTC (1000 LOCAL 12/30/26) UNTIL 2612312300 UTC (1500 LOCAL 12/31/26) DLY 1800-2300 (1000-1500 LOCAL). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA EMAIL AT HTTPS://WAIVERS.FAA.GOV, C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. DLY 1800-2300 2612301800-2612312300",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -118.1675,
-        34.18643
-       ],
-       [
-        -118.16227,
-        34.18605
-       ],
-       [
-        -118.15719,
-        34.18492
-       ],
-       [
-        -118.15243,
-        34.18308
-       ],
-       [
-        -118.14813,
-        34.18057
-       ],
-       [
-        -118.14442,
-        34.17748
-       ],
-       [
-        -118.14141,
-        34.17391
-       ],
-       [
-        -118.13919,
-        34.16995
-       ],
-       [
-        -118.13783,
-        34.16573
-       ],
-       [
-        -118.13737,
-        34.16139
-       ],
-       [
-        -118.13783,
-        34.15704
-       ],
-       [
-        -118.13919,
-        34.15282
-       ],
-       [
-        -118.14141,
-        34.14886
-       ],
-       [
-        -118.14443,
-        34.14529
-       ],
-       [
-        -118.14814,
-        34.1422
-       ],
-       [
-        -118.15244,
-        34.1397
-       ],
-       [
-        -118.1572,
-        34.13785
-       ],
-       [
-        -118.16227,
-        34.13673
-       ],
-       [
-        -118.1675,
-        34.13634
-       ],
-       [
-        -118.17273,
-        34.13673
-       ],
-       [
-        -118.1778,
-        34.13785
-       ],
-       [
-        -118.18256,
-        34.1397
-       ],
-       [
-        -118.18686,
-        34.1422
-       ],
-       [
-        -118.19057,
-        34.14529
-       ],
-       [
-        -118.19359,
-        34.14886
-       ],
-       [
-        -118.19581,
-        34.15282
-       ],
-       [
-        -118.19717,
-        34.15704
-       ],
-       [
-        -118.19763,
-        34.16139
-       ],
-       [
-        -118.19717,
-        34.16573
-       ],
-       [
-        -118.19581,
-        34.16995
-       ],
-       [
-        -118.19359,
-        34.17391
-       ],
-       [
-        -118.19058,
-        34.17748
-       ],
-       [
-        -118.18687,
-        34.18057
-       ],
-       [
-        -118.18257,
-        34.18308
-       ],
-       [
-        -118.17781,
-        34.18492
-       ],
-       [
-        -118.17273,
-        34.18605
-       ],
-       [
-        -118.1675,
-        34.18643
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5131": {
    "notam_id": "6/5131",
    "type": "SECURITY",
@@ -8306,6 +8127,7 @@
    "created": "12/31/2026",
    "first_seen": "2026-12-31T20:11:03Z",
    "subject": "6/5588",
+   "slips": 0,
    "detail": {
     "name": "270101-280101 Brownsville Massey",
     "issued": "2026-12-31T20:04:21Z",
@@ -8365,8 +8187,7 @@
       ]
      ]
     }
-   },
-   "slips": 0
+   }
   },
   "6/5589": {
    "notam_id": "6/5589",
@@ -8377,6 +8198,7 @@
    "created": "12/31/2026",
    "first_seen": "2026-12-31T20:11:03Z",
    "subject": "6/5589",
+   "slips": 0,
    "detail": {
     "name": "270101-280101 SpaceX Brownsville",
     "issued": "2026-12-31T20:05:26Z",
@@ -8544,8 +8366,7 @@
       ]
      ]
     }
-   },
-   "slips": 0
+   }
   },
   "6/5590": {
    "notam_id": "6/5590",
@@ -9841,24 +9662,6 @@
    "subject": "6/2698",
    "left_at": "2026-12-18T21:10:41Z"
   },
-  "6/3475": {
-   "type": "SPACE OPERATIONS",
-   "state": "UT",
-   "bbox": [
-    -112.4945,
-    41.5666,
-    -112.2722,
-    41.7334
-   ],
-   "area_km2": 266.4,
-   "ceiling_ft": 15000,
-   "first_seen": "2026-12-15T23:40:32Z",
-   "effective": "2026-12-16T19:30:00Z",
-   "expires": "2026-12-17T22:30:00Z",
-   "slips": 0,
-   "subject": "6/3475",
-   "left_at": "2026-12-17T22:40:55Z"
-  },
   "6/3489": {
    "type": "SPACE OPERATIONS",
    "state": "FL",
@@ -10542,6 +10345,24 @@
    "slips": 0,
    "subject": "6/5129",
    "left_at": "2026-12-28T21:09:36Z"
+  },
+  "6/5130": {
+   "type": "SECURITY",
+   "state": "CA",
+   "bbox": [
+    -118.1976,
+    34.1363,
+    -118.1374,
+    34.1864
+   ],
+   "area_km2": 24.0,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-26T11:40:45Z",
+   "effective": "2026-12-30T18:00:00Z",
+   "expires": "2026-12-31T23:00:00Z",
+   "slips": 0,
+   "subject": "6/5130",
+   "left_at": "2026-12-31T23:10:53Z"
   },
   "6/5169": {
    "type": "SECURITY",
