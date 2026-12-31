@@ -1,73 +1,76 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-30T11:41:25Z",
- "pulled_to": "2026-12-31T04:13:52Z",
+ "pulled_to": "2026-12-31T04:41:37Z",
  "mode": "delta",
- "delta_from": "2026-12-31T03:41:39Z",
+ "delta_from": "2026-12-31T04:13:52Z",
  "counts": {
-  "features": 211,
-  "added": 19,
-  "removed": 5,
-  "cancels": 1,
-  "held": 13619
+  "features": 272,
+  "added": 42,
+  "removed": 3,
+  "cancels": 0,
+  "held": 13655
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-31T04:13:52Z",
+ "checked_at": "2026-12-31T04:41:37Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2026-12-31",
-  "added": 210,
+  "added": 265,
   "uploaded": [
    "nms-2026-12-31.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-31T04:13:52Z",
-  "day_bytes": 2134922,
-  "seen": 118792,
+  "archived_to": "2026-12-31T04:41:37Z",
+  "day_bytes": 2420430,
+  "seen": 119057,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-31T04:13:52Z",
+ "archived_to": "2026-12-31T04:41:37Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 7,
-   "new": 1,
-   "replaced": 1,
-   "cancelled": 4,
-   "repeat": 5,
+   "seen": 28,
+   "new": 26,
+   "replaced": 0,
+   "cancelled": 2,
+   "repeat": 2,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 11,
-   "chains": 19747
+   "chains_dropped": 7,
+   "chains": 19766
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-31T04:13:52Z",
-  "chains": 19747,
+  "updated_at": "2026-12-31T04:41:37Z",
+  "chains": 19766,
   "tiers": {
    "significant": 0,
    "notable": 2,
-   "routine": 7285,
+   "routine": 7309,
    "excluded": 16
   }
  },
  "subsets": {
-  "launch-areas": 3423,
+  "launch-areas": 3445,
   "gnss": 3786
  },
  "gnss": {
   "status": "ok",
   "active": 257,
-  "kept": 777,
+  "kept": 778,
   "days": 43,
   "written": [],
-  "revised": [],
+  "revised": [
+   "2026-12-29",
+   "2026-12-30"
+  ],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.1"
