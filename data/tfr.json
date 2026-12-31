@@ -8553,6 +8553,8 @@
    "description": "MAYPORT, FL, Friday, January 1, 2027 through Saturday, January 2, 2027 Local",
    "created": "12/31/2026",
    "first_seen": "2026-12-31T21:10:58Z",
+   "subject": "6/9276",
+   "slips": 0,
    "detail": {
     "name": "270101-02 Mayport TRITON",
     "issued": "2026-12-31T20:36:46Z",
@@ -8898,9 +8900,7 @@
       ]
      ]
     }
-   },
-   "subject": "6/9276",
-   "slips": 0
+   }
   },
   "6/5591": {
    "notam_id": "6/5591",
@@ -8910,6 +8910,7 @@
    "description": "Coyote Wells, CA, Saturday, January 2, 2027 through Saturday, July 3, 2027 Local",
    "created": "12/31/2026",
    "first_seen": "2026-12-31T21:10:58Z",
+   "subject": "6/5591",
    "detail": {
     "name": "270103-270703 El Centro 1",
     "issued": "2026-12-31T20:58:33Z",
@@ -8949,8 +8950,65 @@
       ]
      ]
     }
+   }
+  },
+  "6/5599": {
+   "notam_id": "6/5599",
+   "type": "SECURITY",
+   "facility": "ZLA",
+   "state": "CA",
+   "description": "Calexico, CA, Saturday, January 2, 2027 through Saturday, July 3, 2027 Local",
+   "created": "12/31/2026",
+   "first_seen": "2026-12-31T21:40:33Z",
+   "detail": {
+    "name": "260103-260703 El Centro 2",
+    "issued": "2026-12-31T21:28:42Z",
+    "effective": "2027-01-03T00:01:00Z",
+    "expires": "2027-07-03T23:59:00Z",
+    "regulation": "99.7",
+    "purpose": null,
+    "city": "Calexico",
+    "floor": "surface",
+    "ceiling": "500 ft AGL",
+    "statutory": false,
+    "text": "!FDC 6/5599 ZLA CA..AIRSPACE CALEXICO, CA..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 2-JULY 3, 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 324145N1151646W (IPL091012) TO 324236N1145511W (BZA244016.4) TO 324312N1145449W (BZA246016) TO 324343N1144744W (BZA242010) TO 324254N1144740W (BZA238010.2) TO 324053N1151646W (IPL095012.3) TO POINT OF ORIGIN SFC-500FT AGL EFFECTIVE 2701030001 UTC (1701 LOCAL 01/02/27) UNTIL 2707032359 UTC (1559 LOCAL 07/03/27). EXC AS SPECIFIED BLW AND/OR UNLESS AUTH BY ATC: 1. ONLY RELIEF ACFT OPS COORDINATED DIRECTLY WITH THE LISTED POC ARE AUTH IN THE AIRSPACE. 2. EXCLUDES MEXICAN AIRSPACE. ROY WALKER, TEL 760-455-1761, IS THE POINT OF CONTACT. THE LOS ANGELES /ZLA/ ARTCC, TEL 661-265-8205, IS THE CDN FAC. 2701030001-2707032359",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -115.27944,
+        32.69583
+       ],
+       [
+        -114.91972,
+        32.71
+       ],
+       [
+        -114.91361,
+        32.72
+       ],
+       [
+        -114.79556,
+        32.72861
+       ],
+       [
+        -114.79444,
+        32.715
+       ],
+       [
+        -115.27944,
+        32.68139
+       ],
+       [
+        -115.27944,
+        32.69583
+       ]
+      ]
+     ]
+    }
    },
-   "subject": "6/5591"
+   "subject": "6/5599"
   },
   "6/5945": {
    "notam_id": "6/5945",
