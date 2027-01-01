@@ -18,6 +18,20 @@
   },
   {
    "kind": "ground_stop",
+   "airport": "FLL",
+   "airport_name": "Fort Lauderdale/Hollywood International",
+   "start": "2027-01-01T21:49:00Z",
+   "end": "2027-01-01T23:15:00Z",
+   "updated": "2027-01-01T22:02:59Z",
+   "reason": "aircraft emergency",
+   "center": "ZMA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=75&adv_date=01012027&facId=FLL&title=ATCSCC ADVZY 075 FLL/ZMA 01/01/2027 CDM GROUND STOP&titleDate=01/01/2027",
+   "included_facilities": 7,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
+  },
+  {
+   "kind": "ground_stop",
    "airport": "SAN",
    "airport_name": "San Diego-Lindbergh Field",
    "start": "2027-01-01T20:29:00Z",
