@@ -10,6 +10,20 @@
    "updated": "2027-01-01T03:25:13Z",
    "notam": "!IDA 01/008 IDA AD AP CLSD EXC 15MIN PPR 118.5 2701010323-2701011400",
    "issued": "2027-01-01T03:22:00Z"
+  },
+  {
+   "kind": "ground_stop",
+   "airport": "IAH",
+   "airport_name": "George Bush Intercontinental/Houston",
+   "start": "2027-01-01T10:45:00Z",
+   "end": "2027-01-01T12:15:00Z",
+   "updated": "2027-01-01T10:57:54Z",
+   "reason": "low visibility",
+   "center": "ZHU",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=23&adv_date=01012027&facId=IAH&title=ATCSCC ADVZY 023 IAH/ZHU 01/01/2027 CDM GROUND STOP&titleDate=01/01/2027",
+   "included_facilities": 12,
+   "included_flights": null,
+   "probability_of_extension": "MEDIUM"
   }
  ],
  "airports": {
