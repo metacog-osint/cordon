@@ -4980,185 +4980,6 @@
     }
    }
   },
-  "6/5194": {
-   "notam_id": "6/5194",
-   "type": "UAS PUBLIC GATHERING",
-   "facility": "ZHU",
-   "state": "LA",
-   "description": "New Orleans, LA, Friday, January 1, 2027 UTC",
-   "created": "12/28/2026",
-   "first_seen": "2026-12-28T14:10:45Z",
-   "subject": "6/5194",
-   "slips": 0,
-   "detail": {
-    "name": "2026-44812-CSA-0143 NBG NOLA NYE",
-    "issued": "2026-12-28T13:47:05Z",
-    "effective": "2027-01-01T02:00:00Z",
-    "expires": "2027-01-01T10:00:00Z",
-    "regulation": "44812",
-    "purpose": "the New Orleans New Years Eve",
-    "city": "New Orleans",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5194 ZHU LA..AIRSPACE NEW ORLEANS, LA..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 1.3NM RADIUS OF 295730N0900352W (HRV332007.2) SFC-400FT AGL EFFECTIVE 2701010200 UTC UNTIL 2701011000 UTC. DUE TO THE NEW ORLEANS NEW YEARS EVE. UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC POINT OF CONTACT. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE NEW ORLEANS POLICE DEPT, CAPT SAMUEL PALUMBO, TEL 504-658-6080, IS THE POINT OF CONTACT. 2701010200-2701011000",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -90.06442,
-        29.98016
-       ],
-       [
-        -90.06008,
-        29.97983
-       ],
-       [
-        -90.05588,
-        29.97885
-       ],
-       [
-        -90.05194,
-        29.97725
-       ],
-       [
-        -90.04838,
-        29.97508
-       ],
-       [
-        -90.04531,
-        29.9724
-       ],
-       [
-        -90.04281,
-        29.9693
-       ],
-       [
-        -90.04098,
-        29.96587
-       ],
-       [
-        -90.03985,
-        29.96221
-       ],
-       [
-        -90.03947,
-        29.95844
-       ],
-       [
-        -90.03985,
-        29.95467
-       ],
-       [
-        -90.04098,
-        29.95101
-       ],
-       [
-        -90.04282,
-        29.94758
-       ],
-       [
-        -90.04531,
-        29.94448
-       ],
-       [
-        -90.04839,
-        29.94181
-       ],
-       [
-        -90.05195,
-        29.93963
-       ],
-       [
-        -90.05589,
-        29.93803
-       ],
-       [
-        -90.06009,
-        29.93706
-       ],
-       [
-        -90.06442,
-        29.93673
-       ],
-       [
-        -90.06875,
-        29.93706
-       ],
-       [
-        -90.07295,
-        29.93803
-       ],
-       [
-        -90.07689,
-        29.93963
-       ],
-       [
-        -90.08045,
-        29.94181
-       ],
-       [
-        -90.08352,
-        29.94448
-       ],
-       [
-        -90.08602,
-        29.94758
-       ],
-       [
-        -90.08785,
-        29.95101
-       ],
-       [
-        -90.08898,
-        29.95467
-       ],
-       [
-        -90.08936,
-        29.95844
-       ],
-       [
-        -90.08898,
-        29.96221
-       ],
-       [
-        -90.08786,
-        29.96587
-       ],
-       [
-        -90.08602,
-        29.9693
-       ],
-       [
-        -90.08353,
-        29.9724
-       ],
-       [
-        -90.08045,
-        29.97508
-       ],
-       [
-        -90.07689,
-        29.97725
-       ],
-       [
-        -90.07295,
-        29.97885
-       ],
-       [
-        -90.06875,
-        29.97983
-       ],
-       [
-        -90.06442,
-        29.98016
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5410": {
    "notam_id": "6/5410",
    "type": "SECURITY",
@@ -5332,185 +5153,6 @@
        [
         -84.55556,
         42.75028
-       ]
-      ]
-     ]
-    }
-   }
-  },
-  "6/5418": {
-   "notam_id": "6/5418",
-   "type": "SECURITY",
-   "facility": "ZLA",
-   "state": "NV",
-   "description": "Las Vegas, NV, Thursday, December 31, 2026 Local",
-   "created": "12/29/2026",
-   "first_seen": "2026-12-29T20:40:42Z",
-   "subject": "6/5418",
-   "slips": 0,
-   "detail": {
-    "name": "261231 Las Vegas NYE All ACFT",
-    "issued": "2026-12-29T20:25:48Z",
-    "effective": "2027-01-01T05:00:00Z",
-    "expires": "2027-01-01T10:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Las Vegas",
-    "floor": "surface",
-    "ceiling": "1000 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5418 ZLA NV..AIRSPACE LAS VEGAS, NV..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 31 , 2026-JANUARY 1 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. ANY OF THE FOLLOWING ADDITIONAL ACTIONS MAY ALSO BE TAKEN AGAINST A PILOT WHO DOES NOT COMPLY WITH THE RQMNTS OR ANY SPECIAL INSTRUCTIONS OR PROC ANNOUNCED IN THIS NOTAM: A) THE FAA MAY TAKE ADMINISTRATIVE ACTION, INCLUDING IMPOSING CIVIL PENALTIES AND THE SUSPENSION OR REVOCATION OF AIRMEN CERTIFICATES; OR B) THE UNITED STATES GOVERNMENT MAY PURSUE CRIMINAL CHARGES, INCLUDING CHARGES UNDER 49 USC SECTION 46307; OR C) THE UNITED STATES GOVERNMENT MAY USE DEADLY FORCE AGAINST THE AIRBORNE ACFT, IF IT IS DETERMINED THAT THE ACFT POSES AN IMMINENT SECURITY THREAT. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS, ALL ACFT FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1.5NM RADIUS OF 360724N1151014W (LAS334002.7) SFC-1000FT AGL EFFECTIVE 2701010500 UTC (2100 LOCAL 12/31/26) UNTIL 2701011000 UTC (0200 LOCAL 01/01/27). EXC AS SPECIFIED BLW AND/OR UNLESS AUTH BY ATC: 1. REGULARLY SCHEDULED COMMERCIAL AIR CARRIER, MILITARY, LAW ENFORCEMENT AND AIR AMBULANCE OPERATIONS ARE EXEMPT FROM THIS TFR. 2. ALL AIRCRAFT ARRIVING/DEPARTING KLAS MUST BE IN DIRECT RADIO CONTACT WITH AIR TRAFFIC CONTROL AND SQUAKING A DISCREET BEACON CODE. 3. ALL SIGHTSEEING OR OTHER FLIGHT OPERATIONS REQUESTING TO LOITER WITHIN THE TFR MUST REGISTER WITH THE TSA FOR SPECIAL SCREENING. RESERVATIONS MUST BE MADE NO LATER THAN 2000Z (1200 LOCAL) ON DECEMBER 30 IN WRITING AT LASCOORDINATIONCENTER@TSA.DHS.GOV OR BY CALLING 702-577-9421. 4. TSA SCREENING WILL BE AVAILABLE EFFECTIVE 2701010300 UTC (1900 LOCAL 12/31/26) UNTIL 2701010830 UTC (0030 LOCAL 01/01/27) AT LAS VEGAS INTERNATIONAL AIRPORT (KLAS). PILOTS, CREW, AND PASSENGERS MUST PROVIDE VALID GOVERNMENT-ISSUED PHOTO IDENTIFICATION TO THE TSA PRIOR TO DEPARTURE FROM KLAS. TSA SPECIAL SCREENING WILL INCLUDE ID VERIFICATION, VETTING AND SCREENING OF ALL PILOTS, CREW AND PASSENGERS. AIRCRAFT INSPECTION MAY OCCUR 5. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN SUPPORT OF EVENT OPS; 2) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 3) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 4) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. 6. UAS OPR IDENTIFIED IN 5.1 OR 5.2 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV. 7. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. 8. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2701010500-2701011000",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -115.17056,
-        36.14837
-       ],
-       [
-        -115.1652,
-        36.14799
-       ],
-       [
-        -115.16,
-        36.14686
-       ],
-       [
-        -115.15512,
-        36.14501
-       ],
-       [
-        -115.15072,
-        36.14251
-       ],
-       [
-        -115.14691,
-        36.13942
-       ],
-       [
-        -115.14383,
-        36.13585
-       ],
-       [
-        -115.14155,
-        36.13189
-       ],
-       [
-        -115.14016,
-        36.12768
-       ],
-       [
-        -115.1397,
-        36.12333
-       ],
-       [
-        -115.14017,
-        36.11898
-       ],
-       [
-        -115.14156,
-        36.11477
-       ],
-       [
-        -115.14384,
-        36.11081
-       ],
-       [
-        -115.14692,
-        36.10724
-       ],
-       [
-        -115.15072,
-        36.10415
-       ],
-       [
-        -115.15513,
-        36.10165
-       ],
-       [
-        -115.16,
-        36.09981
-       ],
-       [
-        -115.1652,
-        36.09868
-       ],
-       [
-        -115.17056,
-        36.0983
-       ],
-       [
-        -115.17591,
-        36.09868
-       ],
-       [
-        -115.18111,
-        36.09981
-       ],
-       [
-        -115.18598,
-        36.10165
-       ],
-       [
-        -115.19039,
-        36.10415
-       ],
-       [
-        -115.19419,
-        36.10724
-       ],
-       [
-        -115.19728,
-        36.11081
-       ],
-       [
-        -115.19955,
-        36.11477
-       ],
-       [
-        -115.20094,
-        36.11898
-       ],
-       [
-        -115.20141,
-        36.12333
-       ],
-       [
-        -115.20095,
-        36.12768
-       ],
-       [
-        -115.19956,
-        36.13189
-       ],
-       [
-        -115.19728,
-        36.13585
-       ],
-       [
-        -115.1942,
-        36.13942
-       ],
-       [
-        -115.1904,
-        36.14251
-       ],
-       [
-        -115.18599,
-        36.14501
-       ],
-       [
-        -115.18111,
-        36.14686
-       ],
-       [
-        -115.17592,
-        36.14799
-       ],
-       [
-        -115.17056,
-        36.14837
        ]
       ]
      ]
@@ -9146,6 +8788,24 @@
    "subject": "6/5193",
    "left_at": "2027-01-01T07:40:34Z"
   },
+  "6/5194": {
+   "type": "UAS PUBLIC GATHERING",
+   "state": "LA",
+   "bbox": [
+    -90.0894,
+    29.9367,
+    -90.0395,
+    29.9802
+   ],
+   "area_km2": 18.1,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-28T14:10:45Z",
+   "effective": "2027-01-01T02:00:00Z",
+   "expires": "2027-01-01T10:00:00Z",
+   "slips": 0,
+   "subject": "6/5194",
+   "left_at": "2027-01-01T10:10:34Z"
+  },
   "6/5232": {
    "type": "HAZARDS",
    "state": "HI",
@@ -9217,6 +8877,24 @@
    "slips": 0,
    "subject": "6/5391",
    "left_at": "2026-12-30T05:10:41Z"
+  },
+  "6/5418": {
+   "type": "SECURITY",
+   "state": "NV",
+   "bbox": [
+    -115.2014,
+    36.0983,
+    -115.1397,
+    36.1484
+   ],
+   "area_km2": 24.0,
+   "ceiling_ft": 1000,
+   "first_seen": "2026-12-29T20:40:42Z",
+   "effective": "2027-01-01T05:00:00Z",
+   "expires": "2027-01-01T10:00:00Z",
+   "slips": 0,
+   "subject": "6/5418",
+   "left_at": "2027-01-01T10:10:34Z"
   },
   "6/5447": {
    "type": "VIP",
