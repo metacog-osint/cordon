@@ -5159,61 +5159,6 @@
     }
    }
   },
-  "6/5193": {
-   "notam_id": "6/5193",
-   "type": "UAS PUBLIC GATHERING",
-   "facility": "ZAU",
-   "state": "IL",
-   "description": "Chicago, IL, Thursday, December 31, 2026 through Friday, January 1, 2027 UTC",
-   "created": "12/28/2026",
-   "first_seen": "2026-12-28T14:10:45Z",
-   "subject": "6/5193",
-   "slips": 0,
-   "detail": {
-    "name": "2026-44812-CSA-0142 MDW Navy Pier NYE Fireworks",
-    "issued": "2026-12-28T13:46:43Z",
-    "effective": "2026-12-31T23:59:00Z",
-    "expires": "2027-01-01T07:30:00Z",
-    "regulation": "44812",
-    "purpose": "the Navy Pier New Year's Eve Fireworks under sec 44812 c(2)",
-    "city": "Chicago",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5193 ZAU IL..AIRSPACE CHICAGO, IL..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 49 U.S.C. SECTION 44812 AS AMENDED BY SECTION 935 OF THE FAA REAUTHORIZATION ACT OF 2024 FOR PROTECTION OF LARGE PUBLIC GATHERINGS. UAS FLT OPS ARE PROHIBITED WI AN AREA DEFINED AS 415530N0874203W (OBK150021) TO 415530N0873425W (OBK138024.5) TO 415018N0873425W (CGT358019.7) TO 415018N0873957W (CGT346020.1) TO 415233N0874000W (CGT347022.4) TO THE POINT OF ORIGIN SFC-400FT AGL EFFECTIVE 2612312359 UTC UNTIL 2701010730 UTC. DUE TO THE NAVY PIER NEW YEAR'S EVE FIREWORKS UNDER SEC 44812 C(2). TFR BORDERS ARE: NORTH-FULLERTON AVE, SOUTH-E 31ST ST, WEST-ASHLAND AVE, NORTHWEST-ASHLAND-290 NW TO INTERSECTION OF MILWAUKEE AVE AND FULLERTON AVE. UAS OPS FOR OPERATIONAL, SAFETY, SECURITY, OR COMPLIANCE OVERSIGHT PURPOSES MUST CTC POINT OF CONTACT. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE (DOD), THE DEPARTMENT OF HOMELAND SECURITY (DHS) OR THE DEPARTMENT OF JUSTICE (DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. THE CHICAGO POLICE DEPT, SSGT MARCUS BUENROSTRO, TEL 773-949-1198, IS THE POINT OF CONTACT. 2612312359-2701010730",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -87.70083,
-        41.925
-       ],
-       [
-        -87.57361,
-        41.925
-       ],
-       [
-        -87.57361,
-        41.83847
-       ],
-       [
-        -87.66583,
-        41.83847
-       ],
-       [
-        -87.66667,
-        41.87583
-       ],
-       [
-        -87.70083,
-        41.925
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5194": {
    "notam_id": "6/5194",
    "type": "UAS PUBLIC GATHERING",
@@ -9522,6 +9467,24 @@
    "slips": 0,
    "subject": "6/5182",
    "left_at": "2026-12-28T23:10:43Z"
+  },
+  "6/5193": {
+   "type": "UAS PUBLIC GATHERING",
+   "state": "IL",
+   "bbox": [
+    -87.7008,
+    41.8385,
+    -87.5736,
+    41.925
+   ],
+   "area_km2": 81.3,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-28T14:10:45Z",
+   "effective": "2026-12-31T23:59:00Z",
+   "expires": "2027-01-01T07:30:00Z",
+   "slips": 0,
+   "subject": "6/5193",
+   "left_at": "2027-01-01T07:40:34Z"
   },
   "6/5232": {
    "type": "HAZARDS",
