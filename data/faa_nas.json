@@ -15,6 +15,21 @@
    "included_flights": "ALL CONTIGUOUS US DEP",
    "avg_delay_min": 49.0,
    "max_delay_min": 210.0
+  },
+  {
+   "kind": "ground_delay",
+   "airport": "SFO",
+   "airport_name": "San Francisco International",
+   "start": "2027-01-01T03:00:00Z",
+   "end": "2027-01-01T06:59:00Z",
+   "updated": "2027-01-01T00:45:15Z",
+   "reason": "low ceilings",
+   "center": "ZOA",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=11&adv_date=01012027&facId=SFO&title=ATCSCC ADVZY 011 SFO/ZOA 01/01/2027 CDM GROUND DELAY PROGRAM&titleDate=01/01/2027",
+   "included_facilities": 5,
+   "included_flights": "ALL CONTIGUOUS US DEP",
+   "avg_delay_min": 48.0,
+   "max_delay_min": 119.0
   }
  ],
  "airports": {
