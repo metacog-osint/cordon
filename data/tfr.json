@@ -4980,185 +4980,6 @@
     }
    }
   },
-  "6/5410": {
-   "notam_id": "6/5410",
-   "type": "SECURITY",
-   "facility": "ZOB",
-   "state": "MI",
-   "description": "Lansing, MI, Friday, January 1, 2027 Local",
-   "created": "12/29/2026",
-   "first_seen": "2026-12-29T19:10:46Z",
-   "subject": "6/5410",
-   "slips": 0,
-   "detail": {
-    "name": "270101 Lansing MI UAS Only DHS",
-    "issued": "2026-12-29T18:54:24Z",
-    "effective": "2027-01-01T11:30:00Z",
-    "expires": "2027-01-01T20:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Lansing",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5410 ZOB MI..AIRSPACE LANSING, MI..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 1, 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 424401N0843320W (FNT255038.3) SFC-400FT AGL EFFECTIVE 2701011130 UTC (0630 LOCAL 01/01/27) UNTIL 2701012000 UTC (1500 LOCAL 01/01/27). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2701011130-2701012000",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -84.55556,
-        42.75028
-       ],
-       [
-        -84.55163,
-        42.75003
-       ],
-       [
-        -84.54782,
-        42.74928
-       ],
-       [
-        -84.54425,
-        42.74805
-       ],
-       [
-        -84.54102,
-        42.74638
-       ],
-       [
-        -84.53823,
-        42.74433
-       ],
-       [
-        -84.53597,
-        42.74195
-       ],
-       [
-        -84.5343,
-        42.73931
-       ],
-       [
-        -84.53328,
-        42.7365
-       ],
-       [
-        -84.53294,
-        42.73361
-       ],
-       [
-        -84.53329,
-        42.73071
-       ],
-       [
-        -84.53431,
-        42.72791
-       ],
-       [
-        -84.53597,
-        42.72527
-       ],
-       [
-        -84.53823,
-        42.72289
-       ],
-       [
-        -84.54102,
-        42.72084
-       ],
-       [
-        -84.54425,
-        42.71917
-       ],
-       [
-        -84.54782,
-        42.71794
-       ],
-       [
-        -84.55163,
-        42.71719
-       ],
-       [
-        -84.55556,
-        42.71694
-       ],
-       [
-        -84.55948,
-        42.71719
-       ],
-       [
-        -84.56329,
-        42.71794
-       ],
-       [
-        -84.56686,
-        42.71917
-       ],
-       [
-        -84.57009,
-        42.72084
-       ],
-       [
-        -84.57288,
-        42.72289
-       ],
-       [
-        -84.57514,
-        42.72527
-       ],
-       [
-        -84.5768,
-        42.72791
-       ],
-       [
-        -84.57783,
-        42.73071
-       ],
-       [
-        -84.57817,
-        42.73361
-       ],
-       [
-        -84.57783,
-        42.7365
-       ],
-       [
-        -84.57681,
-        42.73931
-       ],
-       [
-        -84.57514,
-        42.74195
-       ],
-       [
-        -84.57288,
-        42.74433
-       ],
-       [
-        -84.5701,
-        42.74638
-       ],
-       [
-        -84.56687,
-        42.74805
-       ],
-       [
-        -84.56329,
-        42.74928
-       ],
-       [
-        -84.55948,
-        42.75003
-       ],
-       [
-        -84.55556,
-        42.75028
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5530": {
    "notam_id": "6/5530",
    "type": "SECURITY",
@@ -8952,6 +8773,24 @@
    "slips": 0,
    "subject": "6/5391",
    "left_at": "2026-12-30T05:10:41Z"
+  },
+  "6/5410": {
+   "type": "SECURITY",
+   "state": "MI",
+   "bbox": [
+    -84.5782,
+    42.7169,
+    -84.5329,
+    42.7503
+   ],
+   "area_km2": 10.7,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-29T19:10:46Z",
+   "effective": "2027-01-01T11:30:00Z",
+   "expires": "2027-01-01T20:00:00Z",
+   "slips": 0,
+   "subject": "6/5410",
+   "left_at": "2027-01-01T20:10:31Z"
   },
   "6/5418": {
    "type": "SECURITY",
