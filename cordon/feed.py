@@ -219,6 +219,14 @@ def recent_changes(now: datetime) -> list[dict]:
     return [c for c in read_jsonl("changes.jsonl") if c.get("at", "") >= cutoff]
 
 
+def posture_log(changes: list[dict]) -> dict:
+    """{'since', 'count', 'latest'}: when the change log began, and the embassy-status changes it holds (review.py
+    opens an issue for each one)."""
+    at = sorted(c["at"] for c in changes if c.get("at"))
+    moved = sorted(c["at"] for c in changes if c.get("lane") == "state" and c.get("kind") == "posture" and c.get("at"))
+    return {"since": at[0] if at else None, "count": len(moved), "latest": moved[-1] if moved else None}
+
+
 def status_began(posture: dict, now: datetime) -> str | None:
     """The day an embassy's status took effect, as midnight UTC, when State's sentence names a day in the last
     RECENT_DAYS; None for an older, coarser, missing or future date."""

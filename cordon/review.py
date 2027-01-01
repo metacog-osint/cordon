@@ -1,7 +1,7 @@
-"""The review queue: every embassy departure-status change Cordon reads from advisory text goes to a person.
+"""The review queue: every embassy departure-status change Cordon reads from advisory text opens an issue for a person to check.
 
 Cordon has no field to read posture from, only State's wording, so each change becomes one GitHub issue (opened by
-the hourly workflow, label cordon-review) quoting the sentence that matched and linking the advisory. The issue title
+the update workflow, label cordon-review) quoting the sentence that matched and linking the advisory. The issue title
 is the change's stable key, so a change is never filed twice.
 """
 from datetime import datetime, timedelta, timezone

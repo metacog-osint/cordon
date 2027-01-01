@@ -1,6 +1,6 @@
 {
   "program": "cordon",
-  "indicator_rule": "Indicators meet Gentry's test. Lists stay flat (Grabo). Departure status is read from free text, so every change goes to a person for review before it is counted.",
+  "indicator_rule": "Indicators meet Gentry's test. Lists stay flat (Grabo). Departure status is read from free text, so every change opens a review issue for a person to check. The map shows the status as read from the text in the meantime.",
   "emerging_concerns": "A country that gets a departure order, a level-4 advisory or a new EASA bulletin without being in any Watchfloor zone goes to Watchfloor's review queue.",
   "indicators": [
     {"id": "CD-IND-1", "text": "The US orders or authorizes the departure of embassy staff, or suspends embassy operations",

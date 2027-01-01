@@ -7,13 +7,15 @@ History: every item Cordon has published is kept after it leaves the feed, in `d
 history log, `tic-history/1`), from the first run after 14 Nov 2026. The items that ended in the last 7 days are at
 https://cordon.theintelligence.company/data/ended.geojson (not drawn on the map, not in the feed).
 
-Cordon collects official warnings every hour, straight from the issuing authorities:
+Cordon collects official warnings about every half hour. It reads most of them directly from the authority that issued
+them. Two kinds come another way: US embassy alerts come through a Google News search when an embassy's own feed refuses
+the request, and space weather notices come through Noisefloor (https://noisefloor.theintelligence.company).
 
 | Source | What it gives | Licence |
 |---|---|---|
 | US Department of State travel advisories (official JSON) | Level 1 to 4 and the full text for about 218 places | US public domain (seals and logos restricted) |
 | Embassy departure status, read from that text | Authorized or ordered departure, suspended operations | as above |
-| US embassy alerts (each post's RSS) | Security, demonstration, health and weather alerts | US public domain |
+| US embassy alerts (each post's own alert feed, or a Google News search of the post's site when the feed refuses the request) | Security, demonstration, health and weather alerts, for the posts that answer. Silence from a post is not evidence of calm | US public domain (the alerts) |
 | EASA Conflict Zone Information Bulletins (CSV export) | Airspaces to avoid, with each bulletin's expiry | EASA content, reused with acknowledgement |
 | NGA navigational warnings in force (MSI daily lists, or its API when that is current) | Launches, military activity, mines, GNSS trouble and other hazards to ships | Public information, may be copied, credit requested (nga.mil privacy policy; the msi.nga.mil portal has no terms page of its own) |
 | FAA National Airspace System status (the JSON behind nasstatus.faa.gov) | Ground stops, ground delay programs and airport closures in effect, with the FAA's airport coordinates | US Government work (17 U.S.C. 105); the FAA states no licence |
@@ -39,7 +41,11 @@ OSAC is not used: its terms bar republishing.
   "SR"), so the title decides for those. Gaza and the West Bank, filed under Israel's code, are placed by hand.
 - Departure status has no field. Cordon reads it from the text with a phrase set; "suspended operations" counts only
   when the sentence names the embassy. A country whose advisory says there is no US embassy, or names a protecting
-  power, reads "no_post". Every change in State's text that moves the status is flagged for a person to review.
+  power, reads "no_post". A change in State's text that moves the status opens a public review issue for a person to
+  check (label `cordon-review`). The page says how many such changes the log holds.
+- US embassy posts answer automated requests for their alert feeds with HTTP 403, so Cordon finds their alerts through
+  a Google News search of each post's site. Every answer on 1 Jan 2027 came that way. The page's Sources section gives
+  the current count of posts that answered.
 - NGA warnings are plain text. Cordon reads the positions written in them, draws an "area bound by" as a polygon,
   sorts each warning into a category from its wording, and drops self-cancelling notices and in-force lists.
 - FAA programs are reported as the FAA lists them, reason included ("wind", "other"); Cordon adds no cause. A ground
@@ -88,7 +94,7 @@ python tools/cordon.py check     # the feed passes the doctrine kit's linter; re
 python tests/test_cordon.py
 ```
 
-Standard-library Python only. `update.yml` runs hourly: collect, commit `data/` when its content changed, build and
+Standard-library Python only. `update.yml` runs about every half hour: collect, commit `data/` when its content changed, build and
 publish to GitHub Pages. `data/changes.jsonl` keeps every level, posture and bulletin change, append-only.
 
 Code under the GNU AGPL-3.0 (`LICENSE`); shared and third-party files keep their own licences, listed in `NOTICE`. A project of The Intelligence Company.

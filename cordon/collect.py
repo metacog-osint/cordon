@@ -1,6 +1,6 @@
 """One collection run: every source independently. A failing source keeps its last good data and is recorded in
 data/health.json; nothing here stops the others. Data files hold content only (fetch times live in health.json),
-so the hourly workflow commits only when something changed."""
+so the update workflow commits only when something changed."""
 from datetime import datetime, timedelta
 
 from . import (canada, cdc, dvids, easa, embassy, epa, faa, fedreg, faaprn, fcdo, japan, navarea, navhistory, netherlands, nms, safetravel,
