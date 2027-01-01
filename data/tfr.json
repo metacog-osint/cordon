@@ -1720,185 +1720,6 @@
     }
    }
   },
-  "6/1123": {
-   "notam_id": "6/1123",
-   "type": "HAZARDS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "BROWNSVILLE, TX, Friday, December 4, 2026 through Friday, January 1, 2027 UTC",
-   "created": "12/04/2026",
-   "first_seen": "2026-12-04T03:10:32Z",
-   "subject": "6/1123",
-   "slips": 0,
-   "detail": {
-    "name": "6/1123",
-    "issued": "2026-12-04T02:39:59Z",
-    "effective": "2026-12-04T13:00:00Z",
-    "expires": "2027-01-01T05:00:00Z",
-    "regulation": "91.137(a)(1)",
-    "purpose": null,
-    "city": "BROWNSVILLE",
-    "floor": "surface",
-    "ceiling": "11000 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/1123 ZHU TX..AIRSPACE BROWNSVILLE, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(1) HIGH ENERGY TESTING GROUND HAZARD WI AN AREA DEFINED AS 3.5NM RADIUS OF 255950N970921W (HRL112030.2) SFC-11000FT AGL ONLY RELIEF ACFT OPS UNDER DIRECTION OF SPACEX ARE AUTH IN THE AIRSPACE. SPACEX, KYLE HURN TEL 956-346-8311 IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. HOUSTON/ZHU/ARTCC TEL 281-230-5560 IS THE FAA CDN FAC. 2612041300-2701010500",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -97.15583,
-        26.05573
-       ],
-       [
-        -97.14459,
-        26.05484
-       ],
-       [
-        -97.13368,
-        26.0522
-       ],
-       [
-        -97.12345,
-        26.04789
-       ],
-       [
-        -97.1142,
-        26.04204
-       ],
-       [
-        -97.10622,
-        26.03482
-       ],
-       [
-        -97.09975,
-        26.02647
-       ],
-       [
-        -97.09499,
-        26.01722
-       ],
-       [
-        -97.09207,
-        26.00737
-       ],
-       [
-        -97.09109,
-        25.99721
-       ],
-       [
-        -97.09208,
-        25.98705
-       ],
-       [
-        -97.09501,
-        25.9772
-       ],
-       [
-        -97.09978,
-        25.96796
-       ],
-       [
-        -97.10625,
-        25.95961
-       ],
-       [
-        -97.11423,
-        25.9524
-       ],
-       [
-        -97.12348,
-        25.94655
-       ],
-       [
-        -97.1337,
-        25.94224
-       ],
-       [
-        -97.1446,
-        25.9396
-       ],
-       [
-        -97.15583,
-        25.93871
-       ],
-       [
-        -97.16707,
-        25.9396
-       ],
-       [
-        -97.17797,
-        25.94224
-       ],
-       [
-        -97.18819,
-        25.94655
-       ],
-       [
-        -97.19743,
-        25.9524
-       ],
-       [
-        -97.20541,
-        25.95961
-       ],
-       [
-        -97.21189,
-        25.96796
-       ],
-       [
-        -97.21666,
-        25.9772
-       ],
-       [
-        -97.21959,
-        25.98705
-       ],
-       [
-        -97.22058,
-        25.99721
-       ],
-       [
-        -97.2196,
-        26.00737
-       ],
-       [
-        -97.21668,
-        26.01722
-       ],
-       [
-        -97.21192,
-        26.02647
-       ],
-       [
-        -97.20544,
-        26.03482
-       ],
-       [
-        -97.19746,
-        26.04204
-       ],
-       [
-        -97.18822,
-        26.04789
-       ],
-       [
-        -97.17799,
-        26.0522
-       ],
-       [
-        -97.16708,
-        26.05484
-       ],
-       [
-        -97.15583,
-        26.05573
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/1205": {
    "notam_id": "6/1205",
    "type": "SECURITY",
@@ -5657,185 +5478,6 @@
        [
         -86.78694,
         36.17528
-       ]
-      ]
-     ]
-    }
-   }
-  },
-  "6/5133": {
-   "notam_id": "6/5133",
-   "type": "SECURITY",
-   "facility": "ZLC",
-   "state": "UT",
-   "description": "Salt Lake City, UT, Thursday, December 31, 2026 through Thursday, December 31, 2026 Local",
-   "created": "12/26/2026",
-   "first_seen": "2026-12-26T12:10:38Z",
-   "subject": "6/5133",
-   "slips": 0,
-   "detail": {
-    "name": "261231 Salt Lake City UAS Only",
-    "issued": "2026-12-26T12:01:49Z",
-    "effective": "2026-12-31T15:30:00Z",
-    "expires": "2027-01-01T05:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Salt Lake City",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5133 ZLC UT..AIRSPACE SALT LAKE CITY, UT..TEMPORARY FLIGHT RESTRICTIONS. DECEMBER 31, 2026 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 404536N1115056W (TCH116008.1) SFC-400FT AGL EFFECTIVE 2612311530 UTC (0830 LOCAL 12/31/26) UNTIL 2701010500 UTC (2200 LOCAL 12/31/26). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA HTTPS://WAIVERS.FAA.GOV C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2612311530-2701010500",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -111.84886,
-        40.77665
-       ],
-       [
-        -111.84505,
-        40.7764
-       ],
-       [
-        -111.84136,
-        40.77564
-       ],
-       [
-        -111.83789,
-        40.77441
-       ],
-       [
-        -111.83476,
-        40.77275
-       ],
-       [
-        -111.83206,
-        40.77069
-       ],
-       [
-        -111.82986,
-        40.76831
-       ],
-       [
-        -111.82825,
-        40.76567
-       ],
-       [
-        -111.82726,
-        40.76287
-       ],
-       [
-        -111.82693,
-        40.75997
-       ],
-       [
-        -111.82726,
-        40.75707
-       ],
-       [
-        -111.82825,
-        40.75427
-       ],
-       [
-        -111.82987,
-        40.75163
-       ],
-       [
-        -111.83206,
-        40.74925
-       ],
-       [
-        -111.83477,
-        40.7472
-       ],
-       [
-        -111.8379,
-        40.74553
-       ],
-       [
-        -111.84136,
-        40.7443
-       ],
-       [
-        -111.84505,
-        40.74355
-       ],
-       [
-        -111.84886,
-        40.74329
-       ],
-       [
-        -111.85267,
-        40.74355
-       ],
-       [
-        -111.85636,
-        40.7443
-       ],
-       [
-        -111.85983,
-        40.74553
-       ],
-       [
-        -111.86296,
-        40.7472
-       ],
-       [
-        -111.86566,
-        40.74925
-       ],
-       [
-        -111.86785,
-        40.75163
-       ],
-       [
-        -111.86947,
-        40.75427
-       ],
-       [
-        -111.87046,
-        40.75707
-       ],
-       [
-        -111.87079,
-        40.75997
-       ],
-       [
-        -111.87046,
-        40.76287
-       ],
-       [
-        -111.86947,
-        40.76567
-       ],
-       [
-        -111.86786,
-        40.76831
-       ],
-       [
-        -111.86567,
-        40.77069
-       ],
-       [
-        -111.86296,
-        40.77275
-       ],
-       [
-        -111.85983,
-        40.77441
-       ],
-       [
-        -111.85636,
-        40.77564
-       ],
-       [
-        -111.85267,
-        40.7764
-       ],
-       [
-        -111.84886,
-        40.77665
        ]
       ]
      ]
@@ -9628,6 +9270,24 @@
   }
  },
  "gone": {
+  "6/1123": {
+   "type": "HAZARDS",
+   "state": "TX",
+   "bbox": [
+    -97.2206,
+    25.9387,
+    -97.0911,
+    26.0557
+   ],
+   "area_km2": 131.0,
+   "ceiling_ft": 11000,
+   "first_seen": "2026-12-04T03:10:32Z",
+   "effective": "2026-12-04T13:00:00Z",
+   "expires": "2027-01-01T05:00:00Z",
+   "slips": 0,
+   "subject": "6/1123",
+   "left_at": "2027-01-01T05:10:33Z"
+  },
   "6/2436": {
    "type": "SECURITY",
    "state": "ID",
@@ -10365,6 +10025,24 @@
    "slips": 0,
    "subject": "6/5130",
    "left_at": "2026-12-31T23:10:53Z"
+  },
+  "6/5133": {
+   "type": "SECURITY",
+   "state": "UT",
+   "bbox": [
+    -111.8708,
+    40.7433,
+    -111.8269,
+    40.7766
+   ],
+   "area_km2": 10.7,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-26T12:10:38Z",
+   "effective": "2026-12-31T15:30:00Z",
+   "expires": "2027-01-01T05:00:00Z",
+   "slips": 0,
+   "subject": "6/5133",
+   "left_at": "2027-01-01T05:10:33Z"
   },
   "6/5169": {
    "type": "SECURITY",
