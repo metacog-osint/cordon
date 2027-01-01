@@ -1,6 +1,24 @@
 {
  "source": "https://cadataapi.state.gov/api/TravelAdvisories",
  "advisories": {
+  "BH": {
+   "key": "BH",
+   "iso": "BH",
+   "fips": "BA",
+   "name": "Bahrain",
+   "title": "Bahrain - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhr.html",
+   "updated": "2026-12-31T19:00:00-05:00",
+   "text_hash": "sha256:5b597380eefd714febf06d39c5f60a4c32471af0d68e68ba653bda92e0665a3a",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 370
+  },
   "CU": {
    "key": "CU",
    "iso": "CU",
@@ -369,24 +387,6 @@
     }
    },
    "words": 853
-  },
-  "BH": {
-   "key": "BH",
-   "iso": "BH",
-   "fips": "BA",
-   "name": "Bahrain",
-   "title": "Bahrain - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.bhr.html",
-   "updated": "2026-10-22T20:00:00-04:00",
-   "text_hash": "sha256:4eb3a8df1fd4ec6fd92f861836503f87f8101f8adbbfa7e24579f5a56f728535",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 209
   },
   "JO": {
    "key": "JO",

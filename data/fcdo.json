@@ -155,12 +155,14 @@
   "bahrain": {
    "slug": "bahrain",
    "name": "Bahrain",
-   "updated": "2026-11-18T16:31:19Z",
-   "change": "Updated information about regional tensions (See ‘Warnings and insurance’ page).",
+   "updated": "2027-01-01T23:13:25Z",
+   "change": "FCDO now advises against all but essential travel to Bahrain. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/bahrain",
    "iso": "BH",
-   "alert_status": [],
-   "status_for": "2026-11-18T16:31:19Z"
+   "alert_status": [
+    "avoid_all_but_essential_travel_to_whole_country"
+   ],
+   "status_for": "2027-01-01T23:13:25Z"
   },
   "bangladesh": {
    "slug": "bangladesh",
@@ -569,12 +571,12 @@
   "cyprus": {
    "slug": "cyprus",
    "name": "Cyprus",
-   "updated": "2026-12-01T11:34:27Z",
-   "change": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page).",
+   "updated": "2027-01-01T23:12:01Z",
+   "change": "Information about renewed military strikes, the risk of further escalation in the Middle East and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/cyprus",
    "iso": "CY",
    "alert_status": [],
-   "status_for": "2026-12-01T11:34:27Z"
+   "status_for": "2027-01-01T23:12:01Z"
   },
   "czechia": {
    "slug": "czechia",
@@ -1040,15 +1042,15 @@
   "israel": {
    "slug": "israel",
    "name": "Israel",
-   "updated": "2026-12-31T16:27:46Z",
-   "change": "Update on political protests across Israel ('Warnings and insurance' page).",
+   "updated": "2027-01-01T23:14:42Z",
+   "change": "FCDO now advises against all but essential travel to Israel and continues to advise against all travel to parts of Israel. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/israel",
    "iso": "IL",
    "alert_status": [
-    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_but_essential_travel_to_whole_country",
     "avoid_all_travel_to_parts"
    ],
-   "status_for": "2026-12-31T16:27:46Z"
+   "status_for": "2027-01-01T23:14:42Z"
   },
   "italy": {
    "slug": "italy",
@@ -1083,14 +1085,15 @@
   "jordan": {
    "slug": "jordan",
    "name": "Jordan",
-   "updated": "2026-11-18T16:31:10Z",
-   "change": "Updated information about regional tensions, demonstrations and mass gatherings, and incidents of terrorism (‘Warnings and insurance’ and ‘Safety and security’ pages).",
+   "updated": "2027-01-01T23:14:15Z",
+   "change": "FCDO now advises against all but essential travel to Jordan and continues to advise against all travel to parts of Jordan. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/jordan",
    "iso": "JO",
    "alert_status": [
+    "avoid_all_but_essential_travel_to_whole_country",
     "avoid_all_travel_to_parts"
    ],
-   "status_for": "2026-11-18T16:31:10Z"
+   "status_for": "2027-01-01T23:14:15Z"
   },
   "kazakhstan": {
    "slug": "kazakhstan",
@@ -1138,12 +1141,14 @@
   "kuwait": {
    "slug": "kuwait",
    "name": "Kuwait",
-   "updated": "2026-11-18T16:31:45Z",
-   "change": "Updated information about regional tensions (See ‘Warnings and insurance’ page).",
+   "updated": "2027-01-01T23:12:55Z",
+   "change": "FCDO now advises against all but essential travel to Kuwait. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/kuwait",
    "iso": "KW",
-   "alert_status": [],
-   "status_for": "2026-11-18T16:31:45Z"
+   "alert_status": [
+    "avoid_all_but_essential_travel_to_whole_country"
+   ],
+   "status_for": "2027-01-01T23:12:55Z"
   },
   "kyrgyzstan": {
    "slug": "kyrgyzstan",
@@ -1642,15 +1647,15 @@
   "palestine": {
    "slug": "palestine",
    "name": "Palestine",
-   "updated": "2026-12-31T16:28:53Z",
-   "change": "Update on political protests across Israel ('Warnings and insurance' page).",
+   "updated": "2027-01-01T23:15:03Z",
+   "change": "FCDO now advises against all but essential travel to Palestine and continues to advise against all travel to parts of Palestine. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/palestine",
    "iso": "PS",
    "alert_status": [
-    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_but_essential_travel_to_whole_country",
     "avoid_all_travel_to_parts"
    ],
-   "status_for": "2026-12-31T16:28:53Z"
+   "status_for": "2027-01-01T23:15:03Z"
   },
   "panama": {
    "slug": "panama",
@@ -1741,12 +1746,14 @@
   "qatar": {
    "slug": "qatar",
    "name": "Qatar",
-   "updated": "2026-11-18T16:32:02Z",
-   "change": "Updated information about regional tensions (See ‘Warnings and insurance’ page).",
+   "updated": "2027-01-01T23:13:47Z",
+   "change": "FCDO now advises against all but essential travel to Qatar. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/qatar",
    "iso": "QA",
-   "alert_status": [],
-   "status_for": "2026-11-18T16:32:02Z"
+   "alert_status": [
+    "avoid_all_but_essential_travel_to_whole_country"
+   ],
+   "status_for": "2027-01-01T23:13:47Z"
   },
   "reunion": {
    "slug": "reunion",
@@ -2397,14 +2404,14 @@
   "yemen": {
    "slug": "yemen",
    "name": "Yemen",
-   "updated": "2026-12-10T16:43:18Z",
-   "change": "New language to clarify that FCDO advice against all travel to Yemen includes Socotra Island (‘Warnings and insurance’ and 'Safety and security' pages).",
+   "updated": "2027-01-01T23:37:49Z",
+   "change": "Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/yemen",
    "iso": "YE",
    "alert_status": [
     "avoid_all_travel_to_whole_country"
    ],
-   "status_for": "2026-12-10T16:43:18Z"
+   "status_for": "2027-01-01T23:37:49Z"
   },
   "zambia": {
    "slug": "zambia",
