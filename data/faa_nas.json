@@ -2,6 +2,16 @@
  "source": "https://nasstatus.faa.gov/api/airport-events",
  "programs": [
   {
+   "kind": "closure",
+   "airport": "IDA",
+   "airport_name": "Fanning Field",
+   "start": "2027-01-01T03:23:00Z",
+   "end": "2027-01-01T14:00:00Z",
+   "updated": "2027-01-01T03:25:13Z",
+   "notam": "!IDA 01/008 IDA AD AP CLSD EXC 15MIN PPR 118.5 2701010323-2701011400",
+   "issued": "2027-01-01T03:22:00Z"
+  },
+  {
    "kind": "ground_delay",
    "airport": "SFO",
    "airport_name": "San Francisco International",
