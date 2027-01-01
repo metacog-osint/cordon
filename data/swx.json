@@ -1,6 +1,47 @@
 {
  "source": "https://noisefloor.theintelligence.company/data/swx/current.json",
- "advisories": {},
+ "advisories": {
+  "PECASUS-2027-1": {
+   "id": "PECASUS-2027/1",
+   "centre": "PECASUS",
+   "centre_name": "PECASUS consortium, led by the Finnish Meteorological Institute, ICAO space weather centre",
+   "effect": "GNSS",
+   "effect_name": "GNSS",
+   "level": "MOD",
+   "level_name": "moderate",
+   "forecast_level": null,
+   "observed": true,
+   "status": "in force",
+   "area": "20-30°S, 60-70°W",
+   "area_icao": "S30 W070 - S30 W060 - S20 W060 - S20 W070 - S30 W070",
+   "area_box": {
+    "lat": [
+     -30,
+     -20
+    ],
+    "lon": [
+     -70,
+     -60
+    ],
+    "kind": "polygon"
+   },
+   "valid_from": "2027-01-01T02:00:00Z",
+   "valid_to": null,
+   "issued": "2027-01-01T02:01:00Z",
+   "updated": "2027-01-01T02:01:00Z",
+   "next_due": null,
+   "nr": "2027/1",
+   "advisories": [
+    "2027/1"
+   ],
+   "files": [
+    "https://github.com/metacog-osint/noise-floor/releases/download/swx-advisories-2027-01/fnxx01.efkl_20270101T0205Z.txt"
+   ],
+   "text": "PECASUS observed moderate (MOD) GNSS effects over 20-30°S, 60-70°W from 02:00 UTC 1 Jan 2027, in force (advisory 2027/1).",
+   "in_force": true,
+   "first_read": "2027-01-01T03:10:44Z"
+  }
+ },
  "alerts": {
   "ALTEF3-3796": {
    "id": "ALTEF3-3796",
