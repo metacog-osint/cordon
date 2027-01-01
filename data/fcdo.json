@@ -656,15 +656,15 @@
   "egypt": {
    "slug": "egypt",
    "name": "Egypt",
-   "updated": "2026-12-04T14:25:02Z",
-   "change": "New information about recent cases of illness affecting British nationals returning from Egypt ('Health' page).",
+   "updated": "2027-01-01T23:10:59Z",
+   "change": "Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/egypt",
    "iso": "EG",
    "alert_status": [
     "avoid_all_but_essential_travel_to_parts",
     "avoid_all_travel_to_parts"
    ],
-   "status_for": "2026-12-04T14:25:02Z"
+   "status_for": "2027-01-01T23:10:59Z"
   },
   "el-salvador": {
    "slug": "el-salvador",
@@ -1180,15 +1180,15 @@
   "lebanon": {
    "slug": "lebanon",
    "name": "Lebanon",
-   "updated": "2026-12-27T11:23:44Z",
-   "change": "Update on demonstrations and access to Beirut airport ('Warnings and insurance' page).",
+   "updated": "2027-01-01T23:09:43Z",
+   "change": "FCDO now advises against all but essential travel to parts of Lebanon and continues to advise against all travel to parts of Lebanon. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/lebanon",
    "iso": "LB",
    "alert_status": [
-    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_but_essential_travel_to_whole_country",
     "avoid_all_travel_to_parts"
    ],
-   "status_for": "2026-12-27T11:23:44Z"
+   "status_for": "2027-01-01T23:09:43Z"
   },
   "lesotho": {
    "slug": "lesotho",
@@ -1609,12 +1609,12 @@
   "oman": {
    "slug": "oman",
    "name": "Oman",
-   "updated": "2026-11-18T16:31:54Z",
-   "change": "Updated information about regional tensions (See ‘Warnings and insurance’ page).",
+   "updated": "2027-01-01T23:10:32Z",
+   "change": "Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/oman",
    "iso": "OM",
    "alert_status": [],
-   "status_for": "2026-11-18T16:31:54Z"
+   "status_for": "2027-01-01T23:10:32Z"
   },
   "pakistan": {
    "slug": "pakistan",
@@ -1825,15 +1825,15 @@
   "saudi-arabia": {
    "slug": "saudi-arabia",
    "name": "Saudi Arabia",
-   "updated": "2026-12-15T12:36:19Z",
-   "change": "Updated information about regional tensions (‘Warnings and insurance’ page)",
+   "updated": "2027-01-01T23:10:09Z",
+   "change": "Information about renewed military strikes, the risk of further regional escalation and potential travel disruption. The FCDO continues to advise against all but essential travel to Saudi Arabi and against all travel to parts of Saudi Arabia (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/saudi-arabia",
    "iso": "SA",
    "alert_status": [
-    "avoid_all_but_essential_travel_to_parts",
+    "avoid_all_but_essential_travel_to_whole_country",
     "avoid_all_travel_to_parts"
    ],
-   "status_for": "2026-12-15T12:36:19Z"
+   "status_for": "2027-01-01T23:10:09Z"
   },
   "senegal": {
    "slug": "senegal",
@@ -2235,14 +2235,14 @@
   "turkey": {
    "slug": "turkey",
    "name": "Turkey",
-   "updated": "2026-11-18T16:36:28Z",
-   "change": "Updated information about regional tensions (See ‘Warnings and insurance’ page).",
+   "updated": "2027-01-01T23:11:33Z",
+   "change": "Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/turkey",
    "iso": "TR",
    "alert_status": [
     "avoid_all_travel_to_parts"
    ],
-   "status_for": "2026-11-18T16:36:28Z"
+   "status_for": "2027-01-01T23:11:33Z"
   },
   "turkmenistan": {
    "slug": "turkmenistan",
@@ -2300,12 +2300,14 @@
   "united-arab-emirates": {
    "slug": "united-arab-emirates",
    "name": "United Arab Emirates",
-   "updated": "2026-11-18T16:33:03Z",
-   "change": "Updated information about regional tensions (See ‘Warnings and insurance’ page).",
+   "updated": "2027-01-01T23:11:14Z",
+   "change": "FCDO now advises against all but essential travel to UAE. Information about renewed military strikes, the risk of further regional escalation and potential travel disruption (‘Warnings and insurance’ page).",
    "link": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates",
    "iso": "AE",
-   "alert_status": [],
-   "status_for": "2026-11-18T16:33:03Z"
+   "alert_status": [
+    "avoid_all_but_essential_travel_to_whole_country"
+   ],
+   "status_for": "2027-01-01T23:11:14Z"
   },
   "uruguay": {
    "slug": "uruguay",
