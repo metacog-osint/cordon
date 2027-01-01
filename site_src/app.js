@@ -415,6 +415,20 @@
         : c.kind === "status" ? "Bulletin " + c.from + " to " + c.to : c.kind === "new" ? "New"
         : c.kind === "alert" ? "UK FCDO advice: " + ukWords(c.from).toLowerCase() + " to " + ukWords(c.to).toLowerCase() : c.kind;
   }
+  // What the change log holds on embassy status (map.json, posture_log): counted over the whole log, not 30 days.
+  function postureLog(g) {
+    if (!g || !g.since) return "";
+    var began = T.format(g.since, { year: true, time: false });
+    return !g.count ? "No change of status has been recorded since the log began on " + began + "."
+      : "The log began on " + began + " and holds " + g.count + (g.count === 1 ? " change" : " changes")
+        + " of status, the latest on " + T.format(g.latest, { year: true, time: false }) + ".";
+  }
+  // The embassy count from the source's health line: "23 of 55 posts answered (23 only through Google News search)".
+  function alertsRoute(detail) {
+    var m = /^(\d+) of (\d+) posts answered(?: \((\d+) only through Google News search\))?/.exec(detail || "");
+    return !m ? "" : "At the last check, Cordon had an answer for " + m[1] + " of " + m[2] + " posts, "
+      + (m[3] || "0") + " of them only through the search.";
+  }
   function place(c) { return c.name || c.subject || c.number; }
   // Revisions that only say the text changed share one row per day, naming the places.
   function changeRows(changes) {
@@ -469,6 +483,7 @@
     document.getElementById("posture").replaceChildren(post.length ? table(["Country", "Status", "Since", "What the advisory says"],
       post.map(function (a) { return [link(a.link, a.name), POSTURE[a.posture][1], { td: since(a.since), cls: "num" }, a.sentence || "—"]; }))
       : emptyNode(d, "posture"));
+    document.getElementById("posture-log").textContent = postureLog(d.posture_log);
 
     var cz = d.czibs.slice().sort(function (x, y) { return (x.valid_until || "9").localeCompare(y.valid_until || "9"); });
     document.getElementById("czibs").replaceChildren(cz.length ? table(["Bulletin", "Airspace", "Valid until"],
@@ -652,6 +667,8 @@
       var bad = !s.last_ok || (s.failures || 0) > 0 || old || late;
       return [names[k], { td: when(s.last_ok), cls: "num" },
         { td: h("span", { "class": bad ? "bad" : "ok" }, [(old ? "Stale, not shown: " : late ? "Not updated by the source: " : "") + stamps(s.detail || "—")]) }]; })));
+
+    document.getElementById("alerts-route").textContent = alertsRoute((d.health["us-embassy-alerts"] || {}).detail);
 
     document.getElementById("asof").setAttribute("datetime", d.generated_at);
     T.renderAll(document);

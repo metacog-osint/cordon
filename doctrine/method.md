@@ -5,14 +5,20 @@ the UK's, Canada's and New Zealand's travel advice, CDC's travel health notices,
 the FAA's ground stops, ground delay programs, airport closures and temporary flight restrictions. It states them in the terms of
 The Intelligence Company's doctrine kit (`doctrine/kit/`).
 
-## What it collects (hourly, GitHub Actions)
+## What it collects (about every half hour, GitHub Actions)
 - **State Department travel advisories**, from State's official JSON: level 1 to 4 and the full text for about 218
   places. State's dates do not move when the text changes, so a revision is found by hashing the text.
 - **Departure status** (authorized or ordered departure, suspended operations): there is no field, so Cordon reads it
   from the advisory text with a phrase set. "Suspended operations" counts only when the sentence names the embassy.
-  Every change is flagged for a person to review. The date the sentence gives for the status is kept as exactly as it
+  Every change opens a public review issue for a person to check (label `cordon-review`), and the page says how many
+  changes the log holds since it began on 4 Nov 2026. The map shows the status as read while the issue is open. The date the sentence gives for the status is kept as exactly as it
   is given (`measures.effective_date`, with `effective_precision` day, month or year).
-- **US embassy alerts**, from each post's RSS feed, for every level 3 and 4 country plus a fixed list.
+- **US embassy alerts**, for every level 3 and 4 country plus a fixed list. Cordon asks each post's own alert feed
+  first. When the feed refuses the request or answers with an error page, Cordon runs a Google News search of that
+  post's site and keeps the results that are alerts of the last 30 days. The title and date of such an alert come from
+  the search, and the item says so. Every answer on 1 Jan 2027 came through the search, and fewer than half of the
+  posts answered. The source's health line gives the current counts. A post that does not answer keeps its earlier
+  alerts. Silence from a post is not evidence of calm.
 - **EASA Conflict Zone Information Bulletins**: number, revision, status and validity date. A bulletin EASA still
   lists as active after its validity date, neither renewed nor withdrawn, is not shown as in force; the source's
   health line counts it.
@@ -146,8 +152,10 @@ Zealand's levels against any other government's.
 A CDC notice that Cordon sees appear, or change level, in the last 30 days is an anomaly against the notices it held
 before; every other notice is routine, and one CDC dated in the last 72 hours is marked new. A notice CDC withdraws is
 recorded as a change. Cordon does not rank CDC's health levels against any travel advisory level.
-Cordon makes no judgment of its own;
-those come through warning problem CD-WP-1 and through Verdict, which scores forecasts of renewals and changes.
+Cordon gives no probability and no forecast. Those come through warning problem CD-WP-1 and through Verdict, which
+scores forecasts of renewals and changes. Cordon does make readings and ratings of its own, by the rules on this page.
+It reads departure status from the advisory text, rates how far a US flight restriction affects air traffic, ranks
+international NOTAMs by the cause it reads in their text, and marks changes and counts as anomalies.
 
 ## Places
 Countries are drawn at a label point inside the country (the kit's Natural Earth points), not at the capital. Gaza and
@@ -525,7 +533,8 @@ good read they are withheld. An empty list from a good read means none on file; 
 A source that fails keeps its last good data and is marked in `data/health.json`; the page shows its age. NGA
 serves one daily file per area: when one fails and the others answer, that area keeps its earlier warnings, the
 health detail and `held_areas` say so, and after 48 hours held its warnings are withheld. Embassy
-alert feeds were down on 31 Oct 2026 ("Technical Difficulties"), so that layer may be empty. FAA programs last hours,
+posts have refused Cordon's requests for their alert feeds since 31 Oct 2026, so those alerts depend on a search and
+many posts have none. FAA programs last hours,
 so the FAA list goes stale after 3 hours without a good fetch and is then withheld; from a held list (the latest fetch
 failed) a program past its listed end time is dropped. TFRs go stale after 6 hours without a good list; a TFR past
 its own expiry is dropped and counted (`expired`). Canada's index, New Zealand's list, CDC's notices and the FAA's prohibitions page go stale after 48 hours. The FCDO list goes stale after 48 hours; a country page that fails

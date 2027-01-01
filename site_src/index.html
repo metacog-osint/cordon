@@ -62,7 +62,7 @@
 <main class="wrap" id="main" tabindex="-1">
   <section class="hero">
     <h1>Where governments and aviation and maritime authorities are warning people away.</h1>
-    <p class="lede" id="lede">Travel advice, health notices, airspace restrictions and warnings to mariners, collected every hour
+    <p class="lede" id="lede">Travel advice, health notices, airspace restrictions and warnings to mariners, collected about every half hour
       from the authorities that issue them. <a href="#health-h">All sources</a></p>
     <p class="caveat">Cordon repeats what authorities have published; it is not official travel, flight or sea safety advice. <a href="https://github.com/metacog-osint/cordon/blob/main/doctrine/method.md" rel="noopener">How Cordon reads them</a>.</p>
     <details class="terms">
@@ -114,6 +114,7 @@
     <div id="sec-changes" data-tab-label="Changes">
       <section class="card" aria-labelledby="changes-h">
         <h2 id="changes-h">Changes in the last 30 days</h2>
+        <p class="muted small">Revisions that only change an advisory's text are grouped into one row for each day, so the table can have fewer rows than the number of changes.</p>
         <div id="changes"></div>
       </section>
     </div>
@@ -133,7 +134,7 @@
       <section class="card" id="dest-related" hidden></section>
       <section class="card" aria-labelledby="posture-h">
         <h2 id="posture-h">US embassy departure status</h2>
-        <p class="muted small">Newest first. Status and date are read from each advisory's text (State publishes no field for them); every change Cordon sees goes to a person for review.</p>
+        <p class="muted small">Newest first. Status and date are read from each advisory's text (State publishes no field for them). A change of status opens a <a href="https://github.com/metacog-osint/cordon/issues?q=label%3Acordon-review" rel="noopener">public review issue</a> for a person to check. <span id="posture-log"></span></p>
         <div id="posture"></div>
       </section>
       <details class="fold-lists" id="travel-lists">
@@ -260,6 +261,9 @@
       <section class="card" aria-labelledby="health-h">
         <h2 id="health-h">Sources</h2>
         <div id="health"></div>
+        <p class="small muted">US embassy alerts: Cordon asks each post's own alert feed first. When the feed refuses the
+          request, Cordon runs a Google News search of that post's site. <span id="alerts-route"></span> A post with no
+          alert here may still have issued one, so silence from a post is not evidence of calm.</p>
         <p class="small muted">US Department of State (travel.state.gov), NGA (msi.nga.mil) and FAA (nasstatus.faa.gov)
           content is US public domain; the FAA's airport coordinates come with its status data.
           EASA content is used with acknowledgement: European Union Aviation Safety Agency, Conflict Zone Information
@@ -280,7 +284,9 @@
 
 <footer class="wrap foot small muted">
   <p>A project of The Intelligence Company. Collected <time id="asof" data-tic="datetime"></time>. Cordon reports what each
-    authority published; it adds no judgment of its own. Places are drawn at a point inside each country, not at the capital. <a href="https://theintelligence.company/tradecraft/">Tradecraft</a>.</p>
+    authority published. By its own <a href="https://github.com/metacog-osint/cordon/blob/main/doctrine/method.md" rel="noopener">published rules</a>, it also
+    reads an embassy's departure status from the advisory text, rates how far a US flight restriction affects air traffic,
+    ranks NOTAMs, and marks changes and counts that are unusual. Places are drawn at a point inside each country, not at the capital. <a href="https://theintelligence.company/tradecraft/">Tradecraft</a>.</p>
   <p class="subscribe">Subscribe: <a href="feeds/feed.xml">every new item and level change</a> (Atom;
     <a href="feeds/feed.json">JSON Feed</a>), <a href="feeds/levels.xml">advisory levels, embassy postures and EASA
     bulletins</a>, one source such as <a href="feeds/kind/advisory.xml">State Department advisories</a> or

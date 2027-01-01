@@ -1,7 +1,7 @@
 {
   "program": "cordon",
   "register": "this file",
-  "note": "Cordon's seventeen sources, all official. OSAC is excluded: its terms bar publishing or harvesting without authorization.",
+  "note": "Cordon's sources. Every item comes from an official issuer. Some items reach Cordon through another service, and the row says so. OSAC is excluded: its terms bar publishing or harvesting without authorization.",
   "sources": [
     {"id": "fedreg-33cfr165", "name": "Federal Register API: Coast Guard temporary safety and security zones (33 CFR 165)", "licence": "US Government work (17 U.S.C. 105); the site's HTML terms pages answer scripts with a CAPTCHA and are not read", "use": "ingest"},
     {"id": "icao-swx-advisories", "name": "ICAO space weather advisories (SWPC, PECASUS, ACFJ, CRC), read from Noisefloor's nf-swx/1 file", "licence": "SWPC: US Government work, public domain. PECASUS, ACFJ and CRC: no terms stated for the advisories; facts credited to the issuing centre", "use": "ingest"},
@@ -12,7 +12,7 @@
     {"id": "dvids-news", "name": "DVIDS news RSS (Defense Department releases)", "licence": "Public domain unless marked (dvidshub.net copyright page); API terms allow commercial use with attribution", "use": "ingest"},
     {"id": "easa-sib", "name": "EASA Safety Information Bulletins (Safety Publications Tool list pages)", "licence": "EASA content, reusable with acknowledgement", "use": "ingest"},
     {"id": "state-travel-advisories", "name": "US Department of State travel advisories (JSON)", "licence": "US public domain (seals and logos restricted)", "use": "ingest"},
-    {"id": "us-embassy-alerts", "name": "US embassy alert RSS feeds (per post)", "licence": "US public domain", "use": "ingest"},
+    {"id": "us-embassy-alerts", "name": "US embassy alerts (per post), read from each post's own alert feed or, when it refuses the request, through a Google News search of the post's site", "licence": "US public domain (the alerts themselves)", "use": "ingest"},
     {"id": "easa-czib", "name": "EASA Conflict Zone Information Bulletins (CSV export)", "licence": "EASA content, reusable with acknowledgement", "use": "ingest"},
     {"id": "nga-navwarnings", "name": "NGA Maritime Safety Information navigational warnings in force (daily text lists; the JSON API when it answers with current data)", "licence": "US public domain", "use": "ingest"},
     {"id": "faa-nas-status", "name": "FAA National Airspace System status, airport events (the JSON behind nasstatus.faa.gov)", "licence": "US Government work, not subject to US copyright (17 U.S.C. 105); the FAA states no licence on nasstatus", "use": "ingest"},
@@ -30,8 +30,8 @@
   "extra": {
     "state-travel-advisories": {"grade": "A1", "independence_group": "us-state-department", "ease_of_faking": "low", "cadence_s": 3600,
       "descriptor": "Official advisories, 218 entries, level 1-4 with full text", "probe": {"url": "https://cadataapi.state.gov/api/TravelAdvisories", "expect": "json"}},
-    "us-embassy-alerts": {"grade": "A1", "independence_group": "us-state-department", "ease_of_faking": "low", "cadence_s": 3600,
-      "descriptor": "Per-post WordPress RSS; the type is in the title prefix"},
+    "us-embassy-alerts": {"grade": "A2", "independence_group": "us-state-department", "ease_of_faking": "low", "cadence_s": 3600,
+      "descriptor": "The grade is for the embassy as issuer. The alerts arrive through a third party's search. The posts' own feeds (WordPress RSS) have answered HTTP 403 since 31 Oct 2026. The title and date therefore come from Google News, which may miss an alert or date it wrongly. Silence from a post is not evidence of calm. The type is in the title prefix"},
     "easa-czib": {"grade": "A1", "independence_group": "easa", "ease_of_faking": "low", "cadence_s": 86400,
       "descriptor": "Bulletin table with number, revision, valid-until and status", "probe": {"url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/export?page=&_format=csv", "expect": "any"}},
     "dvids-news": {"grade": "A2", "independence_group": "dod-public-affairs", "ease_of_faking": "low", "cadence_s": 1800,

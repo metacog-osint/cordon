@@ -79,6 +79,8 @@ def map_data(d: dict, fc: dict) -> dict:
         # Places a government lists whose entry cannot be read (Japan's file for Aruba answers with a maintenance page).
         "unread": {"japan": sorted(japan.COUNTRIES[c] for c in japan.NO_FILE)},
         "changes": sorted(feed.recent_changes(datetime.now(timezone.utc)), key=lambda c: c.get("at", ""), reverse=True),
+        # Embassy-status changes in the whole log, so the page can say how many there have been since it began.
+        "posture_log": feed.posture_log(read_jsonl("changes.jsonl")),
         "health": fc["health"],
         # FAA programs as published in the feed (a stale list is withheld there, so it is not drawn either).
         "faa": [{"id": f["properties"]["id"], "tier": f["properties"]["tier"], "title": f["properties"]["title"],
