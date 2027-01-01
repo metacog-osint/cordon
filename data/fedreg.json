@@ -1,6 +1,6 @@
 {
  "source": "https://www.federalregister.gov/api/v1/documents.json",
- "tried_at": "2027-01-01T07:40:34Z",
+ "tried_at": "2027-01-01T13:40:55Z",
  "history_start": "2025-11-11",
  "zones": {
   "2026-25787": {
@@ -102,6 +102,31 @@
     "basis": "public event or display (Coast Guard temporary zone), common here"
    },
    "first_read": "2026-12-31T12:40:39Z"
+  },
+  "2026-26697": {
+   "document_number": "2026-26697",
+   "title": "Safety Zone; Bodega Bay Bar Closure, Bodega Bay, CA",
+   "action": "Temporary final rule.",
+   "publication_date": "2027-01-04",
+   "effective_on": "2027-01-04",
+   "dates": "This rule is effective without actual notice from January 4, 2027 through January 29, 2027. For the purposes of enforcement, actual notice will be used from December 30, 2026, until January 4, 2027.",
+   "abstract": "The Coast Guard is establishing a temporary safety zone for Bodega Bay bar between Tomales Point and Bodega Head. The safety zone is needed to protect personnel, vessels, and the marine environment from potential hazards associated with extreme weather and tidal conditions exceeding the operational limitations of Coast Guard Search and Rescue resources. This zone will be opened and closed via Broadcast Notice to Mariners pending current weather status. When the bar is closed, the operation of any vessel in the zone is prohibited unless specifically authorized by the Captain of the Port Sector San Francisco or a designated representative.",
+   "html_url": "https://www.federalregister.gov/documents/2027/01/04/2026-26697/safety-zone-bodega-bay-bar-closure-bodega-bay-ca",
+   "state": "CA",
+   "place": "Bodega Bay Bar Closure, Bodega Bay, CA",
+   "significance": {
+    "tier": "routine",
+    "method": "tic-significance-0.1",
+    "cause": "flood, storm or disaster",
+    "cause_group": "disaster_response",
+    "cause_basis": [
+     "text: SEARCH AND RESCUE"
+    ],
+    "rarity": "uncommon",
+    "rarity_basis": "1 temporary zones of this cause group in CA in the 365 days before",
+    "basis": "flood, storm or disaster (Coast Guard temporary zone), uncommon here"
+   },
+   "first_read": "2027-01-01T13:40:55Z"
   }
  }
 }
