@@ -1,72 +1,74 @@
 {
  "env": "prod",
  "bulk_at": "2026-12-31T12:11:31Z",
- "pulled_to": "2026-12-31T23:41:26Z",
+ "pulled_to": "2027-01-01T00:11:37Z",
  "mode": "delta",
- "delta_from": "2026-12-31T23:11:47Z",
+ "delta_from": "2026-12-31T23:41:26Z",
  "counts": {
-  "features": 430,
-  "added": 19,
-  "removed": 0,
+  "features": 678,
+  "added": 27,
+  "removed": 2,
   "cancels": 0,
-  "held": 12875
+  "held": 12891
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2026-12-31T23:41:26Z",
+ "checked_at": "2027-01-01T00:11:37Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
-  "day": "2026-12-31",
-  "added": 426,
+  "day": "2027-01-01",
+  "added": 665,
   "uploaded": [
-   "nms-2026-12-31.jsonl.gz"
+   "nms-2027-01-01.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2026-12-31T23:41:26Z",
-  "day_bytes": 26488012,
-  "seen": 116969,
+  "archived_to": "2027-01-01T00:11:37Z",
+  "day_bytes": 533891,
+  "seen": 117634,
   "seen_from": "cache"
  },
- "archived_to": "2026-12-31T23:41:26Z",
+ "archived_to": "2027-01-01T00:11:37Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 5,
+   "seen": 7,
    "new": 5,
    "replaced": 0,
-   "cancelled": 0,
-   "repeat": 0,
+   "cancelled": 1,
+   "repeat": 2,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 4,
-   "chains": 19454
+   "chains_dropped": 76,
+   "chains": 19383
   },
   "start": "2026-11-19",
-  "updated_at": "2026-12-31T23:41:26Z",
-  "chains": 19454,
+  "updated_at": "2027-01-01T00:11:37Z",
+  "chains": 19383,
   "tiers": {
    "significant": 0,
    "notable": 2,
-   "routine": 6206,
+   "routine": 5923,
    "excluded": 16
   }
  },
  "subsets": {
-  "launch-areas": 3141,
-  "gnss": 3792
+  "launch-areas": 3155,
+  "gnss": 3794
  },
  "gnss": {
   "status": "ok",
   "active": 250,
   "kept": 784,
-  "days": 43,
-  "written": [],
+  "days": 44,
+  "written": [
+   "2026-12-31"
+  ],
   "revised": [],
   "held": [],
   "restored": 0,
