@@ -1,65 +1,65 @@
 {
  "env": "prod",
  "bulk_at": "2027-01-01T12:11:31Z",
- "pulled_to": "2027-01-02T10:41:51Z",
+ "pulled_to": "2027-01-02T11:11:23Z",
  "mode": "delta",
- "delta_from": "2027-01-02T08:11:17Z",
+ "delta_from": "2027-01-02T10:41:51Z",
  "counts": {
-  "features": 1136,
-  "added": 179,
-  "removed": 49,
+  "features": 218,
+  "added": 25,
+  "removed": 2,
   "cancels": 2,
-  "held": 11630
+  "held": 11650
  },
  "requests": 2,
  "status": "ok",
- "checked_at": "2027-01-02T10:41:51Z",
+ "checked_at": "2027-01-02T11:11:23Z",
  "rebuilt_from_published": false,
  "archive": {
   "status": "ok",
   "error": null,
   "note": null,
   "day": "2027-01-02",
-  "added": 1135,
+  "added": 217,
   "uploaded": [
    "nms-2027-01-02.jsonl.gz"
   ],
   "pending": [],
-  "archived_to": "2027-01-02T10:41:51Z",
-  "day_bytes": 11061264,
-  "seen": 118989,
+  "archived_to": "2027-01-02T11:11:23Z",
+  "day_bytes": 11686040,
+  "seen": 119206,
   "seen_from": "cache"
  },
- "archived_to": "2027-01-02T10:41:51Z",
+ "archived_to": "2027-01-02T11:11:23Z",
  "significance": {
   "status": "ok",
   "counts": {
-   "seen": 39,
-   "new": 31,
+   "seen": 7,
+   "new": 6,
    "replaced": 0,
-   "cancelled": 8,
-   "repeat": 8,
+   "cancelled": 0,
+   "repeat": 1,
    "rechained": 0,
    "other_location": 0,
    "excluded": 0
   },
   "pruned": {
-   "chains_dropped": 105,
-   "chains": 18525
+   "chains_dropped": 36,
+   "chains": 18495
   },
   "start": "2026-11-19",
-  "updated_at": "2027-01-02T10:41:51Z",
-  "chains": 18525,
+  "updated_at": "2027-01-02T11:11:23Z",
+  "chains": 18495,
   "tiers": {
    "significant": 0,
    "notable": 2,
-   "routine": 5714,
+   "routine": 5711,
    "excluded": 16
   }
  },
  "subsets": {
-  "launch-areas": 2939,
-  "gnss": 3768
+  "launch-areas": 2952,
+  "gnss": 3769
  },
  "gnss": {
   "status": "ok",
@@ -67,10 +67,7 @@
   "kept": 791,
   "days": 45,
   "written": [],
-  "revised": [
-   "2026-12-31",
-   "2027-01-01"
-  ],
+  "revised": [],
   "held": [],
   "restored": 0,
   "rule": "gnss-1.1"
