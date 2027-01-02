@@ -19,6 +19,42 @@
    },
    "words": 370
   },
+  "JO": {
+   "key": "JO",
+   "iso": "JO",
+   "fips": "JO",
+   "name": "Jordan",
+   "title": "Jordan - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html",
+   "updated": "2026-12-31T19:00:00-05:00",
+   "text_hash": "sha256:3fd0b6b53a6ed0a6d289000b0de29188638628b90f29bcb97eae1e7ac2ca11f3",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 579
+  },
+  "KW": {
+   "key": "KW",
+   "iso": "KW",
+   "fips": "KU",
+   "name": "Kuwait",
+   "title": "Kuwait - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
+   "updated": "2026-12-31T19:00:00-05:00",
+   "text_hash": "sha256:6c26b8bdc1778e9600219cda7d789236e7f08975c3ec622ba628127f4786dcca",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 449
+  },
   "CU": {
    "key": "CU",
    "iso": "CU",
@@ -388,24 +424,6 @@
    },
    "words": 853
   },
-  "JO": {
-   "key": "JO",
-   "iso": "JO",
-   "fips": "JO",
-   "name": "Jordan",
-   "title": "Jordan - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.jor.html",
-   "updated": "2026-10-22T20:00:00-04:00",
-   "text_hash": "sha256:31d753545067b448a1208a24a63a8052c969e08fff3f0a0457e1b0d6665c74d8",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 439
-  },
   "LB": {
    "key": "LB",
    "iso": "LB",
@@ -444,24 +462,6 @@
     }
    },
    "words": 795
-  },
-  "KW": {
-   "key": "KW",
-   "iso": "KW",
-   "fips": "KU",
-   "name": "Kuwait",
-   "title": "Kuwait - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.kwt.html",
-   "updated": "2026-10-22T20:00:00-04:00",
-   "text_hash": "sha256:17fd009d9ccfec1b1caebd4b5b5f2ea0cb4e05c063f4ea7e60c0f219c070b206",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 292
   },
   "IQ": {
    "key": "IQ",

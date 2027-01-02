@@ -253,6 +253,19 @@
    "valid_to": "2027-01-01T23:59:00Z",
    "first_read": "2027-01-01T17:40:34Z"
   },
+  "WARK04-5483": {
+   "id": "WARK04-5483",
+   "kind": "extended warning",
+   "code": "WARK04",
+   "issued": "2027-01-01T23:33:56Z",
+   "headline": "EXTENDED WARNING: Geomagnetic K-index of 4 expected",
+   "source_url": "https://www.swpc.noaa.gov/products/alerts-watches-and-warnings",
+   "scale": null,
+   "level": null,
+   "valid_from": "2027-01-01T16:50:00Z",
+   "valid_to": "2027-01-02T12:00:00Z",
+   "first_read": "2027-01-02T00:10:35Z"
+  },
   "WARK05-2283": {
    "id": "WARK05-2283",
    "kind": "warning",
