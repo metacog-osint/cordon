@@ -4801,185 +4801,6 @@
     }
    }
   },
-  "6/5131": {
-   "notam_id": "6/5131",
-   "type": "SECURITY",
-   "facility": "ZAB",
-   "state": "NM",
-   "description": "Santa Fe, NM, Friday, January 1, 2027 through Friday, January 1, 2027 Local",
-   "created": "12/26/2026",
-   "first_seen": "2026-12-26T11:40:45Z",
-   "subject": "6/5131",
-   "slips": 0,
-   "detail": {
-    "name": "270101 New Mexico Gov Inauguration UAS Only",
-    "issued": "2026-12-26T11:29:18Z",
-    "effective": "2027-01-01T15:00:00Z",
-    "expires": "2027-01-02T05:00:00Z",
-    "regulation": "99.7",
-    "purpose": null,
-    "city": "Santa Fe",
-    "floor": "surface",
-    "ceiling": "400 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5131 ZAB NM..AIRSPACE SANTA FE, NM..TEMPORARY FLIGHT RESTRICTIONS. JANUARY 1, 2027 LOCAL. PURSUANT TO 49 USC 40103(B)(3), THE FEDERAL AVIATION ADMINISTRATION (FAA) CLASSIFIES THE AIRSPACE DEFINED IN THIS NOTAM AS 'NTL DEFENSE AIRSPACE'. ANY PERSON WHO KNOWINGLY OR WILLFULLY VIOLATES THE RULES CONCERNING OPS IN THIS AIRSPACE MAY BE SUBJECT TO CERTAIN CRIMINAL PENALTIES UNDER 49 USC SECTION 46307. PILOTS WHO DO NOT ADHERE TO THE FOLLOWING PROC MAY BE INTERCEPTED, DETAINED AND INTERVIEWED BY LAW ENFORCEMENT/SECURITY PERSONNEL. PURSUANT TO 14 CFR 99.7, SPECIAL SECURITY INSTRUCTIONS (SSI), ALL UNMANNED ACFT SYSTEM (UAS) FLT OPS ARE PROHIBITED: WI AN AREA DEFINED AS 1NM RADIUS OF 354115N1055618W (SAF022010.8) SFC-400FT AGL EFFECTIVE 2701011500 UTC (0800 LOCAL 01/01/27) UNTIL 2701020500 UTC (2200 LOCAL 01/01/27). EXC AS SPECIFIED BLW: A. UAS OPS MAY BE AUTH WI THE DEFINED SSI AIRSPACE IF IN COMPLIANCE WITH THE RQMNTS LISTED BLW: 1) UAS OPS IN DCT SUPPORT OF AN ACT NTL DEFENSE, HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING, SAR, OR DISASTER RESPONSE MISSION; 2) UAS OPS IN SUPPORT OF EVENT OPS; 3) COMMERCIAL UAS OPS WITH A VALID STATEMENT OF WORK; 4) MUST BE IN POSSESSION OF AN APPROVED SPECIAL GOVERNMENTAL INTEREST(SGI) AIRSPACE WAIVER; 5) AND COMPLY WITH ALL OTHER APPLICABLE FEDERAL AVIATION REGULATIONS. B. UAS OPR IDENTIFIED IN A.1, A.2 OR A.3 ABV MUST APPLY FOR A SGI WAIVER VIA EMAIL AT HTTPS://WAIVERS.FAA.GOV, C. UAS OPR WHO DO NOT COMPLY WITH APPLICABLE AIRSPACE RESTRICTIONS ARE WARNED THAT PURSUANT TO 10 U.S.C.SECTION 130I AND 6 U.S.C.SECTION 124N, THE DEPARTMENT OF DEFENSE(DOD), THE DEPARTMENT OF HOMELAND SECURITY(DHS) OR THE DEPARTMENT OF JUSTICE(DOJ) MAY TAKE SECURITY ACTION THAT RESULTS IN THE INTERFERENCE, DISRUPTION, SEIZURE, DAMAGING, OR DESTRUCTION OF UNMANNED ACFT DEEMED TO POSE A CREDIBLE SAFETY OR SECURITY THREAT TO PROTECTED PERSONNEL, FAC, OR ASSETS. D. THE SYSTEM OPERATIONS SUPPORT CENTER (SOSC), IS THE CDN FAC FOR UAS OPS, SUBMIT SGI WAIVER REQUEST VIA HTTPS://WAIVERS.FAA.GOV, FIRST RESPONDERS EMGERGENCY OPS CTC THE SOSC AT 202-267-8276. E. THE FAA RECOMMENDS THAT ALL ACFT OPR CK NOTAMS FREQUENTLY FOR POSSIBLE CHANGES TO THIS TFR PRIOR TO OPS. OPR MAY REVIEW THE TFR DETAILS AT HTTPS://TFR.FAA.GOV/ OR HTTPS://WWW.1800WXBRIEF.COM. 2701011500-2701020500",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -105.93833,
-        35.70419
-       ],
-       [
-        -105.93478,
-        35.70394
-       ],
-       [
-        -105.93133,
-        35.70318
-       ],
-       [
-        -105.9281,
-        35.70195
-       ],
-       [
-        -105.92518,
-        35.70029
-       ],
-       [
-        -105.92266,
-        35.69823
-       ],
-       [
-        -105.92061,
-        35.69584
-       ],
-       [
-        -105.91911,
-        35.69321
-       ],
-       [
-        -105.91818,
-        35.6904
-       ],
-       [
-        -105.91787,
-        35.6875
-       ],
-       [
-        -105.91818,
-        35.6846
-       ],
-       [
-        -105.91911,
-        35.68179
-       ],
-       [
-        -105.92062,
-        35.67915
-       ],
-       [
-        -105.92266,
-        35.67677
-       ],
-       [
-        -105.92518,
-        35.67471
-       ],
-       [
-        -105.92811,
-        35.67304
-       ],
-       [
-        -105.93134,
-        35.67181
-       ],
-       [
-        -105.93478,
-        35.67106
-       ],
-       [
-        -105.93833,
-        35.67081
-       ],
-       [
-        -105.94189,
-        35.67106
-       ],
-       [
-        -105.94533,
-        35.67181
-       ],
-       [
-        -105.94856,
-        35.67304
-       ],
-       [
-        -105.95148,
-        35.67471
-       ],
-       [
-        -105.954,
-        35.67677
-       ],
-       [
-        -105.95605,
-        35.67915
-       ],
-       [
-        -105.95756,
-        35.68179
-       ],
-       [
-        -105.95848,
-        35.6846
-       ],
-       [
-        -105.95879,
-        35.6875
-       ],
-       [
-        -105.95848,
-        35.6904
-       ],
-       [
-        -105.95756,
-        35.69321
-       ],
-       [
-        -105.95605,
-        35.69584
-       ],
-       [
-        -105.95401,
-        35.69823
-       ],
-       [
-        -105.95149,
-        35.70029
-       ],
-       [
-        -105.94857,
-        35.70195
-       ],
-       [
-        -105.94533,
-        35.70318
-       ],
-       [
-        -105.94189,
-        35.70394
-       ],
-       [
-        -105.93833,
-        35.70419
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5530": {
    "notam_id": "6/5530",
    "type": "SECURITY",
@@ -8339,6 +8160,24 @@
    "slips": 0,
    "subject": "6/5130",
    "left_at": "2026-12-31T23:10:53Z"
+  },
+  "6/5131": {
+   "type": "SECURITY",
+   "state": "NM",
+   "bbox": [
+    -105.9588,
+    35.6708,
+    -105.9179,
+    35.7042
+   ],
+   "area_km2": 10.7,
+   "ceiling_ft": 400,
+   "first_seen": "2026-12-26T11:40:45Z",
+   "effective": "2027-01-01T15:00:00Z",
+   "expires": "2027-01-02T05:00:00Z",
+   "slips": 0,
+   "subject": "6/5131",
+   "left_at": "2027-01-02T05:10:50Z"
   },
   "6/5132": {
    "type": "SECURITY",
