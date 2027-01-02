@@ -1,22 +1,6 @@
 {
  "source": "https://nasstatus.faa.gov/api/airport-events",
- "programs": [
-  {
-   "kind": "ground_delay",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2027-01-02T02:58:00Z",
-   "end": "2027-01-02T07:59:00Z",
-   "updated": "2027-01-02T03:01:42Z",
-   "reason": "wind",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=37&adv_date=01022027&facId=SAN&title=ATCSCC ADVZY 037 SAN/ZLA 01/02/2027 CDM GROUND DELAY PROGRAM&titleDate=01/02/2027",
-   "included_facilities": 31,
-   "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 161.0,
-   "max_delay_min": 820.0
-  }
- ],
+ "programs": [],
  "airports": {
   "ABQ": [
    -106.6129,
