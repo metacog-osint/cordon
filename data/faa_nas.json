@@ -20,30 +20,16 @@
    "kind": "ground_delay",
    "airport": "SAN",
    "airport_name": "San Diego-Lindbergh Field",
-   "start": "2027-01-01T22:11:00Z",
+   "start": "2027-01-02T00:00:00Z",
    "end": "2027-01-02T06:59:00Z",
-   "updated": "2027-01-01T22:16:26Z",
+   "updated": "2027-01-02T00:12:59Z",
    "reason": "thunderstorms",
    "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=78&adv_date=01012027&facId=SAN&title=ATCSCC ADVZY 078 SAN/ZLA 01/01/2027 CDM GROUND DELAY PROGRAM&titleDate=01/01/2027",
+   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=12&adv_date=01022027&facId=SAN&title=ATCSCC ADVZY 012 SAN/ZLA 01/02/2027 CDM GROUND DELAY PROGRAM&titleDate=01/02/2027",
    "included_facilities": 31,
    "included_flights": "ALL CONTIGUOUS US DEP",
-   "avg_delay_min": 99.0,
-   "max_delay_min": 243.0
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "BZN",
-   "airport_name": "Gallatin Field",
-   "start": "2027-01-01T23:15:00Z",
-   "end": "2027-01-02T00:30:00Z",
-   "updated": "2027-01-01T23:27:38Z",
-   "reason": "low visibility",
-   "center": "ZLC",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=85&adv_date=01012027&facId=BZN&title=ATCSCC ADVZY 085 BZN/ZLC 01/01/2027 CDM GROUND STOP&titleDate=01/01/2027",
-   "included_facilities": 6,
-   "included_flights": null,
-   "probability_of_extension": "MEDIUM"
+   "avg_delay_min": 101.0,
+   "max_delay_min": 818.0
   },
   {
    "kind": "ground_stop",
@@ -57,20 +43,6 @@
    "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=86&adv_date=01012027&facId=FLL&title=ATCSCC ADVZY 086 FLL/ZMA 01/01/2027 CDM GROUND STOP&titleDate=01/01/2027",
    "included_facilities": 20,
    "included_flights": "CARRIER JBU ONLY",
-   "probability_of_extension": "MEDIUM"
-  },
-  {
-   "kind": "ground_stop",
-   "airport": "SAN",
-   "airport_name": "San Diego-Lindbergh Field",
-   "start": "2027-01-01T22:46:00Z",
-   "end": "2027-01-02T00:15:00Z",
-   "updated": "2027-01-01T23:00:40Z",
-   "reason": "thunderstorms",
-   "center": "ZLA",
-   "advisory_url": "https://www.fly.faa.gov/adv/adv_otherdis.jsp?advn=83&adv_date=01012027&facId=SAN&title=ATCSCC ADVZY 083 SAN/ZLA 01/01/2027 CDM GROUND STOP&titleDate=01/01/2027",
-   "included_facilities": 5,
-   "included_flights": null,
    "probability_of_extension": "MEDIUM"
   }
  ],

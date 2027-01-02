@@ -5800,185 +5800,6 @@
     }
    }
   },
-  "6/5546": {
-   "notam_id": "6/5546",
-   "type": "HAZARDS",
-   "facility": "ZHU",
-   "state": "TX",
-   "description": "NE BRYAN, TX, Thursday, December 31, 2026 through Saturday, January 2, 2027 UTC",
-   "created": "12/31/2026",
-   "first_seen": "2026-12-31T00:40:43Z",
-   "subject": "6/5546",
-   "slips": 0,
-   "detail": {
-    "name": "6/5546",
-    "issued": "2026-12-31T00:11:05Z",
-    "effective": "2026-12-31T00:15:00Z",
-    "expires": "2027-01-02T00:15:00Z",
-    "regulation": "91.137(a)(2)",
-    "purpose": "TO PROVIDE A SAFE ENVIRONMENT FOR FIRE FIGHTING ACFT OPS",
-    "city": "NE BRYAN",
-    "floor": "surface",
-    "ceiling": "500 ft AGL",
-    "statutory": false,
-    "text": "!FDC 6/5546 ZHU TX..AIRSPACE NE BRYAN, TX..TEMPORARY FLIGHT RESTRICTIONS. PURSUANT TO 14 CFR SECTION 91.137(A)(2) TEMPORARY FLIGHT RESTRICTIONS ARE IN EFFECT TO PROVIDE A SAFE ENVIRONMENT FOR FIRE FIGHTING ACFT OPS. WI AN AREA DEFINED AS 1NM RADIUS OF 304647N961536W (CLL030013.4) SFC-500FT AGL BRAZOS COUNTY EMERGENCY SERVICES, KEVIN DAVIS TEL 336-978-4407 COLLEGE STATION FIRE IS IN CHARGE OF THE OPERATION. HOUSTON/ZHU/ARTCC TEL 281-230-5560 IS THE FAA CDN FAC. 2612310015-2701020015",
-    "geometry": {
-     "type": "Polygon",
-     "coordinates": [
-      [
-       [
-        -96.26,
-        30.79643
-       ],
-       [
-        -96.25664,
-        30.79617
-       ],
-       [
-        -96.25338,
-        30.79542
-       ],
-       [
-        -96.25032,
-        30.79419
-       ],
-       [
-        -96.24756,
-        30.79252
-       ],
-       [
-        -96.24518,
-        30.79046
-       ],
-       [
-        -96.24324,
-        30.78807
-       ],
-       [
-        -96.24182,
-        30.78543
-       ],
-       [
-        -96.24095,
-        30.78262
-       ],
-       [
-        -96.24065,
-        30.77972
-       ],
-       [
-        -96.24095,
-        30.77682
-       ],
-       [
-        -96.24182,
-        30.77401
-       ],
-       [
-        -96.24325,
-        30.77137
-       ],
-       [
-        -96.24518,
-        30.76898
-       ],
-       [
-        -96.24757,
-        30.76692
-       ],
-       [
-        -96.25033,
-        30.76525
-       ],
-       [
-        -96.25338,
-        30.76402
-       ],
-       [
-        -96.25664,
-        30.76327
-       ],
-       [
-        -96.26,
-        30.76302
-       ],
-       [
-        -96.26336,
-        30.76327
-       ],
-       [
-        -96.26662,
-        30.76402
-       ],
-       [
-        -96.26967,
-        30.76525
-       ],
-       [
-        -96.27243,
-        30.76692
-       ],
-       [
-        -96.27482,
-        30.76898
-       ],
-       [
-        -96.27675,
-        30.77137
-       ],
-       [
-        -96.27818,
-        30.77401
-       ],
-       [
-        -96.27905,
-        30.77682
-       ],
-       [
-        -96.27935,
-        30.77972
-       ],
-       [
-        -96.27905,
-        30.78262
-       ],
-       [
-        -96.27818,
-        30.78543
-       ],
-       [
-        -96.27676,
-        30.78807
-       ],
-       [
-        -96.27482,
-        30.79046
-       ],
-       [
-        -96.27244,
-        30.79252
-       ],
-       [
-        -96.26968,
-        30.79419
-       ],
-       [
-        -96.26662,
-        30.79542
-       ],
-       [
-        -96.26336,
-        30.79617
-       ],
-       [
-        -96.26,
-        30.79643
-       ]
-      ]
-     ]
-    }
-   }
-  },
   "6/5548": {
    "notam_id": "6/5548",
    "type": "SECURITY",
@@ -8863,6 +8684,24 @@
    "slips": 0,
    "subject": "6/5496",
    "left_at": "2027-01-01T09:10:46Z"
+  },
+  "6/5546": {
+   "type": "HAZARDS",
+   "state": "TX",
+   "bbox": [
+    -96.2793,
+    30.763,
+    -96.2407,
+    30.7964
+   ],
+   "area_km2": 10.7,
+   "ceiling_ft": 500,
+   "first_seen": "2026-12-31T00:40:43Z",
+   "effective": "2026-12-31T00:15:00Z",
+   "expires": "2027-01-02T00:15:00Z",
+   "slips": 0,
+   "subject": "6/5546",
+   "left_at": "2027-01-02T00:40:58Z"
   },
   "6/9800": {
    "type": "SECURITY",

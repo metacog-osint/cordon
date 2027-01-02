@@ -37,6 +37,27 @@
    },
    "words": 579
   },
+  "SA": {
+   "key": "SA",
+   "iso": "SA",
+   "fips": "SA",
+   "name": "Saudi Arabia",
+   "title": "Saudi Arabia - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html",
+   "updated": "2026-12-31T19:00:00-05:00",
+   "text_hash": "sha256:c0f8dcea89d98b5ebf6b47a14c934febca8a3465a08607f606483786da8626b4",
+   "posture": {
+    "state": "ordered_departure",
+    "sentence": "On October 23, 2026, the Department of State ordered non-emergency US government employees and US government employee family members to leave Saudi Arabia due to safety risks.",
+    "effective": {
+     "date": "2026-10-23",
+     "precision": "day"
+    }
+   },
+   "words": 940
+  },
   "KW": {
    "key": "KW",
    "iso": "KW",
@@ -55,6 +76,42 @@
    },
    "words": 449
   },
+  "AE": {
+   "key": "AE",
+   "iso": "AE",
+   "fips": "AE",
+   "name": "United Arab Emirates",
+   "title": "United Arab Emirates - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
+   "updated": "2026-12-31T19:00:00-05:00",
+   "text_hash": "sha256:8453a7f380e699a9cac9ffcd253bd658464c299a1516aa50a907000a45b9dc15",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 439
+  },
+  "QA": {
+   "key": "QA",
+   "iso": "QA",
+   "fips": "QA",
+   "name": "Qatar",
+   "title": "Qatar - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
+   "updated": "2026-12-31T19:00:00-05:00",
+   "text_hash": "sha256:a214a4c4db902139406f05132859196f1a96ef4751b58a1aabf1189546405385",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 271
+  },
   "CU": {
    "key": "CU",
    "iso": "CU",
@@ -72,24 +129,6 @@
     "effective": null
    },
    "words": 412
-  },
-  "AE": {
-   "key": "AE",
-   "iso": "AE",
-   "fips": "AE",
-   "name": "United Arab Emirates",
-   "title": "United Arab Emirates - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.are.html",
-   "updated": "2026-12-20T19:00:00-05:00",
-   "text_hash": "sha256:5f2af56044e2ccb3de29120369752c5a499605fb644d505ec19d95062a57682a",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 425
   },
   "TT": {
    "key": "TT",
@@ -442,27 +481,6 @@
    },
    "words": 500
   },
-  "SA": {
-   "key": "SA",
-   "iso": "SA",
-   "fips": "SA",
-   "name": "Saudi Arabia",
-   "title": "Saudi Arabia - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.sau.html",
-   "updated": "2026-10-22T20:00:00-04:00",
-   "text_hash": "sha256:dad9dfea11b475a03d13000b9b40b1fab9347c497448a5d99dbe9a850d2406c8",
-   "posture": {
-    "state": "ordered_departure",
-    "sentence": "On October 23, 2026, the Department of State ordered non-emergency US government employees and US government employee family members to leave Saudi Arabia due to safety risks.",
-    "effective": {
-     "date": "2026-10-23",
-     "precision": "day"
-    }
-   },
-   "words": 795
-  },
   "IQ": {
    "key": "IQ",
    "iso": "IQ",
@@ -480,24 +498,6 @@
     "effective": null
    },
    "words": 399
-  },
-  "QA": {
-   "key": "QA",
-   "iso": "QA",
-   "fips": "QA",
-   "name": "Qatar",
-   "title": "Qatar - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.qat.html",
-   "updated": "2026-10-22T20:00:00-04:00",
-   "text_hash": "sha256:3eefe0038ad73b280acde136b2ebbaf312e24bf671e20fa950e15158a75dc4a7",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 161
   },
   "IL": {
    "key": "IL",
