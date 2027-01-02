@@ -7352,6 +7352,57 @@
     }
    }
   },
+  "7/0044": {
+   "notam_id": "7/0044",
+   "type": "HAZARDS",
+   "facility": "ZAN",
+   "state": "AK",
+   "description": "ANCHORAGE, AK, Saturday, January 2, 2027 UTC",
+   "created": "01/02/2027",
+   "first_seen": "2027-01-02T01:10:33Z",
+   "detail": {
+    "name": "7/0044",
+    "issued": "2027-01-02T00:41:19Z",
+    "effective": "2027-01-02T16:30:00Z",
+    "expires": "2027-01-02T18:30:00Z",
+    "regulation": "91.137(a)(1)",
+    "purpose": null,
+    "city": "ANCHORAGE",
+    "floor": "surface",
+    "ceiling": "6000 ft MSL",
+    "statutory": false,
+    "text": "!FDC 7/0044 ZAN AK..AIRSPACE ANCHORAGE, AK..TEMPORARY FLIGHT RESTRICTIONS PURSUANT TO 14 CFR SECTION 91.137(A)(1), AVALANCHE CONTROL, WI AN AREA DEFINED AS 605726N1490709W (TED099028) TO 605842N1490456W (TED096028) TO 605740N1490249W (TED097029) TO 605634N1490541W (TED100029) TO POINT OF ORIGIN SFC-6000FT. ONLY RELIEF ACFT OPS ARE AUTH IN THE AIRSPACE. ALYESKA RESORT AVALANCHE CONTROL IS IN CHARGE OF ON SCENE EMERG RESPONSE ACTIVITY. ANCHORAGE /ZAN/ ARTCC TEL 907-269-1103 IS THE FAA CDN FAC. 2701021630-2701021830",
+    "geometry": {
+     "type": "Polygon",
+     "coordinates": [
+      [
+       [
+        -149.11917,
+        60.95722
+       ],
+       [
+        -149.08222,
+        60.97833
+       ],
+       [
+        -149.04694,
+        60.96111
+       ],
+       [
+        -149.09472,
+        60.94278
+       ],
+       [
+        -149.11917,
+        60.95722
+       ]
+      ]
+     ]
+    }
+   },
+   "subject": "6/2036",
+   "slips": 0
+  },
   "9/2934": {
    "notam_id": "9/2934",
    "type": "VIP",

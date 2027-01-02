@@ -37,6 +37,24 @@
    },
    "words": 579
   },
+  "OM": {
+   "key": "OM",
+   "iso": "OM",
+   "fips": "MU",
+   "name": "Oman",
+   "title": "Oman - Level 4: Do Not Travel",
+   "level": 4,
+   "level_text": "Do Not Travel",
+   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
+   "updated": "2026-12-31T19:00:00-05:00",
+   "text_hash": "sha256:bfec9fde16fc36b28b0223cb24702d38456367812dde446a2399de8e08b7fae7",
+   "posture": {
+    "state": "normal",
+    "sentence": null,
+    "effective": null
+   },
+   "words": 405
+  },
   "SA": {
    "key": "SA",
    "iso": "SA",
@@ -147,24 +165,6 @@
     "effective": null
    },
    "words": 268
-  },
-  "OM": {
-   "key": "OM",
-   "iso": "OM",
-   "fips": "MU",
-   "name": "Oman",
-   "title": "Oman - Level 3: Reconsider Travel",
-   "level": 3,
-   "level_text": "Reconsider Travel",
-   "link": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.omn.html",
-   "updated": "2026-12-10T19:00:00-05:00",
-   "text_hash": "sha256:6c107a8434ebedc14078614f4c03c6b7cbc4db05a44dcdd74ae3c724a61c6c01",
-   "posture": {
-    "state": "normal",
-    "sentence": null,
-    "effective": null
-   },
-   "words": 430
   },
   "BB": {
    "key": "BB",
