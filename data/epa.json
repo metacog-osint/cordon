@@ -1,6 +1,6 @@
 {
  "source": "https://response.epa.gov/site/region_list.aspx?region=0",
- "tried_at": "2027-01-01T20:10:31Z",
+ "tried_at": "2027-01-02T02:10:34Z",
  "max_id": 17531,
  "sites": {
   "17379": {
@@ -152,31 +152,6 @@
     "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
    },
    "first_read": "2026-12-16T08:04:32Z"
-  },
-  "17487": {
-   "id": 17487,
-   "name": "Missouri River MM 456.5 Abandoned Drum",
-   "city": "St. Joseph",
-   "state": "MO",
-   "updated": "2026-12-18",
-   "field_activity": "Yes",
-   "response_type": "Time-Critical",
-   "authority": "CERCLA",
-   "category": "Removal Action",
-   "significance": {
-    "tier": "routine",
-    "method": "tic-significance-0.1",
-    "cause": "hazardous materials",
-    "cause_group": "scheduled_and_routine",
-    "cause_basis": [
-     "EPA response type: Time-Critical",
-     "authority: CERCLA"
-    ],
-    "rarity": "history_short",
-    "rarity_basis": "not measured for response sites; Cordon reads them from 2026-12-16",
-    "basis": "hazardous materials (EPA response site), planned cleanup, rarity not measured"
-   },
-   "first_read": "2026-12-17T22:11:05Z"
   }
  }
 }
